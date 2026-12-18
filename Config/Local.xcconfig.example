@@ -1,0 +1,8 @@
+// Kopie als Config/Local.xcconfig speichern und Werte anpassen.
+// Die Team-ID steht in Xcode unter Settings → Accounts → (Apple-ID) → Team,
+// oder im Apple-Developer-Portal unter «Membership».
+
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Nur nötig, falls Xcode meldet, dass die Bundle-ID schon vergeben ist:
+// BUNDLE_ID_PREFIX = ch.meinname

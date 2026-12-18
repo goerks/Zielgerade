@@ -1,0 +1,9 @@
+// Gemeinsame Einstellungen für alle Ziele.
+// Persönliche Werte (Team-ID, eigenes Bundle-Präfix) gehören in Config/Local.xcconfig –
+// diese Datei ist nicht im Repository (siehe Config/Local.xcconfig.example).
+
+BUNDLE_ID_PREFIX = ch.goerks
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

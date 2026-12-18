@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-linux:
+    name: Kern testen (Linux)
+    runs-on: ubuntu-latest
+    container: swift:latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: swift test --package-path Packages/VorhabenCore
+
+  apple:
+    name: App bauen (Mac, iPhone/iPad) und Screenshots
+    needs: core-linux
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Umgebung
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Xcode-Projekt aus project.yml erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          if ! git diff --quiet -- Vorhaben.xcodeproj; then
+            echo "::warning::Vorhaben.xcodeproj im Repository weicht von project.yml ab – bitte neu erzeugen."
+            git diff --stat -- Vorhaben.xcodeproj
+          fi
+
+      - name: Kern testen (macOS)
+        run: swift test --package-path Packages/VorhabenCore
+
+      - name: Mac-App bauen
+        run: |
+          xcodebuild -project Vorhaben.xcodeproj -scheme VorhabenMac \
+            -destination 'platform=macOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build-mac.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build-mac.log
+
+      - name: iPhone/iPad-App bauen (Simulator)
+        run: |
+          xcodebuild -project Vorhaben.xcodeproj -scheme Vorhaben \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build-ios.log | grep -E "error:|warning:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build-ios.log
+
+      - name: Screenshots im Simulator
+        run: scripts/ci-screenshots.sh build/Build/Products/Debug-iphonesimulator/Vorhaben.app screenshots
+
+      - name: Screenshots hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
+          if-no-files-found: ignore
+
+      - name: Build-Logs hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build-*.log
+          if-no-files-found: ignore

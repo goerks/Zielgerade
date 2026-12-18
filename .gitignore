@@ -1,0 +1,17 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+.swiftpm/
+Packages/VorhabenCore/.build/
+Packages/VorhabenCore/Package.resolved
+
+# Persönliche Einstellungen
+Config/Local.xcconfig
+
+# macOS
+.DS_Store
+
+# Pipeline-Ausgaben
+screenshots/
