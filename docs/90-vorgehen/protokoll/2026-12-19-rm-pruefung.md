@@ -37,3 +37,26 @@ version: 0.1
 | 23 | Hinweis | RB-ORG-02 ohne Mac, RB-PRO-03 ohne lokalen Build | Ergänzt |
 | 24 | Hinweis | trace.py zählt Beispiel-IDs aus den Konventionen | Offen: Werkzeug später verbessern |
 | 25 | Hinweis | ADR ohne einheitlichen Kopf mit Version | Offen: bei der nächsten ADR-Überarbeitung |
+
+## Zweite Prüfung vor der Freigabe (19.12.2026, nach den Rückmeldungen B-23 bis B-27)
+
+**Werkzeug:** 0 Fehler, 0 Warnungen. **Inhaltlich:** 2 Fehler, 5 Warnungen, 7 Hinweise. Urteil vor der Korrektur: UC-01 nicht freigabereif, UC-02 freigabereif mit Vorbehalt.
+
+Hinweis zu Nr. 9 der ersten Prüfung: Die damalige Erweiterung «7a Abschlusskriterien überspringen» heisst seit UC-01 v0.2 «6a»; «7a» bedeutet jetzt «Sichern ohne Bezeichnung».
+
+| Nr. | Schwere | Befund | Umgang |
+|---|---|---|---|
+| 1 | Fehler | FA-VOR-03 nach eigener Aussage erst nach F-01 prüfbar; UC-01 stützt sich darauf | FA-VOR-03 prüfbar, sobald F-01 beantwortet oder A-06 mit der Freigabe bestätigt ist; Entscheid beim Auftraggeber |
+| 2 | Fehler | Ziel im Kontext versprach «klar, wann abgeschlossen», Garantie verlangt nur Bezeichnung; 5a2 verwies auf freiwilligen Schritt 6 | Ziel an Q-INT-01-34 angepasst; 5a2 präzisiert |
+| 3 | Warnung | Nachträgliches Bearbeiten ohne Anforderung | FA-VOR-14 (Quelle Q-INT-01-34), UC-08 «einsehen und bearbeiten» |
+| 4 | Warnung | Versionen nicht erhöht; «Änderung von» falsch verwendet | Version 0.2 mit Änderungsnotiz; «gegenüber v0.1» |
+| 5 | Warnung | UC-02 ohne eigenen Sichern-Schritt, weiterhin Abfolge | UC-02 v0.2: Maske, Schritt 6 «sichern», 5c → 6a; A-30 |
+| 6 | Warnung | Kritikalität «sofern erfasst» widerspricht Anfangswert | Erfolgsgarantie mit Anfangswert *mittel* (A-26) |
+| 7 | Warnung | Abgrenzung UC-02 zu FA-INT fehlt | «Nicht Teil dieses Use Case» ergänzt, F-20 unter offenen Punkten |
+| 8 | Hinweis | Bedeutungswechsel 7a | oben vermerkt, Änderungsnotiz in UC-01 |
+| 9 | Hinweis | Annahmenlisten unvollständig | ergänzt (UC-01: A-04, A-20; UC-02: A-01, A-04, A-21, A-22, A-30); A-23 betrifft UC-01 |
+| 10 | Hinweis | Annahmen ohne Kurzbeschreibung | ergänzt |
+| 11 | Hinweis | Q-INT-01-36 in UC-01, F-13/F-14 in UC-02 fehlten | ergänzt |
+| 12 | Hinweis | Anfangswert der Aufgabe fehlt | *offen* in UC-02 und Datenmodell |
+| 13 | Hinweis | Angebot in UC-01.8 könnte Bestätigung erzwingen | «kann übergangen werden» |
+| 14 | Hinweis | Reihenfolge der Tabellen | nach Nummer sortiert |

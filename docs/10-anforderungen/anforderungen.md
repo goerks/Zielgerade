@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
 # Anforderungen
 
-> **Status: Entwurf** · Version 0.1 · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
+> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: FA-VOR-10 bis -14, FA-INT-01 bis -03, NFA-BEN-04 nach den Rückmeldungen B-23 und B-25) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
 >
 > Satzschablone, Verbindlichkeit (muss/soll/kann) und IDs: siehe [Konventionen](../90-vorgehen/konventionen.md). «Ich» bezeichnet den Nutzer (= Auftraggeber). Begriffe in **Fettschrift** sind im [Datenmodell](../30-datenmodell/datenmodell.md) bzw. [Glossar](../30-datenmodell/glossar.md) erklärt.
 > Annahmen (⚠️ `A-nn`) und offene Fragen (`F-nn`): [Annahmen und offene Fragen](annahmen-und-fragen.md).
@@ -18,17 +18,18 @@ version: 0.1
 |---|---|---|---|
 | FA-VOR-01 | Die App muss mir die Möglichkeit bieten, ein **Vorhaben** mit einer Bezeichnung zu erfassen. | Q-INT-01-01 | Entwurf |
 | FA-VOR-02 | Die App muss mir die Möglichkeit bieten, das **Ziel** eines Vorhabens zu beschreiben. | Q-INT-01-03 | Entwurf |
-| FA-VOR-03 | Die App muss mich beim Beschreiben des Ziels unterstützen. *Die Art der Unterstützung ist offen (F-01); externe KI ist ausgeschlossen (RB-KI-01). Erst nach Klärung von F-01 freigabefähig, weil sonst nicht prüfbar.* | Q-INT-01-03 | Entwurf |
+| FA-VOR-03 | Die App muss mich beim Beschreiben des Ziels unterstützen. *Die Art der Unterstützung ist offen (F-01); externe KI ist ausgeschlossen (RB-KI-01). Prüfbar wird sie, sobald F-01 beantwortet oder A-06 (einblendbare Leitfragen) mit der Freigabe bestätigt ist.* ⚠️ A-06 | Q-INT-01-03, A-06 | Entwurf |
 | FA-VOR-04 | Die App muss mir die Möglichkeit bieten, festzuhalten, wann ein Vorhaben abgeschlossen ist (**Abschlusskriterien**). | Q-INT-01-01, Q-INT-01-02 | Entwurf |
 | FA-VOR-05 | Die App muss mir die Möglichkeit bieten, das **geplante Ende** eines Vorhabens festzuhalten. | Q-INT-01-01 | Entwurf |
 | FA-VOR-06 | Die App muss mir die Möglichkeit bieten, mehrere Vorhaben nebeneinander zu führen. | Q-INT-01-01, Q-INT-01-02 | Entwurf |
+| FA-VOR-07 | Die App muss mir die Möglichkeit bieten, ein Vorhaben als abgeschlossen zu kennzeichnen. | Q-INT-01-01, Q-INT-01-02 | Entwurf |
+| FA-VOR-08 | Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Reise) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ *Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).* | Q-INT-01-02, A-20 | Entwurf |
+| FA-VOR-09 | Die App muss mir die Möglichkeit bieten, alle Angaben zu einem Vorhaben an einem Ort einzusehen. ⚠️ A-21 | Q-INT-01-04, Q-INT-01-05, A-21 | Entwurf |
 | FA-VOR-10 | Die App muss in der **Übersicht der Vorhaben** je Vorhaben den **Zustand** und den **Fortschritt** anzeigen. *Woran Zustand und Fortschritt gemessen werden, ist offen (F-16).* ⚠️ A-27 | Q-INT-01-35, A-27 | Entwurf |
 | FA-VOR-11 | Die App muss die Übersicht der Vorhaben **sortiert** anzeigen, mindestens nach **Kritikalität**, **Name** und **nächstem Termin**. ⚠️ A-25 | Q-INT-01-36, A-25 | Entwurf |
 | FA-VOR-12 | Die App muss mir die Möglichkeit bieten, die **Sortierung** der Übersicht zu **ändern**. *Standardsortierung offen (F-18).* | Q-INT-01-36 | Entwurf |
 | FA-VOR-13 | Die App muss mir die Möglichkeit bieten, einem Vorhaben eine **Kritikalität** zuzuordnen. ⚠️ A-26, F-15 | Q-INT-01-36, A-26 | Entwurf |
-| FA-VOR-07 | Die App muss mir die Möglichkeit bieten, ein Vorhaben als abgeschlossen zu kennzeichnen. | Q-INT-01-01, Q-INT-01-02 | Entwurf |
-| FA-VOR-08 | Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Reise) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ *Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).* | Q-INT-01-02, A-20 | Entwurf |
-| FA-VOR-09 | Die App muss mir die Möglichkeit bieten, alle Angaben zu einem Vorhaben an einem Ort einzusehen. ⚠️ A-21 | Q-INT-01-04, Q-INT-01-05, A-21 | Entwurf |
+| FA-VOR-14 | Die App muss mir die Möglichkeit bieten, die Angaben eines Vorhabens **nachträglich zu ergänzen und zu ändern** (Ziel, geplantes Ende, Abschlusskriterien, Kritikalität). | Q-INT-01-34 | Entwurf |
 
 ### 1.2 Aufgaben (AUF)
 
@@ -93,7 +94,7 @@ version: 0.1
 | NFA-BEN-01 | Die App muss auf dem **iPhone** (Hauptgerät neben dem Mac) nutzbar sein, und zwar für alle Funktionen, auch das Erfassen. ⚠️ A-04 | Q-INT-01-09, A-04 | Entwurf |
 | NFA-BEN-02 | Die App muss auf dem **Mac** (Hauptgerät neben dem iPhone) nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar. | Q-INT-01-09 | Entwurf |
 | NFA-BEN-03 | Die App muss auf dem **iPad** nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar. | Q-INT-01-09 | Entwurf |
-| NFA-BEN-04 | Ein Vorhaben muss sich in **einer einzigen Erfassungsmaske** anlegen lassen, ohne Schrittfolge mit «Weiter». Die wesentlichen Angaben stehen direkt in der Maske, optionale Angaben weiter unten (eingeklappt) oder lassen sich später ergänzen. Prüfbar: Anlegen mit Bezeichnung erfordert höchstens eine Eingabe und eine Bestätigung. ⚠️ A-28 | Q-INT-01-34, A-28 | Entwurf |
+| NFA-BEN-04 | Ein Vorhaben (und ⚠️ A-30 auch ein Eckpunkt) muss sich in **einer einzigen Erfassungsmaske** anlegen lassen, ohne Schrittfolge mit «Weiter». Die wesentlichen Angaben stehen direkt in der Maske, optionale Angaben weiter unten (eingeklappt) oder lassen sich später ergänzen. Prüfbar: Anlegen mit Bezeichnung erfordert höchstens eine Eingabe und eine Bestätigung. ⚠️ A-28 | Q-INT-01-34, A-28, A-30 | Entwurf |
 
 ### 2.2 Datenschutz und Datenhaltung (DAT)
 

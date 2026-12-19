@@ -49,10 +49,10 @@ Der Prototyp speichert nichts. Die Beispieldaten sind fiktiv, angelehnt an die B
 | Ende ist ein Ereignis | UC-01.5a | «Ereignis» oder «Ungefähr» (⚠️ A-11) |
 | Sichern ohne Bezeichnung | UC-01.7a | Hinweis direkt beim Feld, kein Speichern (⚠️ A-09) |
 | Abbrechen | UC-01 \*a, UC-02 \*a | Rückfrage «Eingaben verwerfen?» (⚠️ A-10) |
-| Hauptszenario «Eckpunkt hinzufügen» | UC-02.1 bis UC-02.6 | Auswahl Aufgabe / Frist / Termin (⚠️ A-14), passende Angaben, chronologische Anzeige (⚠️ A-12) |
+| Hauptszenario «Eckpunkt hinzufügen» | UC-02.1 bis UC-02.7 | Auswahl Aufgabe / Frist / Termin (⚠️ A-14), passende Angaben, chronologische Anzeige (⚠️ A-12) |
 | Aufgabe ohne Datum | UC-02.5a | Fälligkeitsdatum ausschaltbar, Anzeige unter «Ohne Datum» |
 | Termin online | UC-02.5b | Link-Feld, Schaltfläche «Online-Sitzung öffnen» |
-| Pflichtangabe fehlt | UC-02.5c | Hinweis, kein Speichern (⚠️ A-13) |
+| Pflichtangabe fehlt | UC-02.6a | Hinweis, kein Speichern (⚠️ A-13) |
 
 ## Weitere Vorschläge (nicht umgesetzt, zur Auswahl)
 

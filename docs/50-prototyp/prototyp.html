@@ -326,7 +326,7 @@ const SPEC = {
 },
 "FA-VOR-03": {
 "k": "Anforderung",
-"x": "Die App muss mich beim Beschreiben des Ziels unterstützen. Die Art der Unterstützung ist offen (F-01); externe KI ist ausgeschlossen (RB-KI-01). Erst nach Klärung von F-01 freigabefähig, weil sonst nicht prüfbar.",
+"x": "Die App muss mich beim Beschreiben des Ziels unterstützen. Die Art der Unterstützung ist offen (F-01); externe KI ist ausgeschlossen (RB-KI-01). Prüfbar wird sie, sobald F-01 beantwortet oder A-06 (einblendbare Leitfragen) mit der Freigabe bestätigt ist. ⚠️ A-06",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
 },
@@ -345,6 +345,24 @@ const SPEC = {
 "FA-VOR-06": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, mehrere Vorhaben nebeneinander zu führen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-07": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, ein Vorhaben als abgeschlossen zu kennzeichnen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-08": {
+"k": "Anforderung",
+"x": "Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Reise) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-09": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, alle Angaben zu einem Vorhaben an einem Ort einzusehen. ⚠️ A-21",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
 },
@@ -372,21 +390,9 @@ const SPEC = {
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
 },
-"FA-VOR-07": {
+"FA-VOR-14": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, ein Vorhaben als abgeschlossen zu kennzeichnen.",
-"s": "Entwurf",
-"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
-},
-"FA-VOR-08": {
-"k": "Anforderung",
-"x": "Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Reise) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).",
-"s": "Entwurf",
-"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
-},
-"FA-VOR-09": {
-"k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, alle Angaben zu einem Vorhaben an einem Ort einzusehen. ⚠️ A-21",
+"x": "Die App muss mir die Möglichkeit bieten, die Angaben eines Vorhabens nachträglich zu ergänzen und zu ändern (Ziel, geplantes Ende, Abschlusskriterien, Kritikalität).",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
 },
@@ -554,7 +560,7 @@ const SPEC = {
 },
 "NFA-BEN-04": {
 "k": "Anforderung",
-"x": "Ein Vorhaben muss sich in einer einzigen Erfassungsmaske anlegen lassen, ohne Schrittfolge mit «Weiter». Die wesentlichen Angaben stehen direkt in der Maske, optionale Angaben weiter unten (eingeklappt) oder lassen sich später ergänzen. Prüfbar: Anlegen mit Bezeichnung erfordert höchstens eine Eingabe und eine Bestätigung. ⚠️ A-28",
+"x": "Ein Vorhaben (und ⚠️ A-30 auch ein Eckpunkt) muss sich in einer einzigen Erfassungsmaske anlegen lassen, ohne Schrittfolge mit «Weiter». Die wesentlichen Angaben stehen direkt in der Maske, optionale Angaben weiter unten (eingeklappt) oder lassen sich später ergänzen. Prüfbar: Anlegen mit Bezeichnung erfordert höchstens eine Eingabe und eine Bestätigung. ⚠️ A-28",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
 },
@@ -816,15 +822,21 @@ const SPEC = {
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
+"A-28": {
+"k": "Annahme",
+"x": "In der Erfassungsmaske stehen Bezeichnung, Ziel und geplantes Ende direkt sichtbar; Abschlusskriterien und Kritikalität stehen eingeklappt darunter. Pflicht bleibt nur die Bezeichnung (A-09).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
 "A-29": {
 "k": "Annahme",
 "x": "«Enge Kopplung» heisst: Einträge anderer Apps werden in der App angezeigt, nicht kopiert, und lassen sich mit einem Tipp in der Ursprungs-App öffnen.",
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
-"A-28": {
+"A-30": {
 "k": "Annahme",
-"x": "In der Erfassungsmaske stehen Bezeichnung, Ziel und geplantes Ende direkt sichtbar; Abschlusskriterien und Kritikalität stehen eingeklappt darunter. Pflicht bleibt nur die Bezeichnung (A-09).",
+"x": "Auch Eckpunkte werden in einer Maske erfasst, ohne Schrittfolge mit «Weiter».",
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
@@ -906,6 +918,12 @@ const SPEC = {
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
+"F-14": {
+"k": "Offene Frage",
+"x": "Dürfen Ihre realen Vorhaben (Renovation, Abschlussarbeit, Module) als Beispiele in Spezifikation und Prototyp stehen, wenn alle Daten darin erfunden sind? Sonst neutralisieren wir die Beispiele.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
 "F-15": {
 "k": "Offene Frage",
 "x": "Was bedeutet Kritikalität für Sie: eine Stufe, die Sie selbst setzen (z. B. hoch, mittel, tief), oder soll die App sie aus Fristen und Terminen ableiten?",
@@ -939,12 +957,6 @@ const SPEC = {
 "F-20": {
 "k": "Offene Frage",
 "x": "Woran soll die App erkennen, dass ein Eintrag aus einer anderen App zu einem Vorhaben gehört: eigene Liste in Erinnerungen bzw. eigener Kalender je Vorhaben, ein Stichwort (Tag), oder ordnen Sie es in der App zu?",
-"s": "offen",
-"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
-},
-"F-14": {
-"k": "Offene Frage",
-"x": "Dürfen Ihre realen Vorhaben (Renovation, Abschlussarbeit, Module) als Beispiele in Spezifikation und Prototyp stehen, wenn alle Daten darin erfunden sind? Sonst neutralisieren wir die Beispiele.",
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
@@ -1237,8 +1249,8 @@ const SPEC = {
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
 },
 "UC-08": {
-"k": "Use Case, identifiziert",
-"x": "Vorhaben einsehen",
+"k": "Use Case, identifiziert, im Prototyp skizziert",
+"x": "Vorhaben einsehen und bearbeiten",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
 },
@@ -1268,7 +1280,7 @@ const SPEC = {
 },
 "UC-01.2": {
 "k": "UC-01 Hauptszenario, Schritt 2",
-"x": "Die App zeigt eine Erfassungsmaske: oben die wesentlichen Angaben (Bezeichnung, Ziel, geplantes Ende), darunter eingeklappt die weiteren Angaben (Abschlusskriterien, Kritikalität). ⚠️ Annahme A-28 (siehe F-17)",
+"x": "Die App zeigt eine Erfassungsmaske: oben die wesentlichen Angaben (Bezeichnung, Ziel, geplantes Ende), darunter eingeklappt die weiteren Angaben (Abschlusskriterien, Kritikalität). ⚠️ Annahme A-28: Aufteilung in direkt sichtbare und eingeklappte Angaben (siehe F-17).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
 },
@@ -1292,7 +1304,7 @@ const SPEC = {
 },
 "UC-01.6": {
 "k": "UC-01 Hauptszenario, Schritt 6",
-"x": "Der Nutzer klappt die weiteren Angaben auf und erfasst ein oder mehrere Abschlusskriterien, z. B. «Anlage ist am Netz», «Förderbeiträge sind verteilt», sowie die Kritikalität. ⚠️ Annahme A-26",
+"x": "Der Nutzer klappt die weiteren Angaben auf und erfasst ein oder mehrere Abschlusskriterien, z. B. «Anlage ist am Netz», «Förderbeiträge sind verteilt», sowie die Kritikalität. ⚠️ Annahme A-26: Kritikalität in drei Stufen.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
 },
@@ -1304,7 +1316,7 @@ const SPEC = {
 },
 "UC-01.8": {
 "k": "UC-01 Hauptszenario, Schritt 8",
-"x": "Die App speichert das Vorhaben, zeigt es an und bietet an, die Eckpunkte zu erfassen (weiter mit UC-02).",
+"x": "Die App speichert das Vorhaben, zeigt es an und bietet an, die Eckpunkte zu erfassen (weiter mit UC-02). Das Angebot kann der Nutzer übergehen; das Vorhaben ist bereits gespeichert.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
 },
@@ -1322,7 +1334,7 @@ const SPEC = {
 },
 "UC-01.4a2": {
 "k": "UC-01 Erweiterung, Schritt 4a2",
-"x": "Die App kennzeichnet das Vorhaben nach dem Sichern als «Ziel noch offen». ⚠️ Annahme A-08: Das Ziel kann später ergänzt werden.",
+"x": "Die App kennzeichnet das Vorhaben nach dem Sichern als «Ziel noch offen». ⚠️ Annahme A-08: Das Ziel kann später ergänzt werden (FA-VOR-14).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
 },
@@ -1334,13 +1346,13 @@ const SPEC = {
 },
 "UC-01.5a1": {
 "k": "UC-01 Erweiterung, Schritt 5a1",
-"x": "Der Nutzer lässt das geplante Ende leer oder gibt ein ungefähres Ende an. ⚠️ Annahme A-11 (siehe F-12)",
+"x": "Der Nutzer lässt das geplante Ende leer oder gibt ein ungefähres Ende an. ⚠️ Annahme A-11: Ende darf leer oder ungefähr sein (siehe F-12).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
 },
 "UC-01.5a2": {
 "k": "UC-01 Erweiterung, Schritt 5a2",
-"x": "Das Ende des Vorhabens ergibt sich aus den Abschlusskriterien (Schritt 6).",
+"x": "Das Ende des Vorhabens ergibt sich aus den Abschlusskriterien (Schritt 6), sofern erfasst. Sind noch keine erfasst, bleibt das Ende offen, bis der Nutzer Kriterien oder ein Datum ergänzt (FA-VOR-14).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
 },
@@ -1352,7 +1364,7 @@ const SPEC = {
 },
 "UC-01.6a1": {
 "k": "UC-01 Erweiterung, Schritt 6a1",
-"x": "Die weiteren Angaben bleiben eingeklappt und leer; die Kritikalität erhält den Anfangswert. ⚠️ Annahme A-26 Sie lassen sich später ergänzen.",
+"x": "Die weiteren Angaben bleiben eingeklappt und leer; die Kritikalität erhält den Anfangswert mittel (⚠️ Annahme A-26). Die Angaben lassen sich später ergänzen (FA-VOR-14).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
 },
@@ -1400,13 +1412,13 @@ const SPEC = {
 },
 "UC-02.3": {
 "k": "UC-02 Hauptszenario, Schritt 3",
-"x": "Der Nutzer wählt, einen Eckpunkt hinzuzufügen, und bestimmt die Art: Aufgabe, Frist oder Termin (⚠️ Annahme A-14, siehe F-09).",
+"x": "Der Nutzer wählt, einen Eckpunkt hinzuzufügen, und bestimmt die Art: Aufgabe, Frist oder Termin. ⚠️ Annahme A-14: drei verschiedene Arten (siehe F-09).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
 },
 "UC-02.4": {
 "k": "UC-02 Hauptszenario, Schritt 4",
-"x": "Die App fragt nach den Angaben, die zu dieser Art gehören (siehe Datenvariationen).",
+"x": "Die App zeigt eine Maske mit den Angaben, die zu dieser Art gehören (siehe Datenvariationen). ⚠️ Annahme A-30: auch Eckpunkte in einer Maske, ohne Schrittfolge.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
 },
@@ -1418,6 +1430,12 @@ const SPEC = {
 },
 "UC-02.6": {
 "k": "UC-02 Hauptszenario, Schritt 6",
+"x": "Der Nutzer sichert den Eckpunkt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
+},
+"UC-02.7": {
+"k": "UC-02 Hauptszenario, Schritt 7",
 "x": "Die App speichert den Eckpunkt und zeigt ihn im Vorhaben an. ⚠️ Annahme A-12: chronologisch geordnet, Eckpunkte ohne Datum am Schluss.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
@@ -1430,7 +1448,7 @@ const SPEC = {
 },
 "UC-02.5a1": {
 "k": "UC-02 Erweiterung, Schritt 5a1",
-"x": "Der Nutzer erfasst die Aufgabe ohne Datum. Das ist zulässig, das Fälligkeitsdatum ist freiwillig (FA-AUF-02).",
+"x": "Der Nutzer erfasst die Aufgabe ohne Datum. Das ist zulässig, das Fälligkeitsdatum ist freiwillig (FA-AUF-02, ⚠️ Annahme A-22: im Einzelfall freiwillig).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
 },
@@ -1454,19 +1472,19 @@ const SPEC = {
 },
 "UC-02.5b2": {
 "k": "UC-02 Erweiterung, Schritt 5b2",
-"x": "Die App zeigt den Link beim Termin so an, dass er sich direkt öffnen lässt. ⚠️ Annahme A-24",
+"x": "Die App zeigt den Link beim Termin so an, dass er sich direkt öffnen lässt. ⚠️ Annahme A-24: Link direkt öffnen.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
 },
-"UC-02.5c": {
-"k": "UC-02 Erweiterung 5c",
-"x": "Eine Pflichtangabe fehlt",
+"UC-02.6a": {
+"k": "UC-02 Erweiterung 6a",
+"x": "Beim Sichern fehlt eine Pflichtangabe",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
 },
-"UC-02.5c1": {
-"k": "UC-02 Erweiterung, Schritt 5c1",
-"x": "Die App weist darauf hin und speichert nicht, bis die Angabe ergänzt ist. ⚠️ Annahme A-13 (welche Angaben Pflicht sind)",
+"UC-02.6a1": {
+"k": "UC-02 Erweiterung, Schritt 6a1",
+"x": "Die App weist beim Feld darauf hin und speichert nicht. ⚠️ Annahme A-13: welche Angaben Pflicht sind (siehe F-13). Weiter bei Schritt 5.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
 },
@@ -1700,7 +1718,7 @@ function viewDetail() {
     <div class="card">${p.kriterien.length ? p.kriterien.map((k, i) => `<div class="crit ${k.ok ? "done" : ""}"><button class="check ${k.ok ? "on" : ""}" data-action="toggle-crit" data-i="${i}" aria-label="erfüllt">${k.ok ? "✓" : ""}</button>${esc(k.text)}</div>`).join("") : `<button class="addrow" data-action="edit">＋ Abschlusskriterien ergänzen</button>`}</div>
     <div class="section-h">Geplantes Ende ${h("FA-VOR-05")}</div>
     <div class="card"><div class="goal">${esc(endeText(p.ende))}</div></div>
-    <div class="section-h">Eckpunkte ${h("UC-02.6", "A-12")}</div>
+    <div class="section-h">Eckpunkte ${h("UC-02.7", "A-12")}</div>
     ${eps}
     <div class="card" style="margin-top:10px"><button class="addrow" data-action="add">＋ Eckpunkt hinzufügen ${h("UC-02.3")}</button></div>
     <div class="hintline" style="padding-top:8px">${h("UC-04", "FA-AUF-03", "A-01")} <span class="hint">Abhaken: Vorschau auf UC-04</span></div>
@@ -1747,8 +1765,8 @@ function viewOverlay() {
     html += `<div class="scrim"><div class="sheet" data-stop>
       <div class="grabber"></div>
       <div class="nav"><button class="link" data-action="add-cancel">Abbrechen</button><span class="title">${k.label}</span><button class="link strong" data-action="add-save">Sichern</button></div>
-      <div class="hintline">${h("UC-02.4", "UC-02.5")}</div>
-      ${a.error ? `<div class="error">${esc(a.error)} ${h("UC-02.5c", "A-13")}</div>` : ""}
+      <div class="hintline">${h("UC-02.4", "UC-02.5", "UC-02.6", "A-30")}</div>
+      ${a.error ? `<div class="error">${esc(a.error)} ${h("UC-02.6a", "A-13")}</div>` : ""}
       ${fields}
     </div></div>`;
   }

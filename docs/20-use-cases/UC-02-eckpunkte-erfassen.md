@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
 # UC-02: Eckpunkte eines Vorhabens erfassen
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed)
+> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: Erfassung in einer Maske mit eigenem Sichern-Schritt; 5c heisst jetzt 6a, Anzeige ist Schritt 7) · Notation nach Cockburn (Fully Dressed)
 
 | | |
 |---|---|
@@ -32,7 +32,8 @@ version: 0.1
 
 ## Erfolgsgarantie
 
-- Der Eckpunkt ist gespeichert, dem Vorhaben zugeordnet und in der Ansicht des Vorhabens sichtbar (FA-VOR-09).
+- Der Eckpunkt ist gespeichert, dem Vorhaben zugeordnet und in der Ansicht des Vorhabens sichtbar (FA-VOR-09, ⚠️ **Annahme A-21:** alle Angaben an einem Ort).
+- Eine neue Aufgabe hat den Status *offen*. ⚠️ **Annahme A-01:** Aufgaben haben einen Status.
 
 ## Auslöser
 
@@ -42,23 +43,24 @@ Der Nutzer erfährt von einer Aufgabe, einer Frist oder einem Termin, z. B. «F�
 
 1. Der Nutzer öffnet das Vorhaben.
 2. Die App zeigt das Vorhaben mit seinen bisher erfassten Eckpunkten.
-3. Der Nutzer wählt, einen Eckpunkt hinzuzufügen, und bestimmt die Art: **Aufgabe**, **Frist** oder **Termin** (⚠️ **Annahme A-14**, siehe F-09).
-4. Die App fragt nach den Angaben, die zu dieser Art gehören (siehe *Datenvariationen*).
+3. Der Nutzer wählt, einen Eckpunkt hinzuzufügen, und bestimmt die Art: **Aufgabe**, **Frist** oder **Termin**. ⚠️ **Annahme A-14:** drei verschiedene Arten (siehe F-09).
+4. Die App zeigt **eine Maske** mit den Angaben, die zu dieser Art gehören (siehe *Datenvariationen*). ⚠️ **Annahme A-30:** auch Eckpunkte in einer Maske, ohne Schrittfolge.
 5. Der Nutzer gibt die Angaben ein.
-6. Die App speichert den Eckpunkt und zeigt ihn im Vorhaben an. ⚠️ **Annahme A-12:** chronologisch geordnet, Eckpunkte ohne Datum am Schluss.
+6. Der Nutzer sichert den Eckpunkt.
+7. Die App speichert den Eckpunkt und zeigt ihn im Vorhaben an. ⚠️ **Annahme A-12:** chronologisch geordnet, Eckpunkte ohne Datum am Schluss.
 
-Der Nutzer wiederholt die Schritte 3–6, bis alle bekannten Eckpunkte erfasst sind.
+Der Nutzer wiederholt die Schritte 3–7, bis alle bekannten Eckpunkte erfasst sind.
 
 ## Erweiterungen
 
 - **5a. Spezialfall: Eine Aufgabe hat (noch) kein Fälligkeitsdatum:**
-  - 5a1. Der Nutzer erfasst die Aufgabe ohne Datum. Das ist zulässig, das Fälligkeitsdatum ist freiwillig (FA-AUF-02).
+  - 5a1. Der Nutzer erfasst die Aufgabe ohne Datum. Das ist zulässig, das Fälligkeitsdatum ist freiwillig (FA-AUF-02, ⚠️ **Annahme A-22:** im Einzelfall freiwillig).
   - 5a2. Die App zeigt die Aufgabe bei den Eckpunkten ohne Datum (⚠️ A-12).
 - **5b. Spezialfall: Ein Termin findet online statt:**
   - 5b1. Der Nutzer fügt dem Termin den Link zur Online-Sitzung hinzu (FA-TER-02).
-  - 5b2. Die App zeigt den Link beim Termin so an, dass er sich direkt öffnen lässt. ⚠️ **Annahme A-24**
-- **5c. Eine Pflichtangabe fehlt** (Bezeichnung; bei Frist und Termin das Datum):
-  - 5c1. Die App weist darauf hin und speichert nicht, bis die Angabe ergänzt ist. ⚠️ **Annahme A-13** (welche Angaben Pflicht sind)
+  - 5b2. Die App zeigt den Link beim Termin so an, dass er sich direkt öffnen lässt. ⚠️ **Annahme A-24:** Link direkt öffnen.
+- **6a. Beim Sichern fehlt eine Pflichtangabe** (Bezeichnung; bei Frist und Termin das Datum):
+  - 6a1. Die App weist beim Feld darauf hin und speichert nicht. ⚠️ **Annahme A-13:** welche Angaben Pflicht sind (siehe F-13). Weiter bei Schritt 5.
 - **\*a. Der Nutzer bricht die Erfassung ab:**
   - \*a1. Wie UC-01 \*a (⚠️ A-10).
 
@@ -70,20 +72,23 @@ Der Nutzer wiederholt die Schritte 3–6, bis alle bekannten Eckpunkte erfasst s
 | **Frist** | Bezeichnung; Datum | FA-TER-03 |
 | **Termin** | Bezeichnung; Datum und Zeit (ganztägig? F-13); Ende und Ort (freiwillig, ⚠️ A-13); Link (freiwillig) | FA-TER-01, FA-TER-02 |
 
-Nicht Teil dieses Use Case: Kontakte verknüpfen (UC-05), Aufgabe erledigen (UC-04), Abgleich mit Kalender und Erinnerungen (UC-10).
+Nicht Teil dieses Use Case: Kontakte verknüpfen (UC-05), Aufgabe erledigen (UC-04), Einträge aus anderen Apps zusammenführen (UC-10, FA-INT-01 bis FA-INT-03). UC-02 umfasst nur das Erfassen in der App.
 
 ## Offene Punkte
 
 - **F-02 / F-03:** Sollen Aufgaben, Fristen und Termine auch in Erinnerungen bzw. im Kalender erscheinen?
 - **F-08:** Weitere Zustände oder Abfolgen von Aufgaben?
 - **F-09:** Frist und Termin unterscheiden?
+- **F-13:** Gibt es ganztägige Termine (Zeit Pflicht oder nicht)?
+- **F-14:** Dürfen reale Vorhaben als Beispiele stehen?
+- **F-20:** Woran erkennt die App, dass ein Eintrag aus einer anderen App zu einem Vorhaben gehört? Kann DM-Aufgabe ändern.
 
 ## Rückverfolgbarkeit
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-02, Q-INT-01-04 |
-| Anforderungen | FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01 |
+| Quellen | Q-INT-01-02, Q-INT-01-04, Q-INT-01-34 |
+| Anforderungen | FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-BEN-04, NFA-DAT-01 |
 | Datenmodell | DM-Vorhaben, DM-Aufgabe, DM-Frist, DM-Termin |
-| Annahmen | A-10, A-12, A-13, A-14, A-19, A-24 |
+| Annahmen | A-01, A-04, A-10, A-12, A-13, A-14, A-19, A-21, A-22, A-24, A-30 |
 | Prototyp | [Prototyp, Ablauf «Eckpunkt hinzufügen»](../50-prototyp/index.md) |
