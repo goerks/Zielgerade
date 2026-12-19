@@ -1,9 +1,9 @@
 # Namensfindung
 
-- **Status:** Runde 3 (erweiterte Kandidaten, auch Englisch) abgeschlossen, Entscheid durch den Auftraggeber offen
+- **Status:** entschieden: **Zielgerade** (19.12.2026, Auftraggeber), siehe [ADR-0004](entscheidungen/0004-name-zielgerade.md)
 - **Rolle:** Koordinator
 - **Quellen:** Q-INT-01-18, Q-INT-01-19
-- **Arbeitstitel bis zum Entscheid:** «Vorhaben»
+- **Früherer Arbeitstitel:** «Vorhaben»
 
 ## Was der Name leisten muss
 
