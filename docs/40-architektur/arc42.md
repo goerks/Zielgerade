@@ -172,6 +172,7 @@ Siehe [Entscheidungen](entscheidungen/README.md).
 
 | Risiko | Auswirkung | Massnahme |
 |---|---|---|
+| Mails mit «Erinnern» aus Apple Mail lassen sich vermutlich nicht von anderen Apps auslesen (keine bekannte Schnittstelle; noch nicht geprüft) | FA-INT-02 evtl. nur über den Umweg Apple Erinnerungen erfüllbar | F-19 klären, Spike vor UC-10 |
 | Mail-Verweise sind auf iPhone/iPad nur eingeschränkt möglich (Apple bietet dort kaum Unterstützung) | FA-DOK-03 auf dem iPhone evtl. nur Öffnen, nicht Verknüpfen | Spike vor UC-06 |
 | Abgleich mit Kalender und Erinnerungen in beide Richtungen ist aufwendig | Aufwand, Konflikte | Erst F-02/F-03 klären; ggf. nur eine Richtung |
 | macOS-Builds in GitHub Actions sind bei privaten Repositories kontingentiert | Kosten, langsamere Rückmeldung | Builds gezielt auslösen; Repository evtl. öffentlich (Q-INT-01-28) |

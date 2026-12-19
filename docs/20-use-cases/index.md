@@ -24,7 +24,7 @@ flowchart LR
         uc07(["UC-07 Projektordner verwalten"])
         uc08(["UC-08 Vorhaben einsehen"])
         uc09(["UC-09 Vorhaben abschliessen"])
-        uc10(["UC-10 Mit Kalender und Erinnerungen abgleichen ⚠️"])
+        uc10(["UC-10 Mit anderen Apps zusammenführen ⚠️"])
         uc11(["UC-11 Vorhaben überblicken"])
     end
 
@@ -40,6 +40,7 @@ flowchart LR
     uc10 -. "⚠️ A-03" .- kalender
     uc05 --- adressbuch
     uc06 --- mail
+    uc10 -. "F-19" .- mail
     uc06 --- ablage
     uc07 --- ablage
 
@@ -62,7 +63,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | UC-07 | Projektordner verwalten | 🌊 Benutzerziel | identifiziert | FA-DOK-02 | Entwurf |
 | UC-08 | Vorhaben einsehen | 🌊 Benutzerziel | identifiziert | FA-VOR-09 | Entwurf |
 | UC-09 | Vorhaben abschliessen | 🌊 Benutzerziel | identifiziert | FA-VOR-07 | Entwurf |
-| UC-10 | Vorhaben mit Kalender und Erinnerungen abgleichen ⚠️ A-02, A-03 | 🐟 Teilfunktion | identifiziert | FA-AUF-05, FA-TER-05, FA-ZEI-03 | Entwurf |
+| UC-10 | Vorhaben mit anderen Apps zusammenführen (Kalender, Erinnerungen, Mail) ⚠️ A-02, A-03, A-29 | 🐟 Teilfunktion | identifiziert, im Prototyp skizziert | FA-AUF-05, FA-TER-05, FA-ZEI-03, FA-INT-01, FA-INT-02, FA-INT-03 | Entwurf |
 | UC-11 | Vorhaben überblicken (Zustand, Fortschritt, Sortierung) | 🌊 Benutzerziel | identifiziert, im Prototyp skizziert | FA-VOR-10, FA-VOR-11, FA-VOR-12 | Entwurf |
 
 Nicht-funktionale Anforderungen und Randbedingungen gelten für alle Use Cases und sind in den ausgearbeiteten Use Cases unter *Rückverfolgbarkeit* aufgeführt.

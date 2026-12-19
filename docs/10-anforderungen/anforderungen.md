@@ -76,6 +76,14 @@ version: 0.1
 | FA-DOK-03 | Die App muss mir die Möglichkeit bieten, **Mails** mit einem Vorhaben zu verlinken. | Q-INT-01-08 | Entwurf |
 | FA-DOK-04 | Die App muss Mails als Verweis führen und darf ihren Inhalt nicht kopieren. *Ausnahme laut Quelle «in ganz seltenen Fällen», siehe F-06.* | Q-INT-01-08 | Entwurf |
 
+### 1.7 Zusammenführen mit anderen Apps (INT)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| FA-INT-01 | Die App muss Einträge aus anderen Apps, die zu einem Vorhaben gehören (z. B. Aufgaben aus Apple Erinnerungen, Mails mit Erinnerung), **im Vorhaben zusammengeführt** anzeigen. *Woran die Zugehörigkeit erkannt wird, ist offen (F-20).* | Q-INT-01-38 | Entwurf |
+| FA-INT-02 | Die App muss **Mails, die mit einer Erinnerung versehen sind**, im zugehörigen Vorhaben mit dem Erinnerungszeitpunkt anzeigen. *Machbarkeit ungeklärt (F-19, Risiko in arc42 Kap. 11).* | Q-INT-01-38 | Entwurf |
+| FA-INT-03 | Die App muss mir die Möglichkeit bieten, von einem zusammengeführten Eintrag **direkt in die Ursprungs-App** zu wechseln (z. B. die Mail in Apple Mail öffnen). ⚠️ A-29 | Q-INT-01-38, A-29 | Entwurf |
+
 ## 2. Nicht-funktionale Anforderungen
 
 ### 2.1 Benutzbarkeit und Geräte (BEN)

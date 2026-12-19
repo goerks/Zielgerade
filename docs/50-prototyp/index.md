@@ -29,6 +29,13 @@ Der Prototyp speichert nichts. Die Beispieldaten sind fiktiv, angelehnt an die B
 | Sortierung nach Kritikalität, Name, Termin, anpassbar (Q-INT-01-36) | **«Sortiert nach …»** mit Kritikalität, nächstem Termin, Name, geplantem Ende | FA-VOR-11, FA-VOR-12, FA-VOR-13, ⚠️ A-25, A-26, F-15, F-18 |
 | Weitere Verbesserungen prüfen (Q-INT-01-37) | Aufgaben und Abschlusskriterien **abhaken** (Fortschritt ändert sich sofort), **Bearbeiten** und «Ziel ergänzen» im Vorhaben, Überfälliges rot | Vorschau auf UC-04; Vorschläge unten |
 
+## Spec-Hinweise anklicken (Runde 3, Q-INT-01-39)
+
+- **Darüberfahren** (Desktop): Vorschau mit Text, Art und Status der Anforderung, Annahme, Frage oder des Use-Case-Schritts.
+- **Anklicken:** öffnet die Stelle in der Spezifikation auf GitHub (Abschnitt der Anforderung bzw. Hauptszenario oder Erweiterungen des Use Case). Auf dem iPhone: antippen, dann «Öffnen».
+- Die Texte erzeugt `tools/prototyp-spec.py` aus der Spezifikation; `tools/docs-build.sh` ruft es auf, damit der Prototyp nie veraltete Texte zeigt.
+- Neu im Vorhaben «Renovation»: **Aus anderen Apps** mit einer Mail mit Erinnerung und einer Aufgabe aus Erinnerungen (FA-INT-01 bis FA-INT-03, UC-10 skizziert, F-19, F-20).
+
 ## Abläufe
 
 | Ablauf | Use-Case-Schritte | Was zu sehen ist |

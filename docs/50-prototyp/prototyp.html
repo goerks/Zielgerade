@@ -173,6 +173,17 @@ b.late { color: var(--danger); }
 .disclosure i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: var(--text-2); }
 .hint.f { color: #075985; background: #e0f2fe; border-color: #7dd3fc; }
 
+.hint.link { cursor: pointer; }
+.hint.link:hover, .hint.link:focus { outline: 2px solid currentColor; outline-offset: 1px; }
+.tip { position: fixed; z-index: 100; max-width: 340px; background: #111827; color: #f9fafb; border-radius: 10px; padding: 10px 12px; font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.3); pointer-events: none; }
+.tip.touch { pointer-events: auto; }
+.tip b { display: block; font-size: 12px; color: #c4b5fd; margin-bottom: 3px; }
+.tip small { display: block; color: #9ca3af; margin-top: 6px; }
+.tip a { display: inline-block; margin-top: 8px; color: #93c5fd; font-weight: 600; }
+.ext { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.ext:last-child { border-bottom: 0; }
+.ext .src { font-size: 12px; color: var(--text-2); }
+
 /* Blatt und Dialog */
 .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 20; display: flex; align-items: flex-end; }
 .sheet { width: 100%; max-height: 92%; overflow-y: auto; background: var(--bg); border-radius: 18px 18px 0 0; padding-bottom: 20px; animation: up .25s ease; }
@@ -220,7 +231,7 @@ b.late { color: var(--danger); }
 
     <h2>Spezifikation</h2>
     <div class="toggle-row">Spec-Hinweise einblenden <button class="switch" id="hintswitch" role="switch" aria-checked="true" aria-label="Spec-Hinweise"></button></div>
-    <p class="note">Violett: Use-Case-Schritt bzw. Anforderung. Gelb: Annahme, noch nicht bestätigt. Blau: offene Frage.</p>
+    <p class="note">Violett: Use-Case-Schritt bzw. Anforderung. Gelb: Annahme, noch nicht bestätigt. Blau: offene Frage.<br><b>Darüberfahren</b> zeigt den Text, <b>Anklicken</b> öffnet die Stelle in der Spezifikation (GitHub, neues Fenster). Auf dem iPhone: antippen, dann «Öffnen».</p>
 
     <h2>Abläufe direkt starten</h2>
     <div class="flows">
@@ -247,6 +258,7 @@ b.late { color: var(--danger); }
   </main>
 </div>
 <button class="fab" id="fab">⚙︎ Prototyp</button>
+<div class="tip" id="tip" hidden></div>
 
 <script>
 /* ======================================================================
@@ -290,6 +302,1170 @@ function iconSVG(id, size = 56) {
     </g></svg>`;
 }
 
+// ---------- Spezifikation (erzeugt von tools/prototyp-spec.py, nicht von Hand ändern) ----------
+/* SPEC-START */
+const SPEC = {
+"FA-VOR-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, ein Vorhaben mit einer Bezeichnung zu erfassen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-02": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, das Ziel eines Vorhabens zu beschreiben.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-03": {
+"k": "Anforderung",
+"x": "Die App muss mich beim Beschreiben des Ziels unterstützen. Die Art der Unterstützung ist offen (F-01); externe KI ist ausgeschlossen (RB-KI-01). Erst nach Klärung von F-01 freigabefähig, weil sonst nicht prüfbar.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-04": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, festzuhalten, wann ein Vorhaben abgeschlossen ist (Abschlusskriterien).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-05": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, das geplante Ende eines Vorhabens festzuhalten.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-06": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, mehrere Vorhaben nebeneinander zu führen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-10": {
+"k": "Anforderung",
+"x": "Die App muss in der Übersicht der Vorhaben je Vorhaben den Zustand und den Fortschritt anzeigen. Woran Zustand und Fortschritt gemessen werden, ist offen (F-16). ⚠️ A-27",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-11": {
+"k": "Anforderung",
+"x": "Die App muss die Übersicht der Vorhaben sortiert anzeigen, mindestens nach Kritikalität, Name und nächstem Termin. ⚠️ A-25",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-12": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, die Sortierung der Übersicht zu ändern. Standardsortierung offen (F-18).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-13": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einem Vorhaben eine Kritikalität zuzuordnen. ⚠️ A-26, F-15",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-07": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, ein Vorhaben als abgeschlossen zu kennzeichnen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-08": {
+"k": "Anforderung",
+"x": "Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Reise) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-09": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, alle Angaben zu einem Vorhaben an einem Ort einzusehen. ⚠️ A-21",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-AUF-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, zu einem Vorhaben Aufgaben zu erfassen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-AUF-02": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einer Aufgabe ein Fälligkeitsdatum zuzuordnen. Das Fälligkeitsdatum ist freiwillig («vielleicht auch mit Fälligkeitsdatum»). ⚠️ A-22",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-AUF-03": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, eine Aufgabe als erledigt zu kennzeichnen. ⚠️ A-01",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-AUF-04": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, eine Aufgabe mit Kontakten zu verknüpfen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-AUF-05": {
+"k": "Anforderung",
+"x": "Die App soll Aufgaben in der Aufgabenliste von Apple (Erinnerungen) verfügbar machen. ⚠️ A-02",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-TER-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, zu einem Vorhaben Termine (z. B. Sitzungen) mit Datum und Zeit zu erfassen. Ob die Zeit Pflicht ist (ganztägige Termine), siehe F-13.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#13-termine-und-fristen-ter"
+},
+"FA-TER-02": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einem Termin einen Link (z. B. zur Online-Sitzung) zuzuordnen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#13-termine-und-fristen-ter"
+},
+"FA-TER-03": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, zu einem Vorhaben Fristen (Deadlines) zu erfassen, z. B. die Einreichfrist eines Förderantrags.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#13-termine-und-fristen-ter"
+},
+"FA-TER-04": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen Termin mit Kontakten zu verknüpfen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#13-termine-und-fristen-ter"
+},
+"FA-TER-05": {
+"k": "Anforderung",
+"x": "Die App soll Termine und Fristen im Apple Kalender verfügbar machen. ⚠️ A-03",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#13-termine-und-fristen-ter"
+},
+"FA-ZEI-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, Zeit für die Umsetzung eines Vorhabens einzuplanen (Arbeitsblöcke).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#14-arbeitszeit-zei"
+},
+"FA-ZEI-02": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, die eingeplanten Arbeitsblöcke nachzulesen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#14-arbeitszeit-zei"
+},
+"FA-ZEI-03": {
+"k": "Anforderung",
+"x": "Die App soll Arbeitsblöcke im Apple Kalender verfügbar machen. ⚠️ A-03",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#14-arbeitszeit-zei"
+},
+"FA-KON-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einem Vorhaben Kontakte zuzuordnen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-02": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen bestehenden Kontakt aus dem Adressbuch zu verknüpfen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-03": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen Kontakt nur in der App zu führen, ohne ihn ins Adressbuch aufzunehmen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-04": {
+"k": "Anforderung",
+"x": "Die App soll mir die Möglichkeit bieten, einen nur in der App geführten Kontakt ins Adressbuch zu übernehmen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-DOK-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, Dokumente mit einem Vorhaben zu verlinken.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#16-dokumente-und-mails-dok"
+},
+"FA-DOK-02": {
+"k": "Anforderung",
+"x": "Die App kann für ein Vorhaben einen Projektordner in iCloud Drive oder OneDrive verwalten (anlegen, öffnen, darin ablegen).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#16-dokumente-und-mails-dok"
+},
+"FA-DOK-03": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, Mails mit einem Vorhaben zu verlinken.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#16-dokumente-und-mails-dok"
+},
+"FA-DOK-04": {
+"k": "Anforderung",
+"x": "Die App muss Mails als Verweis führen und darf ihren Inhalt nicht kopieren. Ausnahme laut Quelle «in ganz seltenen Fällen», siehe F-06.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#16-dokumente-und-mails-dok"
+},
+"FA-INT-01": {
+"k": "Anforderung",
+"x": "Die App muss Einträge aus anderen Apps, die zu einem Vorhaben gehören (z. B. Aufgaben aus Apple Erinnerungen, Mails mit Erinnerung), im Vorhaben zusammengeführt anzeigen. Woran die Zugehörigkeit erkannt wird, ist offen (F-20).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#17-zusammenführen-mit-anderen-apps-int"
+},
+"FA-INT-02": {
+"k": "Anforderung",
+"x": "Die App muss Mails, die mit einer Erinnerung versehen sind, im zugehörigen Vorhaben mit dem Erinnerungszeitpunkt anzeigen. Machbarkeit ungeklärt (F-19, Risiko in arc42 Kap. 11).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#17-zusammenführen-mit-anderen-apps-int"
+},
+"FA-INT-03": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, von einem zusammengeführten Eintrag direkt in die Ursprungs-App zu wechseln (z. B. die Mail in Apple Mail öffnen). ⚠️ A-29",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#17-zusammenführen-mit-anderen-apps-int"
+},
+"NFA-BEN-01": {
+"k": "Anforderung",
+"x": "Die App muss auf dem iPhone (Hauptgerät neben dem Mac) nutzbar sein, und zwar für alle Funktionen, auch das Erfassen. ⚠️ A-04",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
+},
+"NFA-BEN-02": {
+"k": "Anforderung",
+"x": "Die App muss auf dem Mac (Hauptgerät neben dem iPhone) nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
+},
+"NFA-BEN-03": {
+"k": "Anforderung",
+"x": "Die App muss auf dem iPad nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
+},
+"NFA-BEN-04": {
+"k": "Anforderung",
+"x": "Ein Vorhaben muss sich in einer einzigen Erfassungsmaske anlegen lassen, ohne Schrittfolge mit «Weiter». Die wesentlichen Angaben stehen direkt in der Maske, optionale Angaben weiter unten (eingeklappt) oder lassen sich später ergänzen. Prüfbar: Anlegen mit Bezeichnung erfordert höchstens eine Eingabe und eine Bestätigung. ⚠️ A-28",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
+},
+"NFA-DAT-01": {
+"k": "Anforderung",
+"x": "Die App darf Daten nur auf meinen Geräten, in meiner iCloud oder in meinem OneDrive speichern, nirgends sonst.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
+},
+"NFA-DAT-02": {
+"k": "Anforderung",
+"x": "Die App soll auf iPhone, iPad und Mac denselben Datenstand zeigen (Abgleich). ⚠️ A-05",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
+},
+"NFA-MEN-01": {
+"k": "Anforderung",
+"x": "Die App muss mindestens 4–5 Vorhaben pro Jahr bewältigen, die jeweils sehr umfangreich sein können. Konkrete Grössen siehe F-05. Erst nach Klärung von F-05 freigabefähig, weil sonst nicht prüfbar.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#23-mengengerüst-men"
+},
+"RB-TEC-01": {
+"k": "Anforderung",
+"x": "Zielplattformen sind iOS, iPadOS und macOS. Windows wird nicht benötigt.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#31-technisch-tec"
+},
+"RB-TEC-02": {
+"k": "Anforderung",
+"x": "Die Umgebung des Nutzers ist die Apple-Welt mit iCloud: Apple Mail, Kalender, Erinnerungen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#31-technisch-tec"
+},
+"RB-TEC-03": {
+"k": "Anforderung",
+"x": "Dokumente liegen in iCloud Drive oder OneDrive.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#31-technisch-tec"
+},
+"RB-KI-01": {
+"k": "Anforderung",
+"x": "Die App muss ohne KI funktionieren. Erlaubt sind nur Apple-eigene KI-Funktionen; externe Dienste wie Claude oder ChatGPT sind ausgeschlossen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#32-künstliche-intelligenz-ki"
+},
+"RB-ORG-01": {
+"k": "Anforderung",
+"x": "Es gibt einen einzigen Nutzer. Mehrbenutzerbetrieb und Teilen sind nicht vorgesehen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#33-organisatorisch-org"
+},
+"RB-ORG-02": {
+"k": "Anforderung",
+"x": "Die App wird für den Eigengebrauch auf iPhone, iPad und Mac installiert.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#33-organisatorisch-org"
+},
+"RB-ORG-03": {
+"k": "Anforderung",
+"x": "Die App ist eine Eigenentwicklung.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#33-organisatorisch-org"
+},
+"RB-PRO-01": {
+"k": "Anforderung",
+"x": "Die Entwicklung ist spec-driven: Umgesetzt wird nur, was freigegeben ist. Alle Artefakte starten als Entwurf.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#34-entwicklungsprozess-pro"
+},
+"RB-PRO-02": {
+"k": "Anforderung",
+"x": "Umgesetzt wird je Use Case in Etappen; nach Klärung arbeitet der Agent selbständig. Änderungen an freigegebenen Use Cases werden spec-driven in Code und Tests nachgeführt.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#34-entwicklungsprozess-pro"
+},
+"RB-PRO-03": {
+"k": "Anforderung",
+"x": "Der Agent hat keinen Zugriff auf den Mac des Auftraggebers. Gebaut wird im Container und in der Cloud; bei Bedarf baut der Auftraggeber selbst und liefert die Protokolle.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#34-entwicklungsprozess-pro"
+},
+"RB-PRO-04": {
+"k": "Anforderung",
+"x": "Das Projekt ist ein Lehrbeispiel-Vorzeigebeispiel. Die Spezifikation muss nachvollziehbar und mit Lernenden teilbar sein.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#34-entwicklungsprozess-pro"
+},
+"RB-PRO-05": {
+"k": "Anforderung",
+"x": "Agentische Rollen: Requirements Engineer, Requirements Manager (Rückverfolgbarkeit), Modellierung mit Mermaid.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#34-entwicklungsprozess-pro"
+},
+"RB-PRO-06": {
+"k": "Anforderung",
+"x": "Use Cases folgen der Notation von Cockburn (Writing Effective Use Cases).",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#34-entwicklungsprozess-pro"
+},
+"A-01": {
+"k": "Annahme",
+"x": "Aufgaben können als erledigt gekennzeichnet werden.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-02": {
+"k": "Annahme",
+"x": "Aufgaben sollen in Apple Erinnerungen erscheinen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-03": {
+"k": "Annahme",
+"x": "Termine, Fristen und Arbeitsblöcke sollen im Apple Kalender erscheinen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-04": {
+"k": "Annahme",
+"x": "Auf dem iPhone sind alle Funktionen nutzbar, auch das Erfassen, nicht nur das Nachschauen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-05": {
+"k": "Annahme",
+"x": "Die Daten werden zwischen iPhone, iPad und Mac abgeglichen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-06": {
+"k": "Annahme",
+"x": "Die Unterstützung beim Beschreiben des Ziels besteht aus Leitfragen (z. B. «Was ist am Ende anders als heute?»).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-07": {
+"k": "Annahme",
+"x": "Die zwei wichtigsten Use Cases sind UC-01 Vorhaben aufsetzen und UC-02 Eckpunkte eines Vorhabens erfassen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-08": {
+"k": "Annahme",
+"x": "Ein Vorhaben darf ohne Ziel gespeichert und das Ziel später ergänzt werden.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-09": {
+"k": "Annahme",
+"x": "Die Bezeichnung ist die einzige Pflichtangabe eines Vorhabens.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-10": {
+"k": "Annahme",
+"x": "Wer die Erfassung abbricht, wird gefragt, ob die Eingaben verworfen werden sollen. Es entstehen keine halb erfassten Einträge.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-11": {
+"k": "Annahme",
+"x": "Das geplante Ende darf leer bleiben oder ungefähr sein, wenn das Ende ein Ereignis statt eines Datums ist.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-12": {
+"k": "Annahme",
+"x": "Eckpunkte werden im Vorhaben chronologisch angezeigt, solche ohne Datum am Schluss.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-13": {
+"k": "Annahme",
+"x": "Ein Termin hat optional ein Ende und einen Ort, eine Aufgabe optional eine Notiz. Pflicht sind: Bezeichnung; bei Frist und Termin zusätzlich das Datum.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-14": {
+"k": "Annahme",
+"x": "Aufgabe, Frist und Termin sind drei verschiedene Arten von Eckpunkten.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-15": {
+"k": "Annahme",
+"x": "Ein Kontakt hat je Vorhaben eine Rolle (z. B. «Anbieter»).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-16": {
+"k": "Annahme",
+"x": "Ein Mailverweis zeigt Betreff, Absender und Datum, damit er ohne Öffnen der Mail erkennbar ist.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-17": {
+"k": "Annahme",
+"x": "Rangfolge der Qualitätsziele: 1. Datenhoheit, 2. Benutzbarkeit auf dem iPhone, 3. Nachvollziehbarkeit.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-18": {
+"k": "Annahme",
+"x": "Die Oberfläche ist nur auf Deutsch nötig.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-19": {
+"k": "Annahme",
+"x": "Eckpunkte werden mehrmals pro Woche erfasst.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-20": {
+"k": "Annahme",
+"x": "Die Verbindlichkeit «muss» gilt für alle Funktionen, die der Auftraggeber im Interview beschrieben hat, auch wo er sie nicht ausdrücklich als zwingend bezeichnet hat.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-21": {
+"k": "Annahme",
+"x": "Ein Vorhaben ist auf einer Übersichtsseite vollständig einsehbar («an einem Ort»).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-22": {
+"k": "Annahme",
+"x": "Das Fälligkeitsdatum ist im Einzelfall freiwillig; die Funktion selbst ist verlangt.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-23": {
+"k": "Annahme",
+"x": "Das Datenmodell ergänzt Attribute, die für die genannten Funktionen nötig scheinen, aber nicht genannt wurden: erfüllt beim Abschlusskriterium (Anfangswert nein), abgeschlossen am beim Vorhaben, Kontaktangaben bei Kontakten nur in der App, Anfangsstatus laufend beim Vorhaben.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-24": {
+"k": "Annahme",
+"x": "Ein Online-Link beim Termin lässt sich direkt öffnen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-25": {
+"k": "Annahme",
+"x": "«Kritik, Qualität» bzw. «Kritik Qualität» meint Kritikalität, «Nachnahme» meint nach Name (Bezeichnung des Vorhabens).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-26": {
+"k": "Annahme",
+"x": "Die Kritikalität setzt der Nutzer je Vorhaben selbst, in drei Stufen hoch, mittel, tief; Anfangswert mittel.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-27": {
+"k": "Annahme",
+"x": "Fortschritt = Anteil erledigter Aufgaben und erfüllter Abschlusskriterien. Zustand = überfällig (eine offene Aufgabe hat ihr Fälligkeitsdatum überschritten), bald fällig (Frist, Termin oder Aufgabe in den nächsten 7 Tagen), im Plan; zusätzlich Ziel noch offen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-29": {
+"k": "Annahme",
+"x": "«Enge Kopplung» heisst: Einträge anderer Apps werden in der App angezeigt, nicht kopiert, und lassen sich mit einem Tipp in der Ursprungs-App öffnen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-28": {
+"k": "Annahme",
+"x": "In der Erfassungsmaske stehen Bezeichnung, Ziel und geplantes Ende direkt sichtbar; Abschlusskriterien und Kritikalität stehen eingeklappt darunter. Pflicht bleibt nur die Bezeichnung (A-09).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"F-01": {
+"k": "Offene Frage",
+"x": "Wie soll die Unterstützung beim Beschreiben des Ziels aussehen: Leitfragen, Beispiele, eine Vorlage, Apple-KI auf dem Gerät?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-02": {
+"k": "Offene Frage",
+"x": "Sollen Aufgaben in Apple Erinnerungen erscheinen? Wenn ja: nur von der App zu Erinnerungen oder in beide Richtungen?",
+"s": "teilweise beantwortet: Aufgaben sollen in der App zusammengeführt werden (B-25); Richtung noch offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-03": {
+"k": "Offene Frage",
+"x": "Was war mit der «Klammerbemerkung Kalender» gemeint (B-01)? Sollen Termine, Fristen und Arbeitsblöcke im Kalender erscheinen, und in welche Richtung?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-04": {
+"k": "Offene Frage",
+"x": "Ist eine projektübergreifende Übersicht gewünscht, z. B. «was steht diese Woche in allen Vorhaben an»?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-05": {
+"k": "Offene Frage",
+"x": "Mengengerüst: Wie viele Aufgaben, Termine, Dokumente hat ein grosses Vorhaben ungefähr? Sollen abgeschlossene Vorhaben dauerhaft aufbewahrt werden?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-06": {
+"k": "Offene Frage",
+"x": "In welchen «ganz seltenen Fällen» braucht es doch eine Kopie einer Mail? Kann die Ausnahme entfallen?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-07": {
+"k": "Offene Frage",
+"x": "Genügt ein Abschlusskriterium als Text mit «erfüllt / nicht erfüllt»?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-08": {
+"k": "Offene Frage",
+"x": "Brauchen Aufgaben weitere Zustände (z. B. «wartet auf …») oder Abfolgen (erfassen → prüfen → freigeben)? Im Interview: «ob das ein Prozess ist, ist etwas anderes».",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-09": {
+"k": "Offene Frage",
+"x": "Müssen Frist und Termin unterschieden werden, oder ist eine Frist einfach ein Termin ohne Dauer?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-10": {
+"k": "Offene Frage",
+"x": "Braucht ein Vorhaben auch ein Startdatum?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-11": {
+"k": "Offene Frage",
+"x": "Wie werden Sie beim Start eines Vorhabens vorgehen (angebotenes Gespräch, B-03)? Das prägt UC-01 und spätere Vorlagen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-12": {
+"k": "Offene Frage",
+"x": "Wie soll ein ungefähres Ende erfasst werden, z. B. «Sommer 2027» oder «Q3 2027»? Reicht ein Monat?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-13": {
+"k": "Offene Frage",
+"x": "Haben Termine immer eine Uhrzeit, oder gibt es ganztägige Termine (z. B. «Termin für die Bekanntgabe»)?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-15": {
+"k": "Offene Frage",
+"x": "Was bedeutet Kritikalität für Sie: eine Stufe, die Sie selbst setzen (z. B. hoch, mittel, tief), oder soll die App sie aus Fristen und Terminen ableiten?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-16": {
+"k": "Offene Frage",
+"x": "Woran sollen Zustand und Fortschritt eines Vorhabens gemessen werden: erledigte Aufgaben, erfüllte Abschlusskriterien, verstrichene Zeit bis zum geplanten Ende, eine eigene Einschätzung?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-17": {
+"k": "Offene Frage",
+"x": "Welche Angaben gehören beim Anlegen direkt sichtbar in die Maske, welche eingeklappt oder später?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-18": {
+"k": "Offene Frage",
+"x": "Nach welchem Kriterium soll die Übersicht standardmässig sortiert sein, und soll sich die App Ihre letzte Wahl merken?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-19": {
+"k": "Offene Frage",
+"x": "Wie versehen Sie heute eine Mail mit einer Erinnerung: mit «Erinnern» in Apple Mail, mit einer Markierung (Fähnchen) oder indem Sie die Mail an Apple Erinnerungen teilen? Hintergrund: Nach dem Kenntnisstand des Agenten bietet Apple Mail für «Erinnern» keine Schnittstelle für andere Apps; Erinnerungen mit Link zur Mail sind dagegen lesbar. Wird mit einem Spike geprüft.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-20": {
+"k": "Offene Frage",
+"x": "Woran soll die App erkennen, dass ein Eintrag aus einer anderen App zu einem Vorhaben gehört: eigene Liste in Erinnerungen bzw. eigener Kalender je Vorhaben, ein Stichwort (Tag), oder ordnen Sie es in der App zu?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-14": {
+"k": "Offene Frage",
+"x": "Dürfen Ihre realen Vorhaben (Renovation, Abschlussarbeit, Module) als Beispiele in Spezifikation und Prototyp stehen, wenn alle Daten darin erfunden sind? Sonst neutralisieren wir die Beispiele.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"Q-INT-01-01": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Es gibt viele projektartige Vorhaben, zeitlich sehr beschränkt, mit klarem Umfang und klarem Ende; darin kommen Aufgaben, Termine usw. vor. Geschätzt 4–5 pro Jahr, die aber sehr umfangreich sein können.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#problem-und-kontext"
+},
+"Q-INT-01-02": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Beispiele: Renovation der Eigentümergemeinschaft (Dokumente, Mailverkehr, mehrere eingeholte [Offerten], Kriterien/Anforderungskatalog, Termine für Förderanträge, Sitzungen mit Links, Aufgaben wie Anforderungskatalog erfassen/prüfen/freigeben; abgeschlossen, wenn [Förderbeiträge] verteilt und die Anlage live ist). [Abschlussarbeit] (einreichen, Umsetzung zeitlich einplanen, Prüfung, Termin für die Bekanntgabe). Module an der Organisation (fünf anpassen, eines neu aufbauen: Requirements und KI; Zielsetzung; Termine z. B. zum Hochladen von Dokumenten). Reiseplanung (verlinkte Dokumente, Zeiten).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#problem-und-kontext"
+},
+"Q-INT-01-03": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Ein kleines Hilfsmittel, das unterstützt, das Ziel zu beschreiben, das mit dem Vorhaben erreicht werden soll.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#gewünschte-unterstützung"
+},
+"Q-INT-01-04": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Die wichtigsten Eckpunkte festhalten: Termine oder Deadlines, Aufgaben, auch mit Fälligkeitsdatum.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#gewünschte-unterstützung"
+},
+"Q-INT-01-05": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Einplanen, wann ich mir Zeit nehme, um etwas umzusetzen, und das nachlesen können. Dazu eine «Klammerbemerkung Kalender» (Rest unverständlich).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#gewünschte-unterstützung"
+},
+"Q-INT-01-06": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Kontakte (z. B. Anbieter, andere Fachpersonen): teils schon im Adressbuch, teils Anbieter, die nicht ins Adressbuch sollen; manche will man vielleicht doch im Adressbuch haben. Kontakte mit Terminen und Aufgaben verlinken; eventuell nur im Tool führen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#gewünschte-unterstützung"
+},
+"Q-INT-01-07": {
+"k": "Aussage aus dem Interview (B-01, B-03)",
+"x": "Dokumente verlinken; sie liegen in einem spezifischen Ordner. Das Tool darf diesen Ordner (iCloud oder OneDrive) verwalten, dort wird abgelegt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#gewünschte-unterstützung"
+},
+"Q-INT-01-08": {
+"k": "Aussage aus dem Interview (B-03)",
+"x": "Mails nur verlinken, nicht kopieren und ablegen, ausser in ganz seltenen Fällen («sollte nicht vorkommen»).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#gewünschte-unterstützung"
+},
+"Q-INT-01-09": {
+"k": "Aussage aus dem Interview (B-01, B-03)",
+"x": "Geräte: hauptsächlich iPhone und Mac, gelegentlich iPad; der PC ist nicht wichtig. Genutzt werden Apple Mail, Kalender, die Aufgabenliste von Apple (Erinnerungen); die Apple-Welt mit iCloud ist überall da.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rahmenbedingungen"
+},
+"Q-INT-01-10": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Daten möglichst nicht in der Cloud; höchstens Apple iCloud, maximal OneDrive, nicht weiter.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rahmenbedingungen"
+},
+"Q-INT-01-11": {
+"k": "Aussage aus dem Interview (B-03)",
+"x": "Das Tool muss ohne KI auskommen. Apple-eigene KI-Module sind in Ordnung, keine Anbindung von Claude oder ChatGPT.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rahmenbedingungen"
+},
+"Q-INT-01-12": {
+"k": "Aussage aus dem Interview (B-03)",
+"x": "Nutzung allein, in Eigenregie; andere Leute nutzen es nicht, und das wird so bleiben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rahmenbedingungen"
+},
+"Q-INT-01-13": {
+"k": "Aussage aus dem Interview (B-03)",
+"x": "Es gibt noch keine eigenen Vorlagen. Das Vorgehen beim Start eines Vorhabens kann in einem Gespräch erklärt werden.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rahmenbedingungen"
+},
+"Q-INT-01-14": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "Nicht nach bestehenden Lösungen suchen, sondern gemeinsam entwickeln.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
+},
+"Q-INT-01-15": {
+"k": "Aussage aus dem Interview (B-01)",
+"x": "In Etappen mit vereinbarten Zielen; offene Fragen zu Beginn klären, danach arbeitet der Agent komplett selbständig, bis getestet werden kann.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
+},
+"Q-INT-01-16": {
+"k": "Aussage aus dem Interview (B-05)",
+"x": "Kein Zugriff auf den Mac. Bauen möglichst in der Cloud bzw. im Container, mit dem eigenen Repository; bei Bedarf baut der Auftraggeber lokal und spielt die Logs zurück.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
+},
+"Q-INT-01-17": {
+"k": "Aussage aus dem Interview (B-07)",
+"x": "Apps für iPhone und iPad für den Eigengebrauch installieren.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
+},
+"Q-INT-01-18": {
+"k": "Aussage aus dem Interview (B-11)",
+"x": "Das Projekt ist ein Vorzeigebeispiel für das Lehrbeispiel: agentische Entwicklung mit verschiedenen Rollen, Spec-driven, KI-Modellierung, Prototyping.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
+},
+"Q-INT-01-19": {
+"k": "Aussage aus dem Interview (B-11, B-19)",
+"x": "Vor dem Repository einen guten Namen finden (entschieden: Zielgerade).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
+},
+"Q-INT-01-20": {
+"k": "Aussage aus dem Interview (B-11)",
+"x": "Vorerst kein Code ausser dem Spike für den Durchstich im Build-Container.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
+},
+"Q-INT-01-21": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Spec-driven, orientiert an den Artefakten des Unified Process.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-22": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Eine Anforderungsliste in einer Datei mit drei Kapiteln (funktional, nicht-funktional, Randbedingungen), darunter nach (Fach-)Bereich gegliedert; mit den bereits abgeleiteten Anforderungen und einem Status.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-23": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Status: Alles startet als Entwurf; erst nach expliziter Freigabe durch den Auftraggeber darf umgesetzt werden. Der Auftraggeber korrigiert oder gibt frei.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-24": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Use Cases: Übersicht mit Diagramm, ein Ordner mit einer Datei je Use Case. Zuerst die ein bis zwei wichtigsten Use Cases mit ein bis zwei Spezialfällen. Nach Cockburn, Writing Effective Use Cases. Keine Annahmen treffen; wo doch, klar kennzeichnen (Vor-/Nachbedingungen, Haupt- und Ausnahmeflüsse) und nachfragen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-25": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Ein interaktiver Prototyp zu den Use Cases, um das UI-Gefühl zu erleben. Review von Spezifikation und Prototyp durch den Auftraggeber.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-26": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Nach Freigabe setzt der Agent je Use Case in Eigenregie um. Wird ein freigegebener Use Case geändert, werden Code, Tests usw. spec-driven aus den Anforderungen neu abgeleitet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-27": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Ein Datenmodell über alles mit den Entitäten und wichtigsten Attributen; es dient als Glossar. Weitere Begriffe werden zusätzlich erklärt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-28": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Die Spezifikation soll nach aussen gegeben werden können (z. B. Webseite oder Dokument), um sie mit Lernenden zu teilen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-29": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Das Interview so ablegen, wie es geführt wurde, damit klar ist, woher die Anforderungen kommen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-30": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Rollen: Requirements Engineer (Use Cases, Anforderungen) und Requirements Manager (Rückverfolgbarkeit Anforderungen → Use Cases → Datenmodell …). Modellierung mit Mermaid, als Skill oder Rolle. Weitere Rollen erst nach Freigabe, aber schon überlegen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-31": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Ein arc42-Dokument mit den wichtigsten Entscheidungen und Rahmenbedingungen, nachvollziehbar; getrennt vom Spezifikationsteil.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-32": {
+"k": "Aussage aus dem Interview (B-22)",
+"x": "Ein Styling definieren, mit Varianten für Icons und Farbwelt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-33": {
+"k": "Aussage aus dem Interview (B-21)",
+"x": "Den Prozess verbessern, wo sinnvoll (Vorschläge erwünscht).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#vorgehen-spezifikation-19122026"
+},
+"Q-INT-01-34": {
+"k": "Aussage aus dem Interview (B-23)",
+"x": "Beim Erfassen eines Vorhabens stört am meisten, jeden Wert einzeln eingeben und mit «Weiter» bestätigen zu müssen. Die relevanten, notwendigen Angaben direkt eingeben; die optionalen entweder später oder weiter unten (in Teilen). Nicht x-mal «Weiter» drücken.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
+"Q-INT-01-35": {
+"k": "Aussage aus dem Interview (B-23)",
+"x": "Auf der Übersicht der Vorhaben fehlt eine Art Zustand oder Fortschritt je Vorhaben. Bei mehreren Vorhaben wäre eine kleine Übersicht sinnvoll.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
+"Q-INT-01-36": {
+"k": "Aussage aus dem Interview (B-23)",
+"x": "Die Vorhaben sollen sortiert aufgeführt werden, z. B. nach [Kritikalität] oder Termin; die Sortierung soll sich anpassen lassen, etwa nach [Name], nach den nächsten Terminen oder nach [Kritikalität].",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
+"Q-INT-01-37": {
+"k": "Aussage aus dem Interview (B-23)",
+"x": "Weitere Verbesserungen am Prototyp prüfen und vorschlagen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
+"Q-INT-01-38": {
+"k": "Aussage aus dem Interview (B-25)",
+"x": "Daten aus anderen Apps, z. B. Mails mit einer Erinnerung oder Aufgaben (Tasks), sollen in dieser App zusammengeführt werden; eine enge Kopplung zu anderen Apps soll möglich sein.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
+"Q-INT-01-39": {
+"k": "Aussage aus dem Interview (B-25)",
+"x": "Die Referenzen im Prototyp sollen anklickbar sein (Sprung zur Anforderung bzw. zum Use Case) und am Desktop beim Darüberfahren zeigen, worauf sie verweisen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
+"UC-01": {
+"k": "Use Case, ★ ausgearbeitet",
+"x": "Vorhaben aufsetzen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md"
+},
+"UC-02": {
+"k": "Use Case, ★ ausgearbeitet",
+"x": "Eckpunkte eines Vorhabens erfassen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md"
+},
+"UC-03": {
+"k": "Use Case, identifiziert",
+"x": "Arbeitszeit für ein Vorhaben einplanen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-04": {
+"k": "Use Case, identifiziert",
+"x": "Aufgabe erledigen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-05": {
+"k": "Use Case, identifiziert",
+"x": "Kontakt einem Vorhaben zuordnen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-06": {
+"k": "Use Case, identifiziert",
+"x": "Dokument oder Mail verlinken",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-07": {
+"k": "Use Case, identifiziert",
+"x": "Projektordner verwalten",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-08": {
+"k": "Use Case, identifiziert",
+"x": "Vorhaben einsehen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-09": {
+"k": "Use Case, identifiziert",
+"x": "Vorhaben abschliessen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-10": {
+"k": "Use Case, identifiziert, im Prototyp skizziert",
+"x": "Vorhaben mit anderen Apps zusammenführen (Kalender, Erinnerungen, Mail) ⚠️ A-02, A-03, A-29",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-11": {
+"k": "Use Case, identifiziert, im Prototyp skizziert",
+"x": "Vorhaben überblicken (Zustand, Fortschritt, Sortierung)",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+},
+"UC-01.1": {
+"k": "UC-01 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt, ein neues Vorhaben anzulegen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.2": {
+"k": "UC-01 Hauptszenario, Schritt 2",
+"x": "Die App zeigt eine Erfassungsmaske: oben die wesentlichen Angaben (Bezeichnung, Ziel, geplantes Ende), darunter eingeklappt die weiteren Angaben (Abschlusskriterien, Kritikalität). ⚠️ Annahme A-28 (siehe F-17)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.3": {
+"k": "UC-01 Hauptszenario, Schritt 3",
+"x": "Der Nutzer gibt die Bezeichnung ein, z. B. «Renovation Eigentümergemeinschaft».",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.4": {
+"k": "UC-01 Hauptszenario, Schritt 4",
+"x": "Der Nutzer beschreibt das Ziel in eigenen Worten. Die App bietet dazu Unterstützung an. ⚠️ Annahme A-06: in Form von Leitfragen, die sich einblenden lassen (siehe F-01).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.5": {
+"k": "UC-01 Hauptszenario, Schritt 5",
+"x": "Der Nutzer gibt das geplante Ende an.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.6": {
+"k": "UC-01 Hauptszenario, Schritt 6",
+"x": "Der Nutzer klappt die weiteren Angaben auf und erfasst ein oder mehrere Abschlusskriterien, z. B. «Anlage ist am Netz», «Förderbeiträge sind verteilt», sowie die Kritikalität. ⚠️ Annahme A-26",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.7": {
+"k": "UC-01 Hauptszenario, Schritt 7",
+"x": "Der Nutzer sichert das Vorhaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.8": {
+"k": "UC-01 Hauptszenario, Schritt 8",
+"x": "Die App speichert das Vorhaben, zeigt es an und bietet an, die Eckpunkte zu erfassen (weiter mit UC-02).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
+},
+"UC-01.4a": {
+"k": "UC-01 Erweiterung 4a",
+"x": "Spezialfall: Der Nutzer kann das Ziel noch nicht formulieren",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.4a1": {
+"k": "UC-01 Erweiterung, Schritt 4a1",
+"x": "Der Nutzer lässt das Ziel leer.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.4a2": {
+"k": "UC-01 Erweiterung, Schritt 4a2",
+"x": "Die App kennzeichnet das Vorhaben nach dem Sichern als «Ziel noch offen». ⚠️ Annahme A-08: Das Ziel kann später ergänzt werden.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.5a": {
+"k": "UC-01 Erweiterung 5a",
+"x": "Spezialfall: Das Ende ist kein Datum, sondern ein Ereignis",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.5a1": {
+"k": "UC-01 Erweiterung, Schritt 5a1",
+"x": "Der Nutzer lässt das geplante Ende leer oder gibt ein ungefähres Ende an. ⚠️ Annahme A-11 (siehe F-12)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.5a2": {
+"k": "UC-01 Erweiterung, Schritt 5a2",
+"x": "Das Ende des Vorhabens ergibt sich aus den Abschlusskriterien (Schritt 6).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.6a": {
+"k": "UC-01 Erweiterung 6a",
+"x": "Der Nutzer erfasst die weiteren Angaben nicht",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.6a1": {
+"k": "UC-01 Erweiterung, Schritt 6a1",
+"x": "Die weiteren Angaben bleiben eingeklappt und leer; die Kritikalität erhält den Anfangswert. ⚠️ Annahme A-26 Sie lassen sich später ergänzen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.7a": {
+"k": "UC-01 Erweiterung 7a",
+"x": "Der Nutzer sichert ohne Bezeichnung",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01.7a1": {
+"k": "UC-01 Erweiterung, Schritt 7a1",
+"x": "Die App weist beim Feld darauf hin, dass ein Vorhaben eine Bezeichnung braucht, und speichert nicht. ⚠️ Annahme A-09: Die Bezeichnung ist die einzige Pflichtangabe. Weiter bei Schritt 3.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01*a": {
+"k": "UC-01 Erweiterung *a",
+"x": "Der Nutzer bricht das Aufsetzen jederzeit ab",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01*a1": {
+"k": "UC-01 Erweiterung, Schritt *a1",
+"x": "Hat er schon etwas eingegeben, fragt die App, ob die Eingaben verworfen werden sollen. ⚠️ Annahme A-10",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-01*a2": {
+"k": "UC-01 Erweiterung, Schritt *a2",
+"x": "Bestätigt der Nutzer, verwirft die App die Eingaben. Sonst geht es in der Maske weiter.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
+},
+"UC-02.1": {
+"k": "UC-02 Hauptszenario, Schritt 1",
+"x": "Der Nutzer öffnet das Vorhaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
+},
+"UC-02.2": {
+"k": "UC-02 Hauptszenario, Schritt 2",
+"x": "Die App zeigt das Vorhaben mit seinen bisher erfassten Eckpunkten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
+},
+"UC-02.3": {
+"k": "UC-02 Hauptszenario, Schritt 3",
+"x": "Der Nutzer wählt, einen Eckpunkt hinzuzufügen, und bestimmt die Art: Aufgabe, Frist oder Termin (⚠️ Annahme A-14, siehe F-09).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
+},
+"UC-02.4": {
+"k": "UC-02 Hauptszenario, Schritt 4",
+"x": "Die App fragt nach den Angaben, die zu dieser Art gehören (siehe Datenvariationen).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
+},
+"UC-02.5": {
+"k": "UC-02 Hauptszenario, Schritt 5",
+"x": "Der Nutzer gibt die Angaben ein.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
+},
+"UC-02.6": {
+"k": "UC-02 Hauptszenario, Schritt 6",
+"x": "Die App speichert den Eckpunkt und zeigt ihn im Vorhaben an. ⚠️ Annahme A-12: chronologisch geordnet, Eckpunkte ohne Datum am Schluss.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#hauptszenario"
+},
+"UC-02.5a": {
+"k": "UC-02 Erweiterung 5a",
+"x": "Spezialfall: Eine Aufgabe hat (noch) kein Fälligkeitsdatum",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02.5a1": {
+"k": "UC-02 Erweiterung, Schritt 5a1",
+"x": "Der Nutzer erfasst die Aufgabe ohne Datum. Das ist zulässig, das Fälligkeitsdatum ist freiwillig (FA-AUF-02).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02.5a2": {
+"k": "UC-02 Erweiterung, Schritt 5a2",
+"x": "Die App zeigt die Aufgabe bei den Eckpunkten ohne Datum (⚠️ A-12).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02.5b": {
+"k": "UC-02 Erweiterung 5b",
+"x": "Spezialfall: Ein Termin findet online statt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02.5b1": {
+"k": "UC-02 Erweiterung, Schritt 5b1",
+"x": "Der Nutzer fügt dem Termin den Link zur Online-Sitzung hinzu (FA-TER-02).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02.5b2": {
+"k": "UC-02 Erweiterung, Schritt 5b2",
+"x": "Die App zeigt den Link beim Termin so an, dass er sich direkt öffnen lässt. ⚠️ Annahme A-24",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02.5c": {
+"k": "UC-02 Erweiterung 5c",
+"x": "Eine Pflichtangabe fehlt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02.5c1": {
+"k": "UC-02 Erweiterung, Schritt 5c1",
+"x": "Die App weist darauf hin und speichert nicht, bis die Angabe ergänzt ist. ⚠️ Annahme A-13 (welche Angaben Pflicht sind)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02*a": {
+"k": "UC-02 Erweiterung *a",
+"x": "Der Nutzer bricht die Erfassung ab",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+},
+"UC-02*a1": {
+"k": "UC-02 Erweiterung, Schritt *a1",
+"x": "Wie UC-01 *a (⚠️ A-10).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
+}
+};
+/* SPEC-END */
+
 // ---------- Beispieldaten (fiktiv, Daten relativ zu heute, damit Zustände stimmen) ----------
 let seq = 100;
 const uid = () => "id" + (++seq);
@@ -308,6 +1484,10 @@ function sample() {
         { id: uid(), art: "aufgabe", bezeichnung: "Anforderungskatalog erfassen", datum: inDays(-9), erledigt: true },
         { id: uid(), art: "aufgabe", bezeichnung: "Offerten einholen", datum: inDays(-20), erledigt: true },
         { id: uid(), art: "aufgabe", bezeichnung: "Offerten vergleichen", datum: "", erledigt: false },
+      ],
+      extern: [
+        { app: "Apple Mail", icon: "✉️", titel: "Offerte Schreinerei – Rückfragen", info: `Erinnerung ${rel(inDays(1))}, 09:00`, ids: ["FA-INT-02", "F-19"] },
+        { app: "Apple Erinnerungen", icon: "☑️", titel: "Dachvermessung bestätigen", info: `Liste «Renovation» · fällig ${rel(inDays(4))}`, ids: ["FA-INT-01", "F-20", "A-02"] },
       ] },
     { id: "weiterbildung", bezeichnung: "Abschlussarbeit", krit: "mittel", ziel: "Die Arbeit fristgerecht abgeben und bestehen.",
       kriterien: [{ text: "Arbeit ist abgegeben", ok: false }, { text: "Arbeit ist bestanden", ok: false }],
@@ -333,13 +1513,13 @@ const fresh = () => ({
   screen: "list", projects: sample(), current: null, banner: false, flash: null, sort: "krit",
   form: null, add: null, sheet: null, alert: null, toast: null,
 });
-let S = fresh();
+let S; // wird nach den Hilfen initialisiert
 const newForm = () => ({ edit: null, bezeichnung: "", ziel: "", leit: false, modus: "datum", datum: "", ungefaehr: "", kriterien: [""], krit: "mittel", mehr: false, error: "" });
 const newAdd = art => ({ art, bezeichnung: "", mitDatum: art !== "aufgabe", datum: "", zeit: "", ende: "", ort: "", link: "", notiz: "", error: "" });
 
 // ---------- Hilfen ----------
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const h = (...ids) => ids.map(id => `<span class="hint${/^A-/.test(id) ? " a" : /^F-/.test(id) ? " f" : ""}">${id}</span>`).join(" ");
+const h = (...ids) => ids.map(id => `<span class="hint${/^A-/.test(id) ? " a" : /^F-/.test(id) ? " f" : ""}${SPEC[id] ? " link" : ""}" data-spec="${id}" tabindex="0" role="link">${id}</span>`).join(" ");
 const fmtDate = d => d ? new Intl.DateTimeFormat("de-CH", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(d + "T12:00")) : "";
 const dayDiff = d => Math.round((new Date(d + "T12:00") - TODAY) / 864e5);
 const rel = d => { const n = dayDiff(d); return n === 0 ? "heute" : n === 1 ? "morgen" : n === -1 ? "gestern" : n > 0 ? (n <= 60 ? `in ${n} Tagen` : fmtDate(d)) : `seit ${-n} Tagen`; };
@@ -391,6 +1571,7 @@ function ring(f, size = 44) {
 }
 const state = z => `<span class="state ${z.key}">${z.label}</span>`;
 const kritChip = k => `<span class="krit ${k}" title="Kritikalität ${KRIT[k].label}">${k === "hoch" ? "▲" : k === "mittel" ? "■" : "▼"} ${KRIT[k].label}</span>`;
+S = fresh();
 
 // ---------- Darstellung ----------
 function render() {
@@ -491,6 +1672,9 @@ function viewDetail() {
       <div class="m">${f ? `${f.done} von ${f.total} erledigt bzw. erfüllt` : "Noch nichts, woran Fortschritt messbar ist"} ${h("FA-VOR-10", "A-27")}</div></div></div>
     ${S.banner ? `<div class="banner"><b>Vorhaben angelegt</b><p>Jetzt die wichtigsten Eckpunkte erfassen: Aufgaben, Fristen, Termine. ${h("UC-01.8")}</p>
       <button data-action="add">Eckpunkt hinzufügen</button></div>` : ""}
+    ${p.extern ? `<div class="section-h">Aus anderen Apps ${h("UC-10", "FA-INT-01")}</div>
+      <div class="card">${p.extern.map((x, i) => `<div class="ext"><div class="kind">${x.icon}</div><div class="grow"><div class="t">${esc(x.titel)}</div>
+        <div class="m">${esc(x.info)} ${h(...x.ids)}</div><button class="linkbtn" data-action="extern" data-i="${i}">↗ In ${esc(x.app)} öffnen</button> ${h("FA-INT-03", "A-29")}</div></div>`).join("")}</div>` : ""}
     <div class="section-h">Ziel ${h("FA-VOR-02")}</div>
     <div class="card">${p.ziel ? `<div class="goal">${esc(p.ziel)}</div>` : `<button class="addrow" data-action="edit"><span class="badge open">Ziel noch offen</span> Ziel ergänzen ${h("UC-01.4a2", "A-08")}</button>`}</div>
     <div class="section-h">Fertig, wenn … ${h("FA-VOR-04", "A-23")}</div>
@@ -600,6 +1784,7 @@ const actions = {
     toast("Vorhaben gespeichert");
   },
   "sort-open"() { S.sheet = "sort"; },
+  extern(el) { toast(`Würde ${project().extern[+el.dataset.i].app} öffnen`); },
   sort(el) { S.sort = el.dataset.sort; S.sheet = null; },
   "toggle-task"(el) { const e = project().eckpunkte.find(x => x.id === el.dataset.id); e.erledigt = !e.erledigt; },
   "toggle-crit"(el) { const k = project().kriterien[+el.dataset.i]; k.ok = !k.ok; },
@@ -636,7 +1821,29 @@ const flows = {
 };
 
 // ---------- Ereignisse ----------
+// ---------- Spec-Hinweise: Vorschau und Sprung in die Spezifikation ----------
+const tip = document.getElementById("tip");
+const canHover = matchMedia("(hover: hover)").matches;
+function showTip(el, touch) {
+  const d = SPEC[el.dataset.spec]; if (!d) return;
+  tip.innerHTML = `<b>${esc(el.dataset.spec)} · ${esc(d.k)}${d.s ? " · " + esc(d.s) : ""}</b>${esc(d.x)}${touch ? `<br><a href="${esc(d.u)}" target="_blank" rel="noopener">Öffnen ↗</a>` : `<small>Klicken öffnet die Stelle auf GitHub</small>`}`;
+  tip.classList.toggle("touch", !!touch); tip.hidden = false;
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + "px";
+  tip.style.top = (r.bottom + hgt + 12 < innerHeight ? r.bottom + 6 : r.top - hgt - 6) + "px";
+}
+document.addEventListener("mouseover", ev => { const el = ev.target.closest?.("[data-spec]"); if (el && canHover) showTip(el); });
+document.addEventListener("mouseout", ev => { if (canHover && ev.target.closest?.("[data-spec]")) tip.hidden = true; });
+document.addEventListener("focusin", ev => { const el = ev.target.closest?.("[data-spec]"); if (el) showTip(el, !canHover); });
 document.addEventListener("click", ev => {
+  const spec = ev.target.closest("[data-spec]");
+  if (spec) {
+    ev.preventDefault(); ev.stopPropagation();
+    const d = SPEC[spec.dataset.spec];
+    if (d && canHover) window.open(d.u, "_blank", "noopener"); else showTip(spec, true);
+    return;
+  }
+  if (!ev.target.closest("#tip")) tip.hidden = true;
   const flow = ev.target.closest("[data-flow]");
   if (flow) { flows[flow.dataset.flow](); document.body.classList.remove("panel-open"); render(); return; }
   const variant = ev.target.closest("[data-variant-id]");
@@ -654,6 +1861,8 @@ document.addEventListener("input", ev => {
   else if (t.dataset.bindAdd) S.add[t.dataset.bindAdd] = t.value;
 });
 document.addEventListener("keydown", ev => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("[data-spec]")) { ev.preventDefault(); ev.target.click(); return; }
+  if (ev.key === "Escape") tip.hidden = true;
   if (ev.key === "Enter" && ev.target.matches("input.field")) {
     if (S.sheet === "form") { actions["add-save"](); render(); }
     else if (S.screen === "form" && ev.target.dataset.bind === "kriterium") { actions["crit-add"](); render(); document.querySelectorAll('[data-bind="kriterium"]').forEach((el, i, all) => i === all.length - 1 && el.focus()); }
