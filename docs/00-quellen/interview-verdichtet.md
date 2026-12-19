@@ -1,0 +1,68 @@
+---
+status: Entwurf
+version: 0.2
+---
+
+# Interview verdichtet
+
+> **Status: Entwurf** · Die Aussagen des Auftraggebers aus dem [wortgetreuen Protokoll](interview-protokoll.md), nach Themen geordnet und nummeriert. Anforderungen verweisen mit `Q-INT-01-nn` hierher, jede Aussage nennt ihren Beleg (`B-nn`).
+>
+> Wo die Spracheingabe unverständlich ist, steht das ausdrücklich dabei. Die Deutung ist dann eine Annahme oder eine offene Frage.
+
+## Problem und Kontext
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-01 | Es gibt viele **projektartige Vorhaben**, zeitlich **sehr beschränkt**, mit **klarem Umfang und klarem Ende**; darin kommen Aufgaben, Termine usw. vor. Geschätzt **4–5 pro Jahr**, die aber **sehr umfangreich** sein können. | B-01 |
+| Q-INT-01-02 | Beispiele: **Renovation** der Eigentümergemeinschaft (Dokumente, Mailverkehr, mehrere eingeholte [Offerten], Kriterien/Anforderungskatalog, Termine für Förderanträge, Sitzungen mit Links, Aufgaben wie Anforderungskatalog erfassen/prüfen/freigeben; *abgeschlossen, wenn [Förderbeiträge] verteilt und die Anlage live ist*). **[Abschlussarbeit]** (einreichen, Umsetzung zeitlich einplanen, Prüfung, Termin für die Bekanntgabe). **Module an der Organisation** (fünf anpassen, eines neu aufbauen: Requirements und KI; Zielsetzung; Termine z. B. zum Hochladen von Dokumenten). **Reiseplanung** (verlinkte Dokumente, Zeiten). | B-01 |
+
+## Gewünschte Unterstützung
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-03 | Ein kleines Hilfsmittel, das **unterstützt, das Ziel zu beschreiben**, das mit dem Vorhaben erreicht werden soll. | B-01 |
+| Q-INT-01-04 | Die **wichtigsten Eckpunkte** festhalten: **Termine oder Deadlines**, **Aufgaben, auch mit Fälligkeitsdatum**. | B-01 |
+| Q-INT-01-05 | **Einplanen, wann ich mir Zeit nehme**, um etwas umzusetzen, und das **nachlesen** können. Dazu eine «Klammerbemerkung Kalender» (Rest unverständlich). | B-01 |
+| Q-INT-01-06 | **Kontakte** (z. B. Anbieter, andere Fachpersonen): teils schon **im Adressbuch**, teils Anbieter, die nicht ins Adressbuch sollen; manche will man vielleicht doch im Adressbuch haben. Kontakte mit **Terminen und Aufgaben verlinken**; eventuell **nur im Tool** führen. | B-01 |
+| Q-INT-01-07 | **Dokumente verlinken**; sie liegen in einem **spezifischen Ordner**. Das Tool darf diesen Ordner (**iCloud oder OneDrive**) **verwalten**, dort wird abgelegt. | B-01, B-03 |
+| Q-INT-01-08 | **Mails nur verlinken**, nicht kopieren und ablegen, ausser in ganz seltenen Fällen («sollte nicht vorkommen»). | B-03 |
+
+## Rahmenbedingungen
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-09 | **Geräte:** hauptsächlich **iPhone** und **Mac**, gelegentlich **iPad**; der PC ist nicht wichtig. Genutzt werden **Apple Mail, Kalender, die Aufgabenliste von Apple** (Erinnerungen); die Apple-Welt mit iCloud ist überall da. | B-01, B-03 |
+| Q-INT-01-10 | **Daten** möglichst nicht in der Cloud; höchstens **Apple iCloud**, maximal **OneDrive**, nicht weiter. | B-01 |
+| Q-INT-01-11 | Das Tool muss **ohne KI** auskommen. Apple-eigene KI-Module sind in Ordnung, **keine Anbindung von Claude oder ChatGPT**. | B-03 |
+| Q-INT-01-12 | Nutzung **allein, in Eigenregie**; andere Leute nutzen es nicht, und das wird so bleiben. | B-03 |
+| Q-INT-01-13 | Es gibt **noch keine eigenen Vorlagen**. Das Vorgehen beim Start eines Vorhabens kann in einem Gespräch erklärt werden. | B-03 |
+
+## Zusammenarbeit und Entwicklung
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-14 | Nicht nach bestehenden Lösungen suchen, sondern **gemeinsam entwickeln**. | B-01 |
+| Q-INT-01-15 | In **Etappen** mit vereinbarten Zielen; offene Fragen zu Beginn klären, danach arbeitet der Agent **komplett selbständig**, bis getestet werden kann. | B-01 |
+| Q-INT-01-16 | **Kein Zugriff auf den Mac.** Bauen möglichst in der Cloud bzw. im Container, mit dem eigenen Repository; bei Bedarf baut der Auftraggeber lokal und spielt die Logs zurück. | B-05 |
+| Q-INT-01-17 | Apps für iPhone und iPad **für den Eigengebrauch** installieren. | B-07 |
+| Q-INT-01-18 | Das Projekt ist ein **Vorzeigebeispiel für das Lehrbeispiel**: agentische Entwicklung mit verschiedenen Rollen, Spec-driven, KI-Modellierung, Prototyping. | B-11 |
+| Q-INT-01-19 | Vor dem Repository einen **guten Namen** finden (entschieden: Zielgerade). | B-11, B-19 |
+| Q-INT-01-20 | Vorerst **kein Code** ausser dem **Spike für den Durchstich** im Build-Container. | B-11 |
+
+## Vorgehen Spezifikation (19.12.2026)
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-21 | **Spec-driven**, orientiert an den Artefakten des **Unified Process**. | B-21 |
+| Q-INT-01-22 | Eine **Anforderungsliste** in einer Datei mit drei Kapiteln (**funktional, nicht-funktional, Randbedingungen**), darunter nach (Fach-)Bereich gegliedert; mit den bereits abgeleiteten Anforderungen und einem **Status**. | B-21 |
+| Q-INT-01-23 | **Status:** Alles startet als **Entwurf**; erst nach **expliziter Freigabe** durch den Auftraggeber darf umgesetzt werden. Der Auftraggeber korrigiert oder gibt frei. | B-21 |
+| Q-INT-01-24 | **Use Cases:** Übersicht mit Diagramm, ein Ordner mit einer Datei je Use Case. Zuerst die **ein bis zwei wichtigsten** Use Cases mit **ein bis zwei Spezialfällen**. Nach **Cockburn, *Writing Effective Use Cases***. Keine Annahmen treffen; wo doch, **klar kennzeichnen** (Vor-/Nachbedingungen, Haupt- und Ausnahmeflüsse) und nachfragen. | B-21 |
+| Q-INT-01-25 | Ein **interaktiver Prototyp** zu den Use Cases, um das **UI-Gefühl** zu erleben. Review von Spezifikation und Prototyp durch den Auftraggeber. | B-21 |
+| Q-INT-01-26 | Nach Freigabe setzt der Agent **je Use Case in Eigenregie** um. Wird ein freigegebener Use Case geändert, werden Code, Tests usw. **spec-driven** aus den Anforderungen neu abgeleitet. | B-21 |
+| Q-INT-01-27 | Ein **Datenmodell** über alles mit den Entitäten und wichtigsten Attributen; es dient als **Glossar**. Weitere Begriffe werden zusätzlich erklärt. | B-21 |
+| Q-INT-01-28 | Die Spezifikation soll **nach aussen** gegeben werden können (z. B. Webseite oder Dokument), um sie mit **Lernenden** zu teilen. | B-21 |
+| Q-INT-01-29 | Das **Interview so ablegen, wie es geführt wurde**, damit klar ist, woher die Anforderungen kommen. | B-21 |
+| Q-INT-01-30 | Rollen: **Requirements Engineer** (Use Cases, Anforderungen) und **Requirements Manager** (Rückverfolgbarkeit Anforderungen → Use Cases → Datenmodell …). **Modellierung mit Mermaid**, als Skill oder Rolle. Weitere Rollen erst nach Freigabe, aber schon überlegen. | B-21 |
+| Q-INT-01-31 | Ein **arc42-Dokument** mit den wichtigsten **Entscheidungen und Rahmenbedingungen**, nachvollziehbar; getrennt vom Spezifikationsteil. | B-21 |
+| Q-INT-01-32 | Ein **Styling** definieren, mit **Varianten für Icons und Farbwelt**. | B-22 |
+| Q-INT-01-33 | Den **Prozess verbessern**, wo sinnvoll (Vorschläge erwünscht). | B-21 |

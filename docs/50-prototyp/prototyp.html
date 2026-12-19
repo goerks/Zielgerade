@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zielgerade – Prototyp UC-01 und UC-02 (Entwurf)</title>
+<meta name="claude:search" content="Klickbarer iPhone-Prototyp der App Zielgerade für zeitlich begrenzte Vorhaben. Man legt ein Vorhaben mit Ziel, Abschlusskriterien und geplantem Ende an und erfasst Aufgaben, Fristen und Termine. Drei umschaltbare Farbwelten mit App-Symbolen und einblendbare Hinweise auf Use-Case-Schritte. UI-Prototyp, Mock-up, Wireframe.">
+<style>
+/* ---------- Varianten (Farbwelt) ---------- */
+:root, [data-variant="v1"] {
+  --bg: #f3f5f9; --surface: #ffffff; --surface-2: #eef1f6; --text: #111827; --text-2: #5b6474; --line: #e3e7ee;
+  --accent: #2f6fed; --accent-2: #1bb5a5; --on-accent: #ffffff; --danger: #d93a3a;
+  --grad: linear-gradient(135deg, #2f6fed, #1bb5a5);
+}
+[data-variant="v2"] {
+  --bg: #fbf5f0; --surface: #ffffff; --surface-2: #f6ebe3; --text: #2a1d24; --text-2: #76616a; --line: #efe1d7;
+  --accent: #d9542b; --accent-2: #8e3b8a; --on-accent: #ffffff; --danger: #c0302b;
+  --grad: linear-gradient(135deg, #f39a4a, #d9542b 45%, #8e3b8a);
+}
+[data-variant="v3"] {
+  --bg: #0e1013; --surface: #191c21; --surface-2: #23272e; --text: #f2f4f7; --text-2: #9aa3af; --line: #2c3139;
+  --accent: #c6f432; --accent-2: #5ee0c4; --on-accent: #10130a; --danger: #ff6b5b;
+  --grad: linear-gradient(135deg, #2a2f37, #10130a);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #dfe3ea; color: #1f2430; -webkit-font-smoothing: antialiased;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* ---------- Gesamtlayout ---------- */
+.layout { display: grid; grid-template-columns: 360px 1fr; height: 100vh; }
+.panel { background: #ffffff; border-right: 1px solid #d5dae3; overflow-y: auto; padding: 22px 22px 40px; }
+.panel h1 { font-size: 20px; margin: 0 0 2px; }
+.panel .sub { color: #5b6474; font-size: 13px; margin: 0 0 14px; line-height: 1.45; }
+.panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; margin: 22px 0 8px; }
+.draft { display: inline-block; background: #fff4d6; color: #8a5a00; border: 1px solid #f1cf73; border-radius: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; }
+.variants { display: grid; gap: 8px; }
+.variant { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-align: left; padding: 10px; border: 2px solid #e5e7eb; border-radius: 14px; background: #fff; }
+.variant[aria-pressed="true"] { border-color: #111827; }
+.variant b { display: block; font-size: 14px; }
+.variant small { color: #6b7280; font-size: 12px; line-height: 1.35; display: block; }
+.swatches { display: flex; gap: 4px; margin-top: 6px; }
+.swatches i { width: 16px; height: 16px; border-radius: 5px; border: 1px solid rgba(0,0,0,.08); }
+.appicon { width: 56px; height: 56px; border-radius: 13px; display: block; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.flows { display: grid; gap: 6px; }
+.flow { text-align: left; border: 1px solid #e5e7eb; background: #f9fafb; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.flow code { font-size: 11px; background: #eef2ff; color: #3730a3; border-radius: 4px; padding: 1px 5px; margin-right: 6px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.switch { width: 46px; height: 28px; border-radius: 14px; border: 0; background: #d1d5db; position: relative; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.switch[aria-checked="true"] { background: #34c759; }
+.switch[aria-checked="true"]::after { left: 21px; }
+.note { font-size: 12px; color: #6b7280; line-height: 1.45; }
+
+.stage { display: flex; align-items: center; justify-content: center; gap: 40px; padding: 24px; overflow: auto; }
+.phone { width: 390px; height: 800px; border-radius: 54px; background: #0b0c0f; padding: 12px; box-shadow: 0 30px 60px rgba(15,23,42,.25), inset 0 0 0 2px #2b2e35; flex: none; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: var(--bg); color: var(--text); }
+.statusbar { height: 50px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 30px 6px; font-size: 15px; font-weight: 600; }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 120px; height: 34px; border-radius: 20px; background: #000; z-index: 5; }
+.viewport { position: absolute; top: 50px; bottom: 0; left: 0; right: 0; overflow-y: auto; }
+
+/* ---------- App-Bausteine ---------- */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; min-height: 44px; }
+.nav .link { background: none; border: 0; color: var(--accent); font-size: 17px; padding: 6px 0; }
+[data-variant="v3"] .nav .link { color: var(--accent); }
+.nav .title { font-weight: 600; font-size: 17px; }
+.largetitle { font-size: 34px; font-weight: 700; letter-spacing: -.02em; padding: 0 16px 8px; margin: 0; }
+.iconbtn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--accent); color: var(--on-accent); font-size: 22px; line-height: 1; display: grid; place-items: center; }
+.section-h { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); padding: 18px 20px 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.card { background: var(--surface); margin: 0 16px; border-radius: 14px; overflow: hidden; }
+.row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row.tap { width: 100%; text-align: left; background: none; border-left: 0; border-right: 0; border-top: 0; }
+.row .grow { flex: 1; min-width: 0; }
+.row .t { font-size: 16px; font-weight: 500; }
+.row .m { font-size: 13px; color: var(--text-2); margin-top: 3px; line-height: 1.35; }
+.chev { color: var(--text-2); font-size: 20px; align-self: center; }
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); }
+.badge.open { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.kind { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex: none; font-size: 16px; background: var(--surface-2); }
+.kind.aufgabe { color: var(--accent); }
+.kind.frist { color: var(--danger); }
+.kind.termin { color: var(--accent-2); }
+.goal { padding: 14px 16px; font-size: 16px; line-height: 1.45; }
+.crit { display: flex; gap: 10px; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.crit:last-child { border-bottom: 0; }
+.circle { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--text-2); flex: none; }
+.linkbtn { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 0; border-radius: 9px; padding: 6px 10px; text-decoration: none; }
+.banner { margin: 12px 16px 0; padding: 14px 16px; border-radius: 14px; background: var(--grad); color: #fff; }
+[data-variant="v3"] .banner { background: var(--surface-2); color: var(--text); border: 1px solid var(--accent); }
+.banner b { display: block; font-size: 16px; margin-bottom: 4px; }
+.banner p { margin: 0 0 10px; font-size: 14px; opacity: .92; }
+.banner button { border: 0; border-radius: 10px; background: #fff; color: #111; font-weight: 600; padding: 8px 12px; }
+[data-variant="v3"] .banner button { background: var(--accent); color: var(--on-accent); }
+.addrow { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: var(--surface); padding: 13px 16px; color: var(--accent); font-size: 16px; font-weight: 500; text-align: left; }
+.empty { color: var(--text-2); font-size: 14px; padding: 14px 16px; }
+.flash { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 30% { background: color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background: transparent; } }
+
+/* Assistent */
+.progress { height: 4px; background: var(--surface-2); margin: 0 16px; border-radius: 2px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.stepinfo { font-size: 13px; color: var(--text-2); padding: 10px 16px 0; }
+.q { font-size: 26px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; padding: 8px 16px 4px; margin: 0; }
+.help { font-size: 14px; color: var(--text-2); padding: 0 16px 12px; line-height: 1.45; }
+.field { display: block; width: calc(100% - 32px); margin: 0 16px 10px; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); font-size: 17px; outline: none; }
+.field:focus { border-color: var(--accent); }
+textarea.field { min-height: 130px; resize: vertical; line-height: 1.45; }
+.label { font-size: 13px; color: var(--text-2); padding: 4px 20px 6px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.error { margin: 0 16px 10px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); font-size: 14px; }
+.leit { margin: 4px 16px 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 14px; }
+.leit b { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+.leit ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+.critedit { display: flex; gap: 8px; align-items: center; margin: 0 16px 8px; }
+.critedit .field { margin: 0; flex: 1; width: auto; }
+.minus { width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--surface-2); color: var(--danger); font-size: 18px; flex: none; }
+.textbtn { background: none; border: 0; color: var(--accent); font-size: 16px; padding: 8px 16px; font-weight: 500; }
+.seg { display: flex; margin: 0 16px 12px; background: var(--surface-2); border-radius: 10px; padding: 3px; }
+.seg button { flex: 1; border: 0; background: none; padding: 8px 4px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+[data-variant="v3"] .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.info { margin: 0 16px 12px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--line); font-size: 14px; color: var(--text-2); line-height: 1.45; }
+.footer { position: sticky; bottom: 0; padding: 12px 16px 28px; background: linear-gradient(to top, var(--bg) 75%, transparent); display: grid; gap: 6px; }
+.primary { border: 0; border-radius: 14px; padding: 15px; font-size: 17px; font-weight: 600; background: var(--accent); color: var(--on-accent); }
+.secondary { border: 0; border-radius: 14px; padding: 12px; font-size: 16px; font-weight: 500; background: transparent; color: var(--accent); }
+.toggle-line { display: flex; align-items: center; justify-content: space-between; margin: 0 16px 10px; padding: 12px 14px; border-radius: 12px; background: var(--surface); font-size: 16px; }
+.toggle-line .switch[aria-checked="true"] { background: var(--accent); }
+.typechoice { display: grid; gap: 10px; padding: 4px 16px 16px; }
+.typechoice button { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; text-align: left; border: 0; background: var(--surface); border-radius: 14px; padding: 14px; }
+.typechoice .kind { width: 44px; height: 44px; font-size: 20px; border-radius: 12px; }
+.typechoice b { display: block; font-size: 17px; }
+.typechoice small { color: var(--text-2); font-size: 13px; }
+
+/* Blatt und Dialog */
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 20; display: flex; align-items: flex-end; }
+.sheet { width: 100%; max-height: 92%; overflow-y: auto; background: var(--bg); border-radius: 18px 18px 0 0; padding-bottom: 20px; animation: up .25s ease; }
+.sheet .grabber { width: 38px; height: 5px; border-radius: 3px; background: var(--line); margin: 8px auto 4px; }
+@keyframes up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+.alert { margin: auto; width: 280px; background: var(--surface); border-radius: 16px; text-align: center; overflow: hidden; }
+.alert h3 { margin: 18px 16px 4px; font-size: 17px; }
+.alert p { margin: 0 16px 14px; font-size: 14px; color: var(--text-2); }
+.alert button { display: block; width: 100%; border: 0; border-top: 1px solid var(--line); background: none; padding: 12px; font-size: 17px; color: var(--accent); }
+.alert button.destructive { color: var(--danger); font-weight: 600; }
+.scrim.center { align-items: center; }
+.toast { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); background: rgba(17,17,17,.88); color: #fff; padding: 9px 16px; border-radius: 20px; font-size: 14px; z-index: 30; white-space: nowrap; animation: fade 2.2s ease forwards; }
+@keyframes fade { 0% { opacity: 0; } 10%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Spec-Hinweise */
+.hint { display: none; font: 600 10px/1 ui-monospace, "SF Mono", Menlo, monospace; color: #7c3aed; background: #f3e8ff; border: 1px solid #d8b4fe; border-radius: 5px; padding: 3px 5px; vertical-align: middle; white-space: nowrap; letter-spacing: 0; text-transform: none; }
+.hint.a { color: #9a5b00; background: #fff4d6; border-color: #f1cf73; }
+[data-hints="on"] .hint { display: inline-block; }
+.hintline { display: none; padding: 0 16px 6px; gap: 4px; flex-wrap: wrap; }
+[data-hints="on"] .hintline { display: flex; }
+
+/* Schmale Bildschirme (iPhone): App bildschirmfüllend, Steuerung als Blatt */
+.fab { display: none; }
+@media (max-width: 760px) {
+  .layout { display: block; height: auto; }
+  .stage { padding: 0; display: block; }
+  .phone { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; background: transparent; }
+  .screen { border-radius: 0; }
+  .island, .statusbar { display: none; }
+  .viewport { top: env(safe-area-inset-top, 0); padding-top: 8px; }
+  .panel { display: none; position: fixed; inset: auto 0 0 0; max-height: 80vh; z-index: 50; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.25); border: 0; }
+  body.panel-open .panel { display: block; }
+  .fab { display: block; position: fixed; right: 14px; bottom: 18px; z-index: 60; border: 0; border-radius: 22px; padding: 10px 14px; background: #111827; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+}
+</style>
+</head>
+<body data-variant="v1" data-hints="on">
+<div class="layout">
+  <aside class="panel" id="panel">
+    <h1>Zielgerade · Prototyp</h1>
+    <p class="sub"><span class="draft">Entwurf</span> Wegwerf-Prototyp zu <b>UC-01 Vorhaben aufsetzen</b> und <b>UC-02 Eckpunkte erfassen</b>. Beispieldaten sind fiktiv, nichts wird gespeichert.</p>
+
+    <h2>Styling-Variante</h2>
+    <div class="variants" id="variants"></div>
+
+    <h2>Spezifikation</h2>
+    <div class="toggle-row">Spec-Hinweise einblenden <button class="switch" id="hintswitch" role="switch" aria-checked="true" aria-label="Spec-Hinweise"></button></div>
+    <p class="note">Violett: Use-Case-Schritt bzw. Anforderung. Gelb: Annahme, noch nicht bestätigt.</p>
+
+    <h2>Abläufe direkt starten</h2>
+    <div class="flows">
+      <button class="flow" data-flow="start"><code>Start</code>Liste der Vorhaben</button>
+      <button class="flow" data-flow="uc01"><code>UC-01</code>Hauptszenario: neues Vorhaben</button>
+      <button class="flow" data-flow="uc01-5a"><code>UC-01.5a</code>Ziel noch nicht formulierbar</button>
+      <button class="flow" data-flow="uc01-9a"><code>UC-01.9a</code>Ende ist ein Ereignis, kein Datum</button>
+      <button class="flow" data-flow="uc02"><code>UC-02</code>Hauptszenario: Eckpunkt hinzufügen</button>
+      <button class="flow" data-flow="uc02-5a"><code>UC-02.5a</code>Aufgabe ohne Fälligkeitsdatum</button>
+      <button class="flow" data-flow="uc02-5b"><code>UC-02.5b</code>Termin mit Online-Link</button>
+    </div>
+    <p class="note" style="margin-top:14px">Spezifikation: <a href="../20-use-cases/UC-01-vorhaben-aufsetzen/">UC-01</a> · <a href="../20-use-cases/UC-02-eckpunkte-erfassen/">UC-02</a> · <a href="./">Beschreibung des Prototyps</a></p>
+  </aside>
+
+  <main class="stage">
+    <div class="phone"><div class="screen" id="screen">
+      <div class="island"></div>
+      <div class="statusbar"><span>9:41</span><span>▮▮▮ 100 %</span></div>
+      <div class="viewport" id="app"></div>
+      <div id="overlay"></div>
+    </div></div>
+  </main>
+</div>
+<button class="fab" id="fab">⚙︎ Prototyp</button>
+
+<script>
+/* ======================================================================
+   Wegwerf-Prototyp. Status: Entwurf. Kein Produktcode.
+   Abbildung auf die Spezifikation über die Hinweise h('UC-…').
+   ====================================================================== */
+
+// ---------- Styling-Varianten ----------
+const VARIANTS = [
+  { id: "v1", name: "Zielflagge", text: "Klar und ruhig: Blau, das in Türkis übergeht. Etappen als Punkte, am Ende die Zielflagge.",
+    swatches: ["#2f6fed", "#1bb5a5", "#f3f5f9", "#111827"] },
+  { id: "v2", name: "Alpenglühen", text: "Warm und schweizerisch: Abendrot über dem Grat, die Flagge auf dem Gipfel.",
+    swatches: ["#f39a4a", "#d9542b", "#8e3b8a", "#fbf5f0"] },
+  { id: "v3", name: "Zielband", text: "Sportlich und dunkel: Laufbahn in die Zielgerade, Zielband in Signalgrün.",
+    swatches: ["#0e1013", "#23272e", "#c6f432", "#5ee0c4"] },
+];
+
+function iconSVG(id, size = 56) {
+  const clip = `<clipPath id="c-${id}-${size}"><rect width="100" height="100" rx="22"/></clipPath>`;
+  if (id === "v1") return `<svg class="appicon" width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="App-Symbol Zielflagge">
+    <defs>${clip}<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fed"/><stop offset="1" stop-color="#1bb5a5"/></linearGradient></defs>
+    <g clip-path="url(#c-${id}-${size})"><rect width="100" height="100" fill="url(#g1)"/>
+    <rect x="16" y="57" width="58" height="3.2" rx="1.6" fill="#fff"/>
+    <circle cx="22" cy="58.6" r="6" fill="#fff"/><circle cx="44" cy="58.6" r="6" fill="#fff"/>
+    <circle cx="66" cy="58.6" r="5" fill="#3a8ec8" stroke="#fff" stroke-width="2.6"/>
+    <rect x="79" y="28" width="3.2" height="40" rx="1.6" fill="#fff"/><path d="M81 28 L81 46 L62 37 Z" fill="#fff"/></g></svg>`;
+  if (id === "v2") return `<svg class="appicon" width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="App-Symbol Alpenglühen">
+    <defs>${clip}<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b25e"/><stop offset=".55" stop-color="#d9542b"/><stop offset="1" stop-color="#8e3b8a"/></linearGradient></defs>
+    <g clip-path="url(#c-${id}-${size})"><rect width="100" height="100" fill="url(#g2)"/>
+    <circle cx="30" cy="34" r="9" fill="#ffe2b0" opacity=".9"/>
+    <path d="M-2 82 L30 52 L44 64 L62 36 L102 80 L102 102 L-2 102 Z" fill="#5a2152"/>
+    <path d="M62 36 L56 45 L61 43 L64 48 L67 44 L70 46 Z" fill="#fff" opacity=".95"/>
+    <rect x="61" y="17" width="2.6" height="20" rx="1.3" fill="#fff"/><path d="M63 17 L63 27 L75 22 Z" fill="#fff"/></g></svg>`;
+  return `<svg class="appicon" width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="App-Symbol Zielband">
+    <defs>${clip}</defs>
+    <g clip-path="url(#c-${id}-${size})"><rect width="100" height="100" fill="#101215"/>
+    <path d="M14 96 C14 58, 30 40, 60 40 L104 40" fill="none" stroke="#2f343c" stroke-width="22"/>
+    <path d="M14 96 C14 58, 30 40, 60 40 L104 40" fill="none" stroke="#5ee0c4" stroke-width="1.6" stroke-dasharray="4 4" opacity=".6"/>
+    <rect x="70" y="26" width="5" height="28" fill="#c6f432"/>
+    <path d="M70 34 C 80 36, 88 31, 100 34" fill="none" stroke="#c6f432" stroke-width="3"/>
+    </g></svg>`;
+}
+
+// ---------- Beispieldaten (fiktiv, angelehnt an die Beispiele aus dem Interview) ----------
+let seq = 100;
+const uid = () => "id" + (++seq);
+function sample() {
+  return [
+    { id: "pv", bezeichnung: "Renovation Eigentümergemeinschaft", ziel: "Auf dem Dach unserer Liegenschaft eine Renovation realisieren, gemeinsam mit allen Eigentümern beschlossen und mit Förderbeiträgen finanziert.",
+      kriterien: ["Anlage ist am Netz", "Förderbeiträge sind verteilt"], ende: { modus: "keins" }, status: "laufend",
+      eckpunkte: [
+        { id: uid(), art: "frist", bezeichnung: "Förderantrag einreichen", datum: "2027-03-31" },
+        { id: uid(), art: "termin", bezeichnung: "Eigentümerversammlung", datum: "2027-01-27", zeit: "19:00", ende: "21:00", ort: "Gemeinschaftsraum", link: "https://meet.example.ch/stwe-pv" },
+        { id: uid(), art: "aufgabe", bezeichnung: "Anforderungskatalog prüfen", datum: "2027-01-15" },
+        { id: uid(), art: "aufgabe", bezeichnung: "Offerten vergleichen", datum: "" },
+      ] },
+    { id: "weiterbildung", bezeichnung: "Abschlussarbeit", ziel: "Die Arbeit fristgerecht abgeben und bestehen.", kriterien: ["Arbeit ist abgegeben", "Arbeit ist bestanden"],
+      ende: { modus: "datum", datum: "2027-06-30" }, status: "laufend",
+      eckpunkte: [
+        { id: uid(), art: "frist", bezeichnung: "Abgabe der Arbeit", datum: "2027-05-15" },
+        { id: uid(), art: "termin", bezeichnung: "Bekanntgabe des Resultats", datum: "2027-06-30", zeit: "10:00" },
+      ] },
+    { id: "modul", bezeichnung: "Kurs überarbeiten", ziel: "", kriterien: [], ende: { modus: "ungefaehr", text: "Semesterstart Herbst 2027" }, status: "laufend", eckpunkte: [] },
+  ];
+}
+
+// ---------- Zustand ----------
+const fresh = () => ({
+  screen: "list", projects: sample(), current: null, banner: false, flash: null,
+  wiz: null, add: null, sheet: null, alert: null, toast: null,
+});
+let S = fresh();
+const newWizard = () => ({ step: 1, bezeichnung: "", ziel: "", zielOffen: false, kriterien: [""], modus: "datum", datum: "", ungefaehr: "", error: "" });
+const newAdd = art => ({ art, bezeichnung: "", mitDatum: art !== "aufgabe", datum: "", zeit: "", ende: "", ort: "", link: "", notiz: "", error: "" });
+
+// ---------- Hilfen ----------
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const h = (...ids) => ids.map(id => `<span class="hint${/^A-/.test(id) ? " a" : ""}">${id}</span>`).join(" ");
+const fmtDate = iso => iso ? new Intl.DateTimeFormat("de-CH", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T12:00")) : "";
+const KIND = { aufgabe: { icon: "☐", label: "Aufgabe" }, frist: { icon: "⚑", label: "Frist" }, termin: { icon: "◷", label: "Termin" } };
+const project = () => S.projects.find(p => p.id === S.current);
+function endeText(e) {
+  if (!e || e.modus === "keins") return "wenn alle Abschlusskriterien erfüllt sind";
+  if (e.modus === "ungefaehr") return e.text ? `ungefähr: ${e.text}` : "noch offen";
+  return e.datum ? fmtDate(e.datum) : "noch offen";
+}
+// A-12: chronologisch, ohne Datum am Schluss
+function sorted(eps) {
+  const key = e => e.datum ? e.datum + "T" + (e.zeit || "00:00") : null;
+  const mit = eps.filter(key).sort((a, b) => key(a).localeCompare(key(b)));
+  return { mit, ohne: eps.filter(e => !key(e)) };
+}
+
+// ---------- Darstellung ----------
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = { list: viewList, wizard: viewWizard, detail: viewDetail }[S.screen]();
+  document.getElementById("overlay").innerHTML = viewOverlay();
+  if (S.flash) { const el = document.querySelector(`[data-ep="${S.flash}"]`); if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "center" }); } S.flash = null; }
+  const f = document.querySelector("[autofocus]"); if (f && window.innerWidth > 760) f.focus();
+}
+
+function viewList() {
+  const rows = S.projects.map(p => {
+    const { mit } = sorted(p.eckpunkte);
+    const next = mit[0];
+    return `<button class="row tap" data-action="open" data-id="${p.id}"><div class="grow">
+      <div class="t">${esc(p.bezeichnung)}</div>
+      <div class="m">${p.ziel ? esc(p.ziel.slice(0, 80)) + (p.ziel.length > 80 ? " …" : "") : `<span class="badge open">Ziel noch offen</span> ${h("A-08")}`}</div>
+      <div class="m">Ende: ${esc(endeText(p.ende))} · ${p.eckpunkte.length} Eckpunkte${next ? ` · nächster: ${KIND[next.art].label} ${fmtDate(next.datum)}` : ""}</div>
+    </div><span class="chev">›</span></button>`;
+  }).join("");
+  return `<div class="nav"><span></span><button class="iconbtn" data-action="new" aria-label="Neues Vorhaben">+</button></div>
+    <h1 class="largetitle">Vorhaben</h1>
+    <div class="hintline">${h("FA-VOR-06")} ${h("UC-01.1")}</div>
+    <div class="section-h">Laufend</div><div class="card">${rows}</div>
+    <p class="help" style="padding-top:14px">Beispieldaten, fiktiv. Mit <b>+</b> ein neues Vorhaben aufsetzen.</p>`;
+}
+
+function viewWizard() {
+  const w = S.wiz, total = 4;
+  const head = `<div class="nav"><button class="link" data-action="wiz-cancel">Abbrechen</button><span class="title">Neues Vorhaben</span><span style="width:70px"></span></div>
+    <div class="progress"><i style="width:${w.step / total * 100}%"></i></div>
+    <div class="stepinfo">Schritt ${w.step} von ${total}</div>`;
+  const err = w.error ? `<div class="error">${esc(w.error)} ${w.step === 1 ? h("UC-01.3a", "A-09") : ""}</div>` : "";
+  let body = "", foot = "";
+  if (w.step === 1) {
+    body = `<h2 class="q">Wie heisst das Vorhaben?</h2> <div class="hintline">${h("UC-01.2", "UC-01.3", "FA-VOR-01")}</div>
+      <p class="help">Kurz und wiedererkennbar.</p>
+      <input class="field" data-bind="bezeichnung" value="${esc(w.bezeichnung)}" placeholder="z. B. Renovation Eigentümergemeinschaft" autofocus>${err}`;
+    foot = `<button class="primary" data-action="wiz-next">Weiter</button>`;
+  } else if (w.step === 2) {
+    body = `<h2 class="q">Was soll mit dem Vorhaben erreicht werden?</h2> <div class="hintline">${h("UC-01.4", "UC-01.5", "FA-VOR-02", "FA-VOR-03")}</div>
+      <div class="leit"><b>Leitfragen ${h("A-06")}</b><ul>
+        <li>Was ist am Ende anders als heute?</li><li>Für wen ist das Ergebnis wichtig, und warum?</li><li>Was gehört ausdrücklich nicht dazu?</li></ul></div>
+      <textarea class="field" data-bind="ziel" placeholder="Das Ziel in eigenen Worten …" autofocus>${esc(w.ziel)}</textarea>`;
+    foot = `<button class="primary" data-action="wiz-next">Weiter</button>
+      <button class="secondary" data-action="wiz-skipgoal">Ziel später formulieren ${h("UC-01.5a", "A-08")}</button>
+      <button class="secondary" data-action="wiz-back">Zurück</button>`;
+  } else if (w.step === 3) {
+    body = `<h2 class="q">Woran ist erkennbar, dass das Vorhaben abgeschlossen ist?</h2> <div class="hintline">${h("UC-01.6", "UC-01.7", "FA-VOR-04")}</div>
+      <p class="help">Ein oder mehrere Abschlusskriterien, z. B. «Anlage ist am Netz», «Förderbeiträge sind verteilt».</p>
+      ${w.kriterien.map((k, i) => `<div class="critedit"><input class="field" data-bind="kriterium" data-i="${i}" value="${esc(k)}" placeholder="Fertig, wenn …" ${i === w.kriterien.length - 1 ? "autofocus" : ""}>
+        ${w.kriterien.length > 1 ? `<button class="minus" data-action="crit-del" data-i="${i}" aria-label="Kriterium entfernen">−</button>` : ""}</div>`).join("")}
+      <button class="textbtn" data-action="crit-add">+ Weiteres Kriterium</button>
+      ${w.zielOffen ? `<div class="info">Das Ziel bleibt vorerst offen und kann später ergänzt werden. ${h("UC-01.5a2", "A-08")}</div>` : ""}`;
+    foot = `<button class="primary" data-action="wiz-next">Weiter</button><button class="secondary" data-action="wiz-back">Zurück</button>`;
+  } else {
+    const seg = (m, l) => `<button data-action="mode" data-mode="${m}" aria-pressed="${w.modus === m}">${l}</button>`;
+    body = `<h2 class="q">Wann soll das Vorhaben abgeschlossen sein?</h2> <div class="hintline">${h("UC-01.8", "UC-01.9", "FA-VOR-05")}</div>
+      <div class="seg">${seg("datum", "Datum")}${seg("ungefaehr", "Ungefähr")}${seg("keins", "Kein festes Datum")}</div>
+      ${w.modus === "datum" ? `<input class="field" type="date" data-bind="datum" value="${esc(w.datum)}">` : ""}
+      ${w.modus === "ungefaehr" ? `<input class="field" data-bind="ungefaehr" value="${esc(w.ungefaehr)}" placeholder="z. B. Sommer 2027"><div class="hintline">${h("UC-01.9a1", "A-11", "F-10")}</div>` : ""}
+      ${w.modus === "keins" ? `<div class="info"><b>Das Ende ist ein Ereignis, kein Datum.</b><br>Das Vorhaben ist abgeschlossen, wenn alle Abschlusskriterien erfüllt sind. ${h("UC-01.9a", "A-11")}</div>` : ""}`;
+    foot = `<button class="primary" data-action="wiz-save">Vorhaben anlegen</button><button class="secondary" data-action="wiz-back">Zurück</button>`;
+  }
+  return head + body + `<div style="height:140px"></div><div class="footer">${foot}</div>`;
+}
+
+function viewDetail() {
+  const p = project();
+  const { mit, ohne } = sorted(p.eckpunkte);
+  const epRow = e => {
+    const k = KIND[e.art];
+    let meta = k.label;
+    if (e.art === "termin") meta += ` · ${fmtDate(e.datum)}, ${esc(e.zeit)}${e.ende ? "–" + esc(e.ende) : ""}${e.ort ? " · " + esc(e.ort) : ""}`;
+    else if (e.datum) meta += ` · ${e.art === "aufgabe" ? "fällig " : "bis "}${fmtDate(e.datum)}`;
+    if (e.notiz) meta += `<br>${esc(e.notiz)}`;
+    return `<div class="row" data-ep="${e.id}"><div class="kind ${e.art}">${k.icon}</div><div class="grow">
+      <div class="t">${esc(e.bezeichnung)}</div><div class="m">${meta}</div>
+      ${e.link ? `<a class="linkbtn" href="${esc(e.link)}" target="_blank" rel="noopener">▶︎ Online-Sitzung öffnen</a> ${h("UC-02.5b2", "FA-TER-02")}` : ""}
+    </div></div>`;
+  };
+  const eps = p.eckpunkte.length
+    ? `<div class="card">${mit.map(epRow).join("")}</div>
+       ${ohne.length ? `<div class="section-h">Ohne Datum ${h("A-12", "UC-02.5a2")}</div><div class="card">${ohne.map(epRow).join("")}</div>` : ""}`
+    : `<div class="card"><div class="empty">Noch keine Eckpunkte erfasst.</div></div>`;
+  return `<div class="nav"><button class="link" data-action="back">‹ Vorhaben</button><span></span><span style="width:60px"></span></div>
+    <h1 class="largetitle" style="font-size:28px">${esc(p.bezeichnung)}</h1>
+    <div class="hintline">${h("UC-02.2", "FA-VOR-09")}</div>
+    ${S.banner ? `<div class="banner"><b>Vorhaben angelegt</b><p>Jetzt die wichtigsten Eckpunkte erfassen: Aufgaben, Fristen, Termine. ${h("UC-01.10")}</p>
+      <button data-action="add">Eckpunkt hinzufügen</button></div>` : ""}
+    <div class="section-h">Ziel ${h("FA-VOR-02")}</div>
+    <div class="card">${p.ziel ? `<div class="goal">${esc(p.ziel)}</div>` : `<div class="goal"><span class="badge open">Ziel noch offen</span> ${h("A-08")}</div>`}</div>
+    <div class="section-h">Fertig, wenn … ${h("FA-VOR-04")}</div>
+    <div class="card">${p.kriterien.length ? p.kriterien.map(k => `<div class="crit"><span class="circle"></span>${esc(k)}</div>`).join("") : `<div class="empty">Noch keine Abschlusskriterien.</div>`}</div>
+    <div class="section-h">Geplantes Ende ${h("FA-VOR-05")}</div>
+    <div class="card"><div class="goal">${esc(endeText(p.ende))}</div></div>
+    <div class="section-h">Eckpunkte ${h("UC-02.6", "A-12")}</div>
+    ${eps}
+    <div class="card" style="margin-top:10px"><button class="addrow" data-action="add">＋ Eckpunkt hinzufügen ${h("UC-02.3")}</button></div>
+    <div style="height:40px"></div>`;
+}
+
+function viewOverlay() {
+  let html = "";
+  if (S.sheet === "type") {
+    const opt = (art, text) => `<button data-action="type" data-art="${art}"><div class="kind ${art}">${KIND[art].icon}</div><div><b>${KIND[art].label}</b><small>${text}</small></div></button>`;
+    html += `<div class="scrim" data-action="sheet-close"><div class="sheet" data-stop>
+      <div class="grabber"></div>
+      <div class="nav"><button class="link" data-action="sheet-close">Abbrechen</button><span class="title">Eckpunkt hinzufügen</span><span style="width:70px"></span></div>
+      <p class="help">Welche Art von Eckpunkt? ${h("UC-02.3", "A-14", "F-09")}</p>
+      <div class="typechoice">${opt("aufgabe", "Etwas, das zu tun ist")}${opt("frist", "Bis wann etwas geschehen sein muss")}${opt("termin", "Ein Ereignis zu einer bestimmten Zeit, z. B. eine Sitzung")}</div>
+    </div></div>`;
+  }
+  if (S.sheet === "form") {
+    const a = S.add, k = KIND[a.art];
+    const req = s => `${s} <span style="color:var(--danger)">*</span>`;
+    let fields = `<div class="label">${req("Bezeichnung")}</div><input class="field" data-bind-add="bezeichnung" value="${esc(a.bezeichnung)}" placeholder="${a.art === "termin" ? "z. B. Eigentümerversammlung" : a.art === "frist" ? "z. B. Förderantrag einreichen" : "z. B. Offerten vergleichen"}" autofocus>`;
+    if (a.art === "aufgabe") {
+      fields += `<div class="toggle-line">Fälligkeitsdatum <button class="switch" data-action="toggle-date" role="switch" aria-checked="${a.mitDatum}"></button></div>
+        <div class="hintline">${h("FA-AUF-02", "UC-02.5a")}</div>
+        ${a.mitDatum ? `<input class="field" type="date" data-bind-add="datum" value="${esc(a.datum)}">` : `<div class="info">Ohne Fälligkeitsdatum. Die Aufgabe erscheint unter «Ohne Datum». ${h("UC-02.5a1", "A-12")}</div>`}
+        <div class="label">Notiz ${h("A-13")}</div><textarea class="field" data-bind-add="notiz" style="min-height:80px" placeholder="freiwillig">${esc(a.notiz)}</textarea>`;
+    } else if (a.art === "frist") {
+      fields += `<div class="label">${req("Datum")} ${h("FA-TER-03")}</div><input class="field" type="date" data-bind-add="datum" value="${esc(a.datum)}">`;
+    } else {
+      fields += `<div class="label">${req("Datum und Beginn")} ${h("FA-TER-01")}</div>
+        <div style="display:flex;gap:8px;margin:0 16px 10px"><input class="field" style="margin:0;flex:1.4;width:auto" type="date" data-bind-add="datum" value="${esc(a.datum)}"><input class="field" style="margin:0;flex:1;width:auto" type="time" data-bind-add="zeit" value="${esc(a.zeit)}"></div>
+        <div class="label">Ende ${h("A-13")}</div><input class="field" type="time" data-bind-add="ende" value="${esc(a.ende)}">
+        <div class="label">Ort ${h("A-13")}</div><input class="field" data-bind-add="ort" value="${esc(a.ort)}" placeholder="freiwillig">
+        <div class="label">Link zur Online-Sitzung ${h("UC-02.5b1", "FA-TER-02")}</div><input class="field" type="url" data-bind-add="link" value="${esc(a.link)}" placeholder="https://…" ${a.focusLink ? "autofocus" : ""}>`;
+    }
+    html += `<div class="scrim"><div class="sheet" data-stop>
+      <div class="grabber"></div>
+      <div class="nav"><button class="link" data-action="add-cancel">Abbrechen</button><span class="title">${k.label}</span><button class="link" style="font-weight:600" data-action="add-save">Sichern</button></div>
+      <div class="hintline">${h("UC-02.4", "UC-02.5")}</div>
+      ${a.error ? `<div class="error">${esc(a.error)} ${h("UC-02.5c", "A-13")}</div>` : ""}
+      ${fields}
+    </div></div>`;
+  }
+  if (S.alert) {
+    html += `<div class="scrim center" style="z-index:40"><div class="alert" data-stop>
+      <h3>Eingaben verwerfen?</h3><p>Die bisherigen Angaben gehen verloren. ${h("UC-01*a", "UC-02*a", "A-10")}</p>
+      <button class="destructive" data-action="alert-discard">Verwerfen</button><button data-action="alert-keep">Weiter bearbeiten</button></div></div>`;
+  }
+  if (S.toast) html += `<div class="toast">${esc(S.toast)}</div>`;
+  return html;
+}
+
+// ---------- Aktionen ----------
+const hasInput = o => o && ["bezeichnung", "ziel", "datum", "ungefaehr", "zeit", "ort", "link", "notiz"].some(k => o[k]) || (o && o.kriterien && o.kriterien.some(Boolean));
+function toast(t) { S.toast = t; setTimeout(() => { S.toast = null; document.querySelector(".toast")?.remove(); }, 2200); }
+
+const actions = {
+  new() { S.screen = "wizard"; S.wiz = newWizard(); },
+  open(el) { S.current = el.dataset.id; S.screen = "detail"; S.banner = false; },
+  back() { S.screen = "list"; S.banner = false; },
+  "wiz-cancel"() { if (hasInput(S.wiz)) S.alert = "wiz"; else { S.screen = "list"; S.wiz = null; } },
+  "wiz-back"() { S.wiz.step--; S.wiz.error = ""; },
+  "wiz-next"() {
+    const w = S.wiz;
+    if (w.step === 1 && !w.bezeichnung.trim()) { w.error = "Ein Vorhaben braucht eine Bezeichnung."; return; }
+    if (w.step === 2) w.zielOffen = !w.ziel.trim();
+    w.error = ""; w.step++;
+  },
+  "wiz-skipgoal"() { S.wiz.ziel = ""; S.wiz.zielOffen = true; S.wiz.step = 3; },
+  "crit-add"() { S.wiz.kriterien.push(""); },
+  "crit-del"(el) { S.wiz.kriterien.splice(+el.dataset.i, 1); },
+  mode(el) { S.wiz.modus = el.dataset.mode; },
+  "wiz-save"() {
+    const w = S.wiz;
+    const ende = w.modus === "datum" ? { modus: w.datum ? "datum" : "keins", datum: w.datum } : w.modus === "ungefaehr" ? { modus: "ungefaehr", text: w.ungefaehr.trim() } : { modus: "keins" };
+    const p = { id: uid(), bezeichnung: w.bezeichnung.trim(), ziel: w.ziel.trim(), kriterien: w.kriterien.map(k => k.trim()).filter(Boolean), ende, status: "laufend", eckpunkte: [] };
+    S.projects.unshift(p); S.current = p.id; S.screen = "detail"; S.banner = true; S.wiz = null;
+    toast("Vorhaben gespeichert");
+  },
+  add() { S.sheet = "type"; S.banner = false; },
+  "sheet-close"() { S.sheet = null; },
+  type(el) { S.add = newAdd(el.dataset.art); S.sheet = "form"; },
+  "toggle-date"() { S.add.mitDatum = !S.add.mitDatum; if (!S.add.mitDatum) S.add.datum = ""; },
+  "add-cancel"() { if (hasInput(S.add)) S.alert = "add"; else { S.sheet = null; S.add = null; } },
+  "add-save"() {
+    const a = S.add;
+    if (!a.bezeichnung.trim()) { a.error = "Bitte eine Bezeichnung angeben."; return; }
+    if (a.art !== "aufgabe" && !a.datum) { a.error = a.art === "termin" ? "Ein Termin braucht ein Datum." : "Eine Frist braucht ein Datum."; return; }
+    if (a.art === "termin" && !a.zeit) { a.error = "Bitte den Beginn des Termins angeben."; return; }
+    if (a.art === "aufgabe" && a.mitDatum && !a.datum) { a.error = "Bitte ein Datum wählen oder das Fälligkeitsdatum ausschalten."; return; }
+    const e = { id: uid(), art: a.art, bezeichnung: a.bezeichnung.trim(), datum: a.datum, zeit: a.zeit, ende: a.ende, ort: a.ort.trim(), link: a.link.trim(), notiz: a.notiz.trim() };
+    project().eckpunkte.push(e); S.sheet = null; S.add = null; S.flash = e.id; toast(`${KIND[e.art].label} gespeichert`);
+  },
+  "alert-discard"() { if (S.alert === "wiz") { S.screen = "list"; S.wiz = null; } else { S.sheet = null; S.add = null; } S.alert = null; },
+  "alert-keep"() { S.alert = null; },
+};
+
+// Abläufe aus der Steuerung
+const flows = {
+  start() { S = fresh(); },
+  uc01() { S = fresh(); actions.new(); },
+  "uc01-5a"() { S = fresh(); actions.new(); Object.assign(S.wiz, { step: 2, bezeichnung: "Kurs überarbeiten" }); },
+  "uc01-9a"() { S = fresh(); actions.new(); Object.assign(S.wiz, { step: 4, modus: "keins", bezeichnung: "Renovation Nachbarhaus",
+      ziel: "Eine Renovation auf dem Nachbarhaus realisieren.", kriterien: ["Anlage ist am Netz", "Förderbeiträge sind verteilt"] }); },
+  uc02() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.sheet = "type"; },
+  "uc02-5a"() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.add = Object.assign(newAdd("aufgabe"), { bezeichnung: "Referenzen der Anbieter einholen" }); S.sheet = "form"; },
+  "uc02-5b"() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.add = Object.assign(newAdd("termin"), { bezeichnung: "Infoabend Förderprogramm", datum: "2027-02-10", zeit: "18:30", focusLink: true }); S.sheet = "form"; },
+};
+
+// ---------- Ereignisse ----------
+document.addEventListener("click", ev => {
+  const flow = ev.target.closest("[data-flow]");
+  if (flow) { flows[flow.dataset.flow](); document.body.classList.remove("panel-open"); render(); return; }
+  const variant = ev.target.closest("[data-variant-id]");
+  if (variant) { setVariant(variant.dataset.variantId); return; }
+  const act = ev.target.closest("[data-action]");
+  if (!act) return;
+  if (act.classList.contains("scrim") && ev.target.closest("[data-stop]")) return; // Klick im Blatt schliesst nicht
+  const fn = actions[act.dataset.action];
+  if (fn) { ev.preventDefault(); fn(act); render(); }
+});
+document.addEventListener("input", ev => {
+  const t = ev.target;
+  if (t.dataset.bind === "kriterium") S.wiz.kriterien[+t.dataset.i] = t.value;
+  else if (t.dataset.bind) S.wiz[t.dataset.bind] = t.value;
+  else if (t.dataset.bindAdd) S.add[t.dataset.bindAdd] = t.value;
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && ev.target.matches("input.field")) {
+    if (S.sheet === "form") { actions["add-save"](); render(); }
+    else if (S.screen === "wizard" && S.wiz.step !== 3) { (S.wiz.step === 4 ? actions["wiz-save"] : actions["wiz-next"])(); render(); }
+    else if (S.screen === "wizard") { actions["crit-add"](); render(); }
+  }
+});
+
+function setVariant(id) {
+  document.body.dataset.variant = id;
+  document.querySelectorAll(".variant").forEach(b => b.setAttribute("aria-pressed", b.dataset.variantId === id));
+  try { localStorage.setItem("zielgerade-variante", id); } catch (e) {}
+}
+document.getElementById("variants").innerHTML = VARIANTS.map(v => `<button class="variant" data-variant-id="${v.id}" aria-pressed="false">
+  ${iconSVG(v.id)}<span><b>${v.name}</b><small>${v.text}</small><span class="swatches">${v.swatches.map(c => `<i style="background:${c}"></i>`).join("")}</span></span></button>`).join("");
+const hs = document.getElementById("hintswitch");
+hs.addEventListener("click", () => { const on = hs.getAttribute("aria-checked") !== "true"; hs.setAttribute("aria-checked", on); document.body.dataset.hints = on ? "on" : "off"; });
+document.getElementById("fab").addEventListener("click", () => document.body.classList.toggle("panel-open"));
+
+let start = "v1"; try { start = localStorage.getItem("zielgerade-variante") || "v1"; } catch (e) {}
+const q = new URLSearchParams(location.search);
+if (q.get("variante")) start = q.get("variante");
+setVariant(start);
+if (q.get("hinweise") === "aus") hs.click();
+if (q.get("ablauf") && flows[q.get("ablauf")]) flows[q.get("ablauf")]();
+// Zustand über eine neue Version hinweg behalten (nur im Claude-Artifact wirksam)
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ ...S, toast: null }));
+if (hot?.ready) hot.ready(d => { if (d && d.screen && d.projects) S = d; render(); }); else render();
+</script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 # ADR-0003: Keine externe KI im Produkt
 
-- **Status:** akzeptiert
+- **Status:** Entwurf · Entscheid im Gespräch getroffen (siehe Quellen), Dokument noch nicht freigegeben
 - **Datum:** 2026-12-18
 - **Rolle:** Auftraggeber
 - **Quellen:** Q-INT-01-10, Q-INT-01-11
 
 ## Kontext
 
-Die Projektdaten sind persönlich und sollen das Gerät bzw. die private iCloud nicht verlassen.
+Die Projektdaten sind persönlich und sollen das Gerät, die private iCloud oder höchstens OneDrive nicht verlassen.
 
 ## Entscheid
 
@@ -19,5 +19,5 @@ Die **Entwicklung** des Produkts geschieht bewusst KI-gestützt und agentisch (V
 
 ## Konsequenzen
 
-- Hilfe beim Formulieren der Ziele erfolgt regelbasiert (Leitfragen, Vorlagen). Apple-KI ist eine optionale Ergänzung.
-- Apple-KI auf dem Gerät setzt neuere Hardware voraus und bleibt deshalb abschaltbar.
+- Hilfe beim Formulieren der Ziele erfolgt, vorbehaltlich F-01, regelbasiert (Leitfragen, Vorlagen). Apple-KI ist eine optionale Ergänzung.
+- Apple-KI auf dem Gerät setzt neuere Hardware voraus und sollte deshalb abschaltbar sein (Vorschlag; wird mit F-01 als Anforderung geklärt).

@@ -1,0 +1,8 @@
+/* Statusanzeige (Front-Matter «status») */
+.md-status--Entwurf::after { -webkit-mask-image: var(--md-status--Entwurf); mask-image: var(--md-status--Entwurf); background-color: #d08a00; }
+.md-status--Freigegeben::after { -webkit-mask-image: var(--md-status--Freigegeben); mask-image: var(--md-status--Freigegeben); background-color: #1a7f37; }
+:root {
+  --md-status--Entwurf: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>');
+  --md-status--Freigegeben: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+}
+.md-typeset table:not([class]) { font-size: .72rem; }

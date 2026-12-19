@@ -1,0 +1,75 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# Use Cases – Übersicht
+
+> **Status: Entwurf** · Notation nach Alistair Cockburn, *Writing Effective Use Cases* ([Vorlage](vorlage.md)).
+> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07). Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
+
+## Diagramm
+
+```mermaid
+flowchart LR
+    nutzer["👤 Nutzer"]
+
+    subgraph app["Zielgerade (App)"]
+        uc01(["★ UC-01 Vorhaben aufsetzen"])
+        uc02(["★ UC-02 Eckpunkte eines Vorhabens erfassen"])
+        uc03(["UC-03 Arbeitszeit einplanen"])
+        uc04(["UC-04 Aufgabe erledigen"])
+        uc05(["UC-05 Kontakt zuordnen"])
+        uc06(["UC-06 Dokument oder Mail verlinken"])
+        uc07(["UC-07 Projektordner verwalten"])
+        uc08(["UC-08 Vorhaben einsehen"])
+        uc09(["UC-09 Vorhaben abschliessen"])
+        uc10(["UC-10 Mit Kalender und Erinnerungen abgleichen ⚠️"])
+    end
+
+    kalender["🗓 Apple Kalender"]
+    erinnerungen["☑️ Apple Erinnerungen"]
+    adressbuch["📇 Adressbuch"]
+    mail["✉️ Apple Mail"]
+    ablage["📁 iCloud Drive / OneDrive"]
+
+    nutzer --- uc01 & uc02 & uc03 & uc04 & uc05 & uc06 & uc07 & uc08 & uc09 & uc10
+    uc01 -. "danach" .-> uc02
+    uc10 -. "⚠️ A-02" .- erinnerungen
+    uc10 -. "⚠️ A-03" .- kalender
+    uc05 --- adressbuch
+    uc06 --- mail
+    uc06 --- ablage
+    uc07 --- ablage
+
+    classDef wichtig fill:#fff4d6,stroke:#d08a00,stroke-width:2px
+    class uc01,uc02 wichtig
+```
+
+Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme beruhen.
+
+## Liste
+
+| ID | Use Case (Ziel des Nutzers) | Ebene | Ausarbeitung | Deckt ab | Status |
+|---|---|---|---|---|---|
+| UC-01 | [Vorhaben aufsetzen](UC-01-vorhaben-aufsetzen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-VOR-01, FA-VOR-02, FA-VOR-03, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-08 | Entwurf |
+| UC-02 | [Eckpunkte eines Vorhabens erfassen](UC-02-eckpunkte-erfassen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | Entwurf |
+| UC-03 | Arbeitszeit für ein Vorhaben einplanen | 🌊 Benutzerziel | identifiziert | FA-ZEI-01, FA-ZEI-02 | Entwurf |
+| UC-04 | Aufgabe erledigen | 🌊 Benutzerziel | identifiziert | FA-AUF-03 | Entwurf |
+| UC-05 | Kontakt einem Vorhaben zuordnen | 🌊 Benutzerziel | identifiziert | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-AUF-04, FA-TER-04 | Entwurf |
+| UC-06 | Dokument oder Mail verlinken | 🌊 Benutzerziel | identifiziert | FA-DOK-01, FA-DOK-03, FA-DOK-04 | Entwurf |
+| UC-07 | Projektordner verwalten | 🌊 Benutzerziel | identifiziert | FA-DOK-02 | Entwurf |
+| UC-08 | Vorhaben einsehen | 🌊 Benutzerziel | identifiziert | FA-VOR-09 | Entwurf |
+| UC-09 | Vorhaben abschliessen | 🌊 Benutzerziel | identifiziert | FA-VOR-07 | Entwurf |
+| UC-10 | Vorhaben mit Kalender und Erinnerungen abgleichen ⚠️ A-02, A-03 | 🐟 Teilfunktion | identifiziert | FA-AUF-05, FA-TER-05, FA-ZEI-03 | Entwurf |
+
+Nicht-funktionale Anforderungen und Randbedingungen gelten für alle Use Cases und sind in den ausgearbeiteten Use Cases unter *Rückverfolgbarkeit* aufgeführt.
+
+## Warum diese zwei zuerst (⚠️ A-07)
+
+Im Interview kommt zuerst und am ausführlichsten vor, was die App leisten soll (B-01):
+
+1. **«… unterstützt, das Ziel zu beschreiben, dass ich mit diesem Projekt erreichen möchte»** → UC-01
+2. **«… die wichtigsten Eckpunkte wie irgendwelche Termine oder Deadlines aber auch Aufgaben vielleicht auch mit Fälligkeitsdatum»** → UC-02
+
+Zusammen ergeben sie das kleinste nutzbare Werkzeug: ein Vorhaben mit klarem Ziel und Ende sowie den wichtigsten Fristen, Terminen und Aufgaben.

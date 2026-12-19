@@ -1,6 +1,11 @@
+---
+status: Entwurf
+version: 0.4
+---
+
 # Namensfindung
 
-- **Status:** entschieden: **Zielgerade** (19.12.2026, Auftraggeber), siehe [ADR-0004](entscheidungen/0004-name-zielgerade.md)
+- **Status:** entschieden: **Zielgerade** (19.12.2026, Auftraggeber), siehe [ADR-0004](../40-architektur/entscheidungen/0004-name-zielgerade.md)
 - **Rolle:** Koordinator
 - **Quellen:** Q-INT-01-18, Q-INT-01-19
 - **Früherer Arbeitstitel:** «Vorhaben»

@@ -1,0 +1,39 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# Glossar (ergänzend zum Datenmodell)
+
+> **Status: Entwurf** · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
+
+## Fachbegriffe
+
+| Begriff | Bedeutung |
+|---|---|
+| **Abgleich** | Alle Geräte (iPhone, iPad, Mac) zeigen denselben Datenstand. ⚠️ A-05 |
+| **Adressbuch** | Die Apple-App *Kontakte* des Nutzers (iCloud). |
+| **Apple Kalender** | Die Kalender-App des Nutzers (iCloud). |
+| **Apple Erinnerungen** | Die Aufgabenliste von Apple («Erinnerungen»). |
+| **Eckpunkt** | Oberbegriff für die wichtigsten Punkte eines Vorhabens: **Aufgabe**, **Frist** und **Termin** (Q-INT-01-04: «die wichtigsten Eckpunkte wie … Termine oder Deadlines aber auch Aufgaben»). |
+| **Deadline** | Umgangssprachlich für **Frist**. |
+| **Projekt** | Umgangssprachlich für **Vorhaben**. In der Spezifikation wird nur «Vorhaben» verwendet. |
+| **Nutzer** | Die einzige Person, die die App verwendet; zugleich Auftraggeber (RB-ORG-01). |
+| **Ziel noch offen** | Kennzeichnung eines Vorhabens, dessen Ziel noch nicht beschrieben ist. ⚠️ A-08 |
+
+## Begriffe der Spezifikation und des Vorgehens
+
+| Begriff | Bedeutung |
+|---|---|
+| **Akteur** | Wer mit der App interagiert. Primärakteur = wer ein Ziel verfolgt (hier immer der Nutzer). |
+| **Annahme** | Inhalt, der nicht durch eine Quelle belegt ist. Wird markiert (`A-nn`) und bestätigt oder verworfen. |
+| **Auftraggeber** | Wer Anforderungen stellt und freigibt. |
+| **Baseline** | Freigegebener, mit einem Git-Tag gesicherter Stand der Spezifikation. |
+| **Entwurf** | Status eines Artefakts, das noch nicht freigegeben ist und nicht umgesetzt werden darf. |
+| **Erweiterung** | Abweichung vom Hauptszenario eines Use Case (Spezial- oder Fehlerfall), z. B. `UC-01.9a`. |
+| **Freigabe** | Ausdrückliche Zustimmung des Auftraggebers; erst dann wird umgesetzt. |
+| **Hauptszenario** | Der übliche, erfolgreiche Ablauf eines Use Case. |
+| **Prototyp** | Wegwerf-Umsetzung, um Bedienung oder Problem zu erleben (UI-Prototyp, explorativer Prototyp). |
+| **Rückverfolgbarkeit** | Nachweis, woher eine Anforderung stammt und wo sie umgesetzt und geprüft wird (Traceability). |
+| **Spike** | Kurzer technischer Versuch zur Klärung einer Machbarkeitsfrage (Wegwerf-Code). |
+| **Use Case** | Beschreibung, wie ein Akteur mit der App ein Ziel erreicht (nach Cockburn). |

@@ -1,13 +1,13 @@
 # ADR-0001: Native App für iPhone, iPad und Mac
 
-- **Status:** akzeptiert
+- **Status:** Entwurf · Entscheid im Gespräch getroffen (siehe Quellen), Dokument noch nicht freigegeben
 - **Datum:** 2026-12-18
 - **Rolle:** Koordinator (Vorschlag), Auftraggeber (Entscheid)
 - **Quellen:** Q-INT-01-06 bis Q-INT-01-12, Q-INT-01-17
 
 ## Kontext
 
-Das Werkzeug wird vorwiegend auf dem iPhone genutzt, dazu auf Mac und iPad. Es soll Kalender, Erinnerungen, Kontakte, Dateien und Apple Mail einbinden. Die Daten bleiben lokal oder liegen höchstens in der privaten iCloud. Nur eine Person nutzt das Werkzeug.
+Das Werkzeug wird vorwiegend auf iPhone und Mac genutzt, gelegentlich auf dem iPad. Es soll Kalender, Erinnerungen, Kontakte, Dateien und Apple Mail einbinden. Die Daten bleiben lokal oder liegen in der privaten iCloud oder höchstens in OneDrive. Nur eine Person nutzt das Werkzeug.
 
 ## Entscheid
 

@@ -1,0 +1,222 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# Datenmodell (fachlich) – zugleich Glossar
+
+> **Status: Entwurf** · Version 0.1 · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
+> Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
+
+## Diagramm
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Vorhaben {
+        Text bezeichnung
+        Text ziel ?
+        Datum geplantesEnde ?
+        Aufzählung status
+        Datum abgeschlossenAm ?
+    }
+    class Abschlusskriterium {
+        Text beschreibung
+        JaNein erfuellt
+    }
+    class Aufgabe {
+        Text bezeichnung
+        Datum faelligkeitsdatum ?
+        Text notiz ?
+        Aufzählung status
+    }
+    class Frist {
+        Text bezeichnung
+        Datum datum
+    }
+    class Termin {
+        Text bezeichnung
+        DatumZeit beginn
+        DatumZeit ende ?
+        Text ort ?
+        Link link ?
+    }
+    class Arbeitsblock {
+        DatumZeit beginn
+        DatumZeit ende
+    }
+    class Kontakt {
+        Text name
+        Aufzählung herkunft
+        Link adressbuchVerweis ?
+        Text kontaktangaben ?
+    }
+    class Beteiligung {
+        Text rolle ?
+    }
+    class Dokumentverweis {
+        Text bezeichnung
+        Link ort
+    }
+    class Mailverweis {
+        Text betreff
+        Text absender
+        DatumZeit datum
+        Link link
+    }
+    class Projektordner {
+        Aufzählung speicherort
+        Link pfad
+    }
+
+    Vorhaben "1" *-- "0..*" Abschlusskriterium : wird abgeschlossen, wenn
+    Vorhaben "1" *-- "0..*" Aufgabe : umfasst
+    Vorhaben "1" *-- "0..*" Frist : hat
+    Vorhaben "1" *-- "0..*" Termin : hat
+    Vorhaben "1" *-- "0..*" Arbeitsblock : eingeplant für
+    Vorhaben "1" *-- "0..*" Beteiligung
+    Beteiligung "0..*" --> "1" Kontakt
+    Aufgabe "0..*" --> "0..*" Kontakt : betrifft
+    Termin "0..*" --> "0..*" Kontakt : mit
+    Vorhaben "1" *-- "0..*" Dokumentverweis
+    Vorhaben "1" *-- "0..*" Mailverweis
+    Vorhaben "1" *-- "0..1" Projektordner
+```
+
+Eckpunkte (Oberbegriff im Glossar) sind **Aufgabe**, **Frist** und **Termin**.
+
+## Entitäten
+
+### DM-Vorhaben
+
+Ein zeitlich begrenztes Unterfangen mit klarem Umfang, einem Ziel und einem klaren Ende, z. B. Renovation, Abschlussarbeit, Modul, Reise. Wird in der Umgangssprache oft «Projekt» genannt.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| bezeichnung | Text | Kurzer Name, z. B. «Renovation Eigentümergemeinschaft». Einzige Pflichtangabe. | FA-VOR-01, ⚠️ A-09 |
+| ziel | Text? | Was mit dem Vorhaben erreicht werden soll, in eigenen Worten. Leer = «Ziel noch offen». | FA-VOR-02, ⚠️ A-08 |
+| geplantesEnde | Datum? | Wann das Vorhaben voraussichtlich abgeschlossen ist. Darf leer oder ungefähr sein; wie «ungefähr» abgebildet wird (z. B. Datum mit Genauigkeit), ist offen (F-12). | FA-VOR-05, ⚠️ A-11 |
+| status | Aufzählung: *laufend*, *abgeschlossen* | Stand des Vorhabens. Anfangswert *laufend*. | FA-VOR-07, ⚠️ A-23 |
+| abgeschlossenAm | Datum? | Wann das Vorhaben als abgeschlossen gekennzeichnet wurde. | FA-VOR-07, ⚠️ A-23 |
+
+Verwendet in: UC-01, UC-02, UC-03 bis UC-10.
+
+### DM-Abschlusskriterium
+
+Eine prüfbare Aussage, die erfüllt sein muss, damit das Vorhaben abgeschlossen ist. Beispiel: «Förderbeiträge sind verteilt».
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| beschreibung | Text | Die Aussage. | FA-VOR-04 |
+| erfuellt | JaNein | Ob das Kriterium erfüllt ist. Anfangswert *nein*. | FA-VOR-04, ⚠️ A-23, F-07 |
+
+Verwendet in: UC-01, UC-09.
+
+### DM-Aufgabe
+
+Etwas, das im Rahmen eines Vorhabens zu tun ist. Eine Art von Eckpunkt.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| bezeichnung | Text | Was zu tun ist. | FA-AUF-01 |
+| faelligkeitsdatum | Datum? | Bis wann es erledigt sein soll. Freiwillig. | FA-AUF-02 |
+| notiz | Text? | Ergänzende Angaben. | ⚠️ A-13 |
+| status | Aufzählung: *offen*, *erledigt* | Stand der Aufgabe. Weitere Zustände: siehe F-08. | FA-AUF-03, ⚠️ A-01 |
+
+Verwendet in: UC-02, UC-04, UC-05.
+
+### DM-Frist
+
+Ein Zeitpunkt, bis zu dem etwas geschehen sein muss (Deadline), z. B. die Einreichfrist eines Förderantrags. Eine Art von Eckpunkt.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| bezeichnung | Text | Wofür die Frist gilt. | FA-TER-03 |
+| datum | Datum | Wann die Frist abläuft. | FA-TER-03 |
+
+Verwendet in: UC-02. Abgrenzung zum Termin: siehe ⚠️ A-14 und F-09.
+
+### DM-Termin
+
+Ein Ereignis zu einer bestimmten Zeit, z. B. eine Sitzung. Eine Art von Eckpunkt.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| bezeichnung | Text | Worum es geht. | FA-TER-01 |
+| beginn | DatumZeit | Wann der Termin beginnt. Ob die Zeit Pflicht ist, siehe F-13. | FA-TER-01 |
+| ende | DatumZeit? | Wann der Termin endet. | ⚠️ A-13 |
+| ort | Text? | Wo der Termin stattfindet. | ⚠️ A-13 |
+| link | Link? | Link zur Online-Sitzung. | FA-TER-02 |
+
+Verwendet in: UC-02, UC-05.
+
+### DM-Arbeitsblock
+
+Eine Zeitspanne, die sich der Nutzer für die Umsetzung eines Vorhabens reserviert.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| beginn | DatumZeit | Beginn der reservierten Zeit. | FA-ZEI-01 |
+| ende | DatumZeit | Ende der reservierten Zeit. | FA-ZEI-01 |
+
+Verwendet in: UC-03.
+
+### DM-Kontakt
+
+Eine Person oder Firma, mit der der Nutzer im Rahmen von Vorhaben zu tun hat, z. B. ein Anbieter oder ein anderer Nutzer.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| name | Text | Name der Person oder Firma. | FA-KON-01 |
+| herkunft | Aufzählung: *Adressbuch*, *nur in der App* | Ob der Kontakt aus dem Adressbuch stammt oder nur in der App geführt wird. | FA-KON-02, FA-KON-03 |
+| adressbuchVerweis | Link? | Verweis auf den Eintrag im Adressbuch (nur bei Herkunft *Adressbuch*). | FA-KON-02 |
+| kontaktangaben | Text? | Telefon, Mail usw. (nur bei Herkunft *nur in der App*). | FA-KON-03, ⚠️ A-23 |
+
+Verwendet in: UC-05.
+
+### DM-Beteiligung
+
+Verbindet einen Kontakt mit einem Vorhaben.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| rolle | Text? | Rolle des Kontakts in diesem Vorhaben, z. B. «Anbieter». | FA-KON-01, ⚠️ A-15 |
+
+Verwendet in: UC-05.
+
+### DM-Dokumentverweis
+
+Ein Link auf ein Dokument, das ausserhalb der App liegt, z. B. eine Offerte oder der Anforderungskatalog.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| bezeichnung | Text | Name des Dokuments. | FA-DOK-01 |
+| ort | Link | Wo das Dokument liegt (iCloud Drive oder OneDrive). | FA-DOK-01, RB-TEC-03 |
+
+Verwendet in: UC-06.
+
+### DM-Mailverweis
+
+Ein Link auf eine Mail in Apple Mail. Der Inhalt der Mail wird nicht kopiert.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| betreff | Text | Betreff der Mail, damit der Verweis erkennbar ist. | FA-DOK-03, ⚠️ A-16 |
+| absender | Text | Absender der Mail. | FA-DOK-03, ⚠️ A-16 |
+| datum | DatumZeit | Wann die Mail einging. | FA-DOK-03, ⚠️ A-16 |
+| link | Link | Verweis, der die Mail in Apple Mail öffnet. | FA-DOK-03, FA-DOK-04 |
+
+Verwendet in: UC-06.
+
+### DM-Projektordner
+
+Ein Ordner für die Dokumente eines Vorhabens, den die App verwalten kann.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| speicherort | Aufzählung: *iCloud Drive*, *OneDrive* | Wo der Ordner liegt. | FA-DOK-02, RB-TEC-03 |
+| pfad | Link | Ort des Ordners. | FA-DOK-02 |
+
+Verwendet in: UC-07.
