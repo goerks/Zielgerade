@@ -100,6 +100,10 @@ jobs:
           xcrun simctl boot "$SIM" || true
           xcrun simctl bootstatus "$SIM" -b
           xcrun simctl status_bar "$SIM" override --time "09:41" --batteryState charged --batteryLevel 100 || true
+          # Einführungshinweise des Simulators (Tastatur-Wischen) unterdrücken, damit die Bildschirmfotos ruhig sind.
+          xcrun simctl spawn "$SIM" defaults write com.apple.Preferences DidShowContinuousPathIntroduction -bool true || true
+          xcrun simctl spawn "$SIM" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          sleep 20  # Systemmitteilungen nach dem Start abklingen lassen
           xcrun simctl install "$SIM" "$APP"
           aufnahme() {
             xcrun simctl terminate "$SIM" ch.zielgerade.app 2>/dev/null || true

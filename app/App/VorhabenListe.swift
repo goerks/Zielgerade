@@ -63,7 +63,9 @@ struct VorhabenListe: View {
         startAngewandt = true
         switch Start.ansicht {
         case "neu": neuesVorhaben = true
-        case "detail", "aufgabe", "termin": if let erstes = bestand.vorhaben.first { pfad = [erstes.id] }
+        case "detail", "aufgabe", "termin":
+            // Für die Bildschirmfotos das Vorhaben mit den meisten Eckpunkten zeigen.
+            if let beispiel = bestand.vorhaben.max(by: { $0.aufgaben.count + $0.termine.count < $1.aufgaben.count + $1.termine.count }) { pfad = [beispiel.id] }
         default: break
         }
     }
