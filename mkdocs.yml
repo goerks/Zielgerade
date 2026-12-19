@@ -73,8 +73,11 @@ nav:
       - ADR-0004 Name: 40-architektur/entscheidungen/0004-name-zielgerade.md
       - ADR-0005 Spec-driven: 40-architektur/entscheidungen/0005-spec-driven-vorgehen.md
       - ADR-0006 Doku-Website: 40-architektur/entscheidungen/0006-doku-website.md
+      - ADR-0007 Datenhaltung: 40-architektur/entscheidungen/0007-datenhaltung-inkrement-1.md
       - ADR-Vorlage: 40-architektur/entscheidungen/vorlage.md
   - Prototyp: 50-prototyp/index.md
+  - Umsetzung:
+      - Inkrement 1: 70-umsetzung/inkrement-1.md
   - Rückverfolgbarkeit: 60-traceability/index.md
   - Vorgehen:
       - Vorgehen: 90-vorgehen/vorgehen.md

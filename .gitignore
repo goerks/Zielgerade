@@ -4,3 +4,4 @@ DerivedData/
 .build/
 .swiftpm/
 site/
+app/build/

@@ -151,7 +151,7 @@ flowchart LR
 | Konzept | Stand |
 |---|---|
 | **Rückverfolgbarkeit** | IDs nach [Konventionen](../90-vorgehen/konventionen.md). Code und Tests nennen die IDs der Anforderungen und Use-Case-Schritte; geprüft durch `tools/trace.py`. |
-| **Datenhaltung** | *Offen.* Kandidaten: SwiftData mit CloudKit, eigene Datei mit iCloud-Abgleich. Wird als ADR entschieden, sobald F-05 (Mengengerüst) und A-05 (Abgleich) geklärt sind. |
+| **Datenhaltung** | Ab Inkrement 1: versioniertes JSON-Dokument auf dem Gerät, Migration im Kern ([ADR-0007](entscheidungen/0007-datenhaltung-inkrement-1.md), NFA-DAT-03). Abgleich zwischen Geräten (A-05) wird später entschieden. |
 | **Sprache** | Oberfläche Deutsch (Schweiz). ⚠️ A-18: keine weiteren Sprachen nötig. |
 | **Gestaltung** | Farbwelt und App-Symbol: Varianten im [Prototyp](../50-prototyp/index.md); Entscheid durch den Auftraggeber (Q-INT-01-32). |
 

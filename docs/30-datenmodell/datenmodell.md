@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Datenmodell (fachlich) – zugleich Glossar
 
-> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: Attribut kritikalitaet, Anfangswerte) · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> **Status: Entwurf** · Version 0.3 (gegenüber v0.2: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch*) · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
 > Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
 > Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
 
@@ -18,6 +18,7 @@ classDiagram
     class Vorhaben {
         Text bezeichnung
         Text ziel ?
+        Datum startdatum ?
         Datum geplantesEnde ?
         Aufzählung kritikalitaet
         Aufzählung status
@@ -99,8 +100,9 @@ Ein zeitlich begrenztes Unterfangen mit klarem Umfang, einem Ziel und einem klar
 | bezeichnung | Text | Kurzer Name, z. B. «Renovation Eigentümergemeinschaft». Einzige Pflichtangabe. | FA-VOR-01, ⚠️ A-09 |
 | ziel | Text? | Was mit dem Vorhaben erreicht werden soll, in eigenen Worten. Leer = «Ziel noch offen». | FA-VOR-02, ⚠️ A-08 |
 | geplantesEnde | Datum? | Wann das Vorhaben voraussichtlich abgeschlossen ist. Darf leer oder ungefähr sein; wie «ungefähr» abgebildet wird (z. B. Datum mit Genauigkeit), ist offen (F-12). | FA-VOR-05, ⚠️ A-11 |
-| kritikalitaet | Aufzählung: *hoch*, *mittel*, *tief* | Wie kritisch das Vorhaben ist; Grundlage der Sortierung. Anfangswert *mittel*. | FA-VOR-13, ⚠️ A-26, F-15 |
-| status | Aufzählung: *laufend*, *abgeschlossen* | Stand des Vorhabens. Anfangswert *laufend*. | FA-VOR-07, ⚠️ A-23 |
+| kritikalitaet | Aufzählung: *hoch*, *mittel*, *tief* | Wie kritisch das Vorhaben ist; Grundlage der Sortierung. Anfangswert *hoch* (Q-INT-01-43). | FA-VOR-13, A-26 |
+| startdatum | Datum? | Ab wann das Vorhaben läuft. Manuell starten = Startdatum auf heute setzen (⚠️ A-31). | FA-VOR-15, FA-VOR-16 |
+| status | Aufzählung: *geplant*, *laufend*, *abgeschlossen* | Stand des Vorhabens: *geplant* ohne oder vor dem Startdatum, *laufend* ab dem Startdatum, *abgeschlossen* nach UC-09. *Geplant* und *laufend* ergeben sich aus dem Startdatum. | FA-VOR-07, FA-VOR-15, Q-INT-01-44 |
 | abgeschlossenAm | Datum? | Wann das Vorhaben als abgeschlossen gekennzeichnet wurde. | FA-VOR-07, ⚠️ A-23 |
 
 **Zustand** und **Fortschritt** in der Übersicht sind abgeleitete Grössen, keine gespeicherten Attribute (⚠️ A-27, siehe Glossar).

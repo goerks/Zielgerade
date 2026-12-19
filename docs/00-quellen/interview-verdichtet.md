@@ -79,3 +79,19 @@ version: 0.2
 | Q-INT-01-39 | Die Referenzen im Prototyp sollen **anklickbar** sein (Sprung zur Anforderung bzw. zum Use Case) und am Desktop beim **Darüberfahren** zeigen, worauf sie verweisen. | B-25 |
 | Q-INT-01-40 | **Alpenglühen** ist «für den Moment» der **Favorit** unter den Styling-Varianten. | B-27 |
 | Q-INT-01-41 | Die Spec-Hinweise im Prototyp **stören** beim Ansehen der Oberfläche; sie sollen sich mit einem **Schalter ausblenden** lassen und sind nur für die fachliche Prüfung nötig. | B-27 |
+
+## Freigabe und Auftrag Durchstich (19.12.2026)
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-42 | **Abbruch (A-10) stimmt:** Ein Vorhaben entsteht nur, wenn die Pflichtangaben gemacht sind; sonst wird es nicht erstellt. | B-29 |
+| Q-INT-01-43 | **Kritikalität:** Anfangswert ist **hoch**. | B-29 |
+| Q-INT-01-44 | Ein Vorhaben **läuft erst ab dem Startdatum** oder wenn es **manuell gestartet** wird. | B-29 |
+| Q-INT-01-45 | Use Cases ohne Oberflächenbegriffe wie «Erfassungsmaske»; nur **der Nutzer** und **das System**. | B-29 |
+| Q-INT-01-46 | **Leitfragen** zum Ziel können z. B. hinter einem **Info** angeboten werden, sind aber **nicht zwingend**. | B-29 |
+| Q-INT-01-47 | **Erster Durchstich** für UC-02: nur **Aufgaben und Termine**, je in **eigenen Abschnitten**; eine gemeinsame Darstellung soll später trotzdem möglich sein. Die **Frist** vorerst weglassen. Weitere Fälle schaut der Auftraggeber noch nicht an. | B-29 |
+| Q-INT-01-48 | Zwischen den Umsetzungsschritten sollen die **Daten der App aufwärts migriert** werden. | B-29 |
+| Q-INT-01-49 | Offene Fragen und Spezialfälle vorerst für beide Use Cases **ignorieren**. | B-29 |
+| Q-INT-01-50 | Jetzt die **App** bauen, keinen Prototyp mehr. | B-29 |
+| Q-INT-01-51 | Frage: Gibt es neben der App eine **Web-Variante** o. ä., damit sich die App **ohne Mac testen** lässt? | B-29 |
+| Q-INT-01-52 | **Freigabe des Ablaufs (Flow) von UC-01 und UC-02.** | B-29 |

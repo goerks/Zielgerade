@@ -49,6 +49,11 @@ IDs werden **nie wiederverwendet**. Gestrichenes erhält den Status *Verworfen*.
   Die Verbindlichkeit richtet sich nach der Formulierung in der Quelle. Ist sie dort nicht erkennbar, wird sie als Annahme markiert.
 - Jede Anforderung nennt mindestens eine **Quelle** (`Q-…`). Wo es keine gibt, steht eine **Annahme** (`A-…`).
 
+## 3a. Use Cases formulieren
+
+- Akteure heissen **«der Nutzer»** und **«das System»** (Q-INT-01-45). Keine Oberflächenbegriffe wie «Maske», «Knopf» oder «Bildschirm»; *wie* das System die Angaben anfordert, entscheidet die Umsetzung.
+- Ausgearbeitete Use Cases nennen den **Umfang je Inkrement**; Code und Tests setzen nur diesen Umfang um.
+
 ## 4. Annahmen sichtbar machen
 
 Was nicht direkt aus einer Quelle folgt, wird **im Text markiert**:
