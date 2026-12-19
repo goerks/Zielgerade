@@ -1,0 +1,17 @@
+# Architektur- und Vorgehensentscheidungen (ADR)
+
+> Status aller ADR: **Entwurf.** Die Entscheide 0001–0005 wurden im Gespräch getroffen; die Dokumente selbst sind noch nicht freigegeben.
+
+Jede wichtige Entscheidung wird kurz festgehalten: Kontext, Entscheid, Konsequenzen, Quellen.
+Nummern werden nie wiederverwendet. Wird eine Entscheidung abgelöst, erhält sie den Status *ersetzt durch ADR-xxxx*.
+
+| Nr. | Titel | Status |
+|---|---|---|
+| [0001](0001-native-apple-app.md) | Native App für iPhone, iPad und Mac | Entwurf |
+| [0002](0002-entwicklungsumgebung.md) | Entwicklung in drei Ebenen: Container, CI auf macOS, eigene Geräte | Entwurf |
+| [0003](0003-keine-externe-ki-im-produkt.md) | Keine externe KI im Produkt | Entwurf |
+| [0004](0004-name-zielgerade.md) | Name «Zielgerade» | Entwurf |
+| [0005](0005-spec-driven-vorgehen.md) | Spec-driven nach Artefakten des Unified Process | Entwurf |
+| [0006](0006-doku-website.md) | Spezifikation als Doku-Website (MkDocs) | Entwurf (vorgeschlagen) |
+
+Vorlage: [vorlage.md](vorlage.md)

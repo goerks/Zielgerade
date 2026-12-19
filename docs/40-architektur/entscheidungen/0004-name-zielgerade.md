@@ -1,9 +1,9 @@
 # ADR-0004: Name «Zielgerade»
 
-- **Status:** akzeptiert
+- **Status:** Entwurf · Entscheid im Gespräch getroffen (siehe Quellen), Dokument noch nicht freigegeben
 - **Datum:** 2026-12-19
 - **Rolle:** Koordinator (Recherche, engere Wahl), Auftraggeber (Entscheid)
-- **Quellen:** Q-INT-01-18, Q-INT-01-19, [Namensfindung](../namensfindung.md)
+- **Quellen:** Q-INT-01-18, Q-INT-01-19, [Namensfindung](../../90-vorgehen/namensfindung.md)
 
 ## Kontext
 

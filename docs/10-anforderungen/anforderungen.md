@@ -1,0 +1,131 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# Anforderungen
+
+> **Status: Entwurf** · Version 0.1 · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
+>
+> Satzschablone, Verbindlichkeit (muss/soll/kann) und IDs: siehe [Konventionen](../90-vorgehen/konventionen.md). «Ich» bezeichnet den Nutzer (= Auftraggeber). Begriffe in **Fettschrift** sind im [Datenmodell](../30-datenmodell/datenmodell.md) bzw. [Glossar](../30-datenmodell/glossar.md) erklärt.
+> Annahmen (⚠️ `A-nn`) und offene Fragen (`F-nn`): [Annahmen und offene Fragen](annahmen-und-fragen.md).
+
+## 1. Funktionale Anforderungen
+
+### 1.1 Vorhaben (VOR)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| FA-VOR-01 | Die App muss mir die Möglichkeit bieten, ein **Vorhaben** mit einer Bezeichnung zu erfassen. | Q-INT-01-01 | Entwurf |
+| FA-VOR-02 | Die App muss mir die Möglichkeit bieten, das **Ziel** eines Vorhabens zu beschreiben. | Q-INT-01-03 | Entwurf |
+| FA-VOR-03 | Die App muss mich beim Beschreiben des Ziels unterstützen. *Die Art der Unterstützung ist offen (F-01); externe KI ist ausgeschlossen (RB-KI-01). Erst nach Klärung von F-01 freigabefähig, weil sonst nicht prüfbar.* | Q-INT-01-03 | Entwurf |
+| FA-VOR-04 | Die App muss mir die Möglichkeit bieten, festzuhalten, wann ein Vorhaben abgeschlossen ist (**Abschlusskriterien**). | Q-INT-01-01, Q-INT-01-02 | Entwurf |
+| FA-VOR-05 | Die App muss mir die Möglichkeit bieten, das **geplante Ende** eines Vorhabens festzuhalten. | Q-INT-01-01 | Entwurf |
+| FA-VOR-06 | Die App muss mir die Möglichkeit bieten, mehrere Vorhaben nebeneinander zu führen. | Q-INT-01-01, Q-INT-01-02 | Entwurf |
+| FA-VOR-07 | Die App muss mir die Möglichkeit bieten, ein Vorhaben als abgeschlossen zu kennzeichnen. | Q-INT-01-01, Q-INT-01-02 | Entwurf |
+| FA-VOR-08 | Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Ferien) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ *Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).* | Q-INT-01-02, A-20 | Entwurf |
+| FA-VOR-09 | Die App muss mir die Möglichkeit bieten, alle Angaben zu einem Vorhaben an einem Ort einzusehen. ⚠️ A-21 | Q-INT-01-04, Q-INT-01-05, A-21 | Entwurf |
+
+### 1.2 Aufgaben (AUF)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| FA-AUF-01 | Die App muss mir die Möglichkeit bieten, zu einem Vorhaben **Aufgaben** zu erfassen. | Q-INT-01-02, Q-INT-01-04 | Entwurf |
+| FA-AUF-02 | Die App muss mir die Möglichkeit bieten, einer Aufgabe ein **Fälligkeitsdatum** zuzuordnen. Das Fälligkeitsdatum ist freiwillig («vielleicht auch mit Fälligkeitsdatum»). ⚠️ A-22 | Q-INT-01-04, A-22 | Entwurf |
+| FA-AUF-03 | Die App muss mir die Möglichkeit bieten, eine Aufgabe als **erledigt** zu kennzeichnen. ⚠️ A-01 | A-01 | Entwurf |
+| FA-AUF-04 | Die App muss mir die Möglichkeit bieten, eine Aufgabe mit **Kontakten** zu verknüpfen. | Q-INT-01-06 | Entwurf |
+| FA-AUF-05 | Die App soll Aufgaben in der Aufgabenliste von Apple (**Erinnerungen**) verfügbar machen. ⚠️ A-02 | A-02 | Entwurf |
+
+### 1.3 Termine und Fristen (TER)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| FA-TER-01 | Die App muss mir die Möglichkeit bieten, zu einem Vorhaben **Termine** (z. B. Sitzungen) mit Datum und Zeit zu erfassen. *Ob die Zeit Pflicht ist (ganztägige Termine), siehe F-13.* | Q-INT-01-02, Q-INT-01-04 | Entwurf |
+| FA-TER-02 | Die App muss mir die Möglichkeit bieten, einem Termin einen **Link** (z. B. zur Online-Sitzung) zuzuordnen. | Q-INT-01-02 | Entwurf |
+| FA-TER-03 | Die App muss mir die Möglichkeit bieten, zu einem Vorhaben **Fristen** (Deadlines) zu erfassen, z. B. die Einreichfrist eines Förderantrags. | Q-INT-01-02, Q-INT-01-04 | Entwurf |
+| FA-TER-04 | Die App muss mir die Möglichkeit bieten, einen Termin mit **Kontakten** zu verknüpfen. | Q-INT-01-06 | Entwurf |
+| FA-TER-05 | Die App soll Termine und Fristen im **Apple Kalender** verfügbar machen. ⚠️ A-03 | A-03 | Entwurf |
+
+### 1.4 Arbeitszeit (ZEI)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| FA-ZEI-01 | Die App muss mir die Möglichkeit bieten, Zeit für die Umsetzung eines Vorhabens einzuplanen (**Arbeitsblöcke**). | Q-INT-01-05 | Entwurf |
+| FA-ZEI-02 | Die App muss mir die Möglichkeit bieten, die eingeplanten Arbeitsblöcke nachzulesen. | Q-INT-01-05 | Entwurf |
+| FA-ZEI-03 | Die App soll Arbeitsblöcke im **Apple Kalender** verfügbar machen. ⚠️ A-03 | A-03 | Entwurf |
+
+### 1.5 Kontakte (KON)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| FA-KON-01 | Die App muss mir die Möglichkeit bieten, einem Vorhaben **Kontakte** zuzuordnen. | Q-INT-01-06 | Entwurf |
+| FA-KON-02 | Die App muss mir die Möglichkeit bieten, einen bestehenden Kontakt aus dem **Adressbuch** zu verknüpfen. | Q-INT-01-06 | Entwurf |
+| FA-KON-03 | Die App muss mir die Möglichkeit bieten, einen Kontakt **nur in der App** zu führen, ohne ihn ins Adressbuch aufzunehmen. | Q-INT-01-06 | Entwurf |
+| FA-KON-04 | Die App soll mir die Möglichkeit bieten, einen nur in der App geführten Kontakt ins Adressbuch zu übernehmen. | Q-INT-01-06 | Entwurf |
+
+### 1.6 Dokumente und Mails (DOK)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| FA-DOK-01 | Die App muss mir die Möglichkeit bieten, **Dokumente** mit einem Vorhaben zu verlinken. | Q-INT-01-02, Q-INT-01-07 | Entwurf |
+| FA-DOK-02 | Die App kann für ein Vorhaben einen **Projektordner** in iCloud Drive oder OneDrive verwalten (anlegen, öffnen, darin ablegen). | Q-INT-01-07 | Entwurf |
+| FA-DOK-03 | Die App muss mir die Möglichkeit bieten, **Mails** mit einem Vorhaben zu verlinken. | Q-INT-01-08 | Entwurf |
+| FA-DOK-04 | Die App muss Mails als Verweis führen und darf ihren Inhalt nicht kopieren. *Ausnahme laut Quelle «in ganz seltenen Fällen», siehe F-06.* | Q-INT-01-08 | Entwurf |
+
+## 2. Nicht-funktionale Anforderungen
+
+### 2.1 Benutzbarkeit und Geräte (BEN)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| NFA-BEN-01 | Die App muss auf dem **iPhone** (Hauptgerät neben dem Mac) nutzbar sein, und zwar für alle Funktionen, auch das Erfassen. ⚠️ A-04 | Q-INT-01-09, A-04 | Entwurf |
+| NFA-BEN-02 | Die App muss auf dem **Mac** (Hauptgerät neben dem iPhone) nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar. | Q-INT-01-09 | Entwurf |
+| NFA-BEN-03 | Die App muss auf dem **iPad** nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar. | Q-INT-01-09 | Entwurf |
+
+### 2.2 Datenschutz und Datenhaltung (DAT)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| NFA-DAT-01 | Die App darf Daten nur auf meinen Geräten, in meiner **iCloud** oder in meinem **OneDrive** speichern, nirgends sonst. | Q-INT-01-10 | Entwurf |
+| NFA-DAT-02 | Die App soll auf iPhone, iPad und Mac denselben Datenstand zeigen (**Abgleich**). ⚠️ A-05 | A-05 | Entwurf |
+
+### 2.3 Mengengerüst (MEN)
+
+| ID | Anforderung | Quelle | Status |
+|---|---|---|---|
+| NFA-MEN-01 | Die App muss mindestens **4–5 Vorhaben pro Jahr** bewältigen, die jeweils **sehr umfangreich** sein können. *Konkrete Grössen siehe F-05. Erst nach Klärung von F-05 freigabefähig, weil sonst nicht prüfbar.* | Q-INT-01-01 | Entwurf |
+
+## 3. Randbedingungen
+
+### 3.1 Technisch (TEC)
+
+| ID | Randbedingung | Quelle | Status |
+|---|---|---|---|
+| RB-TEC-01 | Zielplattformen sind **iOS, iPadOS und macOS**. Windows wird nicht benötigt. | Q-INT-01-09 | Entwurf |
+| RB-TEC-02 | Die Umgebung des Nutzers ist die **Apple-Welt mit iCloud**: Apple Mail, Kalender, Erinnerungen. | Q-INT-01-09 | Entwurf |
+| RB-TEC-03 | Dokumente liegen in **iCloud Drive oder OneDrive**. | Q-INT-01-07, Q-INT-01-10 | Entwurf |
+
+### 3.2 Künstliche Intelligenz (KI)
+
+| ID | Randbedingung | Quelle | Status |
+|---|---|---|---|
+| RB-KI-01 | Die App muss **ohne KI** funktionieren. Erlaubt sind nur **Apple-eigene KI-Funktionen**; externe Dienste wie Claude oder ChatGPT sind ausgeschlossen. | Q-INT-01-11 | Entwurf |
+
+### 3.3 Organisatorisch (ORG)
+
+| ID | Randbedingung | Quelle | Status |
+|---|---|---|---|
+| RB-ORG-01 | Es gibt **einen einzigen Nutzer**. Mehrbenutzerbetrieb und Teilen sind nicht vorgesehen. | Q-INT-01-12 | Entwurf |
+| RB-ORG-02 | Die App wird **für den Eigengebrauch** auf iPhone, iPad und Mac installiert. | Q-INT-01-17 | Entwurf |
+| RB-ORG-03 | Die App ist eine **Eigenentwicklung**. | Q-INT-01-14 | Entwurf |
+
+### 3.4 Entwicklungsprozess (PRO)
+
+| ID | Randbedingung | Quelle | Status |
+|---|---|---|---|
+| RB-PRO-01 | Die Entwicklung ist **spec-driven**: Umgesetzt wird nur, was **freigegeben** ist. Alle Artefakte starten als Entwurf. | Q-INT-01-21, Q-INT-01-23 | Entwurf |
+| RB-PRO-02 | Umgesetzt wird **je Use Case** in Etappen; nach Klärung arbeitet der Agent selbständig. Änderungen an freigegebenen Use Cases werden spec-driven in Code und Tests nachgeführt. | Q-INT-01-15, Q-INT-01-26 | Entwurf |
+| RB-PRO-03 | Der Agent hat **keinen Zugriff auf den Mac** des Auftraggebers. Gebaut wird im Container und in der Cloud; bei Bedarf baut der Auftraggeber selbst und liefert die Protokolle. | Q-INT-01-16 | Entwurf |
+| RB-PRO-04 | Das Projekt ist ein **CAS-Vorzeigebeispiel**. Die Spezifikation muss nachvollziehbar und mit Studierenden teilbar sein. | Q-INT-01-18, Q-INT-01-28 | Entwurf |
+| RB-PRO-05 | Agentische **Rollen**: Requirements Engineer, Requirements Manager (Rückverfolgbarkeit), Modellierung mit **Mermaid**. | Q-INT-01-30 | Entwurf |
+| RB-PRO-06 | Use Cases folgen der Notation von **Cockburn** (*Writing Effective Use Cases*). | Q-INT-01-24 | Entwurf |

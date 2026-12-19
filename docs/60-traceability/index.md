@@ -1,0 +1,160 @@
+---
+status: Entwurf
+---
+
+# Rückverfolgbarkeit
+
+> **Erzeugt** von `tools/trace.py`. Nicht von Hand bearbeiten. Prüft Kennungen und Verweise der gesamten Spezifikation.
+
+## Stand
+
+| Artefakt | Anzahl | Status |
+|---|---|---|
+| Quellen (Interview) | 33 | – |
+| Anforderungen | 49 | 49 Entwurf |
+| Use Cases | 10 | 10 Entwurf |
+| Entitäten | 11 | – |
+| Annahmen | 24 | 24 offen |
+| Offene Fragen | 14 | 14 offen |
+
+**Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
+
+## Anforderung → Quelle → Use Case → Datenmodell
+
+| Anforderung | Status | Quelle / Annahme | Use Cases | Entitäten |
+|---|---|---|---|---|
+| FA-VOR-01 | Entwurf | Q-INT-01-01 | UC-01 | DM-Vorhaben |
+| FA-VOR-02 | Entwurf | Q-INT-01-03 | UC-01 | DM-Vorhaben |
+| FA-VOR-03 | Entwurf | Q-INT-01-03 | UC-01 | – |
+| FA-VOR-04 | Entwurf | Q-INT-01-01, Q-INT-01-02 | UC-01 | DM-Abschlusskriterium |
+| FA-VOR-05 | Entwurf | Q-INT-01-01 | UC-01 | DM-Vorhaben |
+| FA-VOR-06 | Entwurf | Q-INT-01-01, Q-INT-01-02 | UC-01 | – |
+| FA-VOR-07 | Entwurf | Q-INT-01-01, Q-INT-01-02 | UC-09 | DM-Vorhaben |
+| FA-VOR-08 | Entwurf | Q-INT-01-02, A-20 | UC-01 | – |
+| FA-VOR-09 | Entwurf | Q-INT-01-04, Q-INT-01-05, A-21 | UC-02, UC-08 | – |
+| FA-AUF-01 | Entwurf | Q-INT-01-02, Q-INT-01-04 | UC-02 | DM-Aufgabe |
+| FA-AUF-02 | Entwurf | Q-INT-01-04, A-22 | UC-02 | DM-Aufgabe |
+| FA-AUF-03 | Entwurf | A-01 | UC-04 | DM-Aufgabe |
+| FA-AUF-04 | Entwurf | Q-INT-01-06 | UC-05 | – |
+| FA-AUF-05 | Entwurf | A-02 | UC-10 | – |
+| FA-TER-01 | Entwurf | Q-INT-01-02, Q-INT-01-04 | UC-02 | DM-Termin |
+| FA-TER-02 | Entwurf | Q-INT-01-02 | UC-02 | DM-Termin |
+| FA-TER-03 | Entwurf | Q-INT-01-02, Q-INT-01-04 | UC-02 | DM-Frist |
+| FA-TER-04 | Entwurf | Q-INT-01-06 | UC-05 | – |
+| FA-TER-05 | Entwurf | A-03 | UC-10 | – |
+| FA-ZEI-01 | Entwurf | Q-INT-01-05 | UC-03 | DM-Arbeitsblock |
+| FA-ZEI-02 | Entwurf | Q-INT-01-05 | UC-03 | – |
+| FA-ZEI-03 | Entwurf | A-03 | UC-10 | – |
+| FA-KON-01 | Entwurf | Q-INT-01-06 | UC-05 | DM-Beteiligung, DM-Kontakt |
+| FA-KON-02 | Entwurf | Q-INT-01-06 | UC-05 | DM-Kontakt |
+| FA-KON-03 | Entwurf | Q-INT-01-06 | UC-05 | DM-Kontakt |
+| FA-KON-04 | Entwurf | Q-INT-01-06 | UC-05 | – |
+| FA-DOK-01 | Entwurf | Q-INT-01-02, Q-INT-01-07 | UC-06 | DM-Dokumentverweis |
+| FA-DOK-02 | Entwurf | Q-INT-01-07 | UC-07 | DM-Projektordner |
+| FA-DOK-03 | Entwurf | Q-INT-01-08 | UC-06 | DM-Mailverweis |
+| FA-DOK-04 | Entwurf | Q-INT-01-08 | UC-06 | DM-Mailverweis |
+| NFA-BEN-01 | Entwurf | Q-INT-01-09, A-04 | UC-01, UC-02 | – |
+| NFA-BEN-02 | Entwurf | Q-INT-01-09 | UC-01, UC-02 | – |
+| NFA-BEN-03 | Entwurf | Q-INT-01-09 | UC-01, UC-02 | – |
+| NFA-DAT-01 | Entwurf | Q-INT-01-10 | UC-01, UC-02 | – |
+| NFA-DAT-02 | Entwurf | A-05 | – | – |
+| NFA-MEN-01 | Entwurf | Q-INT-01-01 | – | – |
+| RB-TEC-01 | Entwurf | Q-INT-01-09 | – | – |
+| RB-TEC-02 | Entwurf | Q-INT-01-09 | – | – |
+| RB-TEC-03 | Entwurf | Q-INT-01-07, Q-INT-01-10 | – | DM-Dokumentverweis, DM-Projektordner |
+| RB-KI-01 | Entwurf | Q-INT-01-11 | UC-01 | – |
+| RB-ORG-01 | Entwurf | Q-INT-01-12 | – | – |
+| RB-ORG-02 | Entwurf | Q-INT-01-17 | – | – |
+| RB-ORG-03 | Entwurf | Q-INT-01-14 | – | – |
+| RB-PRO-01 | Entwurf | Q-INT-01-21, Q-INT-01-23 | – | – |
+| RB-PRO-02 | Entwurf | Q-INT-01-15, Q-INT-01-26 | – | – |
+| RB-PRO-03 | Entwurf | Q-INT-01-16 | – | – |
+| RB-PRO-04 | Entwurf | Q-INT-01-18, Q-INT-01-28 | – | – |
+| RB-PRO-05 | Entwurf | Q-INT-01-30 | – | – |
+| RB-PRO-06 | Entwurf | Q-INT-01-24 | – | – |
+
+## Quelle → Anforderungen und weitere Artefakte
+
+| Quelle | Anforderungen | weitere Artefakte |
+|---|---|---|
+| Q-INT-01-01 | FA-VOR-01, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-07, NFA-MEN-01 | 20-use-cases/UC-01-vorhaben-aufsetzen.md |
+| Q-INT-01-02 | FA-VOR-04, FA-VOR-06, FA-VOR-07, FA-VOR-08, FA-AUF-01, FA-TER-01, FA-TER-02, FA-TER-03, FA-DOK-01 | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md |
+| Q-INT-01-03 | FA-VOR-02, FA-VOR-03 | 20-use-cases/UC-01-vorhaben-aufsetzen.md |
+| Q-INT-01-04 | FA-VOR-09, FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-03 | 20-use-cases/UC-02-eckpunkte-erfassen.md, 30-datenmodell/glossar.md |
+| Q-INT-01-05 | FA-VOR-09, FA-ZEI-01, FA-ZEI-02 | 90-vorgehen/konventionen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| Q-INT-01-06 | FA-AUF-04, FA-TER-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04 | 40-architektur/entscheidungen/0001-native-apple-app.md |
+| Q-INT-01-07 | FA-DOK-01, FA-DOK-02, RB-TEC-03 | – |
+| Q-INT-01-08 | FA-DOK-03, FA-DOK-04 | – |
+| Q-INT-01-09 | NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, RB-TEC-01, RB-TEC-02 | 40-architektur/entscheidungen/vorlage.md |
+| Q-INT-01-10 | NFA-DAT-01, RB-TEC-03 | 40-architektur/entscheidungen/0003-keine-externe-ki-im-produkt.md |
+| Q-INT-01-11 | RB-KI-01 | 40-architektur/entscheidungen/0003-keine-externe-ki-im-produkt.md |
+| Q-INT-01-12 | RB-ORG-01 | 40-architektur/entscheidungen/0001-native-apple-app.md |
+| Q-INT-01-13 | – | 10-anforderungen/annahmen-und-fragen.md |
+| Q-INT-01-14 | RB-ORG-03 | 40-architektur/entscheidungen/0001-native-apple-app.md |
+| Q-INT-01-15 | RB-PRO-02 | 40-architektur/entscheidungen/0002-entwicklungsumgebung.md, 90-vorgehen/vorgehen.md |
+| Q-INT-01-16 | RB-PRO-03 | 40-architektur/entscheidungen/0002-entwicklungsumgebung.md |
+| Q-INT-01-17 | RB-ORG-02 | 40-architektur/entscheidungen/0001-native-apple-app.md |
+| Q-INT-01-18 | RB-PRO-04 | 40-architektur/arc42.md, 40-architektur/entscheidungen/0003-keine-externe-ki-im-produkt.md, 40-architektur/entscheidungen/0004-name-zielgerade.md, 90-vorgehen/namensfindung.md, 90-vorgehen/vorgehen.md |
+| Q-INT-01-19 | – | 40-architektur/entscheidungen/0004-name-zielgerade.md, 90-vorgehen/namensfindung.md |
+| Q-INT-01-20 | – | 90-vorgehen/vorgehen.md |
+| Q-INT-01-21 | RB-PRO-01 | 40-architektur/entscheidungen/0005-spec-driven-vorgehen.md, 90-vorgehen/vorgehen.md |
+| Q-INT-01-22 | – | 90-vorgehen/vorgehen.md |
+| Q-INT-01-23 | RB-PRO-01 | – |
+| Q-INT-01-24 | RB-PRO-06 | – |
+| Q-INT-01-25 | – | 50-prototyp/index.md |
+| Q-INT-01-26 | RB-PRO-02 | 90-vorgehen/vorgehen.md |
+| Q-INT-01-27 | – | 30-datenmodell/datenmodell.md |
+| Q-INT-01-28 | RB-PRO-04 | 40-architektur/arc42.md, 40-architektur/entscheidungen/0006-doku-website.md |
+| Q-INT-01-29 | – | 90-vorgehen/vorgehen.md |
+| Q-INT-01-30 | RB-PRO-05 | – |
+| Q-INT-01-31 | – | 40-architektur/entscheidungen/0005-spec-driven-vorgehen.md |
+| Q-INT-01-32 | – | 40-architektur/arc42.md, 50-prototyp/index.md |
+| Q-INT-01-33 | – | 90-vorgehen/vorgehen.md |
+
+## Use Case → Anforderungen, Entitäten, Annahmen
+
+| Use Case | Ausarbeitung | Funktionale Anforderungen | Entitäten | Annahmen |
+|---|---|---|---|---|
+| UC-01 Vorhaben aufsetzen | ★ ausgearbeitet | FA-VOR-01, FA-VOR-02, FA-VOR-03, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-08 | DM-Abschlusskriterium, DM-Vorhaben | A-06, A-08, A-09, A-10, A-11, A-23 |
+| UC-02 Eckpunkte eines Vorhabens erfassen | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | DM-Aufgabe, DM-Frist, DM-Termin, DM-Vorhaben | A-10, A-12, A-13, A-14, A-19, A-24 |
+| UC-03 Arbeitszeit für ein Vorhaben einplanen | identifiziert | FA-ZEI-01, FA-ZEI-02 | – | – |
+| UC-04 Aufgabe erledigen | identifiziert | FA-AUF-03 | – | – |
+| UC-05 Kontakt einem Vorhaben zuordnen | identifiziert | FA-AUF-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-TER-04 | – | – |
+| UC-06 Dokument oder Mail verlinken | identifiziert | FA-DOK-01, FA-DOK-03, FA-DOK-04 | – | – |
+| UC-07 Projektordner verwalten | identifiziert | FA-DOK-02 | – | – |
+| UC-08 Vorhaben einsehen | identifiziert | FA-VOR-09 | – | – |
+| UC-09 Vorhaben abschliessen | identifiziert | FA-VOR-07 | – | – |
+| UC-10 Vorhaben mit Kalender und Erinnerungen abgleichen ⚠️ A-02, A-03 | identifiziert | FA-AUF-05, FA-TER-05, FA-ZEI-03 | – | – |
+
+## Annahmen → Verwendung
+
+| Annahme | Status | Verwendet in |
+|---|---|---|
+| A-01 | offen | 10-anforderungen/anforderungen.md, 30-datenmodell/datenmodell.md |
+| A-02 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/index.md, 40-architektur/arc42.md |
+| A-03 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/index.md, 40-architektur/arc42.md, 90-vorgehen/konventionen.md |
+| A-04 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| A-05 | offen | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/arc42.md |
+| A-06 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 50-prototyp/index.md |
+| A-07 | offen | 20-use-cases/index.md |
+| A-08 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
+| A-09 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
+| A-10 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
+| A-11 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
+| A-12 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
+| A-13 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
+| A-14 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
+| A-15 | offen | 30-datenmodell/datenmodell.md |
+| A-16 | offen | 30-datenmodell/datenmodell.md |
+| A-17 | offen | 40-architektur/arc42.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| A-18 | offen | 40-architektur/arc42.md |
+| A-19 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| A-20 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| A-21 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| A-22 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| A-23 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+| A-24 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
+
+## Befunde der Prüfung
+
+Keine Befunde.

@@ -1,0 +1,84 @@
+site_name: Zielgerade – Spezifikation
+site_description: Persönliche App für zeitlich begrenzte Vorhaben – agentisch und spec-driven entwickelt (CAS-Vorzeigebeispiel)
+repo_url: https://github.com/goerks/Zielgerade
+repo_name: goerks/Zielgerade
+edit_uri: edit/main/docs/
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  language: de
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: blue
+      accent: teal
+      toggle: { icon: material/weather-night, name: Dunkel }
+    - scheme: slate
+      primary: blue
+      accent: teal
+      toggle: { icon: material/weather-sunny, name: Hell }
+
+extra_css:
+  - assets/extra.css
+
+extra:
+  status:
+    Entwurf: Entwurf – noch nicht freigegeben
+    Freigegeben: Freigegeben
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Start: index.md
+  - Quellen:
+      - Interview-Protokoll (wortgetreu): 00-quellen/interview-protokoll.md
+      - Interview verdichtet: 00-quellen/interview-verdichtet.md
+  - Anforderungen:
+      - Anforderungsliste: 10-anforderungen/anforderungen.md
+      - Annahmen und offene Fragen: 10-anforderungen/annahmen-und-fragen.md
+  - Use Cases:
+      - Übersicht: 20-use-cases/index.md
+      - UC-01 Vorhaben aufsetzen: 20-use-cases/UC-01-vorhaben-aufsetzen.md
+      - UC-02 Eckpunkte erfassen: 20-use-cases/UC-02-eckpunkte-erfassen.md
+      - Vorlage: 20-use-cases/vorlage.md
+  - Datenmodell:
+      - Datenmodell: 30-datenmodell/datenmodell.md
+      - Glossar: 30-datenmodell/glossar.md
+  - Architektur:
+      - arc42: 40-architektur/arc42.md
+      - Entscheidungen: 40-architektur/entscheidungen/README.md
+      - ADR-0001 Native App: 40-architektur/entscheidungen/0001-native-apple-app.md
+      - ADR-0002 Entwicklungsumgebung: 40-architektur/entscheidungen/0002-entwicklungsumgebung.md
+      - ADR-0003 Keine externe KI: 40-architektur/entscheidungen/0003-keine-externe-ki-im-produkt.md
+      - ADR-0004 Name: 40-architektur/entscheidungen/0004-name-zielgerade.md
+      - ADR-0005 Spec-driven: 40-architektur/entscheidungen/0005-spec-driven-vorgehen.md
+      - ADR-0006 Doku-Website: 40-architektur/entscheidungen/0006-doku-website.md
+      - ADR-Vorlage: 40-architektur/entscheidungen/vorlage.md
+  - Prototyp: 50-prototyp/index.md
+  - Rückverfolgbarkeit: 60-traceability/index.md
+  - Vorgehen:
+      - Vorgehen: 90-vorgehen/vorgehen.md
+      - Konventionen: 90-vorgehen/konventionen.md
+      - Namensfindung: 90-vorgehen/namensfindung.md
+      - Protokoll: 90-vorgehen/protokoll/README.md
+      - Prüfung RM 19.12.: 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md
