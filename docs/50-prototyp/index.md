@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
-# Prototyp zu UC-01 und UC-02
+# Prototyp zu UC-01, UC-02 und UC-11
 
-> **Status: Entwurf** · Wegwerf-Prototyp (kein Produktcode) · Quellen: Q-INT-01-25 (interaktiver Prototyp für das UI-Gefühl), Q-INT-01-32 (Styling-Varianten)
+> **Status: Entwurf** · Version 0.2 (Runde 2 nach der Rückmeldung B-23) · Wegwerf-Prototyp (kein Produktcode) · Quellen: Q-INT-01-25 (interaktiver Prototyp), Q-INT-01-32 (Styling-Varianten), Q-INT-01-34 bis Q-INT-01-37 (Rückmeldung)
 
 <a href="prototyp.html" target="_blank"><b>▶︎ Prototyp öffnen</b></a> (neues Fenster; auf dem iPhone bildschirmfüllend, Steuerung über «⚙︎ Prototyp»)
 
@@ -19,19 +19,47 @@ Auf dem iPhone auch als privates Claude-Artifact: <https://claude.ai/artifact/6y
 
 Der Prototyp speichert nichts. Die Beispieldaten sind fiktiv, angelehnt an die Beispiele aus dem Interview.
 
+## Was sich in Runde 2 geändert hat
+
+| Rückmeldung (B-23) | Umsetzung im Prototyp | Spezifikation |
+|---|---|---|
+| Nicht jeden Wert einzeln mit «Weiter» bestätigen (Q-INT-01-34) | **Eine Erfassungsmaske:** Bezeichnung, Ziel, geplantes Ende direkt; Abschlusskriterien und Kritikalität unter «Weitere Angaben» eingeklappt. Sichern oben rechts oder unten. Leitfragen nur auf Wunsch. | UC-01 v0.2, NFA-BEN-04, ⚠️ A-28, F-17 |
+| Zustand und Fortschritt in der Übersicht (Q-INT-01-35) | **Fortschrittsring** je Vorhaben, **Zustand** *überfällig / bald fällig / im Plan*, nächster bzw. überfälliger Eckpunkt mit «in 5 Tagen» | FA-VOR-10, ⚠️ A-27, F-16 |
+| Kleine Übersicht bei mehreren Vorhaben (Q-INT-01-35) | **Kopfzeile** mit laufenden, überfälligen und in 7 Tagen fälligen Punkten | FA-VOR-10, F-04 |
+| Sortierung nach Kritikalität, Name, Termin, anpassbar (Q-INT-01-36) | **«Sortiert nach …»** mit Kritikalität, nächstem Termin, Name, geplantem Ende | FA-VOR-11, FA-VOR-12, FA-VOR-13, ⚠️ A-25, A-26, F-15, F-18 |
+| Weitere Verbesserungen prüfen (Q-INT-01-37) | Aufgaben und Abschlusskriterien **abhaken** (Fortschritt ändert sich sofort), **Bearbeiten** und «Ziel ergänzen» im Vorhaben, Überfälliges rot | Vorschau auf UC-04; Vorschläge unten |
+
 ## Abläufe
 
 | Ablauf | Use-Case-Schritte | Was zu sehen ist |
 |---|---|---|
-| Hauptszenario «Neues Vorhaben» | UC-01.1 bis UC-01.10 | Assistent in vier Schritten: Bezeichnung, Ziel mit Leitfragen (⚠️ A-06), Abschlusskriterien, geplantes Ende; danach Angebot, Eckpunkte zu erfassen |
-| Bezeichnung fehlt | UC-01.3a | Hinweis, kein Speichern (⚠️ A-09) |
-| Ziel noch nicht formulierbar | UC-01.5a | «Ziel später formulieren», Kennzeichnung «Ziel noch offen» (⚠️ A-08) |
-| Ende ist ein Ereignis | UC-01.9a | «Kein festes Datum» oder «Ungefähr» (⚠️ A-11) |
+| Übersicht | FA-VOR-10, UC-11 (skizziert) | Kopfzeile, Fortschritt, Zustand, Kritikalität, nächster Eckpunkt |
+| Sortierung ändern | UC-11 (skizziert) | Auswahl Kritikalität / nächster Termin / Name / geplantes Ende |
+| Hauptszenario «Neues Vorhaben» | UC-01.1 bis UC-01.8 | Eine Maske; «Weitere Angaben» aufklappbar; danach Angebot, Eckpunkte zu erfassen |
+| Ziel noch nicht formulierbar | UC-01.4a | Ziel leer lassen, Kennzeichnung «Ziel noch offen», später «Ziel ergänzen» (⚠️ A-08) |
+| Ende ist ein Ereignis | UC-01.5a | «Ereignis» oder «Ungefähr» (⚠️ A-11) |
+| Sichern ohne Bezeichnung | UC-01.7a | Hinweis direkt beim Feld, kein Speichern (⚠️ A-09) |
 | Abbrechen | UC-01 \*a, UC-02 \*a | Rückfrage «Eingaben verwerfen?» (⚠️ A-10) |
 | Hauptszenario «Eckpunkt hinzufügen» | UC-02.1 bis UC-02.6 | Auswahl Aufgabe / Frist / Termin (⚠️ A-14), passende Angaben, chronologische Anzeige (⚠️ A-12) |
 | Aufgabe ohne Datum | UC-02.5a | Fälligkeitsdatum ausschaltbar, Anzeige unter «Ohne Datum» |
 | Termin online | UC-02.5b | Link-Feld, Schaltfläche «Online-Sitzung öffnen» |
 | Pflichtangabe fehlt | UC-02.5c | Hinweis, kein Speichern (⚠️ A-13) |
+
+## Weitere Vorschläge (nicht umgesetzt, zur Auswahl)
+
+Jeder Vorschlag wird erst nach Ihrer Auswahl zur Anforderung.
+
+| Nr. | Vorschlag | Nutzen |
+|---|---|---|
+| P-1 | **Schnellerfassung** eines Eckpunkts in einer Zeile, z. B. «Offerten vergleichen bis 15.1.»; das Datum erkennt das Gerät (Apple-Datenerkennung, keine externe KI) | Erfassen unterwegs in Sekunden |
+| P-2 | Ansicht **«Diese Woche»** über alle Vorhaben (F-04) | Wochenplanung an einem Ort |
+| P-3 | **Wischgesten** in Listen: erledigt, verschieben, löschen | Weniger Tippen auf dem iPhone |
+| P-4 | **Widget** für Home- und Sperrbildschirm mit der nächsten Frist | Überblick ohne App zu öffnen |
+| P-5 | **Vorlagen** für wiederkehrende Arten (Modul, Reise) mit typischen Eckpunkten (F-11) | Schneller Start eines Vorhabens |
+| P-6 | **Kurzbefehle/Siri**: «Aufgabe zu Renovation hinzufügen» | Erfassen per Sprache |
+| P-7 | **Zeitleiste** im Vorhaben: Eckpunkte bis zum geplanten Ende | Sieht man, ob das Ende realistisch ist |
+| P-8 | Auf Mac und iPad **zweispaltig**: Liste links, Vorhaben rechts | Bessere Nutzung grosser Bildschirme |
+| P-9 | **Archiv** abgeschlossener Vorhaben mit kurzem Rückblick (UC-09) | Lernen für das nächste Vorhaben |
 
 ## Styling-Varianten
 
@@ -45,7 +73,9 @@ Die Varianten lassen sich mischen, z. B. das Symbol der einen mit der Farbwelt d
 
 ## Fragen an den Auftraggeber zum Prototyp
 
-1. Passt der **Assistent mit einer Frage pro Bildschirm** (UC-01), oder lieber alles auf einer Seite?
-2. Sind die **Leitfragen** beim Ziel hilfreich (⚠️ A-06, F-01)?
-3. Welche **Styling-Variante** (oder welche Mischung)?
-4. Die Oberfläche spricht neutral («Was soll … erreicht werden?»). Lieber **du**-Form?
+1. Passt die **eine Maske** mit «Weitere Angaben» eingeklappt? Welche Angaben gehören direkt sichtbar (F-17)?
+2. **Kritikalität:** selbst gesetzt in drei Stufen, oder soll die App sie ableiten (F-15)?
+3. **Zustand und Fortschritt:** Passt die Ableitung aus erledigten Aufgaben und erfüllten Kriterien (F-16)?
+4. **Standardsortierung** und ob sich die App Ihre Wahl merkt (F-18)?
+5. Welche **weiteren Vorschläge** P-1 bis P-9 sollen in die Spezifikation?
+6. Welche **Styling-Variante** (oder welche Mischung)? Lieber **du**-Form statt neutral?

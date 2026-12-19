@@ -66,3 +66,12 @@ version: 0.2
 | Q-INT-01-31 | Ein **arc42-Dokument** mit den wichtigsten **Entscheidungen und Rahmenbedingungen**, nachvollziehbar; getrennt vom Spezifikationsteil. | B-21 |
 | Q-INT-01-32 | Ein **Styling** definieren, mit **Varianten für Icons und Farbwelt**. | B-22 |
 | Q-INT-01-33 | Den **Prozess verbessern**, wo sinnvoll (Vorschläge erwünscht). | B-21 |
+
+## Rückmeldung zum Prototyp (19.12.2026)
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-34 | Beim Erfassen eines Vorhabens stört am meisten, **jeden Wert einzeln** eingeben und mit «Weiter» bestätigen zu müssen. Die **relevanten, notwendigen Angaben direkt** eingeben; die **optionalen** entweder **später** oder **weiter unten** (in Teilen). Nicht x-mal «Weiter» drücken. | B-23 |
+| Q-INT-01-35 | Auf der **Übersicht der Vorhaben** fehlt eine Art **Zustand** oder **Fortschritt** je Vorhaben. Bei mehreren Vorhaben wäre eine **kleine Übersicht** sinnvoll. | B-23 |
+| Q-INT-01-36 | Die Vorhaben sollen **sortiert** aufgeführt werden, z. B. nach [Kritikalität] oder **Termin**; die **Sortierung soll sich anpassen lassen**, etwa nach [Name], nach den **nächsten Terminen** oder nach [Kritikalität]. | B-23 |
+| Q-INT-01-37 | **Weitere Verbesserungen** am Prototyp prüfen und vorschlagen. | B-23 |
