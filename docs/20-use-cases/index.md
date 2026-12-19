@@ -22,7 +22,7 @@ flowchart LR
         uc05(["UC-05 Kontakt zuordnen"])
         uc06(["UC-06 Dokument oder Mail verlinken"])
         uc07(["UC-07 Projektordner verwalten"])
-        uc08(["UC-08 Vorhaben einsehen"])
+        uc08(["UC-08 Vorhaben einsehen und bearbeiten"])
         uc09(["UC-09 Vorhaben abschliessen"])
         uc10(["UC-10 Mit anderen Apps zusammenführen ⚠️"])
         uc11(["UC-11 Vorhaben überblicken"])
@@ -61,7 +61,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | UC-05 | Kontakt einem Vorhaben zuordnen | 🌊 Benutzerziel | identifiziert | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-AUF-04, FA-TER-04 | Entwurf |
 | UC-06 | Dokument oder Mail verlinken | 🌊 Benutzerziel | identifiziert | FA-DOK-01, FA-DOK-03, FA-DOK-04 | Entwurf |
 | UC-07 | Projektordner verwalten | 🌊 Benutzerziel | identifiziert | FA-DOK-02 | Entwurf |
-| UC-08 | Vorhaben einsehen | 🌊 Benutzerziel | identifiziert | FA-VOR-09 | Entwurf |
+| UC-08 | Vorhaben einsehen und bearbeiten | 🌊 Benutzerziel | identifiziert, im Prototyp skizziert | FA-VOR-09, FA-VOR-14 | Entwurf |
 | UC-09 | Vorhaben abschliessen | 🌊 Benutzerziel | identifiziert | FA-VOR-07 | Entwurf |
 | UC-10 | Vorhaben mit anderen Apps zusammenführen (Kalender, Erinnerungen, Mail) ⚠️ A-02, A-03, A-29 | 🐟 Teilfunktion | identifiziert, im Prototyp skizziert | FA-AUF-05, FA-TER-05, FA-ZEI-03, FA-INT-01, FA-INT-02, FA-INT-03 | Entwurf |
 | UC-11 | Vorhaben überblicken (Zustand, Fortschritt, Sortierung) | 🌊 Benutzerziel | identifiziert, im Prototyp skizziert | FA-VOR-10, FA-VOR-11, FA-VOR-12 | Entwurf |

@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
 # Glossar (ergänzend zum Datenmodell)
 
-> **Status: Entwurf** · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
+> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: Fortschritt, Kritikalität, Zustand) · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
 
 ## Fachbegriffe
 

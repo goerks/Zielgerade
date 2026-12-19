@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
 # Datenmodell (fachlich) – zugleich Glossar
 
-> **Status: Entwurf** · Version 0.1 · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: Attribut kritikalitaet, Anfangswerte) · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
 > Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
 > Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
 
@@ -127,7 +127,7 @@ Etwas, das im Rahmen eines Vorhabens zu tun ist. Eine Art von Eckpunkt.
 | bezeichnung | Text | Was zu tun ist. | FA-AUF-01 |
 | faelligkeitsdatum | Datum? | Bis wann es erledigt sein soll. Freiwillig. | FA-AUF-02 |
 | notiz | Text? | Ergänzende Angaben. | ⚠️ A-13 |
-| status | Aufzählung: *offen*, *erledigt* | Stand der Aufgabe. Weitere Zustände: siehe F-08. | FA-AUF-03, ⚠️ A-01 |
+| status | Aufzählung: *offen*, *erledigt* | Stand der Aufgabe. Anfangswert *offen*. Weitere Zustände: siehe F-08. | FA-AUF-03, ⚠️ A-01 |
 
 Verwendet in: UC-02, UC-04, UC-05.
 
