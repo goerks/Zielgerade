@@ -36,6 +36,8 @@ Der Name trägt zwei Dinge: die **App auf dem iPhone** und das **Vorzeigeprojekt
 | **Steinmandli** | Keine App gefunden. Ähnlich: *Steinmandl* (Bikepacking-Routen). |
 | **Wegmarke** | Keine App gefunden. |
 | **Zielwerk** | Keine Software gefunden. Ähnlich: *Zielnavigator* (Zielmanagement). |
+| **Planbar** *(Vorschlag Auftraggeber)* | ⚠️ belegt im Planungsumfeld: App *planbar.app* (Personal- und Auftragsplanung für Handwerksbetriebe, PlanBar GbR), *planbar365*, Eintrag im DPMA-Markenregister (Inhalt noch zu prüfen) |
+| Zielbar | Keine App gefunden (Variante zu «Planbar») |
 | Gipfelbuch | ❌ belegt: *Gipfelbuch & Wandertouren* im App Store |
 | Cairn | ❌ stark belegt: mehrere Apps, u. a. *Cairn: The Trail Safety App*, *Cairn Milestones* |
 | Vorhaben, Zeitbogen, Projektli, Waymark | nicht geprüft (nicht in der engeren Wahl) |
@@ -81,6 +83,10 @@ Klar und frei, aber weniger eigenständig.
 4. Entscheid als ADR festhalten, Repository anlegen und den lokalen Ordner umbenennen.
 
 ## Quellen der Websuche
+
+- [planbar.app (App Store)](https://apps.apple.com/us/app/planbarapp/id1465237946?l=en)
+- [planbar (OMR Reviews)](https://omr.com/de/reviews/product/planbar)
+- [DPMA-Register, Eintrag 3020212202760](https://register.dpma.de/DPMAregister/marke/register/3020212202760/DE?lang=en)
 
 - [Gipfelbuch & Wandertouren (App Store)](https://apps.apple.com/at/app/gipfelbuch-wandertouren/id545968374)
 - [Cairn: The Trail Safety App (App Store)](https://apps.apple.com/us/app/cairn-the-trail-safety-app/id964300002)
