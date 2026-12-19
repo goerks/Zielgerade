@@ -77,3 +77,5 @@ version: 0.2
 | Q-INT-01-37 | **Weitere Verbesserungen** am Prototyp prüfen und vorschlagen. | B-23 |
 | Q-INT-01-38 | Daten aus anderen Apps, z. B. **Mails mit einer Erinnerung** oder **Aufgaben** (Tasks), sollen **in dieser App zusammengeführt** werden; eine **enge Kopplung** zu anderen Apps soll möglich sein. | B-25 |
 | Q-INT-01-39 | Die Referenzen im Prototyp sollen **anklickbar** sein (Sprung zur Anforderung bzw. zum Use Case) und am Desktop beim **Darüberfahren** zeigen, worauf sie verweisen. | B-25 |
+| Q-INT-01-40 | **Alpenglühen** ist «für den Moment» der **Favorit** unter den Styling-Varianten. | B-27 |
+| Q-INT-01-41 | Die Spec-Hinweise im Prototyp **stören** beim Ansehen der Oberfläche; sie sollen sich mit einem **Schalter ausblenden** lassen und sind nur für die fachliche Prüfung nötig. | B-27 |

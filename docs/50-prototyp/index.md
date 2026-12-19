@@ -31,6 +31,8 @@ Der Prototyp speichert nichts. Die Beispieldaten sind fiktiv, angelehnt an die B
 
 ## Spec-Hinweise anklicken (Runde 3, Q-INT-01-39)
 
+- **Ein- und ausblenden** (Runde 4, Q-INT-01-41): Schalter «Spec-Hinweise» oben rechts, auf dem iPhone unten links, oder Taste **H**. Standardmässig ausgeblendet; die Wahl wird gemerkt. Standard-Variante ist jetzt Alpenglühen.
+
 - **Darüberfahren** (Desktop): Vorschau mit Text, Art und Status der Anforderung, Annahme, Frage oder des Use-Case-Schritts.
 - **Anklicken:** öffnet die Stelle in der Spezifikation auf GitHub (Abschnitt der Anforderung bzw. Hauptszenario oder Erweiterungen des Use Case). Auf dem iPhone: antippen, dann «Öffnen».
 - Die Texte erzeugt `tools/prototyp-spec.py` aus der Spezifikation; `tools/docs-build.sh` ruft es auf, damit der Prototyp nie veraltete Texte zeigt.
@@ -73,7 +75,7 @@ Jeder Vorschlag wird erst nach Ihrer Auswahl zur Anforderung.
 | Variante | Farbwelt | App-Symbol | Wirkung |
 |---|---|---|---|
 | **Zielflagge** | Blau → Türkis, helle Flächen | Etappen als Punkte auf einer Linie, am Ende die Zielflagge | ruhig, sachlich, gut lesbar |
-| **Alpenglühen** | Orange → Rot → Violett, warme helle Flächen | Abendrot über einem Grat, Flagge auf dem Gipfel | warm, persönlich, Schweizer Bezug |
+| **Alpenglühen** ★ vorläufiger Favorit (Q-INT-01-40) | Orange → Rot → Violett, warme helle Flächen | Abendrot über einem Grat, Flagge auf dem Gipfel | warm, persönlich, Schweizer Bezug |
 | **Zielband** | Dunkel mit Signalgrün | Laufbahn, die in die Zielgerade mündet, mit Zielband | sportlich, kontrastreich, auffällig |
 
 Die Varianten lassen sich mischen, z. B. das Symbol der einen mit der Farbwelt der anderen. Der Entscheid fliesst als ADR in die Architektur ein (arc42, Kapitel 8).
@@ -85,4 +87,4 @@ Die Varianten lassen sich mischen, z. B. das Symbol der einen mit der Farbwelt d
 3. **Zustand und Fortschritt:** Passt die Ableitung aus erledigten Aufgaben und erfüllten Kriterien (F-16)?
 4. **Standardsortierung** und ob sich die App Ihre Wahl merkt (F-18)?
 5. Welche **weiteren Vorschläge** P-1 bis P-9 sollen in die Spezifikation?
-6. Welche **Styling-Variante** (oder welche Mischung)? Lieber **du**-Form statt neutral?
+6. Alpenglühen ist vorläufig gesetzt. Lieber **du**-Form statt neutral?
