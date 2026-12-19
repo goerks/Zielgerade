@@ -23,7 +23,8 @@ struct AufgabeErfassen: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("z. B. Offerten vergleichen", text: $bezeichnung)
+                    TextField("Bezeichnung", text: $bezeichnung, prompt: Text("z. B. Offerten vergleichen"))
+                        .labelsHidden()
                         .focused($fokus)
                         .accessibilityIdentifier("aufgabe.bezeichnung")
                         .onSubmit(sichern)
@@ -96,7 +97,8 @@ struct TerminErfassen: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("z. B. Versammlung", text: $bezeichnung)
+                    TextField("Bezeichnung", text: $bezeichnung, prompt: Text("z. B. Versammlung"))
+                        .labelsHidden()
                         .focused($fokus)
                         .accessibilityIdentifier("termin.bezeichnung")
                         .onChange(of: bezeichnung) { fehler.removeAll { $0 == .bezeichnungFehlt } }
