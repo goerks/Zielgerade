@@ -1,0 +1,33 @@
+{
+  "formatVersion" : 1,
+  "vorhaben" : [
+    {
+      "abschlusskriterien" : [
+        { "beschreibung" : "Anlage ist am Netz", "erfuellt" : false, "id" : "6C1F2E10-0000-4000-8000-000000000001" }
+      ],
+      "aufgaben" : [
+        { "bezeichnung" : "Offerten vergleichen", "faelligkeitsdatum" : "2027-01-15", "id" : "6C1F2E10-0000-4000-8000-000000000002", "stand" : "offen" },
+        { "bezeichnung" : "Referenzen einholen", "id" : "6C1F2E10-0000-4000-8000-000000000003", "stand" : "erledigt" }
+      ],
+      "bezeichnung" : "Beispielvorhaben Solaranlage",
+      "erstelltAm" : "2026-12-19T10:00:00Z",
+      "geplantesEnde" : "2027-09-30",
+      "id" : "6C1F2E10-0000-4000-8000-000000000000",
+      "kritikalitaet" : "hoch",
+      "startdatum" : "2027-01-05",
+      "termine" : [
+        { "beginn" : "2027-01-27T18:00:00Z", "bezeichnung" : "Versammlung", "id" : "6C1F2E10-0000-4000-8000-000000000004" }
+      ],
+      "ziel" : "Eine Solaranlage auf dem Dach realisieren."
+    },
+    {
+      "abschlusskriterien" : [],
+      "aufgaben" : [],
+      "bezeichnung" : "Nur mit Bezeichnung",
+      "erstelltAm" : "2026-12-19T11:00:00Z",
+      "id" : "6C1F2E10-0000-4000-8000-000000000010",
+      "kritikalitaet" : "tief",
+      "termine" : []
+    }
+  ]
+}

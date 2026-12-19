@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Annahmen und offene Fragen
 
-> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: A-19 bis A-30, F-12 bis F-20) · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
+> **Status: Entwurf** · Version 0.3 (gegenüber v0.2: Bestätigungen aus B-29, A-31) · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
 > Wird eine Annahme bestätigt, wird die Bestätigung als neuer Beitrag im [Interview-Protokoll](../00-quellen/interview-protokoll.md) erfasst. Die betroffenen Artefakte verweisen dann auf diese Quelle statt auf die Annahme.
 
 ## Annahmen
@@ -21,7 +21,7 @@ version: 0.2
 | A-07 | Die zwei wichtigsten Use Cases sind **UC-01 Vorhaben aufsetzen** und **UC-02 Eckpunkte eines Vorhabens erfassen**. | Im Interview zuerst und am ausführlichsten genannt: Ziel beschreiben, Eckpunkte (Termine, Deadlines, Aufgaben) festhalten (B-01). | UC-01, UC-02 | offen |
 | A-08 | Ein Vorhaben darf **ohne Ziel** gespeichert und das Ziel später ergänzt werden. | Erleichtert den Start, wenn das Ziel noch unklar ist. | UC-01.4a | offen |
 | A-09 | Die **Bezeichnung** ist die einzige Pflichtangabe eines Vorhabens. | Minimale Hürde beim Erfassen. | UC-01.7a, DM-Vorhaben | offen |
-| A-10 | Wer die Erfassung **abbricht**, wird gefragt, ob die Eingaben verworfen werden sollen. Es entstehen keine halb erfassten Einträge. | Übliches Verhalten, im Interview nicht besprochen. | UC-01 \*a, UC-02 \*a | offen |
+| A-10 | Wer die Erfassung **abbricht**, wird gefragt, ob die Eingaben verworfen werden sollen. Es entstehen keine halb erfassten Einträge. | Übliches Verhalten, im Interview nicht besprochen. | UC-01 \*a, UC-02 \*a | bestätigt (B-29, Q-INT-01-42) |
 | A-11 | Das **geplante Ende** darf leer bleiben oder ungefähr sein, wenn das Ende ein Ereignis statt eines Datums ist. | Beispiel PV-Anlage: abgeschlossen, wenn Förderbeiträge verteilt sind und die Anlage läuft (B-01). | UC-01.5a, DM-Vorhaben | offen |
 | A-12 | Eckpunkte werden im Vorhaben **chronologisch** angezeigt, solche ohne Datum am Schluss. | Übersichtlichkeit; nicht besprochen. | UC-02.7 | offen |
 | A-13 | Ein Termin hat optional ein **Ende** und einen **Ort**, eine Aufgabe optional eine **Notiz**. **Pflicht** sind: Bezeichnung; bei Frist und Termin zusätzlich das Datum. | Übliche Angaben, im Interview nicht genannt. | UC-02.6a, DM-Termin, DM-Aufgabe | offen |
@@ -34,16 +34,19 @@ version: 0.2
 | A-20 | Die **Verbindlichkeit «muss»** gilt für alle Funktionen, die der Auftraggeber im Interview beschrieben hat, auch wo er sie nicht ausdrücklich als zwingend bezeichnet hat. | Im Interview wurden Wünsche beschrieben, aber nicht priorisiert. Im Review je Anforderung bestätigen oder auf «soll» setzen. | alle FA | offen |
 | A-21 | Ein Vorhaben ist auf **einer Übersichtsseite** vollständig einsehbar («an einem Ort»). | Das Interview nennt viele Angaben je Vorhaben (B-01); dass sie gesammelt an einer Stelle erscheinen, ist eine Deutung des Ziels der App. | FA-VOR-09 | offen |
 | A-22 | Das Fälligkeitsdatum ist **im Einzelfall freiwillig**; die Funktion selbst ist verlangt. | «vielleicht auch mit Fälligkeitsdatum» (B-01) lässt beide Deutungen zu. | FA-AUF-02 | offen |
-| A-23 | Das Datenmodell ergänzt Attribute, die für die genannten Funktionen nötig scheinen, aber nicht genannt wurden: **erfüllt** beim Abschlusskriterium (Anfangswert *nein*), **abgeschlossen am** beim Vorhaben, **Kontaktangaben** bei Kontakten nur in der App, Anfangsstatus *laufend* beim Vorhaben. | Ohne diese Attribute liessen sich FA-VOR-04, FA-VOR-07 und FA-KON-03 nicht prüfen. | DM-Abschlusskriterium, DM-Vorhaben, DM-Kontakt, UC-01 Erfolgsgarantie | offen |
+| A-23 | Das Datenmodell ergänzt Attribute, die für die genannten Funktionen nötig scheinen, aber nicht genannt wurden: **erfüllt** beim Abschlusskriterium (Anfangswert *nein*), **abgeschlossen am** beim Vorhaben, **Kontaktangaben** bei Kontakten nur in der App, Anfangsstatus beim Vorhaben (seit B-29: *geplant*, siehe Q-INT-01-44). | Ohne diese Attribute liessen sich FA-VOR-04, FA-VOR-07 und FA-KON-03 nicht prüfen. | DM-Abschlusskriterium, DM-Vorhaben, DM-Kontakt, UC-01 Erfolgsgarantie | offen |
 | A-24 | Ein Online-Link beim Termin lässt sich **direkt öffnen**. | FA-TER-02 verlangt nur das Zuordnen; ohne Öffnen hätte der Link wenig Nutzen. | UC-02.5b | offen |
 | A-25 | «Kritik, Qualität» bzw. «Kritik Qualität» meint **Kritikalität**, «Nachnahme» meint **nach Name** (Bezeichnung des Vorhabens). | Deutung von Erkennungsfehlern der Spracheingabe (B-23). | FA-VOR-11, Q-INT-01-36 | offen |
-| A-26 | Die **Kritikalität** setzt der Nutzer je Vorhaben selbst, in drei Stufen *hoch*, *mittel*, *tief*; Anfangswert *mittel*. | Im Interview nicht näher bestimmt; die einfachste Form (siehe F-15). | FA-VOR-13, DM-Vorhaben, UC-01.6 | offen |
+| A-26 | Die **Kritikalität** setzt der Nutzer je Vorhaben selbst, in drei Stufen *hoch*, *mittel*, *tief*; Anfangswert *hoch* (geändert gemäss B-29). | Im Interview nicht näher bestimmt; die einfachste Form (siehe F-15). | FA-VOR-13, DM-Vorhaben, UC-01.6 | bestätigt (B-29, Q-INT-01-43) |
 | A-27 | **Fortschritt** = Anteil erledigter Aufgaben und erfüllter Abschlusskriterien. **Zustand** = *überfällig* (eine offene Aufgabe hat ihr Fälligkeitsdatum überschritten), *bald fällig* (Frist, Termin oder Aufgabe in den nächsten 7 Tagen), *im Plan*; zusätzlich *Ziel noch offen*. | Im Interview nicht bestimmt; aus den vorhandenen Daten ableitbar, ohne weitere Eingaben (siehe F-16). | FA-VOR-10 | offen |
 | A-28 | In der Erfassungsmaske stehen **Bezeichnung, Ziel und geplantes Ende** direkt sichtbar; **Abschlusskriterien und Kritikalität** stehen eingeklappt darunter. Pflicht bleibt nur die Bezeichnung (A-09). | «relevante, notwendige Punkte direkt, optionale später oder unten» (B-23); welche Angaben relevant sind, wurde nicht gesagt (siehe F-17). | NFA-BEN-04, UC-01.2 | offen |
 | A-29 | «Enge Kopplung» heisst: Einträge anderer Apps werden in der App **angezeigt, nicht kopiert**, und lassen sich mit einem Tipp in der **Ursprungs-App öffnen**. | Deutung von «enge Kopplung zu anderen [Apps]» (B-25); passt zu «Mails nur verlinken» (B-03). | FA-INT-03 | offen |
 | A-30 | Auch **Eckpunkte** werden in **einer Maske** erfasst, ohne Schrittfolge mit «Weiter». | Die Kritik an der Schrittfolge (B-23) betraf das Erfassen eines Vorhabens; dass sie auch für Eckpunkte gilt, ist eine Übertragung. | UC-02.4, NFA-BEN-04 | offen |
+| A-31 | **Manuell starten** heisst: das Startdatum wird auf heute gesetzt. Der Stand *geplant* / *laufend* ergibt sich damit allein aus dem Startdatum. | Einfachste Abbildung von «läuft ab dem Startdatum oder wenn es manuell gestartet wird» (B-29). | DM-Vorhaben, UC-01.3b | offen |
 
 ## Offene Fragen
+
+> Gemäss B-29 (Q-INT-01-49) werden die offenen Fragen für den ersten Durchstich von UC-01 und UC-02 **vorerst nicht beantwortet**; wo nötig gilt der heutige Vorschlag.
 
 | ID | Frage | Betrifft | Status |
 |---|---|---|---|
@@ -56,7 +59,7 @@ version: 0.2
 | F-07 | Genügt ein **Abschlusskriterium** als Text mit «erfüllt / nicht erfüllt»? | FA-VOR-04, DM-Abschlusskriterium | offen |
 | F-08 | Brauchen Aufgaben **weitere Zustände** (z. B. «wartet auf …») oder **Abfolgen** (erfassen → prüfen → freigeben)? Im Interview: «ob das ein Prozess ist, ist etwas anderes». | FA-AUF-03, DM-Aufgabe | offen |
 | F-09 | Müssen **Frist** und **Termin** unterschieden werden, oder ist eine Frist einfach ein Termin ohne Dauer? | A-14, DM-Frist, DM-Termin | offen |
-| F-10 | Braucht ein Vorhaben auch ein **Startdatum**? | DM-Vorhaben | offen |
+| F-10 | Braucht ein Vorhaben auch ein **Startdatum**? | DM-Vorhaben | beantwortet: ja, ein Vorhaben läuft ab dem Startdatum oder wenn es manuell gestartet wird (Q-INT-01-44) |
 | F-11 | Wie werden Sie **beim Start eines Vorhabens** vorgehen (angebotenes Gespräch, B-03)? Das prägt UC-01 und spätere Vorlagen. | UC-01, Q-INT-01-13 | offen |
 | F-12 | Wie soll ein **ungefähres Ende** erfasst werden, z. B. «Sommer 2027» oder «Q3 2027»? Reicht ein Monat? | A-11, DM-Vorhaben, UC-01.5a | offen |
 | F-13 | Haben Termine immer eine **Uhrzeit**, oder gibt es **ganztägige** Termine (z. B. «Termin für die Bekanntgabe»)? | FA-TER-01, DM-Termin, UC-02.6a | offen |

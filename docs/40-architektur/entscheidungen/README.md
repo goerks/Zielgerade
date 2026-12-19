@@ -13,5 +13,6 @@ Nummern werden nie wiederverwendet. Wird eine Entscheidung abgelöst, erhält si
 | [0004](0004-name-zielgerade.md) | Name «Zielgerade» | Entwurf |
 | [0005](0005-spec-driven-vorgehen.md) | Spec-driven nach Artefakten des Unified Process | Entwurf |
 | [0006](0006-doku-website.md) | Spezifikation als Doku-Website (MkDocs) | Entwurf (vorgeschlagen) |
+| [0007](0007-datenhaltung-inkrement-1.md) | Datenhaltung ab Inkrement 1: versioniertes JSON-Dokument mit Migration im Kern | Entwurf (vorgeschlagen) |
 
 Vorlage: [vorlage.md](vorlage.md)

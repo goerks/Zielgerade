@@ -5,7 +5,7 @@ version: 0.2
 
 # Prototyp zu UC-01, UC-02 und UC-11
 
-> **Status: Entwurf** · Version 0.2 (Runde 2 nach der Rückmeldung B-23) · Wegwerf-Prototyp (kein Produktcode) · Quellen: Q-INT-01-25 (interaktiver Prototyp), Q-INT-01-32 (Styling-Varianten), Q-INT-01-34 bis Q-INT-01-37 (Rückmeldung)
+> **Status: Entwurf** · Wegwerf-Prototyp, **abgelöst durch die App** ([Inkrement 1](../70-umsetzung/inkrement-1.md)); zeigt den Stand vor UC-01/UC-02 v1.0, einige Schrittnummern sind deshalb veraltet · Version 0.2 (Runde 2 nach der Rückmeldung B-23) · Wegwerf-Prototyp (kein Produktcode) · Quellen: Q-INT-01-25 (interaktiver Prototyp), Q-INT-01-32 (Styling-Varianten), Q-INT-01-34 bis Q-INT-01-37 (Rückmeldung)
 
 <a href="prototyp.html" target="_blank"><b>▶︎ Prototyp öffnen</b></a> (neues Fenster; auf dem iPhone bildschirmfüllend, Steuerung über «⚙︎ Prototyp»)
 

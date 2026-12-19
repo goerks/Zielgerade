@@ -111,8 +111,11 @@ def main() -> int:
     used = set(re.findall(r'h\(([^)]*)\)', html))
     ids = {i for grp in used for i in re.findall(r'"([^"]+)"', grp)}
     missing = sorted(i for i in ids if re.match(r"^(FA|NFA|RB|A|F|UC|Q-INT)-", i) and i not in spec)
-    print(f"{len(spec)} Einträge geschrieben" + (f"; im Prototyp verwendet, aber nicht gefunden: {', '.join(missing)}" if missing else ""))
-    return 1 if missing else 0
+    print(f"{len(spec)} Einträge geschrieben")
+    if missing:
+        # Der Prototyp bildet den Stand vor UC v1.0 ab; alte Schrittnummern bleiben ohne Verweis (kein Fehler).
+        print(f"Hinweis: im Prototyp verwendet, in der aktuellen Spezifikation nicht mehr vorhanden: {', '.join(missing)}")
+    return 0
 
 
 if __name__ == "__main__":

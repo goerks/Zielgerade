@@ -1,0 +1,144 @@
+# CI für Zielgerade (ADR-0002, Ebene B): Spezifikation prüfen, Kern unter Linux testen,
+# App auf macOS für iPhone/iPad (Simulator) und Mac bauen, Bildschirmfotos erzeugen.
+# Ergebnisse (Logs, Bildschirmfotos) landen zusätzlich im Branch «ci-ergebnisse»,
+# damit sie ohne Mac und ohne Actions-Oberfläche lesbar sind.
+name: CI
+
+on:
+  push:
+    branches: [main, "spec/**", "inkrement/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  spezifikation:
+    name: Rückverfolgbarkeit (trace.py)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/trace.py --check
+
+  kern-linux:
+    name: Kern testen (Linux, Swift 6.4)
+    runs-on: ubuntu-latest
+    container: swift:6.4-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd app && swift test
+
+  app-macos:
+    name: App bauen (iOS-Simulator, macOS) und Bildschirmfotos
+    needs: kern-linux
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge
+        run: |
+          mkdir -p ci
+          { xcodebuild -version; swift --version; sw_vers; } | tee ci/werkzeuge.txt
+          brew install xcodegen >/dev/null
+          xcodegen --version | tee -a ci/werkzeuge.txt
+
+      - name: Projekt passt zu project.yml?
+        run: |
+          cd app
+          xcodegen generate --quiet
+          if ! git diff --quiet -- Zielgerade.xcodeproj; then
+            echo "::warning::Zielgerade.xcodeproj weicht von project.yml ab (andere XcodeGen-Version?)"
+            git diff --stat -- Zielgerade.xcodeproj | tee ../ci/projekt-abweichung.txt
+          fi
+
+      - name: Kern testen (macOS)
+        run: cd app && swift test 2>&1 | tee ../ci/kern-macos.txt | tail -5
+
+      - name: Simulator wählen
+        id: sim
+        run: |
+          SIM=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          ios = sorted([r for r in d if "iOS" in r], key=lambda r: [int(x) for x in r.split("iOS-")[-1].split("-")])
+          for r in reversed(ios):
+              phones = [x for x in d[r] if x["name"].startswith("iPhone") and "Pro" in x["name"] and "Max" not in x["name"]] or [x for x in d[r] if x["name"].startswith("iPhone")]
+              if phones:
+                  print(phones[0]["udid"]); break')
+          echo "udid=$SIM" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$SIM" | tee ci/simulator.txt
+
+      - name: iOS bauen (Simulator)
+        run: |
+          cd app
+          xcodebuild -project Zielgerade.xcodeproj -scheme ZielgeradeIOS -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build \
+            > ../ci/build-ios.txt 2>&1 || { grep -E "error:|BUILD FAILED" ../ci/build-ios.txt | head -50; exit 1; }
+          grep -E "warning:" ../ci/build-ios.txt | sort -u | head -30 || true
+
+      - name: macOS bauen
+        run: |
+          cd app
+          xcodebuild -project Zielgerade.xcodeproj -scheme ZielgeradeMac -configuration Debug \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build \
+            > ../ci/build-macos.txt 2>&1 || { grep -E "error:|BUILD FAILED" ../ci/build-macos.txt | head -50; exit 1; }
+
+      - name: Bildschirmfotos im iPhone-Simulator
+        run: |
+          SIM=${{ steps.sim.outputs.udid }}
+          APP=app/build/Build/Products/Debug-iphonesimulator/Zielgerade.app
+          xcrun simctl boot "$SIM" || true
+          xcrun simctl bootstatus "$SIM" -b
+          xcrun simctl status_bar "$SIM" override --time "09:41" --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$SIM" "$APP"
+          aufnahme() {
+            xcrun simctl terminate "$SIM" ch.zielgerade.app 2>/dev/null || true
+            xcrun simctl launch "$SIM" ch.zielgerade.app "$@"
+            sleep 8
+          }
+          aufnahme; xcrun simctl io "$SIM" screenshot ci/iphone-1-leer.png
+          for ansicht in liste neu detail aufgabe termin; do
+            aufnahme -demo -ansicht "$ansicht"
+            xcrun simctl io "$SIM" screenshot "ci/iphone-2-$ansicht.png"
+          done
+          xcrun simctl ui "$SIM" appearance dark
+          aufnahme -demo -ansicht detail
+          xcrun simctl io "$SIM" screenshot ci/iphone-3-detail-dunkel.png
+
+      - name: Ergebnisse in Branch «ci-ergebnisse» ablegen
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "# CI ${GITHUB_SHA::7} – ${{ job.status }}"
+            echo
+            echo "Branch: ${GITHUB_REF_NAME} · Lauf: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            for f in ci/*.png; do [ -e "$f" ] && echo "![$(basename "$f")]($(basename "$f"))"; done
+          } > ci/README.md
+          ZIEL="laeufe/${GITHUB_SHA::7}"
+          cd "$RUNNER_TEMP"
+          rm -rf ergebnisse && mkdir ergebnisse && cd ergebnisse
+          git init -q
+          git config user.name "zielgerade-ci"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin ci-ergebnisse; then git checkout -q -b ci-ergebnisse FETCH_HEAD; else git checkout -q --orphan ci-ergebnisse; fi
+          rm -rf "$ZIEL" neueste
+          mkdir -p "$ZIEL"
+          cp -R "$GITHUB_WORKSPACE/ci/." "$ZIEL/"
+          cp -R "$ZIEL" neueste
+          git add -A
+          git commit -qm "CI ${GITHUB_SHA::7} (${{ job.status }})" || exit 0
+          for i in 1 2 3; do git push -q origin ci-ergebnisse && break; sleep 5; git pull -q --rebase origin ci-ergebnisse || true; done
