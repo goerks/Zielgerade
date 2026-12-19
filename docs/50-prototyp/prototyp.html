@@ -206,6 +206,11 @@ b.late { color: var(--danger); }
 [data-hints="on"] .hintline { display: flex; }
 
 /* Schmale Bildschirme (iPhone): App bildschirmfüllend, Steuerung als Blatt */
+.hinttoggle { position: fixed; top: 16px; right: 18px; z-index: 60; display: flex; align-items: center; gap: 8px; border: 1px solid #d5dae3; border-radius: 22px; padding: 8px 14px 8px 10px; background: #fff; color: #1f2430; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
+.hinttoggle .dot { width: 34px; height: 20px; border-radius: 10px; background: #d1d5db; position: relative; transition: background .2s; }
+.hinttoggle .dot::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.hinttoggle[aria-checked="true"] .dot { background: #7c3aed; }
+.hinttoggle[aria-checked="true"] .dot::after { left: 16px; }
 .fab { display: none; }
 @media (max-width: 760px) {
   .layout { display: block; height: auto; }
@@ -213,14 +218,15 @@ b.late { color: var(--danger); }
   .phone { width: 100%; height: 100vh; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; background: transparent; }
   .screen { border-radius: 0; }
   .island, .statusbar { display: none; }
-  .viewport { top: env(safe-area-inset-top, 0); padding-top: 8px; }
+  .viewport { top: env(safe-area-inset-top, 0); padding-top: 8px; padding-bottom: 70px; }
   .panel { display: none; position: fixed; inset: auto 0 0 0; max-height: 80vh; z-index: 50; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.25); border: 0; }
   body.panel-open .panel { display: block; }
+  .hinttoggle { top: auto; bottom: 18px; right: auto; left: 14px; background: #111827; color: #fff; border: 0; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
   .fab { display: block; position: fixed; right: 14px; bottom: 18px; z-index: 60; border: 0; border-radius: 22px; padding: 10px 14px; background: #111827; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
 }
 </style>
 </head>
-<body data-variant="v1" data-hints="on">
+<body data-variant="v2" data-hints="off">
 <div class="layout">
   <aside class="panel" id="panel">
     <h1>Zielgerade · Prototyp</h1>
@@ -230,8 +236,8 @@ b.late { color: var(--danger); }
     <div class="variants" id="variants"></div>
 
     <h2>Spezifikation</h2>
-    <div class="toggle-row">Spec-Hinweise einblenden <button class="switch" id="hintswitch" role="switch" aria-checked="true" aria-label="Spec-Hinweise"></button></div>
-    <p class="note">Violett: Use-Case-Schritt bzw. Anforderung. Gelb: Annahme, noch nicht bestätigt. Blau: offene Frage.<br><b>Darüberfahren</b> zeigt den Text, <b>Anklicken</b> öffnet die Stelle in der Spezifikation (GitHub, neues Fenster). Auf dem iPhone: antippen, dann «Öffnen».</p>
+    <div class="toggle-row">Spec-Hinweise einblenden <button class="switch" id="hintswitch" role="switch" aria-checked="false" aria-label="Spec-Hinweise"></button></div>
+    <p class="note">Schalter auch oben rechts (auf dem iPhone unten links) oder Taste <b>H</b>. Standard: ausgeblendet.<br>Violett: Use-Case-Schritt bzw. Anforderung. Gelb: Annahme, noch nicht bestätigt. Blau: offene Frage.<br><b>Darüberfahren</b> zeigt den Text, <b>Anklicken</b> öffnet die Stelle in der Spezifikation (GitHub, neues Fenster). Auf dem iPhone: antippen, dann «Öffnen».</p>
 
     <h2>Abläufe direkt starten</h2>
     <div class="flows">
@@ -257,6 +263,7 @@ b.late { color: var(--danger); }
     </div></div>
   </main>
 </div>
+<button class="hinttoggle" id="hinttoggle" role="switch" aria-checked="false" title="Spec-Hinweise ein- oder ausblenden (Taste H)"><span class="dot"></span><span class="lbl">Spec-Hinweise</span></button>
 <button class="fab" id="fab">⚙︎ Prototyp</button>
 <div class="tip" id="tip" hidden></div>
 
@@ -270,7 +277,7 @@ b.late { color: var(--danger); }
 const VARIANTS = [
   { id: "v1", name: "Zielflagge", text: "Klar und ruhig: Blau, das in Türkis übergeht. Etappen als Punkte, am Ende die Zielflagge.",
     swatches: ["#2f6fed", "#1bb5a5", "#f3f5f9", "#111827"] },
-  { id: "v2", name: "Alpenglühen", text: "Warm und schweizerisch: Abendrot über dem Grat, die Flagge auf dem Gipfel.",
+  { id: "v2", name: "Alpenglühen ★ Favorit", text: "Warm und schweizerisch: Abendrot über dem Grat, die Flagge auf dem Gipfel.",
     swatches: ["#f39a4a", "#d9542b", "#8e3b8a", "#fbf5f0"] },
   { id: "v3", name: "Zielband", text: "Sportlich und dunkel: Laufbahn in die Zielgerade, Zielband in Signalgrün.",
     swatches: ["#0e1013", "#23272e", "#c6f432", "#5ee0c4"] },
@@ -1175,6 +1182,18 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
 },
+"Q-INT-01-40": {
+"k": "Aussage aus dem Interview (B-27)",
+"x": "Alpenglühen ist «für den Moment» der Favorit unter den Styling-Varianten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
+"Q-INT-01-41": {
+"k": "Aussage aus dem Interview (B-27)",
+"x": "Die Spec-Hinweise im Prototyp stören beim Ansehen der Oberfläche; sie sollen sich mit einem Schalter ausblenden lassen und sind nur für die fachliche Prüfung nötig.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
+},
 "UC-01": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben aufsetzen",
@@ -1873,19 +1892,31 @@ document.addEventListener("keydown", ev => {
 function setVariant(id) {
   document.body.dataset.variant = id;
   document.querySelectorAll(".variant").forEach(b => b.setAttribute("aria-pressed", b.dataset.variantId === id));
-  try { localStorage.setItem("zielgerade-variante", id); } catch (e) {}
+  try { localStorage.setItem("zielgerade-variante-2", id); } catch (e) {}
 }
 document.getElementById("variants").innerHTML = VARIANTS.map(v => `<button class="variant" data-variant-id="${v.id}" aria-pressed="false">
   ${iconSVG(v.id)}<span><b>${v.name}</b><small>${v.text}</small><span class="swatches">${v.swatches.map(c => `<i style="background:${c}"></i>`).join("")}</span></span></button>`).join("");
 const hs = document.getElementById("hintswitch");
-hs.addEventListener("click", () => { const on = hs.getAttribute("aria-checked") !== "true"; hs.setAttribute("aria-checked", on); document.body.dataset.hints = on ? "on" : "off"; });
+const ht = document.getElementById("hinttoggle");
+function setHints(on, keep = true) {
+  document.body.dataset.hints = on ? "on" : "off";
+  hs.setAttribute("aria-checked", on); ht.setAttribute("aria-checked", on);
+  if (!on) document.getElementById("tip").hidden = true;
+  if (keep) try { localStorage.setItem("zielgerade-hinweise", on ? "an" : "aus"); } catch (e) {}
+}
+hs.addEventListener("click", () => setHints(hs.getAttribute("aria-checked") !== "true"));
+ht.addEventListener("click", () => setHints(ht.getAttribute("aria-checked") !== "true"));
+document.addEventListener("keydown", ev => { if ((ev.key === "h" || ev.key === "H") && !ev.target.matches("input, textarea")) setHints(document.body.dataset.hints !== "on"); });
 document.getElementById("fab").addEventListener("click", () => document.body.classList.toggle("panel-open"));
 
-let start = "v1"; try { start = localStorage.getItem("zielgerade-variante") || "v1"; } catch (e) {}
+// Standard: Alpenglühen (Favorit des Auftraggebers, B-27)
+let start = "v2"; try { start = localStorage.getItem("zielgerade-variante-2") || "v2"; } catch (e) {}
+let hintsOn = false; try { hintsOn = localStorage.getItem("zielgerade-hinweise") === "an"; } catch (e) {}
 const q = new URLSearchParams(location.search);
 if (q.get("variante")) start = q.get("variante");
 setVariant(start);
-if (q.get("hinweise") === "aus") hs.click();
+if (q.get("hinweise")) hintsOn = q.get("hinweise") === "an";
+setHints(hintsOn, false);
 if (q.get("ablauf") && flows[q.get("ablauf")]) flows[q.get("ablauf")]();
 // Zustand über eine neue Version hinweg behalten (nur im Claude-Artifact wirksam)
 const hot = window.claude?.hot;

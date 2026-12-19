@@ -10,7 +10,7 @@ status: Entwurf
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 39 | – |
+| Quellen (Interview) | 41 | – |
 | Anforderungen | 57 | 57 Entwurf |
 | Use Cases | 11 | 11 Entwurf |
 | Entitäten | 11 | – |
@@ -124,6 +124,8 @@ status: Entwurf
 | Q-INT-01-37 | – | 50-prototyp/index.md |
 | Q-INT-01-38 | FA-INT-01, FA-INT-02, FA-INT-03 | – |
 | Q-INT-01-39 | – | 50-prototyp/index.md |
+| Q-INT-01-40 | – | 50-prototyp/index.md |
+| Q-INT-01-41 | – | 50-prototyp/index.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 

@@ -127,3 +127,11 @@ Rückmeldung als Q-INT-01-34 bis Q-INT-01-37 aufgenommen. Deutungen der Sprachei
 ## B-26 · Agent (gekürzt)
 
 Spec-Hinweise im Prototyp anklickbar (Sprung zur Stelle in der Spezifikation auf GitHub) und mit Vorschau beim Darüberfahren. Zusammenführen als Q-INT-01-38/39, FA-INT-01 bis FA-INT-03; Machbarkeit der Mail-Erinnerungen als Frage F-19 und Risiko (Spike). Links auf UC-01 und UC-02 im Chat.
+
+## B-27 · Auftraggeber · Styling-Favorit, Hinweise ausblendbar
+
+> was ich sicher schon sagen kann, ist, dass Alpenglühen mein Favorit ist für den Moment. Ich hab gesehen, dass diese diese Referenzen auf die auf die Anforderung sind zerstören beim Review und der Oberfläche. Kannst du mir da bitte in wie ein Switcher oder sowas anbieten, um das ein undankbar zu machen. Ich denke das ist nur relevant wenn ich es wirklich prüfen will, ob die Anforderung sachgerecht sind war ansonsten ist es mir umständlich als etwas anderes. Also mach mir einen Switch, damit ich die auch ausblenden kann.
+
+## B-28 · Agent (gekürzt)
+
+Alpenglühen als vorläufiger Favorit festgehalten (Q-INT-01-40) und im Prototyp als Standard gesetzt. Gut sichtbarer Schalter «Spec-Hinweise», standardmässig aus, Wahl wird gemerkt (Q-INT-01-41).
