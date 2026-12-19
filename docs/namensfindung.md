@@ -1,6 +1,6 @@
 # Namensfindung
 
-- **Status:** Runde 1 abgeschlossen, Entscheid durch den Auftraggeber offen
+- **Status:** Runde 2 (App-Store-Prüfung) abgeschlossen, Entscheid durch den Auftraggeber offen
 - **Rolle:** Koordinator
 - **Quellen:** Q-INT-01-18, Q-INT-01-19
 - **Arbeitstitel bis zum Entscheid:** «Vorhaben»
@@ -44,7 +44,21 @@ Der Name trägt zwei Dinge: die **App auf dem iPhone** und das **Vorzeigeprojekt
 
 Das ist eine **erste Websuche**, keine Markenrecherche. Für den Favoriten folgen noch: Suche im App Store CH/DE, Markenregister (Swissreg, EUIPO) und ein Namens-Check auf GitHub.
 
-## Bewertung der engeren Wahl
+## Runde 2: Prüfung im App Store (19.12.2026)
+
+Abfrage der App-Store-Suche für iPhone-, iPad- und Mac-Apps in CH, DE, AT und US mit `tools/appstore-namenscheck.py`. Geprüft wurde, ob der Name im App-Titel vorkommt.
+
+| Kandidat | Ergebnis | Belegt durch |
+|---|---|---|
+| **Planbar** | ❌ belegt (5 Apps) | *planbar.app* und *planbar365 Terminal* (PlanBar GbR), *PlanBar-App*, *Planbar Wetter*, *planbar – Haushaltsbuch* |
+| **Etappa** | ❌ belegt | *Etappa – Reiseplaner / Trip Planner* (CH, DE, AT, US). Die Websuche hatte das nicht gefunden. |
+| **Wegmarke** | ❌ belegt | *Wegmarke* (CH, DE, AT, US) |
+| **Zielbar** | ✅ frei | – |
+| **Steinmandli** | ✅ frei | – |
+
+**Lehre:** Eine allgemeine Websuche reicht für die Kollisionsprüfung nicht. Die direkte Abfrage des App Stores ist zuverlässiger.
+
+## Bewertung der engeren Wahl (Runde 1, vor der App-Store-Prüfung)
 
 | | K1 Idee | K2 kurz | K3 frei | K5 DE/EN | K6 Erinnerung | K7 Geschichte |
 |---|---|---|---|---|---|---|
