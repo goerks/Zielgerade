@@ -51,3 +51,11 @@ Jeder Test nennt im Namen den Use-Case-Schritt oder die Anforderung, die er prü
 | **TestFlight** | Die CI baut eine signierte App und lädt sie zu TestFlight; Installation und Updates direkt auf iPhone, iPad und Mac | Apple Developer Program (99 USD/Jahr), einmalig ein App-Store-Connect-Schlüssel als GitHub-Secret | **empfohlen**: echtes Gerät, echte App, kein Mac nötig |
 | Web-Variante | SwiftUI läuft nicht im Browser. Swift lässt sich zwar nach WebAssembly übersetzen (der Kern ja), die Oberfläche müsste aber ein zweites Mal gebaut werden | zweite Oberfläche | nicht empfohlen: doppelter Aufwand, anderes Gefühl als die App |
 | Simulator im Browser (Cloud-Dienst) | Ein Anbieter streamt einen iOS-Simulator in den Browser | Konto beim Anbieter; App liegt bei Dritten | nur mit Demo-Daten denkbar; widerspricht sonst der Datenhoheit (NFA-DAT-01) |
+
+## Baseline
+
+Freigegebener Stand von UC-01 v1.0 und UC-02 v1.0: Commit `8ce6601` auf dem Branch `spec/uc01-uc02`. Die Git-Tags `baseline/uc-01-v1.0` und `baseline/uc-02-v1.0` liegen lokal vor; der Agent darf aus seiner Umgebung keine Tags auf GitHub setzen. Sie lassen sich auf GitHub unter *Releases → Draft a new release → Choose a tag* oder lokal setzen:
+
+```bash
+git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && git push origin --tags
+```

@@ -5,7 +5,7 @@ version: 1.0
 
 # UC-02: Eckpunkte eines Vorhabens erfassen
 
-> **Status: Freigegeben 2026-12-19, v1.0** (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline `baseline/uc-02-v1.0` · Notation nach Cockburn (Fully Dressed)
+> **Status: Freigegeben 2026-12-19, v1.0** (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline: Commit `8ce6601` (Git-Tag `baseline/uc-02-v1.0` noch zu setzen, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
 >
 > Gegenüber v0.2: nur **Nutzer** und **System** (Q-INT-01-45); im ersten Schritt nur **Aufgaben und Termine** in **eigenen Abschnitten**, die **Frist** später (Q-INT-01-47); Spezialfälle vorerst nicht (Q-INT-01-49). Die Schritte sind neu nummeriert.
 

@@ -5,7 +5,7 @@ version: 1.0
 
 # UC-01: Vorhaben aufsetzen
 
-> **Status: Freigegeben 2026-12-19, v1.0** (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline `baseline/uc-01-v1.0` · Notation nach Cockburn (Fully Dressed)
+> **Status: Freigegeben 2026-12-19, v1.0** (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline: Commit `8ce6601` (Git-Tag `baseline/uc-01-v1.0` noch zu setzen, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
 >
 > Gegenüber v0.2: nur noch **Nutzer** und **System**, keine Oberflächenbegriffe (Q-INT-01-45); **Startdatum** und Stand *geplant* / *laufend* (Q-INT-01-44); Kritikalität mit Anfangswert **hoch** (Q-INT-01-43); Leitfragen nur als freiwillige Hilfe (Q-INT-01-46). Die Schritte sind neu nummeriert.
 

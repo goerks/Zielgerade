@@ -20,7 +20,7 @@ enum Demo {
         reise.startdatum = tag(120)
         reise.geplantesEnde = tag(127)
         reise.kritikalitaet = .tief
-        try? bestand.anlegen(reise)
+        _ = try? bestand.anlegen(reise)
 
         var weiterbildung = VorhabenEntwurf()
         weiterbildung.bezeichnung = "Abschlussarbeit Weiterbildung"
@@ -49,7 +49,7 @@ enum Demo {
 
         var modul = VorhabenEntwurf()
         modul.bezeichnung = "Neues Kurs"
-        try? bestand.anlegen(modul)
+        _ = try? bestand.anlegen(modul)
         return bestand
     }
 }
