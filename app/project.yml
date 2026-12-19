@@ -53,4 +53,16 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         ENABLE_APP_SANDBOX: YES
         ENABLE_USER_SELECTED_FILES: readonly
-    scheme: {}
+    scheme:
+      testTargets: [ZielgeradeMacUITests]
+  # Bedient die echte Mac-App (XCUITest). In Xcode: Schema ZielgeradeMac, Product → Test (⌘U).
+  ZielgeradeMacUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources: [UITests]
+    dependencies:
+      - target: ZielgeradeMac
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.zielgerade.app.uitests
+        TEST_TARGET_NAME: ZielgeradeMac

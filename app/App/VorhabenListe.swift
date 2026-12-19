@@ -23,6 +23,7 @@ struct VorhabenListe: View {
                             Label("Neues Vorhaben", systemImage: "plus")
                         }
                         .keyboardShortcut("n", modifiers: .command)
+                        .accessibilityIdentifier("neuesVorhaben")
                     }
                 }
                 .sheet(isPresented: $neuesVorhaben) {

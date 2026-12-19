@@ -20,7 +20,8 @@ struct ZielgeradeApp: App {
 }
 
 /// Startoptionen. Im Debug-Build lassen sich Beispieldaten und eine Startansicht wählen,
-/// damit die CI Bildschirmfotos erzeugen kann (`-demo`, `-ansicht liste|neu|detail|aufgabe|termin`).
+/// damit die CI Bildschirmfotos erzeugen kann (`-demo`, `-ansicht liste|neu|detail|aufgabe|termin`)
+/// und UI-Tests mit leerem Bestand ausführen können (`-uitest`).
 @MainActor
 enum Start {
     static var argumente: [String] { ProcessInfo.processInfo.arguments }
@@ -33,6 +34,11 @@ enum Start {
     static func bestand() -> Bestand {
         #if DEBUG
         if argumente.contains("-demo") { return Demo.bestand() }
+        // UI-Tests: echter Dateispeicher (durch die Sandbox), aber jedes Mal leer in einem eigenen temporären Ordner.
+        if argumente.contains("-uitest") {
+            let ordner = FileManager.default.temporaryDirectory.appendingPathComponent("uitest-\(UUID().uuidString)")
+            return Bestand(speicher: DateiSpeicher(url: ordner.appendingPathComponent("zielgerade.json")))
+        }
         #endif
         return Bestand(speicher: DateiSpeicher.standard())
     }

@@ -35,6 +35,9 @@ Jeder Test nennt im Namen den Use-Case-Schritt oder die Anforderung, die er prü
 | UC-01.3a, UC-01.3b, UC-01.5, UC-01.5a, UC-01\*a, FA-VOR-06, FA-VOR-15 | `app/Tests/ZielgeradeKernTests/UC01VorhabenAufsetzenTests.swift` |
 | UC-02.6, UC-02.6a, UC-02\*a, FA-AUF-01, FA-AUF-02, FA-TER-01 | `app/Tests/ZielgeradeKernTests/UC02EckpunkteErfassenTests.swift` |
 | NFA-DAT-03, ADR-0007 | `app/Tests/ZielgeradeKernTests/SpeicherformatTests.swift` |
+| UC-01 Hauptszenario, UC-01.5a, UC-01\*a, UC-02 Hauptszenario, UC-02.6a – an der echten Mac-App bedient | `app/UITests/MacAppUITests.swift` |
+
+Die UI-Tests starten die Mac-App mit `-uitest` (leerer Bestand in einem temporären Ordner, keine echten Daten), klicken und tippen wie ein Nutzer und legen bei jedem Schritt ein Bildschirmfoto ab. Sie laufen in der CI auf einem macOS-Rechner von GitHub; Bildschirmfotos und allfällige Absturzberichte stehen danach im Branch `ci-ergebnisse` unter `neueste/mac-ui/`. Auf dem eigenen Mac: Schema *ZielgeradeMac*, *Product → Test* (⌘U).
 
 ## Selbst bauen (auf dem Mac)
 
