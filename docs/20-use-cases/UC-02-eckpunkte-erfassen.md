@@ -1,13 +1,15 @@
 ---
-status: Freigegeben
-version: 1.0
+status: Entwurf
+version: 1.1
 ---
 
 # UC-02: Eckpunkte eines Vorhabens erfassen
 
-> **Status: Freigegeben 2026-12-19, v1.0** (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline: Commit `8ce6601` (Git-Tag `baseline/uc-02-v1.0` noch zu setzen, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
+> **Status: Entwurf, v1.1 – Änderung von v1.0** (v1.0 freigegeben 2026-12-19, Baseline Commit `8ce6601`, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
 >
-> Gegenüber v0.2: nur **Nutzer** und **System** (Q-INT-01-45); im ersten Schritt nur **Aufgaben und Termine** in **eigenen Abschnitten**, die **Frist** später (Q-INT-01-47); Spezialfälle vorerst nicht (Q-INT-01-49). Die Schritte sind neu nummeriert.
+> **Gegenüber v1.0 (für Inkrement 2):** Die Aufgabe hat zusätzlich eine **Beschreibung** und eine **Priorität** (Q-INT-01-59); der Nutzer kann sie gleich als **Erinnerung** in Apple Erinnerungen führen (Erweiterung 5a, Q-INT-01-56); neue Erweiterung 6b (kein Zugriff auf Erinnerungen). Unverändert: Hauptszenario, Termine.
+>
+> Gegenüber v0.2 (v1.0): nur **Nutzer** und **System** (Q-INT-01-45); im ersten Schritt nur **Aufgaben und Termine** in **eigenen Abschnitten**, die **Frist** später (Q-INT-01-47); Spezialfälle vorerst nicht (Q-INT-01-49). Die Schritte sind neu nummeriert.
 
 | | |
 |---|---|
@@ -36,6 +38,7 @@ version: 1.0
 
 - Der Eckpunkt ist gespeichert, dem Vorhaben zugeordnet und beim Vorhaben im Abschnitt seiner Art sichtbar (Q-INT-01-47).
 - Eine neue Aufgabe ist *offen*. ⚠️ **Annahme A-01:** Aufgaben haben einen Stand.
+- Hat der Nutzer die Aufgabe als Erinnerung gewählt (5a), liegt sie in der Liste des Vorhabens in Apple Erinnerungen und ist im Vorhaben als Erinnerung gekennzeichnet (FA-AUF-05, FA-AUF-08).
 
 ## Auslöser
 
@@ -54,34 +57,42 @@ Der Nutzer wiederholt die Schritte 3–6, bis alle bekannten Eckpunkte erfasst s
 
 ## Erweiterungen
 
+- **5a. Der Nutzer wählt, die Aufgabe in Apple Erinnerungen zu führen** (Q-INT-01-56):
+  - 5a1. Das System legt sie beim Speichern in Schritt 6 als Erinnerung in der Liste des Vorhabens an, wie in UC-12 Schritt 2–4 beschrieben. Ohne diese Wahl bleibt die Aufgabe eine lokale Aufgabe.
 - **6a. Eine Pflichtangabe fehlt** (Bezeichnung; beim Termin Datum und Zeit):
   - 6a1. Das System weist darauf hin und speichert nicht. ⚠️ **Annahme A-13:** welche Angaben Pflicht sind. Das Szenario geht bei Schritt 5 weiter.
+- **6b. Das System darf nicht auf Apple Erinnerungen zugreifen** (nur bei 5a):
+  - 6b1. Wie UC-12 Erweiterung 2a: Das System erklärt, wofür es den Zugriff braucht, und bittet darum. Erlaubt der Nutzer ihn nicht, bietet das System an, die Aufgabe als lokale Aufgabe zu speichern; sonst bleibt die Erfassung offen.
 - **\*a. Der Nutzer bricht die Erfassung ab:**
   - \*a1. Wie UC-01 \*a: Es entsteht kein Eckpunkt (A-10).
 
 ## Technologie- und Datenvariationen
 
-| Art | Angaben in Inkrement 1 | Quelle |
+| Art | Angaben | Quelle |
 |---|---|---|
-| **Aufgabe** | Bezeichnung (Pflicht); Fälligkeitsdatum (freiwillig, A-22) | FA-AUF-01, FA-AUF-02 |
+| **Aufgabe** | Bezeichnung (Pflicht, in Erinnerungen «Titel»); Beschreibung (freiwillig); Fälligkeitsdatum (freiwillig, A-22); Priorität (*keine*, *tief*, *mittel*, *hoch*; Anfangswert *keine*, ⚠️ A-32); als Erinnerung führen (ja/nein, Anfangswert nein) | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07 |
 | **Termin** | Bezeichnung (Pflicht); Beginn mit Datum und Zeit (Pflicht) | FA-TER-01 |
 
 Gerät: iPhone, iPad oder Mac (NFA-BEN-01 bis NFA-BEN-03).
+
+## Umfang Inkrement 2
+
+Neu umgesetzt werden die Angaben Beschreibung und Priorität sowie die Erweiterungen 5a und 6b. Die Aufgaben erscheinen als eine Liste, lokale Aufgaben und Erinnerungen unterscheidbar (FA-AUF-08, UC-12). Die Daten von Inkrement 1 werden übernommen (NFA-DAT-03).
 
 ## Umfang Inkrement 1 (Durchstich)
 
 Umgesetzt wird das Hauptszenario für **Aufgaben und Termine** mit den Erweiterungen 6a und \*a (Q-INT-01-47, Q-INT-01-49).
 
-**Später**, je nach Freigabe eines nächsten Inkrements: **Fristen** (FA-TER-03), Link zur Online-Sitzung (FA-TER-02, A-24), Ende und Ort des Termins sowie Notiz zur Aufgabe (A-13), eine **gemeinsame zeitliche Ansicht** aller Eckpunkte (Q-INT-01-47), ganztägige Termine (F-13). Die Daten von Inkrement 1 werden dabei übernommen (NFA-DAT-03).
+**Später**, je nach Freigabe eines nächsten Inkrements: **Fristen** (FA-TER-03), Link zur Online-Sitzung (FA-TER-02, A-24), Ende und Ort des Termins (A-13), eine **gemeinsame zeitliche Ansicht** aller Eckpunkte (Q-INT-01-47), ganztägige Termine (F-13). Die Daten von Inkrement 1 werden dabei übernommen (NFA-DAT-03).
 
-Nicht Teil dieses Use Case: Kontakte zuordnen (UC-05), Aufgabe erledigen (UC-04), Einträge aus anderen Apps zusammenführen (UC-10, FA-INT-01 bis FA-INT-03).
+Nicht Teil dieses Use Case: Kontakte zuordnen (UC-05), Aufgabe erledigen (UC-04), Aufgaben umwandeln und bestehende Erinnerungen verlinken (UC-12), Einträge aus anderen Apps zusammenführen (UC-10, FA-INT-01 bis FA-INT-03).
 
 ## Rückverfolgbarkeit
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-02, Q-INT-01-04, Q-INT-01-45, Q-INT-01-47, Q-INT-01-49, Q-INT-01-52 |
-| Anforderungen | FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-03 |
+| Quellen | Q-INT-01-02, Q-INT-01-04, Q-INT-01-45, Q-INT-01-47, Q-INT-01-49, Q-INT-01-52, Q-INT-01-56, Q-INT-01-59 |
+| Anforderungen | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-03 |
 | Datenmodell | DM-Vorhaben, DM-Aufgabe, DM-Termin, DM-Frist |
-| Annahmen | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24 |
+| Annahmen | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24, A-32 |
 | Prototyp | [Prototyp, Ablauf «Eckpunkt hinzufügen»](../50-prototyp/index.md) (Stand vor v1.0) |

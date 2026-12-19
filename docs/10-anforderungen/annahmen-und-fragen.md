@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.3
+version: 0.4
 ---
 
 # Annahmen und offene Fragen
 
-> **Status: Entwurf** · Version 0.3 (gegenüber v0.2: Bestätigungen aus B-29, A-31) · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
+> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: A-02 bestätigt, A-32 bis A-35, F-02 beantwortet, F-20 teilweise, F-21 bis F-23) · Version 0.3: Bestätigungen aus B-29, A-31 · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
 > Wird eine Annahme bestätigt, wird die Bestätigung als neuer Beitrag im [Interview-Protokoll](../00-quellen/interview-protokoll.md) erfasst. Die betroffenen Artefakte verweisen dann auf diese Quelle statt auf die Annahme.
 
 ## Annahmen
@@ -13,7 +13,7 @@ version: 0.3
 | ID | Annahme | Begründung | Betrifft | Status |
 |---|---|---|---|---|
 | A-01 | Aufgaben können als **erledigt** gekennzeichnet werden. | Naheliegend für Aufgaben, im Interview aber nicht ausdrücklich genannt. | FA-AUF-03, DM-Aufgabe | offen |
-| A-02 | Aufgaben sollen in **Apple Erinnerungen** erscheinen. | Abgeleitet aus «die Aufgabenliste von Apple» (B-03); ob und in welche Richtung abgeglichen wird, ist offen (F-02). | FA-AUF-05 | offen |
+| A-02 | Aufgaben sollen in **Apple Erinnerungen** erscheinen. | Abgeleitet aus «die Aufgabenliste von Apple» (B-03); ob und in welche Richtung abgeglichen wird, ist offen (F-02). | FA-AUF-05 | bestätigt (Q-INT-01-56, Q-INT-01-57) |
 | A-03 | Termine, Fristen und Arbeitsblöcke sollen im **Apple Kalender** erscheinen. | Abgeleitet aus der unvollständigen «Klammerbemerkung Kalender» (B-01) und der Kalendernutzung (B-03); siehe F-03. | FA-TER-05, FA-ZEI-03 | offen |
 | A-04 | Auf dem iPhone sind **alle Funktionen** nutzbar, auch das Erfassen, nicht nur das Nachschauen. | iPhone und Mac sind die Hauptgeräte (B-03); die Rückfrage dazu (B-02, Frage 1) wurde nicht ausdrücklich beantwortet. | NFA-BEN-01 | offen |
 | A-05 | Die Daten werden zwischen iPhone, iPad und Mac **abgeglichen**. | Mehrere Geräte im Einsatz und «iCloud ist überall» (B-03); ein Abgleich wurde aber nicht ausdrücklich verlangt. | NFA-DAT-02 | offen |
@@ -43,6 +43,10 @@ version: 0.3
 | A-29 | «Enge Kopplung» heisst: Einträge anderer Apps werden in der App **angezeigt, nicht kopiert**, und lassen sich mit einem Tipp in der **Ursprungs-App öffnen**. | Deutung von «enge Kopplung zu anderen [Apps]» (B-25); passt zu «Mails nur verlinken» (B-03). | FA-INT-03 | offen |
 | A-30 | Auch **Eckpunkte** werden in **einer Maske** erfasst, ohne Schrittfolge mit «Weiter». | Die Kritik an der Schrittfolge (B-23) betraf das Erfassen eines Vorhabens; dass sie auch für Eckpunkte gilt, ist eine Übertragung. | UC-02.4, NFA-BEN-04 | offen |
 | A-31 | **Manuell starten** heisst: das Startdatum wird auf heute gesetzt. Der Stand *geplant* / *laufend* ergibt sich damit allein aus dem Startdatum. | Einfachste Abbildung von «läuft ab dem Startdatum oder wenn es manuell gestartet wird» (B-29). | DM-Vorhaben, UC-01.3b | offen |
+| A-32 | Die **Priorität** einer Aufgabe hat die Stufen von Apple Erinnerungen: *keine*, *tief*, *mittel*, *hoch*. Anfangswert *keine*. | «Du kannst dich dort inspirieren lassen von den Erinnerungen» (B-38); gleiche Stufen machen das Umwandeln verlustfrei. | FA-AUF-07, DM-Aufgabe | offen |
+| A-33 | Die **Liste in Erinnerungen** trägt die Bezeichnung des Vorhabens und wird erst angelegt, wenn die erste Aufgabe des Vorhabens zur Erinnerung wird (keine leeren Listen). | Freigegebener Vorschlag «eigene Liste pro Vorhaben» (Q-INT-01-60); wann und mit welchem Namen sie entsteht, ist eine Ergänzung. | FA-INT-04, UC-12 | offen |
+| A-34 | Eine **verlinkte** bestehende Erinnerung bleibt in ihrer bisherigen Liste; die App merkt sich nur die Verknüpfung und verschiebt sie nicht. | Deutung von «verlinken» (B-40). | FA-AUF-11, UC-12 | offen |
+| A-35 | Die **Suche** nach Erinnerungen findet ein Stichwort in Titel und Beschreibung, über alle Listen. Zuerst erscheinen offene Erinnerungen, erledigte auf Wunsch; jeder Treffer zeigt Liste und Fälligkeit; mehrere Treffer lassen sich auf einmal verlinken. | «Finde einen passenden Weg» (B-40). | FA-AUF-11, UC-12 | offen |
 
 ## Offene Fragen
 
@@ -51,7 +55,7 @@ version: 0.3
 | ID | Frage | Betrifft | Status |
 |---|---|---|---|
 | F-01 | Wie soll die **Unterstützung beim Beschreiben des Ziels** aussehen: Leitfragen, Beispiele, eine Vorlage, Apple-KI auf dem Gerät? | FA-VOR-03, A-06, UC-01 | offen |
-| F-02 | Sollen Aufgaben in **Apple Erinnerungen** erscheinen? Wenn ja: nur von der App zu Erinnerungen oder in beide Richtungen? | FA-AUF-05, A-02 | teilweise beantwortet: Aufgaben sollen in der App zusammengeführt werden (B-25); Richtung noch offen |
+| F-02 | Sollen Aufgaben in **Apple Erinnerungen** erscheinen? Wenn ja: nur von der App zu Erinnerungen oder in beide Richtungen? | FA-AUF-05, A-02 | beantwortet: in beide Richtungen umwandelbar (Q-INT-01-56, Q-INT-01-57) |
 | F-03 | Was war mit der **«Klammerbemerkung Kalender»** gemeint (B-01)? Sollen Termine, Fristen und Arbeitsblöcke im Kalender erscheinen, und in welche Richtung? | FA-TER-05, FA-ZEI-03, A-03 | offen |
 | F-04 | Ist eine **projektübergreifende Übersicht** gewünscht, z. B. «was steht diese Woche in allen Vorhaben an»? | (noch keine Anforderung) | offen |
 | F-05 | **Mengengerüst:** Wie viele Aufgaben, Termine, Dokumente hat ein grosses Vorhaben ungefähr? Sollen abgeschlossene Vorhaben dauerhaft aufbewahrt werden? | NFA-MEN-01 | offen |
@@ -69,4 +73,7 @@ version: 0.3
 | F-17 | Welche Angaben gehören beim Anlegen **direkt sichtbar** in die Maske, welche **eingeklappt** oder **später**? | NFA-BEN-04, A-28 | offen |
 | F-18 | Nach welchem Kriterium soll die Übersicht **standardmässig** sortiert sein, und soll sich die App Ihre letzte Wahl merken? | FA-VOR-12 | offen |
 | F-19 | Wie versehen Sie heute eine **Mail mit einer Erinnerung**: mit «Erinnern» in Apple Mail, mit einer Markierung (Fähnchen) oder indem Sie die Mail an Apple Erinnerungen teilen? *Hintergrund: Nach dem Kenntnisstand des Agenten bietet Apple Mail für «Erinnern» keine Schnittstelle für andere Apps; Erinnerungen mit Link zur Mail sind dagegen lesbar. Wird mit einem Spike geprüft.* | FA-INT-02 | offen |
-| F-20 | Woran soll die App erkennen, dass ein Eintrag aus einer anderen App zu einem Vorhaben gehört: eigene Liste in Erinnerungen bzw. eigener Kalender je Vorhaben, ein Stichwort (Tag), oder ordnen Sie es in der App zu? | FA-INT-01 | offen |
+| F-20 | Woran soll die App erkennen, dass ein Eintrag aus einer anderen App zu einem Vorhaben gehört: eigene Liste in Erinnerungen bzw. eigener Kalender je Vorhaben, ein Stichwort (Tag), oder ordnen Sie es in der App zu? | FA-INT-01 | teilweise beantwortet: für Erinnerungen eigene Liste pro Vorhaben oder Verlinkung (Q-INT-01-60, Q-INT-01-61); für Kalender und Mail offen |
+| F-21 | Wenn ich ein Vorhaben **umbenenne**: Soll die zugehörige Liste in Erinnerungen mit umbenannt werden? | FA-INT-04, UC-08 | offen |
+| F-22 | Was soll mit der **Liste in Erinnerungen** geschehen, wenn ein Vorhaben **abgeschlossen** wird: behalten, löschen oder umbenennen (z. B. «✓ Solaranlage»)? | FA-INT-04, UC-09 | offen |
+| F-23 | Was soll es per **In-App-Kauf** geben, und ab wann? | RB-ORG-04 | offen |

@@ -143,3 +143,47 @@ Alpenglühen als vorläufiger Favorit festgehalten (Q-INT-01-40) und im Prototyp
 ## B-30 · Agent (gekürzt)
 
 Freigabe als Q-INT-01-42 bis Q-INT-01-52 aufgenommen; UC-01 und UC-02 als v1.0 mit den Korrekturen festgehalten und als freigegeben vermerkt (Baseline-Tags). Umfang Inkrement 1 festgelegt. Umsetzung des Durchstichs (Kern, App, CI) begonnen; Antwort zur Testbarkeit ohne Mac im Chat.
+
+## B-31 · Auftraggeber · Kosten fürs Testen und den App Store
+
+> kann  das gratis online testen gratis verwenden oder muss ich dafür zahlen und gibt es für den App Store eine Vergünstigung, dass ich nicht die 99 $ zahlen    eine Attest Modus
+
+## B-32 · Auftraggeber · Geschäftsmodell
+
+> wichtige Nachtrag. Meine App wird gratis sein und wie kann ich Appkäufe anbieten? Zumindest zu Beginn hab ich dann bessere Chancen, als dass ich ein Gratis Account bekomme.
+
+## B-33 · Auftraggeber · Anbindung von Mail, Aufgaben und Erinnerungen
+
+> wie einfach lassen sich übrigens sowohl beim Mac wie auch bei iOS die Quellen wie Mail und Aufgaben und Erinnerungen und  und anbinden ist es eine grosse
+
+## B-34 · Auftraggeber · Mails nach Stichworten durchsuchen (zurückgestellt)
+
+> hier   wenn ich eine Erinnerung von einer Mail habe oder auch, dass ich vielleicht  über Siri möglich, dass ich quasi an E-Mails  welche seit dem letzten Zeitpunkt wo ich danach gesucht habe alle  Aufgaben zu meinem Vorhaben finden aufgrund von beispielsweise Stichworten oder so und  die dann mit mit meinem  verknüpfen kann wenn das geht super wenn das nicht so einfach geht dann ja. Lass mir das vorerst mal weg.
+
+## B-35 · Auftraggeber · Absturz auf dem Mac, App in der CI bedienen
+
+> Ich konnte für osx bauen  und starten. als ich ein vorgehen anlegen wollte, ist der proezss abgestürzt. kannst du bitte auf github einen osx run aktivieren, welcher das starten und bedienen der echten mac app durchführt. geht das und wenn ja, was ist dein plan.
+
+## B-36 · Auftraggeber · Auch iOS bedienen
+
+> testest du damit die app for osx und ios? Wenn nicht, kannst du dies noch für ios einrichten und laufen lassen.
+
+## B-37 · Auftraggeber · Testen ohne Mac, remote im Browser
+
+> Welche anderen möglichkeiten gibt es, um die app ohne osx zu testen? am liebsten remote und mit webzugriff, aber scheinbar ist dies nicht möglich.
+
+## B-38 · Auftraggeber · Aufgaben und Apple Erinnerungen
+
+> als nächste kleine  möchte ich, dass du in einem Vorgaben die Aufgaben als Liste fast und da soll es möglich sein auch Aufgaben als Erinnerungen   ist nämlich  Art Aufgabe wenn so eine Erinnerung kommt und so klar sein, dass es auf dem  Erinnerung liegt und dann wird es auch von dort gelesen. Wenn ich dies aber  Erinnerung im Mac ablegen möchte, dann ist es einfach nur im Vorhaben   ist für artige Dinge, dann ist es so eben. Es ist ein Checkbox Eintrag und ich kann das entsprechend konvertieren. D.h. ich kann  Vorhaben Aufgabe kann ich  eine richtige  dann in die Erinnerungen App kommt oder umgekehrt dann wird die  entsprechend gelöscht. Das Ganze muss irgendwie sauber verhängt  gibt es  irgendwelche best   einen Vorschlag, wie du das Ganze aufbauen würdest, damit ich das auch aus technischer Sicht bedanken kann nicht welches Framework oder so, sondern wie du den Link herstellen willst und wie du sicher stellst, dass sie ein bisschen unterschiedlich dargestellt . Dann eine Aufgabe kann immer auch eine entsprechende Fälligkeit Fälligkeitsdatum haben und auch eine Priorität. Du kannst dich dort inspirieren lassen von den Erinnerungen. Du musst nicht alles übernehmen aber sicher ein Titel vielleicht ne Beschreibung dann die Priorität und den ganzen Rest lässt sich dann sonst auch noch  App editieren falls das notwendig wäre dafür muss dann aber in die  werden. Dafür musst du  aus dem aus unserer  die Erinnerungen App quasi ermöglichen auf Mac weiss ich sollte das gehen, ob das am drei iOS funktioniert  die grosse Frage  und sag mir  in welchen News   nach
+
+## B-39 · Agent (gekürzt) · Vorschlag Aufgaben und Erinnerungen
+
+Zwei Arten von Aufgaben in einer Liste: **lokale Aufgabe** (nur in Zielgerade, eckiges Kästchen) und **verknüpfte Erinnerung** (in Apple Erinnerungen, die dann massgebend ist; rundes Kästchen mit Glocke und Listenname). Gemeinsame Angaben: Titel, Beschreibung, Fälligkeitsdatum, Priorität, erledigt. Verknüpfung über die geräteübergreifende Kennung der Erinnerung und einen **Rückverweis** im URL-Feld der Erinnerung; neu lesen beim Start, beim Wechsel in den Vordergrund und bei Änderungsmeldungen; in Erinnerungen gelöschte Einträge werden nicht stillschweigend entfernt. **Umwandeln** in beide Richtungen ohne Datenverlust (zuerst das Neue anlegen, dann das Alte ersetzen; Rückfrage vor dem Löschen in Erinnerungen). Mac und iOS: Lesen und Schreiben auf beiden; Öffnen direkt bei der Erinnerung auf dem Mac wahrscheinlich, auf iOS unsicher (Spike). Zu entscheiden: (a) **eigene Liste pro Vorhaben** in Erinnerungen (empfohlen) oder (b) eine gemeinsame Liste; auch **bestehende** Erinnerungen zuordnen?
+
+## B-40 · Auftraggeber · Freigabe des Vorschlags, Suche nach Erinnerungen
+
+> empfehlung so umsetzen. zudem soll es möglich sein nach erinnerungen zu suchen und diese zu verlinken. finde einen passsenden weg. kann auch im anschluss erfolgen
+
+## B-41 · Agent (gekürzt)
+
+B-31 bis B-40 als Q-INT-01-53 bis Q-INT-01-62 aufgenommen. Spezifikation für Inkrement 2 als Entwurf: UC-02 v1.1 (Aufgabe mit Beschreibung und Priorität, als Erinnerung führen), neuer UC-12 «Aufgaben mit Apple Erinnerungen verknüpfen», Anforderungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07, ADR-0008, Plan [Inkrement 2](../70-umsetzung/inkrement-2.md). Zur Freigabe vorgelegt.

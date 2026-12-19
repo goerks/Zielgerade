@@ -95,3 +95,18 @@ version: 0.2
 | Q-INT-01-50 | Jetzt die **App** bauen, keinen Prototyp mehr. | B-29 |
 | Q-INT-01-51 | Frage: Gibt es neben der App eine **Web-Variante** o. ä., damit sich die App **ohne Mac testen** lässt? | B-29 |
 | Q-INT-01-52 | **Freigabe des Ablaufs (Flow) von UC-01 und UC-02.** | B-29 |
+
+## Testen, Geschäftsmodell, Aufgaben und Erinnerungen (19.12.2026)
+
+| ID | Aussage | Beleg |
+|---|---|---|
+| Q-INT-01-53 | Die App wird (zumindest zu Beginn) **gratis** sein. Gefragt ist, wie sich **In-App-Käufe** anbieten liessen. | B-32 |
+| Q-INT-01-54 | Wunsch: Mails (mit Erinnerung) seit der letzten Suche nach **Stichworten** durchsuchen, z. B. über Siri, und gefundene Aufgaben mit dem Vorhaben **verknüpfen**. Wenn das nicht einfach geht: **vorerst weglassen**. | B-34 |
+| Q-INT-01-55 | Die echte App soll auf GitHub **automatisch gestartet und bedient** werden, auf dem **Mac** und auf **iOS**. | B-35, B-36 |
+| Q-INT-01-56 | Die **Aufgaben** eines Vorhabens erscheinen als **Liste**. Eine Aufgabe ist entweder eine **Erinnerung** (sie liegt in Apple Erinnerungen und wird **von dort gelesen**) oder ein **Eintrag nur im Vorhaben** mit Kästchen zum Abhaken. | B-38 |
+| Q-INT-01-57 | Aufgaben lassen sich **umwandeln**: eine Aufgabe des Vorhabens wird zur Erinnerung in der Erinnerungen-App, und **umgekehrt**, wobei die Erinnerung dann in Erinnerungen **gelöscht** wird. Das Ganze muss **sauber verknüpft** sein. | B-38 |
+| Q-INT-01-58 | Die beiden Arten von Aufgaben werden **unterschiedlich dargestellt**. | B-38 |
+| Q-INT-01-59 | Eine Aufgabe hat einen **Titel**, eine **Beschreibung**, ein **Fälligkeitsdatum** und eine **Priorität**, inspiriert von Apple Erinnerungen. Alles Weitere kann bei Bedarf in der **Erinnerungen-App** bearbeitet werden; dafür soll man aus Zielgerade **in die Erinnerungen-App wechseln** können (auf dem Mac sollte es gehen, auf iOS ist es die grosse Frage). | B-38 |
+| Q-INT-01-60 | **Vorschlag B-39 freigegeben** («Empfehlung so umsetzen»): eigene **Liste pro Vorhaben** in Apple Erinnerungen, Verknüpfung über Kennung und Rückverweis, Umwandeln ohne Datenverlust, unterschiedliche Darstellung, Bearbeiten der gemeinsamen Angaben in Zielgerade. | B-39, B-40 |
+| Q-INT-01-61 | Auch **bestehende Erinnerungen** sollen sich einem Vorhaben zuordnen lassen: nach Erinnerungen **suchen** und sie **verlinken**. Der Agent soll einen passenden Weg finden; das **kann auch im Anschluss** erfolgen. | B-40 |
+| Q-INT-01-62 | Frage: Kann die App **ohne Mac** getestet werden, am liebsten **remote im Browser**, und was kostet das (Apple-Gebühr von 99 USD, Testangebote)? | B-31, B-37 |

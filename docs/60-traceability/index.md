@@ -10,12 +10,12 @@ status: Entwurf
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 52 | – |
-| Anforderungen | 61 | 42 Entwurf, 19 Freigegeben |
-| Use Cases | 11 | 9 Entwurf, 2 Freigegeben |
+| Quellen (Interview) | 62 | – |
+| Anforderungen | 72 | 53 Entwurf, 19 Freigegeben |
+| Use Cases | 12 | 11 Entwurf, 1 Freigegeben |
 | Entitäten | 11 | – |
-| Annahmen | 31 | 2 bestätigt, 29 offen |
-| Offene Fragen | 20 | 1 beantwortet:, 18 offen, 1 teilweise |
+| Annahmen | 35 | 3 bestätigt, 32 offen |
+| Offene Fragen | 23 | 2 beantwortet:, 20 offen, 1 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
@@ -43,7 +43,13 @@ status: Entwurf
 | FA-AUF-02 | Freigegeben | Q-INT-01-04, A-22 | UC-02 | DM-Aufgabe |
 | FA-AUF-03 | Entwurf | A-01 | UC-04 | DM-Aufgabe |
 | FA-AUF-04 | Entwurf | Q-INT-01-06 | UC-05 | – |
-| FA-AUF-05 | Entwurf | A-02 | UC-10 | – |
+| FA-AUF-05 | Entwurf | Q-INT-01-56, Q-INT-01-60 | UC-02, UC-10, UC-12 | DM-Aufgabe |
+| FA-AUF-06 | Entwurf | Q-INT-01-59 | UC-02 | DM-Aufgabe |
+| FA-AUF-07 | Entwurf | Q-INT-01-59, A-32 | UC-02 | DM-Aufgabe |
+| FA-AUF-08 | Entwurf | Q-INT-01-56, Q-INT-01-58, Q-INT-01-60 | UC-02, UC-12 | DM-Aufgabe |
+| FA-AUF-09 | Entwurf | Q-INT-01-57 | UC-12 | DM-Aufgabe |
+| FA-AUF-10 | Entwurf | Q-INT-01-57, Q-INT-01-60 | UC-12 | – |
+| FA-AUF-11 | Entwurf | Q-INT-01-61, A-34, A-35 | UC-12 | DM-Aufgabe |
 | FA-TER-01 | Freigegeben | Q-INT-01-02, Q-INT-01-04 | UC-02 | DM-Termin |
 | FA-TER-02 | Entwurf | Q-INT-01-02 | UC-02 | DM-Termin |
 | FA-TER-03 | Entwurf | Q-INT-01-02, Q-INT-01-04 | UC-02 | DM-Frist |
@@ -60,16 +66,19 @@ status: Entwurf
 | FA-DOK-02 | Entwurf | Q-INT-01-07 | UC-07 | DM-Projektordner |
 | FA-DOK-03 | Entwurf | Q-INT-01-08 | UC-06 | DM-Mailverweis |
 | FA-DOK-04 | Entwurf | Q-INT-01-08 | UC-06 | DM-Mailverweis |
-| FA-INT-01 | Entwurf | Q-INT-01-38 | UC-10 | – |
+| FA-INT-01 | Entwurf | Q-INT-01-38 | UC-10, UC-12 | – |
 | FA-INT-02 | Entwurf | Q-INT-01-38 | UC-10 | – |
-| FA-INT-03 | Entwurf | Q-INT-01-38, A-29 | UC-10 | – |
-| NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02 | – |
-| NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02 | – |
-| NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02 | – |
+| FA-INT-03 | Entwurf | Q-INT-01-38, Q-INT-01-59, A-29 | UC-10, UC-12 | – |
+| FA-INT-04 | Entwurf | Q-INT-01-60, A-33 | UC-12 | DM-Vorhaben |
+| FA-INT-05 | Entwurf | Q-INT-01-54 | UC-10 | – |
+| NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-12 | – |
+| NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
+| NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
 | NFA-BEN-04 | Freigegeben | Q-INT-01-34, A-28, A-30 | UC-01 | – |
-| NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02 | – |
+| NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02, UC-12 | – |
 | NFA-DAT-02 | Entwurf | A-05 | – | – |
 | NFA-DAT-03 | Freigegeben | Q-INT-01-48 | UC-01, UC-02 | – |
+| NFA-DAT-04 | Entwurf | Q-INT-01-57, Q-INT-01-60 | UC-12 | DM-Aufgabe |
 | NFA-MEN-01 | Entwurf | Q-INT-01-01 | – | – |
 | RB-TEC-01 | Entwurf | Q-INT-01-09 | – | – |
 | RB-TEC-02 | Entwurf | Q-INT-01-09 | – | – |
@@ -78,12 +87,14 @@ status: Entwurf
 | RB-ORG-01 | Entwurf | Q-INT-01-12 | – | – |
 | RB-ORG-02 | Entwurf | Q-INT-01-17 | – | – |
 | RB-ORG-03 | Entwurf | Q-INT-01-14 | – | – |
+| RB-ORG-04 | Entwurf | Q-INT-01-53 | – | – |
 | RB-PRO-01 | Entwurf | Q-INT-01-21, Q-INT-01-23 | – | – |
 | RB-PRO-02 | Entwurf | Q-INT-01-15, Q-INT-01-26 | – | – |
 | RB-PRO-03 | Entwurf | Q-INT-01-16 | – | – |
 | RB-PRO-04 | Entwurf | Q-INT-01-18, Q-INT-01-28 | – | – |
 | RB-PRO-05 | Entwurf | Q-INT-01-30 | – | – |
 | RB-PRO-06 | Entwurf | Q-INT-01-24 | – | – |
+| RB-PRO-07 | Entwurf | Q-INT-01-55 | – | – |
 
 ## Quelle → Anforderungen und weitere Artefakte
 
@@ -126,7 +137,7 @@ status: Entwurf
 | Q-INT-01-35 | FA-VOR-10 | 50-prototyp/index.md |
 | Q-INT-01-36 | FA-VOR-11, FA-VOR-12, FA-VOR-13 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 50-prototyp/index.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | Q-INT-01-37 | – | 50-prototyp/index.md |
-| Q-INT-01-38 | FA-INT-01, FA-INT-02, FA-INT-03 | – |
+| Q-INT-01-38 | FA-INT-01, FA-INT-02, FA-INT-03 | 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md |
 | Q-INT-01-39 | – | 50-prototyp/index.md |
 | Q-INT-01-40 | – | 50-prototyp/index.md, 70-umsetzung/inkrement-1.md |
 | Q-INT-01-41 | – | 50-prototyp/index.md |
@@ -141,13 +152,23 @@ status: Entwurf
 | Q-INT-01-50 | – | 40-architektur/entscheidungen/0007-datenhaltung-inkrement-1.md, 70-umsetzung/inkrement-1.md |
 | Q-INT-01-51 | – | 70-umsetzung/inkrement-1.md |
 | Q-INT-01-52 | – | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 70-umsetzung/inkrement-1.md |
+| Q-INT-01-53 | RB-ORG-04 | – |
+| Q-INT-01-54 | FA-INT-05 | – |
+| Q-INT-01-55 | RB-PRO-07 | – |
+| Q-INT-01-56 | FA-AUF-05, FA-AUF-08 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md |
+| Q-INT-01-57 | FA-AUF-09, FA-AUF-10, NFA-DAT-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md |
+| Q-INT-01-58 | FA-AUF-08 | 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md |
+| Q-INT-01-59 | FA-AUF-06, FA-AUF-07, FA-INT-03 | 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md |
+| Q-INT-01-60 | FA-AUF-05, FA-AUF-08, FA-AUF-10, FA-INT-04, NFA-DAT-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 20-use-cases/index.md, 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md |
+| Q-INT-01-61 | FA-AUF-11 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md, 70-umsetzung/inkrement-2.md |
+| Q-INT-01-62 | – | 70-umsetzung/inkrement-2.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
 | Use Case | Ausarbeitung | Funktionale Anforderungen | Entitäten | Annahmen |
 |---|---|---|---|---|
 | UC-01 Vorhaben aufsetzen | ★ ausgearbeitet | FA-VOR-01, FA-VOR-02, FA-VOR-03, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-08, FA-VOR-13, FA-VOR-15 | DM-Abschlusskriterium, DM-Vorhaben | A-08, A-09, A-10, A-11, A-20, A-23, A-26, A-31 |
-| UC-02 Eckpunkte eines Vorhabens erfassen | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | DM-Aufgabe, DM-Frist, DM-Termin, DM-Vorhaben | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24 |
+| UC-02 Eckpunkte eines Vorhabens erfassen | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | DM-Aufgabe, DM-Frist, DM-Termin, DM-Vorhaben | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24, A-32 |
 | UC-03 Arbeitszeit für ein Vorhaben einplanen | identifiziert | FA-ZEI-01, FA-ZEI-02 | – | – |
 | UC-04 Aufgabe erledigen | identifiziert | FA-AUF-03 | – | – |
 | UC-05 Kontakt einem Vorhaben zuordnen | identifiziert | FA-AUF-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-TER-04 | – | – |
@@ -155,15 +176,16 @@ status: Entwurf
 | UC-07 Projektordner verwalten | identifiziert | FA-DOK-02 | – | – |
 | UC-08 Vorhaben einsehen, bearbeiten und starten | identifiziert, im Prototyp skizziert | FA-VOR-09, FA-VOR-14, FA-VOR-16 | – | – |
 | UC-09 Vorhaben abschliessen | identifiziert | FA-VOR-07 | – | – |
-| UC-10 Vorhaben mit anderen Apps zusammenführen (Kalender, Erinnerungen, Mail) ⚠️ A-02, A-03, A-29 | identifiziert, im Prototyp skizziert | FA-AUF-05, FA-INT-01, FA-INT-02, FA-INT-03, FA-TER-05, FA-ZEI-03 | – | – |
+| UC-10 Vorhaben mit anderen Apps zusammenführen (Kalender, Erinnerungen, Mail) ⚠️ A-02, A-03, A-29 | identifiziert, im Prototyp skizziert | FA-AUF-05, FA-INT-01, FA-INT-02, FA-INT-03, FA-INT-05, FA-TER-05, FA-ZEI-03 | – | – |
 | UC-11 Vorhaben überblicken (Zustand, Fortschritt, Sortierung) | identifiziert, im Prototyp skizziert | FA-VOR-10, FA-VOR-11, FA-VOR-12 | – | – |
+| UC-12 Aufgaben mit Apple Erinnerungen verknüpfen | ★ ausgearbeitet | FA-AUF-05, FA-AUF-08, FA-AUF-09, FA-AUF-10, FA-AUF-11, FA-INT-01, FA-INT-03, FA-INT-04 | DM-Aufgabe, DM-Vorhaben | A-32, A-33, A-34, A-35 |
 
 ## Annahmen → Verwendung
 
 | Annahme | Status | Verwendet in |
 |---|---|---|
 | A-01 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 30-datenmodell/datenmodell.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
-| A-02 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/index.md, 40-architektur/arc42.md |
+| A-02 | bestätigt (Q-INT-01-56, Q-INT-01-57) | 20-use-cases/index.md, 40-architektur/arc42.md |
 | A-03 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/index.md, 40-architektur/arc42.md, 90-vorgehen/konventionen.md |
 | A-04 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-05 | offen | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/arc42.md, 40-architektur/entscheidungen/0007-datenhaltung-inkrement-1.md |
@@ -193,6 +215,10 @@ status: Entwurf
 | A-29 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/index.md |
 | A-30 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-31 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md |
+| A-32 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 30-datenmodell/datenmodell.md |
+| A-33 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 30-datenmodell/datenmodell.md |
+| A-34 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md |
+| A-35 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md |
 
 ## Befunde der Prüfung
 
