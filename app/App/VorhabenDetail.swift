@@ -24,8 +24,8 @@ struct VorhabenDetail: View {
                         }
                     }
                 }
-                .sheet(isPresented: $neueAufgabe) { AufgabeErfassen(vorhabenID: id) }
-                .sheet(isPresented: $neuerTermin) { TerminErfassen(vorhabenID: id) }
+                .sheet(isPresented: $neueAufgabe) { AufgabeErfassen(vorhabenID: id).blattUmgebung(bestand) }
+                .sheet(isPresented: $neuerTermin) { TerminErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .onAppear {
                     guard !startAngewandt else { return }
                     startAngewandt = true

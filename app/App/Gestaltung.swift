@@ -94,6 +94,14 @@ extension Vorhaben {
 
 extension View {
     /// Blätter auf dem Mac in sinnvoller Grösse, auf dem iPhone mit kompaktem Titel.
+    /// Blätter (Sheets) bekommen Bestand und Sprache ausdrücklich mit. Ältere macOS-Versionen geben die
+    /// Umgebung nicht in jedem Fall an Blätter weiter; fehlt der Bestand, beendet SwiftUI die App.
+    func blattUmgebung(_ bestand: Bestand) -> some View {
+        self
+            .environment(bestand)
+            .environment(\.locale, Locale(identifier: "de_CH"))
+    }
+
     func blattGestaltung() -> some View {
         #if os(macOS)
         return self.frame(minWidth: 460, minHeight: 520).formStyle(.grouped)
