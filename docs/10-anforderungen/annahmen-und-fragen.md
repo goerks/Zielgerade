@@ -39,6 +39,7 @@ version: 0.1
 | A-25 | «Kritik, Qualität» bzw. «Kritik Qualität» meint **Kritikalität**, «Nachnahme» meint **nach Name** (Bezeichnung des Vorhabens). | Deutung von Erkennungsfehlern der Spracheingabe (B-23). | FA-VOR-11, Q-INT-01-36 | offen |
 | A-26 | Die **Kritikalität** setzt der Nutzer je Vorhaben selbst, in drei Stufen *hoch*, *mittel*, *tief*; Anfangswert *mittel*. | Im Interview nicht näher bestimmt; die einfachste Form (siehe F-15). | FA-VOR-13, DM-Vorhaben, UC-01.6 | offen |
 | A-27 | **Fortschritt** = Anteil erledigter Aufgaben und erfüllter Abschlusskriterien. **Zustand** = *überfällig* (eine offene Aufgabe hat ihr Fälligkeitsdatum überschritten), *bald fällig* (Frist, Termin oder Aufgabe in den nächsten 7 Tagen), *im Plan*; zusätzlich *Ziel noch offen*. | Im Interview nicht bestimmt; aus den vorhandenen Daten ableitbar, ohne weitere Eingaben (siehe F-16). | FA-VOR-10 | offen |
+| A-29 | «Enge Kopplung» heisst: Einträge anderer Apps werden in der App **angezeigt, nicht kopiert**, und lassen sich mit einem Tipp in der **Ursprungs-App öffnen**. | Deutung von «enge Kopplung zu anderen [Apps]» (B-25); passt zu «Mails nur verlinken» (B-03). | FA-INT-03 | offen |
 | A-28 | In der Erfassungsmaske stehen **Bezeichnung, Ziel und geplantes Ende** direkt sichtbar; **Abschlusskriterien und Kritikalität** stehen eingeklappt darunter. Pflicht bleibt nur die Bezeichnung (A-09). | «relevante, notwendige Punkte direkt, optionale später oder unten» (B-23); welche Angaben relevant sind, wurde nicht gesagt (siehe F-17). | NFA-BEN-04, UC-01.2 | offen |
 
 ## Offene Fragen
@@ -46,7 +47,7 @@ version: 0.1
 | ID | Frage | Betrifft | Status |
 |---|---|---|---|
 | F-01 | Wie soll die **Unterstützung beim Beschreiben des Ziels** aussehen: Leitfragen, Beispiele, eine Vorlage, Apple-KI auf dem Gerät? | FA-VOR-03, A-06, UC-01 | offen |
-| F-02 | Sollen Aufgaben in **Apple Erinnerungen** erscheinen? Wenn ja: nur von der App zu Erinnerungen oder in beide Richtungen? | FA-AUF-05, A-02 | offen |
+| F-02 | Sollen Aufgaben in **Apple Erinnerungen** erscheinen? Wenn ja: nur von der App zu Erinnerungen oder in beide Richtungen? | FA-AUF-05, A-02 | teilweise beantwortet: Aufgaben sollen in der App zusammengeführt werden (B-25); Richtung noch offen |
 | F-03 | Was war mit der **«Klammerbemerkung Kalender»** gemeint (B-01)? Sollen Termine, Fristen und Arbeitsblöcke im Kalender erscheinen, und in welche Richtung? | FA-TER-05, FA-ZEI-03, A-03 | offen |
 | F-04 | Ist eine **projektübergreifende Übersicht** gewünscht, z. B. «was steht diese Woche in allen Vorhaben an»? | (noch keine Anforderung) | offen |
 | F-05 | **Mengengerüst:** Wie viele Aufgaben, Termine, Dokumente hat ein grosses Vorhaben ungefähr? Sollen abgeschlossene Vorhaben dauerhaft aufbewahrt werden? | NFA-MEN-01 | offen |
@@ -62,4 +63,6 @@ version: 0.1
 | F-16 | Woran sollen **Zustand** und **Fortschritt** eines Vorhabens gemessen werden: erledigte Aufgaben, erfüllte Abschlusskriterien, verstrichene Zeit bis zum geplanten Ende, eine eigene Einschätzung? | FA-VOR-10, A-27 | offen |
 | F-17 | Welche Angaben gehören beim Anlegen **direkt sichtbar** in die Maske, welche **eingeklappt** oder **später**? | NFA-BEN-04, A-28 | offen |
 | F-18 | Nach welchem Kriterium soll die Übersicht **standardmässig** sortiert sein, und soll sich die App Ihre letzte Wahl merken? | FA-VOR-12 | offen |
+| F-19 | Wie versehen Sie heute eine **Mail mit einer Erinnerung**: mit «Erinnern» in Apple Mail, mit einer Markierung (Fähnchen) oder indem Sie die Mail an Apple Erinnerungen teilen? *Hintergrund: Nach dem Kenntnisstand des Agenten bietet Apple Mail für «Erinnern» keine Schnittstelle für andere Apps; Erinnerungen mit Link zur Mail sind dagegen lesbar. Wird mit einem Spike geprüft.* | FA-INT-02 | offen |
+| F-20 | Woran soll die App erkennen, dass ein Eintrag aus einer anderen App zu einem Vorhaben gehört: eigene Liste in Erinnerungen bzw. eigener Kalender je Vorhaben, ein Stichwort (Tag), oder ordnen Sie es in der App zu? | FA-INT-01 | offen |
 | F-14 | Dürfen Ihre **realen Vorhaben** (PV-Anlage, CAS-Arbeit, Module) als Beispiele in Spezifikation und Prototyp stehen, wenn alle Daten darin erfunden sind? Sonst neutralisieren wir die Beispiele. | CLAUDE.md Regel 5, UC-01, UC-02 | offen |

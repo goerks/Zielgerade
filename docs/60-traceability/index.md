@@ -10,12 +10,12 @@ status: Entwurf
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 37 | – |
-| Anforderungen | 54 | 54 Entwurf |
+| Quellen (Interview) | 39 | – |
+| Anforderungen | 57 | 57 Entwurf |
 | Use Cases | 11 | 11 Entwurf |
 | Entitäten | 11 | – |
-| Annahmen | 28 | 28 offen |
-| Offene Fragen | 18 | 18 offen |
+| Annahmen | 29 | 29 offen |
+| Offene Fragen | 20 | 19 offen, 1 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
@@ -57,6 +57,9 @@ status: Entwurf
 | FA-DOK-02 | Entwurf | Q-INT-01-07 | UC-07 | DM-Projektordner |
 | FA-DOK-03 | Entwurf | Q-INT-01-08 | UC-06 | DM-Mailverweis |
 | FA-DOK-04 | Entwurf | Q-INT-01-08 | UC-06 | DM-Mailverweis |
+| FA-INT-01 | Entwurf | Q-INT-01-38 | UC-10 | – |
+| FA-INT-02 | Entwurf | Q-INT-01-38 | UC-10 | – |
+| FA-INT-03 | Entwurf | Q-INT-01-38, A-29 | UC-10 | – |
 | NFA-BEN-01 | Entwurf | Q-INT-01-09, A-04 | UC-01, UC-02 | – |
 | NFA-BEN-02 | Entwurf | Q-INT-01-09 | UC-01, UC-02 | – |
 | NFA-BEN-03 | Entwurf | Q-INT-01-09 | UC-01, UC-02 | – |
@@ -119,6 +122,8 @@ status: Entwurf
 | Q-INT-01-35 | FA-VOR-10 | 50-prototyp/index.md |
 | Q-INT-01-36 | FA-VOR-11, FA-VOR-12, FA-VOR-13 | 10-anforderungen/annahmen-und-fragen.md, 50-prototyp/index.md |
 | Q-INT-01-37 | – | 50-prototyp/index.md |
+| Q-INT-01-38 | FA-INT-01, FA-INT-02, FA-INT-03 | – |
+| Q-INT-01-39 | – | 50-prototyp/index.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -133,7 +138,7 @@ status: Entwurf
 | UC-07 Projektordner verwalten | identifiziert | FA-DOK-02 | – | – |
 | UC-08 Vorhaben einsehen | identifiziert | FA-VOR-09 | – | – |
 | UC-09 Vorhaben abschliessen | identifiziert | FA-VOR-07 | – | – |
-| UC-10 Vorhaben mit Kalender und Erinnerungen abgleichen ⚠️ A-02, A-03 | identifiziert | FA-AUF-05, FA-TER-05, FA-ZEI-03 | – | – |
+| UC-10 Vorhaben mit anderen Apps zusammenführen (Kalender, Erinnerungen, Mail) ⚠️ A-02, A-03, A-29 | identifiziert, im Prototyp skizziert | FA-AUF-05, FA-INT-01, FA-INT-02, FA-INT-03, FA-TER-05, FA-ZEI-03 | – | – |
 | UC-11 Vorhaben überblicken (Zustand, Fortschritt, Sortierung) | identifiziert, im Prototyp skizziert | FA-VOR-10, FA-VOR-11, FA-VOR-12 | – | – |
 
 ## Annahmen → Verwendung
@@ -167,6 +172,7 @@ status: Entwurf
 | A-25 | offen | 00-quellen/interview-protokoll.md, 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
 | A-26 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
 | A-27 | offen | 10-anforderungen/anforderungen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
+| A-29 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/index.md |
 | A-28 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 50-prototyp/index.md |
 
 ## Befunde der Prüfung

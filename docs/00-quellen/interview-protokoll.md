@@ -119,3 +119,11 @@ Anleitung zum Freischalten der Claude GitHub App; Name als ADR-0004 festgehalten
 ## B-24 · Agent (gekürzt)
 
 Rückmeldung als Q-INT-01-34 bis Q-INT-01-37 aufgenommen. Deutungen der Spracheingabe als Annahme markiert: «Kritik, Qualität» = **Kritikalität**, «Nachnahme» = **nach Name** (A-25). UC-01 auf eine Erfassungsmaske umgestellt, Übersicht mit Zustand, Fortschritt und Sortierung im Prototyp. Fragen F-15 bis F-18 gestellt; weitere Verbesserungsvorschläge im Prototyp-Dokument.
+
+## B-25 · Auftraggeber · Spec-Hinweise verlinken, Zusammenführen mit anderen Apps
+
+> ich gehe aktuell davon aus, dass die Nummer auf dem Prototyp, dass das Referenzen zu den Anforderungen sind. Kannst du die auch so machen, dass sie spring. Barr sind quasi, dass sie direkt in die Anforderung oder in den News Case  werden kann und bei einem Hover also quasi, wenn ich   Desktop, dass ich dann sehe, wie welche Anforderung verlinkt  ohne  klicken zu müssen. Des  ist mir aufgefallen, dass die Daten also beispielsweise E-Mails können mit deiner Erinnerung versehen werden aber natürlich auch Tasks und so weiter und sofort. Das soll alles auch in dieser App zusammen geführt werden   enge Kopplung zu anderen  möglich sein. Leider konnte ich noch keine Use Cases anschauen. Deshalb werde ich froh, wenn du mir jetzt den Link auf die ein bis zwei Use Cases zu also hier als Link einfügen. Könntest du dich die Medi kurz anschauen kann und schauen kann, ob ich dir die freigeben kann oder nicht.
+
+## B-26 · Agent (gekürzt)
+
+Spec-Hinweise im Prototyp anklickbar (Sprung zur Stelle in der Spezifikation auf GitHub) und mit Vorschau beim Darüberfahren. Zusammenführen als Q-INT-01-38/39, FA-INT-01 bis FA-INT-03; Machbarkeit der Mail-Erinnerungen als Frage F-19 und Risiko (Spike). Links auf UC-01 und UC-02 im Chat.
