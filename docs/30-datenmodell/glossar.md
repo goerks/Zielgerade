@@ -19,6 +19,9 @@ version: 0.1
 | **Deadline** | Umgangssprachlich für **Frist**. |
 | **Projekt** | Umgangssprachlich für **Vorhaben**. In der Spezifikation wird nur «Vorhaben» verwendet. |
 | **Nutzer** | Die einzige Person, die die App verwendet; zugleich Auftraggeber (RB-ORG-01). |
+| **Fortschritt** | Wie weit ein Vorhaben ist, abgeleitet aus seinen Daten, nicht erfasst. ⚠️ A-27, F-16 |
+| **Kritikalität** | Wie dringend oder wichtig ein Vorhaben im Vergleich zu den anderen ist; dient der Sortierung. ⚠️ A-25, A-26 |
+| **Zustand** | Kurzbewertung eines Vorhabens in der Übersicht (*überfällig*, *bald fällig*, *im Plan*, *Ziel noch offen*), abgeleitet, nicht erfasst. ⚠️ A-27 |
 | **Ziel noch offen** | Kennzeichnung eines Vorhabens, dessen Ziel noch nicht beschrieben ist. ⚠️ A-08 |
 
 ## Begriffe der Spezifikation und des Vorgehens
@@ -30,7 +33,7 @@ version: 0.1
 | **Auftraggeber** | Wer Anforderungen stellt und freigibt. |
 | **Baseline** | Freigegebener, mit einem Git-Tag gesicherter Stand der Spezifikation. |
 | **Entwurf** | Status eines Artefakts, das noch nicht freigegeben ist und nicht umgesetzt werden darf. |
-| **Erweiterung** | Abweichung vom Hauptszenario eines Use Case (Spezial- oder Fehlerfall), z. B. `UC-01.9a`. |
+| **Erweiterung** | Abweichung vom Hauptszenario eines Use Case (Spezial- oder Fehlerfall), z. B. `UC-01.5a`. |
 | **Freigabe** | Ausdrückliche Zustimmung des Auftraggebers; erst dann wird umgesetzt. |
 | **Hauptszenario** | Der übliche, erfolgreiche Ablauf eines Use Case. |
 | **Prototyp** | Wegwerf-Umsetzung, um Bedienung oder Problem zu erleben (UI-Prototyp, explorativer Prototyp). |

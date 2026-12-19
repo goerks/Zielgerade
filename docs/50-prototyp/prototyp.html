@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zielgerade – Prototyp UC-01 und UC-02 (Entwurf)</title>
-<meta name="claude:search" content="Klickbarer iPhone-Prototyp der App Zielgerade für zeitlich begrenzte Vorhaben. Man legt ein Vorhaben mit Ziel, Abschlusskriterien und geplantem Ende an und erfasst Aufgaben, Fristen und Termine. Drei umschaltbare Farbwelten mit App-Symbolen und einblendbare Hinweise auf Use-Case-Schritte. UI-Prototyp, Mock-up, Wireframe.">
+<title>Zielgerade – Prototyp UC-01, UC-02, UC-11 (Entwurf)</title>
+<meta name="claude:search" content="Klickbarer iPhone-Prototyp der App Zielgerade für zeitlich begrenzte Vorhaben. Übersicht der Vorhaben mit Fortschrittsring, Zustand und umstellbarer Sortierung. Man legt ein Vorhaben in einer einzigen Maske mit Ziel, geplantem Ende und eingeklappten weiteren Angaben an und erfasst Aufgaben, Fristen und Termine. Drei umschaltbare Farbwelten mit App-Symbolen und einblendbare Hinweise auf Use-Case-Schritte. UI-Prototyp, Mock-up, Wireframe.">
 <style>
 /* ---------- Varianten (Farbwelt) ---------- */
 :root, [data-variant="v1"] {
@@ -136,6 +136,43 @@ textarea.field { min-height: 130px; resize: vertical; line-height: 1.45; }
 .typechoice b { display: block; font-size: 17px; }
 .typechoice small { color: var(--text-2); font-size: 13px; }
 
+/* Übersicht, Fortschritt, Sortierung (Runde 2) */
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 16px 6px; }
+.summary div { background: var(--surface); border-radius: 14px; padding: 10px 12px; }
+.summary b { display: block; font-size: 24px; letter-spacing: -.02em; }
+.summary span { font-size: 12px; color: var(--text-2); }
+.summary .warn b { color: var(--danger); }
+.sortbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
+.sortbtn { border: 0; background: none; color: var(--accent); font-size: 14px; text-transform: none; letter-spacing: 0; padding: 0; }
+.prow { align-items: center; }
+.ring { flex: none; color: var(--text); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; align-items: center; }
+.state { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.state.ueber { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+.state.bald { background: color-mix(in srgb, #e8890c 18%, transparent); color: #c06a00; }
+[data-variant="v3"] .state.bald { color: #ffb54d; }
+.state.plan { background: color-mix(in srgb, #2fa36b 16%, transparent); color: #23824f; }
+[data-variant="v3"] .state.plan { color: #6fe0a5; }
+.krit { font-size: 12px; color: var(--text-2); }
+.krit.hoch { color: var(--danger); font-weight: 600; }
+.overview { display: flex; gap: 14px; align-items: center; margin: 0 16px 4px; padding: 12px 14px; background: var(--surface); border-radius: 14px; }
+.overview .m { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+.check { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--text-2); background: none; flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--on-accent); padding: 0; }
+.check.on { background: var(--accent); border-color: var(--accent); }
+.row.done .t, .crit.done { text-decoration: line-through; color: var(--text-2); }
+b.late { color: var(--danger); }
+.tick { color: var(--accent); font-weight: 700; align-self: center; }
+.nav .link.strong { font-weight: 600; }
+.req { color: var(--danger); }
+.field.invalid { border-color: var(--danger); }
+.fielderr { margin: -4px 20px 10px; color: var(--danger); font-size: 13px; }
+.mini { border: 0; background: var(--surface-2); color: var(--accent); font-size: 12px; font-weight: 600; border-radius: 8px; padding: 3px 8px; margin-left: auto; }
+.disclosure { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; width: calc(100% - 32px); margin: 8px 16px 6px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--surface); text-align: left; }
+.disclosure span { font-size: 16px; font-weight: 600; }
+.disclosure small { grid-row: 2; font-size: 13px; color: var(--text-2); }
+.disclosure i { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-style: normal; color: var(--text-2); }
+.hint.f { color: #075985; background: #e0f2fe; border-color: #7dd3fc; }
+
 /* Blatt und Dialog */
 .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 20; display: flex; align-items: flex-end; }
 .sheet { width: 100%; max-height: 92%; overflow-y: auto; background: var(--bg); border-radius: 18px 18px 0 0; padding-bottom: 20px; animation: up .25s ease; }
@@ -176,21 +213,23 @@ textarea.field { min-height: 130px; resize: vertical; line-height: 1.45; }
 <div class="layout">
   <aside class="panel" id="panel">
     <h1>Zielgerade · Prototyp</h1>
-    <p class="sub"><span class="draft">Entwurf</span> Wegwerf-Prototyp zu <b>UC-01 Vorhaben aufsetzen</b> und <b>UC-02 Eckpunkte erfassen</b>. Beispieldaten sind fiktiv, nichts wird gespeichert.</p>
+    <p class="sub"><span class="draft">Entwurf</span> Wegwerf-Prototyp zu <b>UC-01 Vorhaben aufsetzen</b>, <b>UC-02 Eckpunkte erfassen</b> und der Übersicht (<b>UC-11</b>, skizziert). Runde 2. Beispieldaten sind fiktiv, nichts wird gespeichert.</p>
 
     <h2>Styling-Variante</h2>
     <div class="variants" id="variants"></div>
 
     <h2>Spezifikation</h2>
     <div class="toggle-row">Spec-Hinweise einblenden <button class="switch" id="hintswitch" role="switch" aria-checked="true" aria-label="Spec-Hinweise"></button></div>
-    <p class="note">Violett: Use-Case-Schritt bzw. Anforderung. Gelb: Annahme, noch nicht bestätigt.</p>
+    <p class="note">Violett: Use-Case-Schritt bzw. Anforderung. Gelb: Annahme, noch nicht bestätigt. Blau: offene Frage.</p>
 
     <h2>Abläufe direkt starten</h2>
     <div class="flows">
-      <button class="flow" data-flow="start"><code>Start</code>Liste der Vorhaben</button>
-      <button class="flow" data-flow="uc01"><code>UC-01</code>Hauptszenario: neues Vorhaben</button>
-      <button class="flow" data-flow="uc01-5a"><code>UC-01.5a</code>Ziel noch nicht formulierbar</button>
-      <button class="flow" data-flow="uc01-9a"><code>UC-01.9a</code>Ende ist ein Ereignis, kein Datum</button>
+      <button class="flow" data-flow="start"><code>Start</code>Übersicht mit Zustand und Fortschritt</button>
+      <button class="flow" data-flow="uc11"><code>UC-11</code>Sortierung der Übersicht ändern</button>
+      <button class="flow" data-flow="uc01"><code>UC-01</code>Hauptszenario: neues Vorhaben (eine Maske)</button>
+      <button class="flow" data-flow="uc01-4a"><code>UC-01.4a</code>Ziel noch nicht formulierbar</button>
+      <button class="flow" data-flow="uc01-5a"><code>UC-01.5a</code>Ende ist ein Ereignis, kein Datum</button>
+      <button class="flow" data-flow="uc01-7a"><code>UC-01.7a</code>Sichern ohne Bezeichnung</button>
       <button class="flow" data-flow="uc02"><code>UC-02</code>Hauptszenario: Eckpunkt hinzufügen</button>
       <button class="flow" data-flow="uc02-5a"><code>UC-02.5a</code>Aufgabe ohne Fälligkeitsdatum</button>
       <button class="flow" data-flow="uc02-5b"><code>UC-02.5b</code>Termin mit Online-Link</button>
@@ -251,43 +290,62 @@ function iconSVG(id, size = 56) {
     </g></svg>`;
 }
 
-// ---------- Beispieldaten (fiktiv, angelehnt an die Beispiele aus dem Interview) ----------
+// ---------- Beispieldaten (fiktiv, Daten relativ zu heute, damit Zustände stimmen) ----------
 let seq = 100;
 const uid = () => "id" + (++seq);
+const TODAY = (() => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; })();
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const inDays = n => { const d = new Date(TODAY); d.setDate(d.getDate() + n); return iso(d); };
 function sample() {
   return [
-    { id: "pv", bezeichnung: "PV-Anlage Stockwerkeigentum", ziel: "Auf dem Dach unserer Liegenschaft eine Photovoltaik-Anlage realisieren, gemeinsam mit allen Eigentümern beschlossen und mit Förderbeiträgen finanziert.",
-      kriterien: ["Anlage ist am Netz", "Förderbeiträge sind verteilt"], ende: { modus: "keins" }, status: "laufend",
+    { id: "pv", bezeichnung: "PV-Anlage Stockwerkeigentum", krit: "hoch",
+      ziel: "Auf dem Dach unserer Liegenschaft eine Photovoltaik-Anlage realisieren, gemeinsam mit allen Eigentümern beschlossen und mit Förderbeiträgen finanziert.",
+      kriterien: [{ text: "Anlage ist am Netz", ok: false }, { text: "Förderbeiträge sind verteilt", ok: false }], ende: { modus: "keins" }, status: "laufend",
       eckpunkte: [
-        { id: uid(), art: "frist", bezeichnung: "Förderantrag einreichen", datum: "2027-03-31" },
-        { id: uid(), art: "termin", bezeichnung: "Eigentümerversammlung", datum: "2027-01-27", zeit: "19:00", ende: "21:00", ort: "Gemeinschaftsraum", link: "https://meet.example.ch/stwe-pv" },
-        { id: uid(), art: "aufgabe", bezeichnung: "Anforderungskatalog prüfen", datum: "2027-01-15" },
-        { id: uid(), art: "aufgabe", bezeichnung: "Offerten vergleichen", datum: "" },
+        { id: uid(), art: "frist", bezeichnung: "Förderantrag einreichen", datum: inDays(5) },
+        { id: uid(), art: "termin", bezeichnung: "Eigentümerversammlung", datum: inDays(12), zeit: "19:00", ende: "21:00", ort: "Gemeinschaftsraum", link: "https://meet.example.ch/stwe-pv" },
+        { id: uid(), art: "aufgabe", bezeichnung: "Anforderungskatalog prüfen", datum: inDays(-2), erledigt: false },
+        { id: uid(), art: "aufgabe", bezeichnung: "Anforderungskatalog erfassen", datum: inDays(-9), erledigt: true },
+        { id: uid(), art: "aufgabe", bezeichnung: "Offerten einholen", datum: inDays(-20), erledigt: true },
+        { id: uid(), art: "aufgabe", bezeichnung: "Offerten vergleichen", datum: "", erledigt: false },
       ] },
-    { id: "cas", bezeichnung: "CAS-Arbeit", ziel: "Die Arbeit fristgerecht abgeben und bestehen.", kriterien: ["Arbeit ist abgegeben", "Arbeit ist bestanden"],
-      ende: { modus: "datum", datum: "2027-06-30" }, status: "laufend",
+    { id: "cas", bezeichnung: "CAS-Arbeit", krit: "mittel", ziel: "Die Arbeit fristgerecht abgeben und bestehen.",
+      kriterien: [{ text: "Arbeit ist abgegeben", ok: false }, { text: "Arbeit ist bestanden", ok: false }],
+      ende: { modus: "datum", datum: inDays(190) }, status: "laufend",
       eckpunkte: [
-        { id: uid(), art: "frist", bezeichnung: "Abgabe der Arbeit", datum: "2027-05-15" },
-        { id: uid(), art: "termin", bezeichnung: "Bekanntgabe des Resultats", datum: "2027-06-30", zeit: "10:00" },
+        { id: uid(), art: "aufgabe", bezeichnung: "Gliederung erstellen", datum: inDays(-5), erledigt: true },
+        { id: uid(), art: "aufgabe", bezeichnung: "Kapitel 2 schreiben", datum: inDays(25), erledigt: false },
+        { id: uid(), art: "frist", bezeichnung: "Abgabe der Arbeit", datum: inDays(140) },
+        { id: uid(), art: "termin", bezeichnung: "Bekanntgabe des Resultats", datum: inDays(190), zeit: "10:00" },
       ] },
-    { id: "modul", bezeichnung: "Modul «Requirements Engineering & KI»", ziel: "", kriterien: [], ende: { modus: "ungefaehr", text: "Semesterstart Herbst 2027" }, status: "laufend", eckpunkte: [] },
+    { id: "modul", bezeichnung: "Modul «Requirements Engineering & KI»", krit: "hoch", ziel: "", kriterien: [],
+      ende: { modus: "ungefaehr", text: "Semesterstart Herbst 2027" }, status: "laufend",
+      eckpunkte: [{ id: uid(), art: "termin", bezeichnung: "Abstimmung mit der Studiengangleitung", datum: inDays(3), zeit: "14:00" }] },
+    { id: "ferien", bezeichnung: "Ferien im Engadin", krit: "tief", ziel: "Eine Woche Wandern, ohne Arbeit.",
+      kriterien: [{ text: "Unterkunft gebucht", ok: true }, { text: "Ferien bezogen", ok: false }],
+      ende: { modus: "datum", datum: inDays(230) }, status: "laufend",
+      eckpunkte: [{ id: uid(), art: "aufgabe", bezeichnung: "Wanderrouten auswählen", datum: "", erledigt: false }] },
   ];
 }
 
 // ---------- Zustand ----------
 const fresh = () => ({
-  screen: "list", projects: sample(), current: null, banner: false, flash: null,
-  wiz: null, add: null, sheet: null, alert: null, toast: null,
+  screen: "list", projects: sample(), current: null, banner: false, flash: null, sort: "krit",
+  form: null, add: null, sheet: null, alert: null, toast: null,
 });
 let S = fresh();
-const newWizard = () => ({ step: 1, bezeichnung: "", ziel: "", zielOffen: false, kriterien: [""], modus: "datum", datum: "", ungefaehr: "", error: "" });
+const newForm = () => ({ edit: null, bezeichnung: "", ziel: "", leit: false, modus: "datum", datum: "", ungefaehr: "", kriterien: [""], krit: "mittel", mehr: false, error: "" });
 const newAdd = art => ({ art, bezeichnung: "", mitDatum: art !== "aufgabe", datum: "", zeit: "", ende: "", ort: "", link: "", notiz: "", error: "" });
 
 // ---------- Hilfen ----------
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const h = (...ids) => ids.map(id => `<span class="hint${/^A-/.test(id) ? " a" : ""}">${id}</span>`).join(" ");
-const fmtDate = iso => iso ? new Intl.DateTimeFormat("de-CH", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T12:00")) : "";
+const h = (...ids) => ids.map(id => `<span class="hint${/^A-/.test(id) ? " a" : /^F-/.test(id) ? " f" : ""}">${id}</span>`).join(" ");
+const fmtDate = d => d ? new Intl.DateTimeFormat("de-CH", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date(d + "T12:00")) : "";
+const dayDiff = d => Math.round((new Date(d + "T12:00") - TODAY) / 864e5);
+const rel = d => { const n = dayDiff(d); return n === 0 ? "heute" : n === 1 ? "morgen" : n === -1 ? "gestern" : n > 0 ? (n <= 60 ? `in ${n} Tagen` : fmtDate(d)) : `seit ${-n} Tagen`; };
 const KIND = { aufgabe: { icon: "☐", label: "Aufgabe" }, frist: { icon: "⚑", label: "Frist" }, termin: { icon: "◷", label: "Termin" } };
+const KRIT = { hoch: { label: "hoch", rank: 0 }, mittel: { label: "mittel", rank: 1 }, tief: { label: "tief", rank: 2 } };
+const SORTS = { krit: "Kritikalität", termin: "Nächster Termin", name: "Name", ende: "Geplantes Ende" };
 const project = () => S.projects.find(p => p.id === S.current);
 function endeText(e) {
   if (!e || e.modus === "keins") return "wenn alle Abschlusskriterien erfüllt sind";
@@ -300,110 +358,162 @@ function sorted(eps) {
   const mit = eps.filter(key).sort((a, b) => key(a).localeCompare(key(b)));
   return { mit, ohne: eps.filter(e => !key(e)) };
 }
+// A-27: Fortschritt und Zustand werden abgeleitet, nicht erfasst
+function fortschritt(p) {
+  const items = [...p.eckpunkte.filter(e => e.art === "aufgabe").map(e => e.erledigt), ...p.kriterien.map(k => k.ok)];
+  return items.length ? { done: items.filter(Boolean).length, total: items.length, pct: Math.round(items.filter(Boolean).length / items.length * 100) } : null;
+}
+const offen = e => !(e.art === "aufgabe" && e.erledigt);
+const naechster = p => sorted(p.eckpunkte).mit.find(e => offen(e) && dayDiff(e.datum) >= 0);
+function zustand(p) {
+  if (p.eckpunkte.some(e => e.art === "aufgabe" && !e.erledigt && e.datum && dayDiff(e.datum) < 0)) return { key: "ueber", label: "überfällig" };
+  const n = naechster(p);
+  if (n && dayDiff(n.datum) <= 7) return { key: "bald", label: "bald fällig" };
+  return { key: "plan", label: "im Plan" };
+}
+function sortProjects(list) {
+  const nextKey = p => naechster(p)?.datum || "9999";
+  const endKey = p => p.ende.modus === "datum" && p.ende.datum ? p.ende.datum : "9999";
+  const cmp = {
+    krit: (a, b) => KRIT[a.krit].rank - KRIT[b.krit].rank || nextKey(a).localeCompare(nextKey(b)),
+    termin: (a, b) => nextKey(a).localeCompare(nextKey(b)),
+    name: (a, b) => a.bezeichnung.localeCompare(b.bezeichnung, "de-CH"),
+    ende: (a, b) => endKey(a).localeCompare(endKey(b)),
+  }[S.sort];
+  return [...list].sort(cmp);
+}
+function ring(f, size = 44) {
+  const r = (size - 6) / 2, c = 2 * Math.PI * r, pct = f ? f.pct : 0;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-label="Fortschritt ${f ? pct + " %" : "noch keiner messbar"}">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="5"/>
+    ${f ? `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c * pct / 100} ${c}" transform="rotate(-90 ${size / 2} ${size / 2})"/>` : ""}
+    <text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" font-size="${size * .27}" font-weight="700" fill="currentColor">${f ? pct + "%" : "–"}</text></svg>`;
+}
+const state = z => `<span class="state ${z.key}">${z.label}</span>`;
+const kritChip = k => `<span class="krit ${k}" title="Kritikalität ${KRIT[k].label}">${k === "hoch" ? "▲" : k === "mittel" ? "■" : "▼"} ${KRIT[k].label}</span>`;
 
 // ---------- Darstellung ----------
 function render() {
   const app = document.getElementById("app");
-  app.innerHTML = { list: viewList, wizard: viewWizard, detail: viewDetail }[S.screen]();
+  app.innerHTML = { list: viewList, form: viewForm, detail: viewDetail }[S.screen]();
   document.getElementById("overlay").innerHTML = viewOverlay();
   if (S.flash) { const el = document.querySelector(`[data-ep="${S.flash}"]`); if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "center" }); } S.flash = null; }
   const f = document.querySelector("[autofocus]"); if (f && window.innerWidth > 760) f.focus();
 }
 
 function viewList() {
-  const rows = S.projects.map(p => {
-    const { mit } = sorted(p.eckpunkte);
-    const next = mit[0];
-    return `<button class="row tap" data-action="open" data-id="${p.id}"><div class="grow">
+  const laufend = S.projects.filter(p => p.status === "laufend");
+  const ueber = laufend.filter(p => zustand(p).key === "ueber").length;
+  const woche = laufend.flatMap(p => p.eckpunkte.filter(e => e.datum && offen(e) && dayDiff(e.datum) >= 0 && dayDiff(e.datum) <= 7)).length;
+  const rows = sortProjects(laufend).map(p => {
+    const f = fortschritt(p), z = zustand(p);
+    const n = p.eckpunkte.find(e => e.art === "aufgabe" && !e.erledigt && e.datum && dayDiff(e.datum) < 0) || naechster(p);
+    return `<button class="row tap prow" data-action="open" data-id="${p.id}">${ring(f)}<div class="grow">
       <div class="t">${esc(p.bezeichnung)}</div>
-      <div class="m">${p.ziel ? esc(p.ziel.slice(0, 80)) + (p.ziel.length > 80 ? " …" : "") : `<span class="badge open">Ziel noch offen</span> ${h("A-08")}`}</div>
-      <div class="m">Ende: ${esc(endeText(p.ende))} · ${p.eckpunkte.length} Eckpunkte${next ? ` · nächster: ${KIND[next.art].label} ${fmtDate(next.datum)}` : ""}</div>
+      <div class="chips">${state(z)} ${kritChip(p.krit)} ${p.ziel ? "" : `<span class="badge open">Ziel noch offen</span>`}</div>
+      <div class="m">${n ? `${KIND[n.art].icon} ${esc(n.bezeichnung)} · <b class="${dayDiff(n.datum) < 0 ? "late" : ""}">${dayDiff(n.datum) < 0 ? "fällig " : ""}${rel(n.datum)}</b>` : "Keine anstehenden Eckpunkte"}</div>
     </div><span class="chev">›</span></button>`;
   }).join("");
   return `<div class="nav"><span></span><button class="iconbtn" data-action="new" aria-label="Neues Vorhaben">+</button></div>
     <h1 class="largetitle">Vorhaben</h1>
-    <div class="hintline">${h("FA-VOR-06")} ${h("UC-01.1")}</div>
-    <div class="section-h">Laufend</div><div class="card">${rows}</div>
-    <p class="help" style="padding-top:14px">Beispieldaten, fiktiv. Mit <b>+</b> ein neues Vorhaben aufsetzen.</p>`;
+    <div class="hintline">${h("FA-VOR-06", "FA-VOR-10", "Q-INT-01-35", "A-27", "F-16")}</div>
+    <div class="summary">
+      <div><b>${laufend.length}</b><span>laufend</span></div>
+      <div class="${ueber ? "warn" : ""}"><b>${ueber}</b><span>überfällig</span></div>
+      <div><b>${woche}</b><span>fällig in 7 Tagen</span></div>
+    </div>
+    <div class="hintline">${h("F-04")} <span class="hint">Kleine Übersicht über alle Vorhaben</span></div>
+    <div class="sortbar"><span>Laufend</span><button class="sortbtn" data-action="sort-open">Sortiert nach: <b>${SORTS[S.sort]}</b> ▾</button></div>
+    <div class="hintline">${h("FA-VOR-11", "FA-VOR-12", "A-25", "F-18")}</div>
+    <div class="card">${rows}</div>
+    <p class="help" style="padding-top:14px">Beispieldaten, fiktiv. Mit <b>+</b> ein neues Vorhaben aufsetzen. Fortschritt = erledigte Aufgaben und erfüllte Abschlusskriterien. ${h("A-27")}</p>`;
 }
 
-function viewWizard() {
-  const w = S.wiz, total = 4;
-  const head = `<div class="nav"><button class="link" data-action="wiz-cancel">Abbrechen</button><span class="title">Neues Vorhaben</span><span style="width:70px"></span></div>
-    <div class="progress"><i style="width:${w.step / total * 100}%"></i></div>
-    <div class="stepinfo">Schritt ${w.step} von ${total}</div>`;
-  const err = w.error ? `<div class="error">${esc(w.error)} ${w.step === 1 ? h("UC-01.3a", "A-09") : ""}</div>` : "";
-  let body = "", foot = "";
-  if (w.step === 1) {
-    body = `<h2 class="q">Wie heisst das Vorhaben?</h2> <div class="hintline">${h("UC-01.2", "UC-01.3", "FA-VOR-01")}</div>
-      <p class="help">Kurz und wiedererkennbar.</p>
-      <input class="field" data-bind="bezeichnung" value="${esc(w.bezeichnung)}" placeholder="z. B. PV-Anlage Stockwerkeigentum" autofocus>${err}`;
-    foot = `<button class="primary" data-action="wiz-next">Weiter</button>`;
-  } else if (w.step === 2) {
-    body = `<h2 class="q">Was soll mit dem Vorhaben erreicht werden?</h2> <div class="hintline">${h("UC-01.4", "UC-01.5", "FA-VOR-02", "FA-VOR-03")}</div>
-      <div class="leit"><b>Leitfragen ${h("A-06")}</b><ul>
-        <li>Was ist am Ende anders als heute?</li><li>Für wen ist das Ergebnis wichtig, und warum?</li><li>Was gehört ausdrücklich nicht dazu?</li></ul></div>
-      <textarea class="field" data-bind="ziel" placeholder="Das Ziel in eigenen Worten …" autofocus>${esc(w.ziel)}</textarea>`;
-    foot = `<button class="primary" data-action="wiz-next">Weiter</button>
-      <button class="secondary" data-action="wiz-skipgoal">Ziel später formulieren ${h("UC-01.5a", "A-08")}</button>
-      <button class="secondary" data-action="wiz-back">Zurück</button>`;
-  } else if (w.step === 3) {
-    body = `<h2 class="q">Woran ist erkennbar, dass das Vorhaben abgeschlossen ist?</h2> <div class="hintline">${h("UC-01.6", "UC-01.7", "FA-VOR-04")}</div>
-      <p class="help">Ein oder mehrere Abschlusskriterien, z. B. «Anlage ist am Netz», «Förderbeiträge sind verteilt».</p>
-      ${w.kriterien.map((k, i) => `<div class="critedit"><input class="field" data-bind="kriterium" data-i="${i}" value="${esc(k)}" placeholder="Fertig, wenn …" ${i === w.kriterien.length - 1 ? "autofocus" : ""}>
+function viewForm() {
+  const w = S.form, neu = !w.edit;
+  const seg = (m, l) => `<button data-action="mode" data-mode="${m}" aria-pressed="${w.modus === m}">${l}</button>`;
+  const kseg = (k) => `<button data-action="krit" data-krit="${k}" aria-pressed="${w.krit === k}">${KRIT[k].label}</button>`;
+  const nKrit = w.kriterien.filter(k => k.trim()).length;
+  return `<div class="nav"><button class="link" data-action="form-cancel">Abbrechen</button><span class="title">${neu ? "Neues Vorhaben" : "Vorhaben bearbeiten"}</span><button class="link strong" data-action="form-save">Sichern</button></div>
+    <div class="hintline">${h("UC-01.2", "NFA-BEN-04", "A-28", "F-17")}</div>
+    <div class="label">Bezeichnung <span class="req">*</span> ${h("UC-01.3", "FA-VOR-01")}</div>
+    <input class="field ${w.error ? "invalid" : ""}" data-bind="bezeichnung" value="${esc(w.bezeichnung)}" placeholder="z. B. PV-Anlage Stockwerkeigentum" autofocus>
+    ${w.error ? `<div class="fielderr">${esc(w.error)} ${h("UC-01.7a", "A-09")}</div>` : ""}
+    <div class="label">Ziel ${h("UC-01.4", "FA-VOR-02")} <button class="mini" data-action="leit">${w.leit ? "Leitfragen ausblenden" : "Hilfe: Leitfragen"}</button> ${h("FA-VOR-03", "A-06")}</div>
+    ${w.leit ? `<div class="leit"><ul><li>Was ist am Ende anders als heute?</li><li>Für wen ist das Ergebnis wichtig, und warum?</li><li>Was gehört ausdrücklich nicht dazu?</li></ul></div>` : ""}
+    <textarea class="field" data-bind="ziel" style="min-height:90px" placeholder="Was soll erreicht werden? Darf leer bleiben.">${esc(w.ziel)}</textarea>
+    <div class="hintline">${h("UC-01.4a", "A-08")}</div>
+    <div class="label">Geplantes Ende ${h("UC-01.5", "FA-VOR-05")}</div>
+    <div class="seg">${seg("datum", "Datum")}${seg("ungefaehr", "Ungefähr")}${seg("keins", "Ereignis")}</div>
+    ${w.modus === "datum" ? `<input class="field" type="date" data-bind="datum" value="${esc(w.datum)}">` : ""}
+    ${w.modus === "ungefaehr" ? `<input class="field" data-bind="ungefaehr" value="${esc(w.ungefaehr)}" placeholder="z. B. Sommer 2027"><div class="hintline">${h("UC-01.5a1", "A-11", "F-12")}</div>` : ""}
+    ${w.modus === "keins" ? `<div class="info">Abgeschlossen, wenn alle Abschlusskriterien erfüllt sind. ${h("UC-01.5a", "A-11")}</div>` : ""}
+    <button class="disclosure" data-action="mehr" aria-expanded="${w.mehr}"><span>Weitere Angaben</span><small>${nKrit ? nKrit + " Abschlusskriterien · " : ""}Kritikalität ${KRIT[w.krit].label}</small><i>${w.mehr ? "▴" : "▾"}</i></button>
+    <div class="hintline">${h("UC-01.6", "UC-01.6a", "A-28")}</div>
+    ${w.mehr ? `<div class="label">Fertig, wenn … (Abschlusskriterien) ${h("FA-VOR-04")}</div>
+      ${w.kriterien.map((k, i) => `<div class="critedit"><input class="field" data-bind="kriterium" data-i="${i}" value="${esc(k)}" placeholder="z. B. Anlage ist am Netz">
         ${w.kriterien.length > 1 ? `<button class="minus" data-action="crit-del" data-i="${i}" aria-label="Kriterium entfernen">−</button>` : ""}</div>`).join("")}
       <button class="textbtn" data-action="crit-add">+ Weiteres Kriterium</button>
-      ${w.zielOffen ? `<div class="info">Das Ziel bleibt vorerst offen und kann später ergänzt werden. ${h("UC-01.5a2", "A-08")}</div>` : ""}`;
-    foot = `<button class="primary" data-action="wiz-next">Weiter</button><button class="secondary" data-action="wiz-back">Zurück</button>`;
-  } else {
-    const seg = (m, l) => `<button data-action="mode" data-mode="${m}" aria-pressed="${w.modus === m}">${l}</button>`;
-    body = `<h2 class="q">Wann soll das Vorhaben abgeschlossen sein?</h2> <div class="hintline">${h("UC-01.8", "UC-01.9", "FA-VOR-05")}</div>
-      <div class="seg">${seg("datum", "Datum")}${seg("ungefaehr", "Ungefähr")}${seg("keins", "Kein festes Datum")}</div>
-      ${w.modus === "datum" ? `<input class="field" type="date" data-bind="datum" value="${esc(w.datum)}">` : ""}
-      ${w.modus === "ungefaehr" ? `<input class="field" data-bind="ungefaehr" value="${esc(w.ungefaehr)}" placeholder="z. B. Sommer 2027"><div class="hintline">${h("UC-01.9a1", "A-11", "F-10")}</div>` : ""}
-      ${w.modus === "keins" ? `<div class="info"><b>Das Ende ist ein Ereignis, kein Datum.</b><br>Das Vorhaben ist abgeschlossen, wenn alle Abschlusskriterien erfüllt sind. ${h("UC-01.9a", "A-11")}</div>` : ""}`;
-    foot = `<button class="primary" data-action="wiz-save">Vorhaben anlegen</button><button class="secondary" data-action="wiz-back">Zurück</button>`;
-  }
-  return head + body + `<div style="height:140px"></div><div class="footer">${foot}</div>`;
+      <div class="label">Kritikalität ${h("FA-VOR-13", "A-26", "F-15")}</div>
+      <div class="seg">${kseg("hoch")}${kseg("mittel")}${kseg("tief")}</div>` : ""}
+    <div style="height:110px"></div>
+    <div class="footer"><button class="primary" data-action="form-save">${neu ? "Vorhaben anlegen" : "Änderungen sichern"}</button>
+      <div class="hintline" style="justify-content:center">${h("UC-01.7", "UC-01.8")}</div></div>`;
 }
 
 function viewDetail() {
   const p = project();
   const { mit, ohne } = sorted(p.eckpunkte);
+  const f = fortschritt(p), z = zustand(p);
   const epRow = e => {
     const k = KIND[e.art];
     let meta = k.label;
     if (e.art === "termin") meta += ` · ${fmtDate(e.datum)}, ${esc(e.zeit)}${e.ende ? "–" + esc(e.ende) : ""}${e.ort ? " · " + esc(e.ort) : ""}`;
     else if (e.datum) meta += ` · ${e.art === "aufgabe" ? "fällig " : "bis "}${fmtDate(e.datum)}`;
+    if (e.datum && offen(e)) meta += ` · <b class="${dayDiff(e.datum) < 0 && e.art === "aufgabe" ? "late" : ""}">${rel(e.datum)}</b>`;
     if (e.notiz) meta += `<br>${esc(e.notiz)}`;
-    return `<div class="row" data-ep="${e.id}"><div class="kind ${e.art}">${k.icon}</div><div class="grow">
+    const lead = e.art === "aufgabe"
+      ? `<button class="check ${e.erledigt ? "on" : ""}" data-action="toggle-task" data-id="${e.id}" aria-label="${e.erledigt ? "Wieder öffnen" : "Erledigt"}">${e.erledigt ? "✓" : ""}</button>`
+      : `<div class="kind ${e.art}">${k.icon}</div>`;
+    return `<div class="row ${e.erledigt ? "done" : ""}" data-ep="${e.id}">${lead}<div class="grow">
       <div class="t">${esc(e.bezeichnung)}</div><div class="m">${meta}</div>
-      ${e.link ? `<a class="linkbtn" href="${esc(e.link)}" target="_blank" rel="noopener">▶︎ Online-Sitzung öffnen</a> ${h("UC-02.5b2", "FA-TER-02")}` : ""}
+      ${e.link ? `<a class="linkbtn" href="${esc(e.link)}" target="_blank" rel="noopener">▶︎ Online-Sitzung öffnen</a> ${h("UC-02.5b2", "FA-TER-02", "A-24")}` : ""}
     </div></div>`;
   };
   const eps = p.eckpunkte.length
     ? `<div class="card">${mit.map(epRow).join("")}</div>
        ${ohne.length ? `<div class="section-h">Ohne Datum ${h("A-12", "UC-02.5a2")}</div><div class="card">${ohne.map(epRow).join("")}</div>` : ""}`
     : `<div class="card"><div class="empty">Noch keine Eckpunkte erfasst.</div></div>`;
-  return `<div class="nav"><button class="link" data-action="back">‹ Vorhaben</button><span></span><span style="width:60px"></span></div>
+  return `<div class="nav"><button class="link" data-action="back">‹ Vorhaben</button><span></span><button class="link" data-action="edit">Bearbeiten</button></div>
     <h1 class="largetitle" style="font-size:28px">${esc(p.bezeichnung)}</h1>
     <div class="hintline">${h("UC-02.2", "FA-VOR-09")}</div>
-    ${S.banner ? `<div class="banner"><b>Vorhaben angelegt</b><p>Jetzt die wichtigsten Eckpunkte erfassen: Aufgaben, Fristen, Termine. ${h("UC-01.10")}</p>
+    <div class="overview">${ring(f, 56)}<div><div class="chips">${state(z)} ${kritChip(p.krit)}</div>
+      <div class="m">${f ? `${f.done} von ${f.total} erledigt bzw. erfüllt` : "Noch nichts, woran Fortschritt messbar ist"} ${h("FA-VOR-10", "A-27")}</div></div></div>
+    ${S.banner ? `<div class="banner"><b>Vorhaben angelegt</b><p>Jetzt die wichtigsten Eckpunkte erfassen: Aufgaben, Fristen, Termine. ${h("UC-01.8")}</p>
       <button data-action="add">Eckpunkt hinzufügen</button></div>` : ""}
     <div class="section-h">Ziel ${h("FA-VOR-02")}</div>
-    <div class="card">${p.ziel ? `<div class="goal">${esc(p.ziel)}</div>` : `<div class="goal"><span class="badge open">Ziel noch offen</span> ${h("A-08")}</div>`}</div>
-    <div class="section-h">Fertig, wenn … ${h("FA-VOR-04")}</div>
-    <div class="card">${p.kriterien.length ? p.kriterien.map(k => `<div class="crit"><span class="circle"></span>${esc(k)}</div>`).join("") : `<div class="empty">Noch keine Abschlusskriterien.</div>`}</div>
+    <div class="card">${p.ziel ? `<div class="goal">${esc(p.ziel)}</div>` : `<button class="addrow" data-action="edit"><span class="badge open">Ziel noch offen</span> Ziel ergänzen ${h("UC-01.4a2", "A-08")}</button>`}</div>
+    <div class="section-h">Fertig, wenn … ${h("FA-VOR-04", "A-23")}</div>
+    <div class="card">${p.kriterien.length ? p.kriterien.map((k, i) => `<div class="crit ${k.ok ? "done" : ""}"><button class="check ${k.ok ? "on" : ""}" data-action="toggle-crit" data-i="${i}" aria-label="erfüllt">${k.ok ? "✓" : ""}</button>${esc(k.text)}</div>`).join("") : `<button class="addrow" data-action="edit">＋ Abschlusskriterien ergänzen</button>`}</div>
     <div class="section-h">Geplantes Ende ${h("FA-VOR-05")}</div>
     <div class="card"><div class="goal">${esc(endeText(p.ende))}</div></div>
     <div class="section-h">Eckpunkte ${h("UC-02.6", "A-12")}</div>
     ${eps}
     <div class="card" style="margin-top:10px"><button class="addrow" data-action="add">＋ Eckpunkt hinzufügen ${h("UC-02.3")}</button></div>
+    <div class="hintline" style="padding-top:8px">${h("UC-04", "FA-AUF-03", "A-01")} <span class="hint">Abhaken: Vorschau auf UC-04</span></div>
     <div style="height:40px"></div>`;
 }
 
 function viewOverlay() {
   let html = "";
+  if (S.sheet === "sort") {
+    html += `<div class="scrim" data-action="sheet-close"><div class="sheet" data-stop>
+      <div class="grabber"></div>
+      <div class="nav"><span style="width:70px"></span><span class="title">Sortieren nach</span><button class="link strong" data-action="sheet-close">Fertig</button></div>
+      <div class="hintline">${h("FA-VOR-11", "FA-VOR-12", "A-25", "F-18")}</div>
+      <div class="card">${Object.entries(SORTS).map(([k, l]) => `<button class="row tap" data-action="sort" data-sort="${k}"><div class="grow"><div class="t">${l}</div><div class="m">${{ krit: "hoch zuerst, dann nach nächstem Termin", termin: "was als Nächstes ansteht, zuerst", name: "alphabetisch", ende: "früheres Ende zuerst, ohne Datum am Schluss" }[k]}</div></div>${S.sort === k ? `<span class="tick">✓</span>` : ""}</button>`).join("")}</div>
+    </div></div>`;
+  }
   if (S.sheet === "type") {
     const opt = (art, text) => `<button data-action="type" data-art="${art}"><div class="kind ${art}">${KIND[art].icon}</div><div><b>${KIND[art].label}</b><small>${text}</small></div></button>`;
     html += `<div class="scrim" data-action="sheet-close"><div class="sheet" data-stop>
@@ -415,17 +525,17 @@ function viewOverlay() {
   }
   if (S.sheet === "form") {
     const a = S.add, k = KIND[a.art];
-    const req = s => `${s} <span style="color:var(--danger)">*</span>`;
+    const req = s => `${s} <span class="req">*</span>`;
     let fields = `<div class="label">${req("Bezeichnung")}</div><input class="field" data-bind-add="bezeichnung" value="${esc(a.bezeichnung)}" placeholder="${a.art === "termin" ? "z. B. Eigentümerversammlung" : a.art === "frist" ? "z. B. Förderantrag einreichen" : "z. B. Offerten vergleichen"}" autofocus>`;
     if (a.art === "aufgabe") {
       fields += `<div class="toggle-line">Fälligkeitsdatum <button class="switch" data-action="toggle-date" role="switch" aria-checked="${a.mitDatum}"></button></div>
-        <div class="hintline">${h("FA-AUF-02", "UC-02.5a")}</div>
+        <div class="hintline">${h("FA-AUF-02", "UC-02.5a", "A-22")}</div>
         ${a.mitDatum ? `<input class="field" type="date" data-bind-add="datum" value="${esc(a.datum)}">` : `<div class="info">Ohne Fälligkeitsdatum. Die Aufgabe erscheint unter «Ohne Datum». ${h("UC-02.5a1", "A-12")}</div>`}
         <div class="label">Notiz ${h("A-13")}</div><textarea class="field" data-bind-add="notiz" style="min-height:80px" placeholder="freiwillig">${esc(a.notiz)}</textarea>`;
     } else if (a.art === "frist") {
       fields += `<div class="label">${req("Datum")} ${h("FA-TER-03")}</div><input class="field" type="date" data-bind-add="datum" value="${esc(a.datum)}">`;
     } else {
-      fields += `<div class="label">${req("Datum und Beginn")} ${h("FA-TER-01")}</div>
+      fields += `<div class="label">${req("Datum und Beginn")} ${h("FA-TER-01", "F-13")}</div>
         <div style="display:flex;gap:8px;margin:0 16px 10px"><input class="field" style="margin:0;flex:1.4;width:auto" type="date" data-bind-add="datum" value="${esc(a.datum)}"><input class="field" style="margin:0;flex:1;width:auto" type="time" data-bind-add="zeit" value="${esc(a.zeit)}"></div>
         <div class="label">Ende ${h("A-13")}</div><input class="field" type="time" data-bind-add="ende" value="${esc(a.ende)}">
         <div class="label">Ort ${h("A-13")}</div><input class="field" data-bind-add="ort" value="${esc(a.ort)}" placeholder="freiwillig">
@@ -433,7 +543,7 @@ function viewOverlay() {
     }
     html += `<div class="scrim"><div class="sheet" data-stop>
       <div class="grabber"></div>
-      <div class="nav"><button class="link" data-action="add-cancel">Abbrechen</button><span class="title">${k.label}</span><button class="link" style="font-weight:600" data-action="add-save">Sichern</button></div>
+      <div class="nav"><button class="link" data-action="add-cancel">Abbrechen</button><span class="title">${k.label}</span><button class="link strong" data-action="add-save">Sichern</button></div>
       <div class="hintline">${h("UC-02.4", "UC-02.5")}</div>
       ${a.error ? `<div class="error">${esc(a.error)} ${h("UC-02.5c", "A-13")}</div>` : ""}
       ${fields}
@@ -449,32 +559,50 @@ function viewOverlay() {
 }
 
 // ---------- Aktionen ----------
-const hasInput = o => o && ["bezeichnung", "ziel", "datum", "ungefaehr", "zeit", "ort", "link", "notiz"].some(k => o[k]) || (o && o.kriterien && o.kriterien.some(Boolean));
+const hasInput = o => o && (["bezeichnung", "ziel", "datum", "ungefaehr", "zeit", "ort", "link", "notiz"].some(k => o[k]) || (o.kriterien && o.kriterien.some(Boolean)));
 function toast(t) { S.toast = t; setTimeout(() => { S.toast = null; document.querySelector(".toast")?.remove(); }, 2200); }
+function formFrom(p) {
+  return Object.assign(newForm(), { edit: p.id, bezeichnung: p.bezeichnung, ziel: p.ziel, krit: p.krit, mehr: true,
+    modus: p.ende.modus, datum: p.ende.datum || "", ungefaehr: p.ende.text || "",
+    kriterien: p.kriterien.length ? p.kriterien.map(k => k.text) : [""] });
+}
 
 const actions = {
-  new() { S.screen = "wizard"; S.wiz = newWizard(); },
+  new() { S.screen = "form"; S.form = newForm(); },
   open(el) { S.current = el.dataset.id; S.screen = "detail"; S.banner = false; },
   back() { S.screen = "list"; S.banner = false; },
-  "wiz-cancel"() { if (hasInput(S.wiz)) S.alert = "wiz"; else { S.screen = "list"; S.wiz = null; } },
-  "wiz-back"() { S.wiz.step--; S.wiz.error = ""; },
-  "wiz-next"() {
-    const w = S.wiz;
-    if (w.step === 1 && !w.bezeichnung.trim()) { w.error = "Ein Vorhaben braucht eine Bezeichnung."; return; }
-    if (w.step === 2) w.zielOffen = !w.ziel.trim();
-    w.error = ""; w.step++;
+  edit() { S.form = formFrom(project()); S.screen = "form"; S.banner = false; },
+  "form-cancel"() {
+    const w = S.form;
+    if (!w.edit && hasInput(w)) S.alert = "form";
+    else { S.screen = w.edit ? "detail" : "list"; S.form = null; }
   },
-  "wiz-skipgoal"() { S.wiz.ziel = ""; S.wiz.zielOffen = true; S.wiz.step = 3; },
-  "crit-add"() { S.wiz.kriterien.push(""); },
-  "crit-del"(el) { S.wiz.kriterien.splice(+el.dataset.i, 1); },
-  mode(el) { S.wiz.modus = el.dataset.mode; },
-  "wiz-save"() {
-    const w = S.wiz;
+  leit() { S.form.leit = !S.form.leit; },
+  mehr() { S.form.mehr = !S.form.mehr; },
+  "crit-add"() { S.form.kriterien.push(""); },
+  "crit-del"(el) { S.form.kriterien.splice(+el.dataset.i, 1); },
+  mode(el) { S.form.modus = el.dataset.mode; },
+  krit(el) { S.form.krit = el.dataset.krit; },
+  "form-save"() {
+    const w = S.form;
+    if (!w.bezeichnung.trim()) { w.error = "Ein Vorhaben braucht eine Bezeichnung."; return; }
     const ende = w.modus === "datum" ? { modus: w.datum ? "datum" : "keins", datum: w.datum } : w.modus === "ungefaehr" ? { modus: "ungefaehr", text: w.ungefaehr.trim() } : { modus: "keins" };
-    const p = { id: uid(), bezeichnung: w.bezeichnung.trim(), ziel: w.ziel.trim(), kriterien: w.kriterien.map(k => k.trim()).filter(Boolean), ende, status: "laufend", eckpunkte: [] };
-    S.projects.unshift(p); S.current = p.id; S.screen = "detail"; S.banner = true; S.wiz = null;
+    const texts = w.kriterien.map(k => k.trim()).filter(Boolean);
+    if (w.edit) {
+      const p = S.projects.find(x => x.id === w.edit);
+      Object.assign(p, { bezeichnung: w.bezeichnung.trim(), ziel: w.ziel.trim(), krit: w.krit, ende,
+        kriterien: texts.map(t => p.kriterien.find(k => k.text === t) || { text: t, ok: false }) });
+      S.screen = "detail"; S.form = null; toast("Änderungen gesichert");
+      return;
+    }
+    const p = { id: uid(), bezeichnung: w.bezeichnung.trim(), ziel: w.ziel.trim(), krit: w.krit, kriterien: texts.map(t => ({ text: t, ok: false })), ende, status: "laufend", eckpunkte: [] };
+    S.projects.unshift(p); S.current = p.id; S.screen = "detail"; S.banner = true; S.form = null;
     toast("Vorhaben gespeichert");
   },
+  "sort-open"() { S.sheet = "sort"; },
+  sort(el) { S.sort = el.dataset.sort; S.sheet = null; },
+  "toggle-task"(el) { const e = project().eckpunkte.find(x => x.id === el.dataset.id); e.erledigt = !e.erledigt; },
+  "toggle-crit"(el) { const k = project().kriterien[+el.dataset.i]; k.ok = !k.ok; },
   add() { S.sheet = "type"; S.banner = false; },
   "sheet-close"() { S.sheet = null; },
   type(el) { S.add = newAdd(el.dataset.art); S.sheet = "form"; },
@@ -486,10 +614,10 @@ const actions = {
     if (a.art !== "aufgabe" && !a.datum) { a.error = a.art === "termin" ? "Ein Termin braucht ein Datum." : "Eine Frist braucht ein Datum."; return; }
     if (a.art === "termin" && !a.zeit) { a.error = "Bitte den Beginn des Termins angeben."; return; }
     if (a.art === "aufgabe" && a.mitDatum && !a.datum) { a.error = "Bitte ein Datum wählen oder das Fälligkeitsdatum ausschalten."; return; }
-    const e = { id: uid(), art: a.art, bezeichnung: a.bezeichnung.trim(), datum: a.datum, zeit: a.zeit, ende: a.ende, ort: a.ort.trim(), link: a.link.trim(), notiz: a.notiz.trim() };
+    const e = { id: uid(), art: a.art, bezeichnung: a.bezeichnung.trim(), datum: a.datum, zeit: a.zeit, ende: a.ende, ort: a.ort.trim(), link: a.link.trim(), notiz: a.notiz.trim(), erledigt: false };
     project().eckpunkte.push(e); S.sheet = null; S.add = null; S.flash = e.id; toast(`${KIND[e.art].label} gespeichert`);
   },
-  "alert-discard"() { if (S.alert === "wiz") { S.screen = "list"; S.wiz = null; } else { S.sheet = null; S.add = null; } S.alert = null; },
+  "alert-discard"() { if (S.alert === "form") { S.screen = "list"; S.form = null; } else { S.sheet = null; S.add = null; } S.alert = null; },
   "alert-keep"() { S.alert = null; },
 };
 
@@ -497,12 +625,14 @@ const actions = {
 const flows = {
   start() { S = fresh(); },
   uc01() { S = fresh(); actions.new(); },
-  "uc01-5a"() { S = fresh(); actions.new(); Object.assign(S.wiz, { step: 2, bezeichnung: "Modul «Requirements Engineering & KI»" }); },
-  "uc01-9a"() { S = fresh(); actions.new(); Object.assign(S.wiz, { step: 4, modus: "keins", bezeichnung: "PV-Anlage Nachbarhaus",
+  "uc01-4a"() { S = fresh(); actions.new(); Object.assign(S.form, { bezeichnung: "Modul «Requirements Engineering & KI»" }); },
+  "uc01-5a"() { S = fresh(); actions.new(); Object.assign(S.form, { modus: "keins", mehr: true, bezeichnung: "PV-Anlage Nachbarhaus",
       ziel: "Eine PV-Anlage auf dem Nachbarhaus realisieren.", kriterien: ["Anlage ist am Netz", "Förderbeiträge sind verteilt"] }); },
+  "uc01-7a"() { S = fresh(); actions.new(); Object.assign(S.form, { ziel: "Ein neues Modul aufbauen." }); actions["form-save"](); },
+  uc11() { S = fresh(); S.sheet = "sort"; },
   uc02() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.sheet = "type"; },
   "uc02-5a"() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.add = Object.assign(newAdd("aufgabe"), { bezeichnung: "Referenzen der Anbieter einholen" }); S.sheet = "form"; },
-  "uc02-5b"() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.add = Object.assign(newAdd("termin"), { bezeichnung: "Infoabend Förderprogramm", datum: "2027-02-10", zeit: "18:30", focusLink: true }); S.sheet = "form"; },
+  "uc02-5b"() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.add = Object.assign(newAdd("termin"), { bezeichnung: "Infoabend Förderprogramm", datum: inDays(30), zeit: "18:30", focusLink: true }); S.sheet = "form"; },
 };
 
 // ---------- Ereignisse ----------
@@ -519,15 +649,15 @@ document.addEventListener("click", ev => {
 });
 document.addEventListener("input", ev => {
   const t = ev.target;
-  if (t.dataset.bind === "kriterium") S.wiz.kriterien[+t.dataset.i] = t.value;
-  else if (t.dataset.bind) S.wiz[t.dataset.bind] = t.value;
+  if (t.dataset.bind === "kriterium") S.form.kriterien[+t.dataset.i] = t.value;
+  else if (t.dataset.bind) { S.form[t.dataset.bind] = t.value; if (t.dataset.bind === "bezeichnung" && S.form.error && t.value.trim()) { S.form.error = ""; t.classList.remove("invalid"); document.querySelector(".fielderr")?.remove(); } }
   else if (t.dataset.bindAdd) S.add[t.dataset.bindAdd] = t.value;
 });
 document.addEventListener("keydown", ev => {
   if (ev.key === "Enter" && ev.target.matches("input.field")) {
     if (S.sheet === "form") { actions["add-save"](); render(); }
-    else if (S.screen === "wizard" && S.wiz.step !== 3) { (S.wiz.step === 4 ? actions["wiz-save"] : actions["wiz-next"])(); render(); }
-    else if (S.screen === "wizard") { actions["crit-add"](); render(); }
+    else if (S.screen === "form" && ev.target.dataset.bind === "kriterium") { actions["crit-add"](); render(); document.querySelectorAll('[data-bind="kriterium"]').forEach((el, i, all) => i === all.length - 1 && el.focus()); }
+    else if (S.screen === "form") { actions["form-save"](); render(); }
   }
 });
 
@@ -551,7 +681,7 @@ if (q.get("ablauf") && flows[q.get("ablauf")]) flows[q.get("ablauf")]();
 // Zustand über eine neue Version hinweg behalten (nur im Claude-Artifact wirksam)
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ ...S, toast: null }));
-if (hot?.ready) hot.ready(d => { if (d && d.screen && d.projects) S = d; render(); }); else render();
+if (hot?.ready) hot.ready(d => { if (d && d.projects && d.sort && ["list", "form", "detail"].includes(d.screen)) S = d; render(); }); else render();
 </script>
 </body>
 </html>

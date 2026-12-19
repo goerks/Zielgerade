@@ -19,6 +19,7 @@ classDiagram
         Text bezeichnung
         Text ziel ?
         Datum geplantesEnde ?
+        Aufzählung kritikalitaet
         Aufzählung status
         Datum abgeschlossenAm ?
     }
@@ -98,10 +99,13 @@ Ein zeitlich begrenztes Unterfangen mit klarem Umfang, einem Ziel und einem klar
 | bezeichnung | Text | Kurzer Name, z. B. «PV-Anlage Stockwerkeigentum». Einzige Pflichtangabe. | FA-VOR-01, ⚠️ A-09 |
 | ziel | Text? | Was mit dem Vorhaben erreicht werden soll, in eigenen Worten. Leer = «Ziel noch offen». | FA-VOR-02, ⚠️ A-08 |
 | geplantesEnde | Datum? | Wann das Vorhaben voraussichtlich abgeschlossen ist. Darf leer oder ungefähr sein; wie «ungefähr» abgebildet wird (z. B. Datum mit Genauigkeit), ist offen (F-12). | FA-VOR-05, ⚠️ A-11 |
+| kritikalitaet | Aufzählung: *hoch*, *mittel*, *tief* | Wie kritisch das Vorhaben ist; Grundlage der Sortierung. Anfangswert *mittel*. | FA-VOR-13, ⚠️ A-26, F-15 |
 | status | Aufzählung: *laufend*, *abgeschlossen* | Stand des Vorhabens. Anfangswert *laufend*. | FA-VOR-07, ⚠️ A-23 |
 | abgeschlossenAm | Datum? | Wann das Vorhaben als abgeschlossen gekennzeichnet wurde. | FA-VOR-07, ⚠️ A-23 |
 
-Verwendet in: UC-01, UC-02, UC-03 bis UC-10.
+**Zustand** und **Fortschritt** in der Übersicht sind abgeleitete Grössen, keine gespeicherten Attribute (⚠️ A-27, siehe Glossar).
+
+Verwendet in: UC-01, UC-02, UC-03 bis UC-11.
 
 ### DM-Abschlusskriterium
 

@@ -19,10 +19,10 @@ version: 0.1
 | A-05 | Die Daten werden zwischen iPhone, iPad und Mac **abgeglichen**. | Mehrere Geräte im Einsatz und «iCloud ist überall» (B-03); ein Abgleich wurde aber nicht ausdrücklich verlangt. | NFA-DAT-02 | offen |
 | A-06 | Die Unterstützung beim Beschreiben des Ziels besteht aus **Leitfragen** (z. B. «Was ist am Ende anders als heute?»). | Ohne externe KI (RB-KI-01) ist das eine einfache, regelbasierte Form; siehe F-01. | UC-01.4, FA-VOR-03 | offen |
 | A-07 | Die zwei wichtigsten Use Cases sind **UC-01 Vorhaben aufsetzen** und **UC-02 Eckpunkte eines Vorhabens erfassen**. | Im Interview zuerst und am ausführlichsten genannt: Ziel beschreiben, Eckpunkte (Termine, Deadlines, Aufgaben) festhalten (B-01). | UC-01, UC-02 | offen |
-| A-08 | Ein Vorhaben darf **ohne Ziel** gespeichert und das Ziel später ergänzt werden. | Erleichtert den Start, wenn das Ziel noch unklar ist. | UC-01.5a | offen |
-| A-09 | Die **Bezeichnung** ist die einzige Pflichtangabe eines Vorhabens. | Minimale Hürde beim Erfassen. | UC-01.3a, DM-Vorhaben | offen |
+| A-08 | Ein Vorhaben darf **ohne Ziel** gespeichert und das Ziel später ergänzt werden. | Erleichtert den Start, wenn das Ziel noch unklar ist. | UC-01.4a | offen |
+| A-09 | Die **Bezeichnung** ist die einzige Pflichtangabe eines Vorhabens. | Minimale Hürde beim Erfassen. | UC-01.7a, DM-Vorhaben | offen |
 | A-10 | Wer die Erfassung **abbricht**, wird gefragt, ob die Eingaben verworfen werden sollen. Es entstehen keine halb erfassten Einträge. | Übliches Verhalten, im Interview nicht besprochen. | UC-01 \*a, UC-02 \*a | offen |
-| A-11 | Das **geplante Ende** darf leer bleiben oder ungefähr sein, wenn das Ende ein Ereignis statt eines Datums ist. | Beispiel PV-Anlage: abgeschlossen, wenn Förderbeiträge verteilt sind und die Anlage läuft (B-01). | UC-01.9a, DM-Vorhaben | offen |
+| A-11 | Das **geplante Ende** darf leer bleiben oder ungefähr sein, wenn das Ende ein Ereignis statt eines Datums ist. | Beispiel PV-Anlage: abgeschlossen, wenn Förderbeiträge verteilt sind und die Anlage läuft (B-01). | UC-01.5a, DM-Vorhaben | offen |
 | A-12 | Eckpunkte werden im Vorhaben **chronologisch** angezeigt, solche ohne Datum am Schluss. | Übersichtlichkeit; nicht besprochen. | UC-02.6 | offen |
 | A-13 | Ein Termin hat optional ein **Ende** und einen **Ort**, eine Aufgabe optional eine **Notiz**. **Pflicht** sind: Bezeichnung; bei Frist und Termin zusätzlich das Datum. | Übliche Angaben, im Interview nicht genannt. | UC-02.5c, DM-Termin, DM-Aufgabe | offen |
 | A-14 | **Aufgabe, Frist und Termin** sind drei verschiedene Arten von Eckpunkten. | «Termine oder Deadlines aber auch Aufgaben» (B-01) nennt sie getrennt; siehe F-09. | DM-Aufgabe, DM-Frist, DM-Termin | offen |
@@ -36,6 +36,10 @@ version: 0.1
 | A-22 | Das Fälligkeitsdatum ist **im Einzelfall freiwillig**; die Funktion selbst ist verlangt. | «vielleicht auch mit Fälligkeitsdatum» (B-01) lässt beide Deutungen zu. | FA-AUF-02 | offen |
 | A-23 | Das Datenmodell ergänzt Attribute, die für die genannten Funktionen nötig scheinen, aber nicht genannt wurden: **erfüllt** beim Abschlusskriterium (Anfangswert *nein*), **abgeschlossen am** beim Vorhaben, **Kontaktangaben** bei Kontakten nur in der App, Anfangsstatus *laufend* beim Vorhaben. | Ohne diese Attribute liessen sich FA-VOR-04, FA-VOR-07 und FA-KON-03 nicht prüfen. | DM-Abschlusskriterium, DM-Vorhaben, DM-Kontakt | offen |
 | A-24 | Ein Online-Link beim Termin lässt sich **direkt öffnen**. | FA-TER-02 verlangt nur das Zuordnen; ohne Öffnen hätte der Link wenig Nutzen. | UC-02.5b | offen |
+| A-25 | «Kritik, Qualität» bzw. «Kritik Qualität» meint **Kritikalität**, «Nachnahme» meint **nach Name** (Bezeichnung des Vorhabens). | Deutung von Erkennungsfehlern der Spracheingabe (B-23). | FA-VOR-11, Q-INT-01-36 | offen |
+| A-26 | Die **Kritikalität** setzt der Nutzer je Vorhaben selbst, in drei Stufen *hoch*, *mittel*, *tief*; Anfangswert *mittel*. | Im Interview nicht näher bestimmt; die einfachste Form (siehe F-15). | FA-VOR-13, DM-Vorhaben, UC-01.6 | offen |
+| A-27 | **Fortschritt** = Anteil erledigter Aufgaben und erfüllter Abschlusskriterien. **Zustand** = *überfällig* (eine offene Aufgabe hat ihr Fälligkeitsdatum überschritten), *bald fällig* (Frist, Termin oder Aufgabe in den nächsten 7 Tagen), *im Plan*; zusätzlich *Ziel noch offen*. | Im Interview nicht bestimmt; aus den vorhandenen Daten ableitbar, ohne weitere Eingaben (siehe F-16). | FA-VOR-10 | offen |
+| A-28 | In der Erfassungsmaske stehen **Bezeichnung, Ziel und geplantes Ende** direkt sichtbar; **Abschlusskriterien und Kritikalität** stehen eingeklappt darunter. Pflicht bleibt nur die Bezeichnung (A-09). | «relevante, notwendige Punkte direkt, optionale später oder unten» (B-23); welche Angaben relevant sind, wurde nicht gesagt (siehe F-17). | NFA-BEN-04, UC-01.2 | offen |
 
 ## Offene Fragen
 
@@ -52,6 +56,10 @@ version: 0.1
 | F-09 | Müssen **Frist** und **Termin** unterschieden werden, oder ist eine Frist einfach ein Termin ohne Dauer? | A-14, DM-Frist, DM-Termin | offen |
 | F-10 | Braucht ein Vorhaben auch ein **Startdatum**? | DM-Vorhaben | offen |
 | F-11 | Wie werden Sie **beim Start eines Vorhabens** vorgehen (angebotenes Gespräch, B-03)? Das prägt UC-01 und spätere Vorlagen. | UC-01, Q-INT-01-13 | offen |
-| F-12 | Wie soll ein **ungefähres Ende** erfasst werden, z. B. «Sommer 2027» oder «Q3 2027»? Reicht ein Monat? | A-11, DM-Vorhaben, UC-01.9a | offen |
+| F-12 | Wie soll ein **ungefähres Ende** erfasst werden, z. B. «Sommer 2027» oder «Q3 2027»? Reicht ein Monat? | A-11, DM-Vorhaben, UC-01.5a | offen |
 | F-13 | Haben Termine immer eine **Uhrzeit**, oder gibt es **ganztägige** Termine (z. B. «Termin für die Bekanntgabe»)? | FA-TER-01, DM-Termin, UC-02.5c | offen |
+| F-15 | Was bedeutet **Kritikalität** für Sie: eine Stufe, die Sie selbst setzen (z. B. hoch, mittel, tief), oder soll die App sie aus Fristen und Terminen ableiten? | FA-VOR-13, A-26 | offen |
+| F-16 | Woran sollen **Zustand** und **Fortschritt** eines Vorhabens gemessen werden: erledigte Aufgaben, erfüllte Abschlusskriterien, verstrichene Zeit bis zum geplanten Ende, eine eigene Einschätzung? | FA-VOR-10, A-27 | offen |
+| F-17 | Welche Angaben gehören beim Anlegen **direkt sichtbar** in die Maske, welche **eingeklappt** oder **später**? | NFA-BEN-04, A-28 | offen |
+| F-18 | Nach welchem Kriterium soll die Übersicht **standardmässig** sortiert sein, und soll sich die App Ihre letzte Wahl merken? | FA-VOR-12 | offen |
 | F-14 | Dürfen Ihre **realen Vorhaben** (PV-Anlage, CAS-Arbeit, Module) als Beispiele in Spezifikation und Prototyp stehen, wenn alle Daten darin erfunden sind? Sonst neutralisieren wir die Beispiele. | CLAUDE.md Regel 5, UC-01, UC-02 | offen |

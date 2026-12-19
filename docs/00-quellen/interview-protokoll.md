@@ -111,3 +111,11 @@ Anleitung zum Freischalten der Claude GitHub App; Name als ADR-0004 festgehalten
 ## B-22 · Auftraggeber · Styling
 
 > ach ja, bevor ich es vergesse, du sollst auch noch ein Styling definieren. Mach mir ein paar Varianten Vorschläge für Icons und die Farbweld.
+
+## B-23 · Auftraggeber · Rückmeldung zum Prototyp
+
+> ich hoffe den Prototypen  ich hab versucht ein neues Vorhaben hinzuzufügen und was mich am meisten stört ist, dass ich jeden  Wert einzeln eingeben muss dann weiter bestätigen muss bevor ich dann irgendwann mal zum zum Ziel komme. Ich möchte gerne die relevanten notwendigen Punkte direkt einfügen können  alle optionalen  schon irgendwie klar ist die entweder später oder unten in quasi teilen Varianten. Aber ich möchte nicht X mal weiter drücken müssen, bis sie eine Vorhaben erfasst habe. Zudem habe ich gesehen gibt es keine Art Übersicht oder Zustand oder Fortschritt auf der Übersicht der Vorhaben. das wäre sehr sinnvoll fremd dann wenn es mehrere Vorhaben hat wäre das gut wenn die, wenn's eine kleine Übersicht gibt und sortiert soll das Ganze nach Kritik, Qualität oder Termin aufgeführt werden. Also eigentlich sollte die sortieren und dann später angepasst werden können. Entweder Nachnahme und nach nächsten Terminen nach Kritik Qualität oder wie auch immer. Prüfe mal, was sie noch möglich ist und den Prototypen zu verbessern.
+
+## B-24 · Agent (gekürzt)
+
+Rückmeldung als Q-INT-01-34 bis Q-INT-01-37 aufgenommen. Deutungen der Spracheingabe als Annahme markiert: «Kritik, Qualität» = **Kritikalität**, «Nachnahme» = **nach Name** (A-25). UC-01 auf eine Erfassungsmaske umgestellt, Übersicht mit Zustand, Fortschritt und Sortierung im Prototyp. Fragen F-15 bis F-18 gestellt; weitere Verbesserungsvorschläge im Prototyp-Dokument.
