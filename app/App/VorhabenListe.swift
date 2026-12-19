@@ -29,6 +29,7 @@ struct VorhabenListe: View {
                 .sheet(isPresented: $neuesVorhaben) {
                     // UC-01.5: nach dem Speichern zeigt das System das Vorhaben an.
                     NeuesVorhabenView { neu in pfad = [neu.id] }
+                        .blattUmgebung(bestand)
                 }
         }
         .onAppear(perform: startansichtAnwenden)

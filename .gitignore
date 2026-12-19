@@ -5,4 +5,5 @@ DerivedData/
 .swiftpm/
 site/
 app/build/
-app/build-ui/
+app/build-ui-mac/
+app/build-ui-ios/

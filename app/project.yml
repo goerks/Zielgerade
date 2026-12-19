@@ -39,7 +39,20 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
-    scheme: {}
+    scheme:
+      testTargets: [ZielgeradeIOSUITests]
+  # Bedient die echte iOS-App im Simulator (XCUITest), dieselben Abläufe wie auf dem Mac.
+  ZielgeradeIOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: ZielgeradeIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ch.zielgerade.app.uitests
+        TEST_TARGET_NAME: ZielgeradeIOS
+        TARGETED_DEVICE_FAMILY: "1,2"
   ZielgeradeMac:
     type: application
     platform: macOS
@@ -55,7 +68,7 @@ targets:
         ENABLE_USER_SELECTED_FILES: readonly
     scheme:
       testTargets: [ZielgeradeMacUITests]
-  # Bedient die echte Mac-App (XCUITest). In Xcode: Schema ZielgeradeMac, Product → Test (⌘U).
+  # Bedient die echte Mac-App (XCUITest). In Xcode: Schema ZielgeradeMac bzw. ZielgeradeIOS, Product → Test (⌘U).
   ZielgeradeMacUITests:
     type: bundle.ui-testing
     platform: macOS

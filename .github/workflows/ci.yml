@@ -38,7 +38,7 @@ jobs:
       - run: cd app && swift test
 
   app-macos:
-    name: App bauen (iOS-Simulator, macOS), Bildschirmfotos und Mac-App bedienen
+    name: App bauen (iOS-Simulator, macOS), Bildschirmfotos und App bedienen (Mac, iOS)
     needs: kern-linux
     runs-on: macos-latest
     timeout-minutes: 45
@@ -121,31 +121,16 @@ jobs:
 
       - name: Mac-App bedienen (UI-Tests UC-01, UC-02)
         run: |
-          cd app
-          STATUS=0
           # «Sign to Run Locally»: ohne Apple-Account, damit Sandbox und UI-Tests wie auf einem echten Mac laufen.
-          xcodebuild -project Zielgerade.xcodeproj -scheme ZielgeradeMac -configuration Debug \
-            -destination "platform=macOS" -derivedDataPath build-ui -resultBundlePath ../ci/mac-ui.xcresult \
-            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= test \
-            > ../ci/mac-ui-test.txt 2>&1 || STATUS=$?
-          grep -E "Test Case .*(passed|failed)|error:|crash|\*\* TEST" ../ci/mac-ui-test.txt | tee ../ci/mac-ui-zusammenfassung.txt || true
-          mkdir -p ../ci/mac-ui
-          xcrun xcresulttool export attachments --path ../ci/mac-ui.xcresult --output-path ../ci/mac-ui > /dev/null 2>&1 || true
-          # Anhänge nach ihrem Namen im Test benennen (manifest.json von xcresulttool).
-          python3 - <<'PY' || true
-          import json, os, re
-          d = "../ci/mac-ui"
-          for test in json.load(open(os.path.join(d, "manifest.json"))):
-              for a in test.get("attachments", []):
-                  alt, name = a["exportedFileName"], a.get("suggestedHumanReadableName", a["exportedFileName"])
-                  name = re.sub(r"[^A-Za-z0-9._-]+", "-", name)
-                  if os.path.exists(os.path.join(d, alt)):
-                      os.replace(os.path.join(d, alt), os.path.join(d, name))
-          PY
-          # Absturzberichte der App, falls sie abgestürzt ist.
-          cp ~/Library/Logs/DiagnosticReports/Zielgerade* ../ci/mac-ui/ 2>/dev/null && echo "::warning::Absturzbericht gefunden, siehe ci-ergebnisse" || true
-          rm -rf ../ci/mac-ui.xcresult
-          exit $STATUS
+          tools/ci-uitest.sh mac -scheme ZielgeradeMac -destination "platform=macOS" \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
+
+      - name: iOS-App bedienen (UI-Tests UC-01, UC-02, iPhone-Simulator)
+        if: success() || failure()
+        run: |
+          xcrun simctl ui "${{ steps.sim.outputs.udid }}" appearance light || true
+          tools/ci-uitest.sh ios -scheme ZielgeradeIOS -destination "id=${{ steps.sim.outputs.udid }}" \
+            CODE_SIGNING_ALLOWED=NO
 
       - name: Ergebnisse in Branch «ci-ergebnisse» ablegen
         if: always()
@@ -157,7 +142,7 @@ jobs:
             echo
             echo "Branch: ${GITHUB_REF_NAME} · Lauf: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo
-            for f in ci/*.png ci/mac-ui/*.png; do [ -e "$f" ] && echo "![${f#ci/}](${f#ci/})"; done
+            for f in ci/*.png ci/mac-ui/*.png ci/ios-ui/*.png; do [ -e "$f" ] && echo "![${f#ci/}](${f#ci/})"; done
           } > ci/README.md
           ZIEL="laeufe/${GITHUB_SHA::7}"
           cd "$RUNNER_TEMP"
