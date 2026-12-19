@@ -60,6 +60,7 @@ nav:
       - Übersicht: 20-use-cases/index.md
       - UC-01 Vorhaben aufsetzen: 20-use-cases/UC-01-vorhaben-aufsetzen.md
       - UC-02 Eckpunkte erfassen: 20-use-cases/UC-02-eckpunkte-erfassen.md
+      - UC-12 Aufgaben mit Erinnerungen verknüpfen: 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md
       - Vorlage: 20-use-cases/vorlage.md
   - Datenmodell:
       - Datenmodell: 30-datenmodell/datenmodell.md
@@ -74,10 +75,12 @@ nav:
       - ADR-0005 Spec-driven: 40-architektur/entscheidungen/0005-spec-driven-vorgehen.md
       - ADR-0006 Doku-Website: 40-architektur/entscheidungen/0006-doku-website.md
       - ADR-0007 Datenhaltung: 40-architektur/entscheidungen/0007-datenhaltung-inkrement-1.md
+      - ADR-0008 Erinnerungen: 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md
       - ADR-Vorlage: 40-architektur/entscheidungen/vorlage.md
   - Prototyp: 50-prototyp/index.md
   - Umsetzung:
       - Inkrement 1: 70-umsetzung/inkrement-1.md
+      - Inkrement 2 (Entwurf): 70-umsetzung/inkrement-2.md
   - Rückverfolgbarkeit: 60-traceability/index.md
   - Vorgehen:
       - Vorgehen: 90-vorgehen/vorgehen.md

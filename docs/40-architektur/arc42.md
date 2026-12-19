@@ -174,7 +174,8 @@ Siehe [Entscheidungen](entscheidungen/README.md).
 |---|---|---|
 | Mails mit «Erinnern» aus Apple Mail lassen sich vermutlich nicht von anderen Apps auslesen (keine bekannte Schnittstelle; noch nicht geprüft) | FA-INT-02 evtl. nur über den Umweg Apple Erinnerungen erfüllbar | F-19 klären, Spike vor UC-10 |
 | Mail-Verweise sind auf iPhone/iPad nur eingeschränkt möglich (Apple bietet dort kaum Unterstützung) | FA-DOK-03 auf dem iPhone evtl. nur Öffnen, nicht Verknüpfen | Spike vor UC-06 |
-| Abgleich mit Kalender und Erinnerungen in beide Richtungen ist aufwendig | Aufwand, Konflikte | Erst F-02/F-03 klären; ggf. nur eine Richtung |
+| Abgleich mit dem Kalender in beide Richtungen ist aufwendig | Aufwand, Konflikte | Erst F-03 klären; ggf. nur eine Richtung. Für Erinnerungen gelöst: Erinnerungen ist massgebend, keine Doppelführung (ADR-0008) |
+| Das Öffnen der Erinnerungen-App direkt bei einer Erinnerung beruht auf einem nicht dokumentierten Link; auf iOS ungeklärt | FA-INT-03 evtl. nur «Erinnerungen-App öffnen»; Link kann mit neuen Systemversionen wegfallen | Spike vor Inkrement 2 (ADR-0008); Rückfall auf allgemeines Öffnen |
 | macOS-Builds in GitHub Actions sind bei privaten Repositories kontingentiert | Kosten, langsamere Rückmeldung | Builds gezielt auslösen; Repository evtl. öffentlich (Q-INT-01-28) |
 | iCloud-Abgleich und dauerhafte Installation brauchen das kostenpflichtige Apple-Developer-Konto | Ohne Konto kein Abgleich, App läuft 7 Tage | Konto vor Umsetzung des Abgleichs lösen |
 | Der explorative Prototyp (Branch `archiv/explorativer-prototyp`) wurde ohne Spezifikation gebaut | Versuchung, Code ungeprüft zu übernehmen | Nur als Lernmaterial; Umsetzung neu aus der freigegebenen Spezifikation |

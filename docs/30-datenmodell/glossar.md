@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Glossar (ergänzend zum Datenmodell)
 
-> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: Fortschritt, Kritikalität, Zustand) · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
+> **Status: Entwurf** · Version 0.3 (gegenüber v0.2: Erinnerung, lokale Aufgabe, Liste des Vorhabens, Umwandeln, Verlinken) · Version 0.2: Fortschritt, Kritikalität, Zustand · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
 
 ## Fachbegriffe
 
@@ -15,6 +15,11 @@ version: 0.2
 | **Adressbuch** | Die Apple-App *Kontakte* des Nutzers (iCloud). |
 | **Apple Kalender** | Die Kalender-App des Nutzers (iCloud). |
 | **Apple Erinnerungen** | Die Aufgabenliste von Apple («Erinnerungen»). |
+| **Erinnerung** | Eine Aufgabe in Apple Erinnerungen. Als Art einer Aufgabe: Sie liegt in Erinnerungen und wird von dort gelesen (Gegenstück: **lokale Aufgabe**). |
+| **Lokale Aufgabe** | Eine Aufgabe, die nur im Vorhaben liegt, ein Eintrag zum Abhaken (Q-INT-01-56). |
+| **Liste des Vorhabens** | Die eigene Liste eines Vorhabens in Apple Erinnerungen (FA-INT-04). |
+| **Umwandeln** | Eine lokale Aufgabe zur Erinnerung machen oder umgekehrt, ohne Angaben zu verlieren (FA-AUF-09, FA-AUF-10). |
+| **Verlinken** | Eine bestehende Erinnerung mit einem Vorhaben verknüpfen, ohne sie zu verschieben (FA-AUF-11, ⚠️ A-34). |
 | **Eckpunkt** | Oberbegriff für die wichtigsten Punkte eines Vorhabens: **Aufgabe**, **Frist** und **Termin** (Q-INT-01-04: «die wichtigsten Eckpunkte wie … Termine oder Deadlines aber auch Aufgaben»). |
 | **Deadline** | Umgangssprachlich für **Frist**. |
 | **Projekt** | Umgangssprachlich für **Vorhaben**. In der Spezifikation wird nur «Vorhaben» verwendet. |

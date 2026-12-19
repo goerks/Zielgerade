@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.3
+version: 0.4
 ---
 
 # Datenmodell (fachlich) – zugleich Glossar
 
-> **Status: Entwurf** · Version 0.3 (gegenüber v0.2: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch*) · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
 > Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
 > Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
 
@@ -23,6 +23,7 @@ classDiagram
         Aufzählung kritikalitaet
         Aufzählung status
         Datum abgeschlossenAm ?
+        Kennung erinnerungsliste ?
     }
     class Abschlusskriterium {
         Text beschreibung
@@ -30,9 +31,12 @@ classDiagram
     }
     class Aufgabe {
         Text bezeichnung
+        Text beschreibung ?
         Datum faelligkeitsdatum ?
-        Text notiz ?
+        Aufzählung prioritaet
         Aufzählung status
+        Aufzählung art
+        Kennung erinnerung ?
     }
     class Frist {
         Text bezeichnung
@@ -104,10 +108,11 @@ Ein zeitlich begrenztes Unterfangen mit klarem Umfang, einem Ziel und einem klar
 | startdatum | Datum? | Ab wann das Vorhaben läuft. Manuell starten = Startdatum auf heute setzen (⚠️ A-31). | FA-VOR-15, FA-VOR-16 |
 | status | Aufzählung: *geplant*, *laufend*, *abgeschlossen* | Stand des Vorhabens: *geplant* ohne oder vor dem Startdatum, *laufend* ab dem Startdatum, *abgeschlossen* nach UC-09. *Geplant* und *laufend* ergeben sich aus dem Startdatum. | FA-VOR-07, FA-VOR-15, Q-INT-01-44 |
 | abgeschlossenAm | Datum? | Wann das Vorhaben als abgeschlossen gekennzeichnet wurde. | FA-VOR-07, ⚠️ A-23 |
+| erinnerungsliste | Kennung? | Die eigene Liste des Vorhabens in Apple Erinnerungen. Leer, bis die erste Aufgabe zur Erinnerung wird (⚠️ A-33). | FA-INT-04 |
 
 **Zustand** und **Fortschritt** in der Übersicht sind abgeleitete Grössen, keine gespeicherten Attribute (⚠️ A-27, siehe Glossar).
 
-Verwendet in: UC-01, UC-02, UC-03 bis UC-11.
+Verwendet in: UC-01, UC-02, UC-03 bis UC-12.
 
 ### DM-Abschlusskriterium
 
@@ -126,12 +131,15 @@ Etwas, das im Rahmen eines Vorhabens zu tun ist. Eine Art von Eckpunkt.
 
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
-| bezeichnung | Text | Was zu tun ist. | FA-AUF-01 |
+| bezeichnung | Text | Was zu tun ist (in Erinnerungen: Titel). | FA-AUF-01 |
+| beschreibung | Text? | Ergänzende Angaben (in Erinnerungen: Notizen). Freiwillig. Ersetzt die frühere «Notiz» (A-13). | FA-AUF-06 |
 | faelligkeitsdatum | Datum? | Bis wann es erledigt sein soll. Freiwillig. | FA-AUF-02 |
-| notiz | Text? | Ergänzende Angaben. | ⚠️ A-13 |
+| prioritaet | Aufzählung: *keine*, *tief*, *mittel*, *hoch* | Wie wichtig die Aufgabe ist. Anfangswert *keine* (⚠️ A-32). | FA-AUF-07 |
 | status | Aufzählung: *offen*, *erledigt* | Stand der Aufgabe. Anfangswert *offen*. Weitere Zustände: siehe F-08. | FA-AUF-03, ⚠️ A-01 |
+| art | Aufzählung: *lokal*, *Erinnerung* | *lokal*: nur im Vorhaben. *Erinnerung*: liegt in Apple Erinnerungen, die für alle Angaben massgebend ist; Zielgerade hält eine Kopie zur Anzeige. Anfangswert *lokal*. | FA-AUF-05, FA-AUF-08 |
+| erinnerung | Kennung? | Verknüpfung zur Erinnerung (nur bei *Erinnerung*): geräteübergreifende Kennung und Rückverweis, siehe ADR-0008. | FA-AUF-09, FA-AUF-11, NFA-DAT-04 |
 
-Verwendet in: UC-02, UC-04, UC-05.
+Verwendet in: UC-02, UC-04, UC-05, UC-12.
 
 ### DM-Frist
 
