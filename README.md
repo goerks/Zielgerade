@@ -1,4 +1,4 @@
-# Vorhaben *(Arbeitstitel – Name wird gesucht, siehe [Namensfindung](docs/namensfindung.md))*
+# Zielgerade
 
 Ein persönliches Werkzeug für **zeitlich begrenzte Vorhaben** – Ziel, Abschlusskriterien, Meilensteine, Aufgaben,
 Termine, Kontakte, Dokumente – als native App für **iPhone, iPad und Mac**.
@@ -10,7 +10,7 @@ Gleichzeitig ein **Vorzeigebeispiel für das Lehrbeispiel**: Das Produkt entsteh
 
 | | |
 |---|---|
-| Etappe | **0 – Grundlagen** (Name, Vorgehen, technischer Durchstich) |
+| Etappe | **0 – Grundlagen** (Name ✅, Vorgehen, technischer Durchstich) |
 | Produktcode | noch keiner – erst nach freigegebener Spezifikation |
 | Spike 01 | Teil A (Linux-Container) ✅ · Teil B (CI auf macOS) offen |
 
