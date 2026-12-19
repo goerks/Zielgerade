@@ -23,7 +23,8 @@ struct NeuesVorhabenView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("z. B. Solaranlage auf dem Dach", text: $entwurf.bezeichnung)
+                    TextField("Bezeichnung", text: $entwurf.bezeichnung, prompt: Text("z. B. Solaranlage auf dem Dach"))
+                        .labelsHidden()
                         .focused($bezeichnungFokus)
                         .accessibilityIdentifier("vorhaben.bezeichnung")
                         .submitLabel(.done)
@@ -41,7 +42,8 @@ struct NeuesVorhabenView: View {
                 }
 
                 Section {
-                    TextField("Was soll erreicht werden?", text: $entwurf.ziel, axis: .vertical)
+                    TextField("Ziel", text: $entwurf.ziel, prompt: Text("Was soll erreicht werden?"), axis: .vertical)
+                        .labelsHidden()
                         .lineLimit(3...6)
                 } header: {
                     HStack {
@@ -92,7 +94,8 @@ struct NeuesVorhabenView: View {
 
                 Section {
                     ForEach(entwurf.abschlusskriterien.indices, id: \.self) { index in
-                        TextField("z. B. Anlage ist am Netz", text: $entwurf.abschlusskriterien[index])
+                        TextField("Kriterium", text: $entwurf.abschlusskriterien[index], prompt: Text("z. B. Anlage ist am Netz"))
+                            .labelsHidden()
                     }
                     Button("Kriterium hinzufügen", systemImage: "plus") {
                         entwurf.abschlusskriterien.append("")
