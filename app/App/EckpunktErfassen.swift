@@ -25,6 +25,7 @@ struct AufgabeErfassen: View {
                 Section {
                     TextField("z. B. Offerten vergleichen", text: $bezeichnung)
                         .focused($fokus)
+                        .accessibilityIdentifier("aufgabe.bezeichnung")
                         .onSubmit(sichern)
                         .onChange(of: bezeichnung) { fehler = nil }
                     if let fehler {
@@ -97,6 +98,7 @@ struct TerminErfassen: View {
                 Section {
                     TextField("z. B. Versammlung", text: $bezeichnung)
                         .focused($fokus)
+                        .accessibilityIdentifier("termin.bezeichnung")
                         .onChange(of: bezeichnung) { fehler.removeAll { $0 == .bezeichnungFehlt } }
                     if fehler.contains(.bezeichnungFehlt) {
                         Label(Erfassungsfehler.bezeichnungFehlt.meldung, systemImage: "exclamationmark.circle").font(.footnote).foregroundStyle(.red)

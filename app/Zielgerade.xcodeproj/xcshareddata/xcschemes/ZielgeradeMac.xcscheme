@@ -40,6 +40,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9E3863956F53C45520E7A3C7"
+               BuildableName = "ZielgeradeMacUITests.xctest"
+               BlueprintName = "ZielgeradeMacUITests"
+               ReferencedContainer = "container:Zielgerade.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>

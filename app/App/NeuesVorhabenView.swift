@@ -25,6 +25,7 @@ struct NeuesVorhabenView: View {
                 Section {
                     TextField("z. B. Solaranlage auf dem Dach", text: $entwurf.bezeichnung)
                         .focused($bezeichnungFokus)
+                        .accessibilityIdentifier("vorhaben.bezeichnung")
                         .submitLabel(.done)
                         .onSubmit(sichern)
                         .onChange(of: entwurf.bezeichnung) { if fehler != nil { fehler = nil } }
@@ -33,6 +34,7 @@ struct NeuesVorhabenView: View {
                         Label(fehler.meldung, systemImage: "exclamationmark.circle")
                             .font(.footnote)
                             .foregroundStyle(.red)
+                            .accessibilityIdentifier("fehlermeldung")
                     }
                 } header: {
                     Text("Bezeichnung (Pflicht)")
