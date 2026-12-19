@@ -1,6 +1,6 @@
 # Namensfindung
 
-- **Status:** Runde 2 (App-Store-Prüfung) abgeschlossen, Entscheid durch den Auftraggeber offen
+- **Status:** Runde 3 (erweiterte Kandidaten, auch Englisch) abgeschlossen, Entscheid durch den Auftraggeber offen
 - **Rolle:** Koordinator
 - **Quellen:** Q-INT-01-18, Q-INT-01-19
 - **Arbeitstitel bis zum Entscheid:** «Vorhaben»
@@ -57,6 +57,23 @@ Abfrage der App-Store-Suche für iPhone-, iPad- und Mac-Apps in CH, DE, AT und U
 | **Steinmandli** | ✅ frei | – |
 
 **Lehre:** Eine allgemeine Websuche reicht für die Kollisionsprüfung nicht. Die direkte Abfrage des App Stores ist zuverlässiger.
+
+## Runde 3: erweiterte Kandidaten, auch Englisch (19.12.2026)
+
+Auftrag: bessere Namen finden, Englisch ist erlaubt. 50 Kandidaten wurden mit `tools/appstore-namenscheck.py` gegen die Titel im App Store geprüft (iPhone/iPad und Mac; CH, DE, US).
+
+**Belegt** (Auswahl): Telos, Throughline, Homestretch, Capstone, Timebox, Endeavor, Doneline, Ridgeline, Signpost, Keystone, Outcome, Finishline, Goalpost, Endpoint, Kickoff, Trailmark, Planwerk, Endspurt, Gipfeli.
+
+**Frei:** DoneWhen, Zielgerade, Zielklar, Waymarker, Milestoned, Undertaking, Zielspur, Zielpfad, Zieltakt, Wegplan, Etappenplan, Planvoll, Kurshalten, Cairnline, Milestonely, Vorhabe.
+
+### Engere Wahl Runde 3
+
+| Name | Idee | Länge | Bemerkung |
+|---|---|---|---|
+| **DoneWhen** | «Fertig, wenn …»: die Abschlusskriterien als Kern jedes Vorhabens | 8 | Spielt auf *Definition of Done* und Akzeptanzkriterien an, das passt zu Spec-driven und zum Lehrbeispiel. Websuche ohne Treffer. |
+| **Zielgerade** | Das Ende ist in Sicht, die Vorhaben werden ins Ziel gebracht | 10 | Positiv und bildhaft, aber nur auf Deutsch verständlich. |
+| **Zielklar** | Klares Ziel; Anklang an «startklar» und «glasklar» | 8 | Websuche zeigt einen DPMA-Eintrag, dessen Inhalt noch zu prüfen ist. |
+| **Waymarker** | Wegzeichen, englische Entsprechung zu «Steinmandli» | 9 | International, aber blasser. |
 
 ## Bewertung der engeren Wahl (Runde 1, vor der App-Store-Prüfung)
 
