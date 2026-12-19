@@ -1,0 +1,90 @@
+# Namensfindung
+
+- **Status:** Runde 1 abgeschlossen, Entscheid durch den Auftraggeber offen
+- **Rolle:** Koordinator
+- **Quellen:** Q-INT-01-18, Q-INT-01-19
+- **Arbeitstitel bis zum Entscheid:** «Vorhaben»
+
+## Was der Name leisten muss
+
+Der Name trägt zwei Dinge: die **App auf dem iPhone** und das **Vorzeigeprojekt im CAS** (Repository, Präsentation).
+
+| Nr. | Kriterium | Gewicht |
+|---|---|---|
+| K1 | Transportiert die Idee: Vorhaben mit **Ziel, Etappen und klarem Ende** | hoch |
+| K2 | **Kurz**, unter dem App-Symbol lesbar (≤ 12 Zeichen) | hoch |
+| K3 | **Unterscheidbar**: keine bekannte App mit gleichem oder sehr ähnlichem Namen | hoch |
+| K4 | Als Repository- und Bundle-Name tauglich (Kleinbuchstaben, ohne Umlaute) | Muss |
+| K5 | Auf Deutsch und Englisch aussprechbar (CAS-Präsentation, evtl. öffentliches Repository) | mittel |
+| K6 | Erinnerungswert, gern mit Schweizer Bezug | mittel |
+| K7 | Trägt auch die **Entwicklungsgeschichte** (agentisch, in Etappen) | mittel |
+
+## Kandidaten (Brainstorming)
+
+| Bildwelt | Kandidaten |
+|---|---|
+| Weg, Etappen, Berg | **Etappa**, **Steinmandli**, **Wegmarke**, Gipfelbuch, Cairn, Seilschaft, Hüttenbuch, Etappenziel, Zielflagge |
+| Ziel und Abschluss | **Zielwerk**, Zielbild, Endpunkt, «Fertig, wenn» |
+| Begrenzte Zeit | Zeitbogen, Klammer, Vorhaben, Projektli |
+| Englisch | Waymark, Finishline, Milestoner |
+
+## Kollisionsprüfung (Websuche, 19.12.2026)
+
+| Kandidat | Befund |
+|---|---|
+| **Etappa** | Keine App gefunden. Ähnlich klingen nur *etapAPP* (Elektrotechnik) und *ETAP* (Versicherung, Schulsoftware). |
+| **Steinmandli** | Keine App gefunden. Ähnlich: *Steinmandl* (Bikepacking-Routen). |
+| **Wegmarke** | Keine App gefunden. |
+| **Zielwerk** | Keine Software gefunden. Ähnlich: *Zielnavigator* (Zielmanagement). |
+| Gipfelbuch | ❌ belegt: *Gipfelbuch & Wandertouren* im App Store |
+| Cairn | ❌ stark belegt: mehrere Apps, u. a. *Cairn: The Trail Safety App*, *Cairn Milestones* |
+| Vorhaben, Zeitbogen, Projektli, Waymark | nicht geprüft (nicht in der engeren Wahl) |
+
+Das ist eine **erste Websuche**, keine Markenrecherche. Für den Favoriten folgen noch: Suche im App Store CH/DE, Markenregister (Swissreg, EUIPO) und ein Namens-Check auf GitHub.
+
+## Bewertung der engeren Wahl
+
+| | K1 Idee | K2 kurz | K3 frei | K5 DE/EN | K6 Erinnerung | K7 Geschichte |
+|---|---|---|---|---|---|---|
+| **Etappa** | ●●● | ●●● (6) | ●●○ | ●●● | ●●○ | ●●● |
+| **Steinmandli** | ●●○ | ●●○ (11) | ●●○ | ●○○ | ●●● | ●●● |
+| **Wegmarke** | ●●○ | ●●● (8) | ●●● | ●○○ | ●○○ | ●●○ |
+| **Zielwerk** | ●●○ | ●●● (8) | ●●● | ●○○ | ●●○ | ●○○ |
+| Vorhaben (Arbeitstitel) | ●●○ | ●●● (8) | ? | ●○○ | ●○○ | ●○○ |
+
+## Empfehlung
+
+### 1. Etappa
+
+- Rätoromanisch für «Etappe», nahe am italienischen *tappa*. Die rätoromanische Schreibweise ist noch im Pledari Grond zu bestätigen.
+- **Doppelter Bezug:**
+  - Im Produkt wird ein Vorhaben in Etappen zum Ziel geführt.
+  - In der Entwicklung entsteht die App selbst in Etappen, mit Gates und Rollen.
+- Kurz und international aussprechbar, mit leisem Schweizer Bezug über die vierte Landessprache.
+- Repository `etappa`, App «Etappa», CAS-Titel z. B. *«Etappa – eine App, agentisch und spec-driven entwickelt»*.
+
+### 2. Steinmandli
+
+- Schweizerdeutsch für den Steinhaufen, der am Weg die Richtung weist.
+- Die Metapher ist stark: Jede Etappe hinterlässt eine Markierung für die, die nachkommen. Das passt zu einem Vorzeigeprojekt, das seinen Weg dokumentiert.
+- Nachteil: Für Nicht-Deutschsprachige schwer zugänglich und mit 11 Zeichen knapp lang.
+
+### 3. Wegmarke
+
+Klar und frei, aber weniger eigenständig.
+
+## Nächste Schritte
+
+1. Der Auftraggeber wählt einen Favoriten (oder bringt eigene Ideen ein).
+2. Vertiefte Prüfung des Favoriten: App Store CH/DE, Swissreg/EUIPO, GitHub.
+3. Optional als zusätzliche Runde: eine **moderierte Kreativitätssitzung** (z. B. Walt-Disney-Methode oder 6-3-5 mit simulierten Rollen). Das wäre selbst ein Baustein für das CAS (KI-gestützte RE-Methode).
+4. Entscheid als ADR festhalten, Repository anlegen und den lokalen Ordner umbenennen.
+
+## Quellen der Websuche
+
+- [Gipfelbuch & Wandertouren (App Store)](https://apps.apple.com/at/app/gipfelbuch-wandertouren/id545968374)
+- [Cairn: The Trail Safety App (App Store)](https://apps.apple.com/us/app/cairn-the-trail-safety-app/id964300002)
+- [Cairn Milestones (AlternativeTo)](https://alternativeto.net/software/cairn-milestones/about/)
+- [etapAPP (Microsoft Store)](https://apps.microsoft.com/detail/9MSTZXC372ZB?hl=en-US)
+- [Steinmandl (App Store)](https://apps.apple.com/mx/app/steinmandl/id6759835802)
+- [Zielnavigator (Software Advice)](https://www.softwareadvice.com/project-management/zielnavigator-profile/)
