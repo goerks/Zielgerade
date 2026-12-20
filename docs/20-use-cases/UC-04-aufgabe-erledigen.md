@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.1
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-04: Aufgabe erledigen
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: A-01; vorgeschlagen für Inkrement 3, weil Bearbeiten ohne Abhaken unvollständig wäre (B-49)
+> **Status: Freigegeben 2026-12-20, v1.0** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77) · Notation nach Cockburn (Fully Dressed) · Grundlage: A-01; vorgeschlagen für Inkrement 3, weil Bearbeiten ohne Abhaken unvollständig wäre (B-49)
 
 | | |
 |---|---|
@@ -59,7 +59,7 @@ Der Nutzer hat eine Aufgabe erledigt, z. B. «Offerten vergleichen».
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-56, Q-INT-01-68 |
+| Quellen | Q-INT-01-77, Q-INT-01-56, Q-INT-01-68 |
 | Anforderungen | FA-AUF-03, FA-AUF-05, FA-AUF-08, NFA-BEN-06, NFA-DAT-04 |
 | Datenmodell | DM-Aufgabe |
 | Annahmen | A-01, A-44, A-47 |

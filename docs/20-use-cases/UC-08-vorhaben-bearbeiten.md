@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.1
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-08: Vorhaben einsehen, bearbeiten und starten
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-71), Q-INT-01-34, Q-INT-01-44 · Bisher nur identifiziert und im Prototyp skizziert
+> **Status: Freigegeben 2026-12-20, v1.0** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77) · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-71), Q-INT-01-34, Q-INT-01-44 · Bisher nur identifiziert und im Prototyp skizziert
 
 | | |
 |---|---|
@@ -85,7 +85,7 @@ Der Nutzer weiss mehr über sein Vorhaben, z. B. ist das Ziel der Renovation jet
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-34, Q-INT-01-44, Q-INT-01-68, Q-INT-01-71, Q-INT-01-66 |
+| Quellen | Q-INT-01-77, Q-INT-01-34, Q-INT-01-44, Q-INT-01-68, Q-INT-01-71, Q-INT-01-66 |
 | Anforderungen | FA-VOR-09, FA-VOR-14, FA-VOR-16, FA-VOR-17, FA-VOR-18, FA-VOR-03, FA-INT-04, NFA-BEN-05, NFA-BEN-06, NFA-BEN-07, NFA-DAT-04 |
 | Datenmodell | DM-Vorhaben, DM-Abschlusskriterium |
 | Annahmen | A-31, A-33, A-38, A-40, A-45 |

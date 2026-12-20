@@ -124,3 +124,4 @@ version: 0.2
 | Q-INT-01-74 | Es braucht eine **Mac-, iPad- und iPhone-Variante** (allenfalls als eigenes Paket). Ist **genügend Platz** vorhanden, soll er **sinnvoll genutzt** werden, z. B. für eine bessere **Navigation über die Vorhaben hinweg**. | B-48 |
 | Q-INT-01-75 | Die Bedienung soll **geräteoptimiert** sein: **Touch** bzw. **Maus**; auf dem **iPad** wird teilweise auch die **Maus** verwendet. | B-48 |
 | Q-INT-01-76 | Der Agent schnürt ein **sinnvolles Paket** für die nächste Runde, baut es danach auf Basis von **main** (vorher zusammenführen) und beschreibt **mögliche weitere Pakete**. | B-48 |
+| Q-INT-01-77 | **Empfehlung umsetzen** (Freigabe Inkrement 3): Variante C zum Bearbeiten, UC-04 im Paket, Termine ebenfalls bearbeiten und entfernen; UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 freigegeben. Umsetzung auf dem bestehenden Pull Request. | B-50 |

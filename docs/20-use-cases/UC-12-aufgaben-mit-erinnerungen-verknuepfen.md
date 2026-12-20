@@ -1,11 +1,11 @@
 ---
-status: Entwurf
+status: Freigegeben
 version: 1.1
 ---
 
 # UC-12: Aufgaben mit Apple Erinnerungen verknüpfen
 
-> **Status: Entwurf v1.1, Änderung von v1.0** (ohne Suchbegriff alle Erinnerungen auflisten, B-48 / Q-INT-01-72, ⚠️ A-43; Entfernen siehe UC-14) · v1.0: Freigegeben 2026-12-20 (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · Notation nach Cockburn (Fully Dressed) · Grundlage: freigegebener Vorschlag B-39 (Q-INT-01-60) und B-38, B-40
+> **Status: Freigegeben 2026-12-20, v1.1** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77; Änderung von v1.0: ohne Suchbegriff alle Erinnerungen auflisten, B-48 / Q-INT-01-72, ⚠️ A-43; Entfernen siehe UC-14) · v1.0: Freigegeben 2026-12-20 (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · Notation nach Cockburn (Fully Dressed) · Grundlage: freigegebener Vorschlag B-39 (Q-INT-01-60) und B-38, B-40
 
 | | |
 |---|---|
@@ -98,7 +98,7 @@ Umgesetzt werden das Hauptszenario und die Erweiterungen 1a, 2a, 2b, \*a, \*b, \
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-38, Q-INT-01-56, Q-INT-01-57, Q-INT-01-58, Q-INT-01-59, Q-INT-01-60, Q-INT-01-61, Q-INT-01-63, Q-INT-01-72 |
+| Quellen | Q-INT-01-38, Q-INT-01-56, Q-INT-01-57, Q-INT-01-58, Q-INT-01-59, Q-INT-01-60, Q-INT-01-61, Q-INT-01-63, Q-INT-01-72, Q-INT-01-77 |
 | Anforderungen | FA-AUF-05, FA-AUF-08, FA-AUF-09, FA-AUF-10, FA-AUF-11, FA-INT-01, FA-INT-03, FA-INT-04, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-04 |
 | Datenmodell | DM-Vorhaben, DM-Aufgabe |
 | Annahmen | A-32, A-33, A-34, A-35, A-43 |

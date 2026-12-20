@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.1
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-14: Aufgabe entfernen
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-70)
+> **Status: Freigegeben 2026-12-20, v1.0** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77) · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-70)
 
 | | |
 |---|---|
@@ -66,7 +66,7 @@ Eine Aufgabe hat sich erübrigt, z. B. «Gerüst bestellen», weil der Installat
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-68, Q-INT-01-70 |
+| Quellen | Q-INT-01-77, Q-INT-01-68, Q-INT-01-70 |
 | Anforderungen | FA-AUF-13, FA-AUF-14, FA-AUF-05, NFA-BEN-06, NFA-DAT-04 |
 | Datenmodell | DM-Aufgabe, DM-Vorhaben |
 | Annahmen | A-41, A-42, A-47 |
