@@ -5,10 +5,14 @@ import ZielgeradeKern
 /// auf dem iPhone ordnet SwiftUI daraus einen Stapel (Liste → Vorhaben) an (A-46).
 struct VorhabenListe: View {
     @Environment(Bestand.self) private var bestand
+    @Environment(\.horizontalSizeClass) private var groesse
     @State private var auswahl: Vorhaben.ID?
     @State private var neuesVorhaben = false
     @State private var startAngewandt = false
     @State private var spalten: NavigationSplitViewVisibility = .all
+    /// Gewählte Aufgabe im Vorhaben und ob der Inspektor offen ist (ADR-0009, Punkt 2).
+    @State private var aufgabe: Aufgabe.ID?
+    @State private var inspektor = false
 
     var body: some View {
         NavigationSplitView(columnVisibility: $spalten) {
@@ -31,9 +35,13 @@ struct VorhabenListe: View {
         } detail: {
             if let auswahl, bestand.vorhaben(auswahl) != nil {
                 NavigationStack {
-                    VorhabenDetail(id: auswahl)
+                    VorhabenDetail(id: auswahl, auswahl: $aufgabe, inspektor: $inspektor)
                 }
                 .id(auswahl)
+                .modifier(InspektorDarstellung(zeigen: $inspektor, kompakt: groesse == .compact) {
+                    Inspektor(vorhabenID: auswahl, aufgabeID: aufgabe) { inspektor = false }
+                        .blattUmgebung(bestand)
+                })
             } else {
                 ContentUnavailableView("Kein Vorhaben gewählt", systemImage: "sidebar.left",
                                        description: Text(bestand.vorhaben.isEmpty ? "Legen Sie Ihr erstes Vorhaben an." : "Wählen Sie ein Vorhaben in der Seitenleiste."))
@@ -45,6 +53,7 @@ struct VorhabenListe: View {
                 .blattUmgebung(bestand)
         }
         .onAppear(perform: startansichtAnwenden)
+        .onChange(of: auswahl) { aufgabe = nil }
         // Rückverweis aus Apple Erinnerungen (ADR-0008, Punkt 3): zum Vorhaben der Aufgabe.
         .onOpenURL { url in
             if let aufgabe = Rueckverweis.aufgabe(aus: url), let vorhaben = bestand.vorhaben(zuAufgabe: aufgabe) {
