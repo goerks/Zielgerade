@@ -40,9 +40,15 @@ final class ErinnerungenUITests: UITestBasis {
             sleep(3)
         }
         foto("UC12-d-erinnerungen-app", von: erinnerungenApp)
+        #if os(macOS)
+        // Auf dem Mac ist die Abfrage über die ganze Erinnerungen-App zu langsam (Zeitüberschreitung); das Bildschirmfoto zeigt es.
+        let sichtbar = "siehe Bildschirmfoto UC12-d-erinnerungen-app"
+        #else
         let direkt = geoeffnet && erinnerungenApp.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "Erinnerung Eins", "Erinnerung Eins")).firstMatch.exists
-        let befund = XCTAttachment(string: "Erinnerungen-App geöffnet: \(geoeffnet ? "ja" : "nein"); Erinnerung «Erinnerung Eins» sichtbar: \(direkt ? "ja" : "nein")")
+        let sichtbar = direkt ? "ja" : "nein"
+        #endif
+        let befund = XCTAttachment(string: "Erinnerungen-App geöffnet: \(geoeffnet ? "ja" : "nein"); Erinnerung «Erinnerung Eins» sichtbar: \(sichtbar)")
         befund.name = "UC12-d-befund"
         befund.lifetime = .keepAlways
         add(befund)

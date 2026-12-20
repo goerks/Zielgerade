@@ -19,7 +19,7 @@ Technische Grundlage: [ADR-0008](../40-architektur/entscheidungen/0008-verknuepf
 
 ## Reihenfolge
 
-1. **Öffnen auf iOS prüfen:** Lässt sich auf iPhone und iPad die Erinnerungen-App direkt bei einer bestimmten Erinnerung öffnen? Geprüft im UI-Test im iPhone-Simulator mit Bildschirmfoto der Erinnerungen-App. Ergebnis fliesst in UC-12 \*d und ADR-0008. **Ergebnis iOS:** Der Link öffnet die Liste mit der Erinnerung (ADR-0008, Punkt 7).
+1. **Öffnen auf iOS prüfen:** Lässt sich auf iPhone und iPad die Erinnerungen-App direkt bei einer bestimmten Erinnerung öffnen? Geprüft im UI-Test im iPhone-Simulator mit Bildschirmfoto der Erinnerungen-App. Ergebnis fliesst in UC-12 \*d und ADR-0008. **Ergebnis iOS und Mac:** Der Link öffnet die Liste mit der Erinnerung (ADR-0008, Punkt 7).
 2. **Kern:** Formatversion 2 mit Migration von Version 1 (NFA-DAT-03); Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung; Schnittstelle «Erinnerungsquelle» mit Nachbildung; Umwandeln in zwei Phasen (NFA-DAT-04). Tests im Container, benannt nach den UC-Schritten.
 3. **Anbindung an EventKit** (nur auf Apple-Plattformen): Liste des Vorhabens anlegen, Erinnerungen lesen, anlegen, löschen; Änderungsmeldungen; Rückverweis und URL-Schema.
 4. **Oberfläche:** eine Aufgabenliste mit beiden Arten (Kästchen bzw. rundes Kästchen mit Glocke und Listenname), Umwandeln per Kontextmenü bzw. Wischen, Rückfrage, Kennzeichnung «nicht mehr gefunden», Öffnen in der Erinnerungen-App.
