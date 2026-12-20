@@ -4,7 +4,7 @@
 # damit sie ohne Mac und ohne Actions-Oberfläche lesbar sind.
 #
 # Schneller (20.12.2026): Mac, iPhone und iPad laufen PARALLEL auf je einem Runner; einmal bauen
-# (build-for-testing), dann test-without-building; nur Doku geändert → keine App-Jobs; Push-Läufe nur
+# (build-for-testing), dann test-without-building; seit dem letzten Push nur Doku geändert → keine App-Jobs; Push-Läufe nur
 # auf main (auf anderen Branches läuft der Pull Request, sonst liefen zwei gleiche Läufe).
 name: CI
 
@@ -16,7 +16,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read   # paths-filter liest die geänderten Dateien des Pull Requests
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -34,17 +33,26 @@ jobs:
     name: Was hat sich geändert?
     runs-on: ubuntu-latest
     outputs:
-      app: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.app == 'true' }}
+      app: ${{ steps.vergleich.outputs.app }}
     steps:
       - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
-        id: filter
         with:
-          filters: |
-            app:
-              - 'app/**'
-              - '.github/workflows/**'
-              - 'tools/ci-*'
+          fetch-depth: 0
+      - name: App-Dateien seit dem letzten Lauf geändert?
+        id: vergleich
+        env:
+          VORHER: ${{ github.event.before }}
+          NACHHER: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # Verglichen wird mit dem Stand des letzten Pushs (bei einem Pull Request: neue Commits seit dem letzten Push),
+          # nicht mit main: Sonst liefe bei jedem Doku-Commit eines App-Pull-Requests die ganze App-CI.
+          # Ohne Vorgänger (neuer PR, manueller Start) läuft sie immer.
+          if [ -z "$VORHER" ] || [ "$VORHER" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$VORHER^{commit}" 2>/dev/null; then
+            echo "Kein Vorgänger: App-Jobs laufen."; echo "app=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          GEAENDERT=$(git diff --name-only "$VORHER" "$NACHHER")
+          echo "$GEAENDERT"
+          if echo "$GEAENDERT" | grep -qE '^(app/|\.github/workflows/|tools/ci-)'; then echo "app=true"; else echo "app=false"; fi | tee -a "$GITHUB_OUTPUT"
 
   spezifikation:
     name: Rückverfolgbarkeit (trace.py)

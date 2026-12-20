@@ -92,7 +92,7 @@ git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && gi
   - Mac, iPhone und iPad laufen **parallel** als Matrix-Job `app` («App bedienen (mac|iphone|ipad)»).
   - Jedes Gerät baut einmal (`build-for-testing`) und testet dann mit `test-without-building`.
   - Push-Läufe nur auf main; auf anderen Branches läuft nur der Pull Request. Ohne PR startet man den Lauf über `workflow_dispatch`.
-  - Sind nur Doku oder Spezifikation geändert, laufen keine App-Jobs (Filter im Job `aenderungen`).
+  - Haben die Commits **seit dem letzten Push** nur Doku oder Spezifikation geändert, laufen keine App-Jobs. Job `aenderungen` vergleicht mit `github.event.before`. Bei einem neuen PR und beim manuellen Start laufen sie immer.
   - Jeder Job legt seine Ergebnisse selbst ab (`tools/ci-ergebnisse-ablegen.sh`), auch die `status-<gerät>.txt`.
   - Die Fotos des iPhones liegen weiter in `ios-ui/`.
   - Ideen für später: UI-Tests auf mehrere Simulator-Klone verteilen (`-parallel-testing-enabled`; offen ist, ob die Freigabe für Erinnerungen auf die Klone übergeht), DerivedData zwischenspeichern.
