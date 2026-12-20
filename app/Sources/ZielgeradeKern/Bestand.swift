@@ -31,10 +31,10 @@ public final class Bestand {
         vorhaben.first { $0.id == id }
     }
 
-    /// UC-01.5: Pflichtangaben prüfen, Vorhaben speichern. Ohne Pflichtangaben entsteht keines (UC-01.5a, Q-INT-01-42).
+    /// UC-01.5: Pflichtangaben prüfen, Vorhaben speichern. Ohne Pflichtangaben oder mit vergebener Bezeichnung entsteht keines (UC-01.5a, Q-INT-01-42).
     @discardableResult
     public func anlegen(_ entwurf: VorhabenEntwurf, jetzt: Date = .now) throws -> Vorhaben {
-        let neu = try entwurf.vorhaben(jetzt: jetzt)
+        let neu = try entwurf.vorhaben(jetzt: jetzt, vorhandene: vorhaben)
         try uebernehmen([neu] + vorhaben)
         return neu
     }

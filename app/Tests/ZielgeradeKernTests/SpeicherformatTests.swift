@@ -35,9 +35,9 @@ struct SpeicherformatTests {
         #expect(aufgaben.count == 2)
         #expect(aufgaben.allSatisfy { !$0.istErinnerung && $0.prioritaet == .keine && $0.beschreibung == nil })
         #expect(vorhaben.allSatisfy { $0.erinnerungsliste == nil })
-        // Nach dem Schreiben liegt Version 2 vor, die dasselbe ergibt.
+        // Nach dem Schreiben liegt die aktuelle Version vor, die dasselbe ergibt.
         let neu = try Speicherformat.schreiben(vorhaben)
-        #expect(try JSONDecoder().decode(Speicherformat.Kopf.self, from: neu).formatVersion == 2)
+        #expect(try JSONDecoder().decode(Speicherformat.Kopf.self, from: neu).formatVersion == Speicherformat.aktuelleVersion)
         #expect(try Speicherformat.lesen(neu) == vorhaben)
     }
 
@@ -52,6 +52,18 @@ struct SpeicherformatTests {
         #expect(erinnerung.verknuepfung?.kennung == ErinnerungsKennung(lokal: "e-1", extern: "x-1"))
         #expect(erinnerung.verknuepfung?.listenName == "Beispielvorhaben")
         #expect(erstes.aufgaben[1].istErinnerung == false)
+        // Migration v2 → v3: keine Beschreibung, keine gelösten Verknüpfungen.
+        #expect(erstes.beschreibung == nil && erstes.geloesteErinnerungen.isEmpty)
+    }
+
+    @Test("NFA-DAT-03: Formatversion 3 wird vollständig gelesen (FA-VOR-17, A-41)")
+    func formatV3() throws {
+        let vorhaben = try Speicherformat.lesen(beispiel("format-v3"))
+        let erstes = try #require(vorhaben.first)
+        #expect(erstes.beschreibung == "Hintergrund des Beispiels")
+        #expect(erstes.geloesteErinnerungen == [ErinnerungsKennung(lokal: "e-9", extern: "x-9")])
+        #expect(erstes.aufgaben.first?.verknuepfung?.kennung.lokal == "e-1")
+        #expect(try Speicherformat.lesen(Speicherformat.schreiben(vorhaben)) == vorhaben)
     }
 
     @Test("NFA-DAT-03: Schreiben und wieder Lesen ergibt denselben Bestand")
