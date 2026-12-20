@@ -50,7 +50,11 @@ struct ErinnerungVerlinken: View {
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                 }
+                                Spacer(minLength: 0)
                             }
+                            // Die ganze Zeile ist anklickbar, nicht nur Text und Symbol (auf dem Mac sonst kaum zu treffen).
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("treffer.\(erinnerung.daten.titel)")
