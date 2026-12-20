@@ -78,6 +78,27 @@ extension Kritikalitaet {
     }
 }
 
+extension Prioritaet {
+    var anzeige: String {
+        switch self {
+        case .keine: "keine"
+        case .tief: "tief"
+        case .mittel: "mittel"
+        case .hoch: "hoch"
+        }
+    }
+
+    /// Wie in Apple Erinnerungen: «!», «!!», «!!!» (A-32).
+    var zeichen: String? {
+        switch self {
+        case .keine: nil
+        case .tief: "!"
+        case .mittel: "!!"
+        case .hoch: "!!!"
+        }
+    }
+}
+
 extension Kalendertag {
     var anzeige: String {
         datum().formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "de_CH")))

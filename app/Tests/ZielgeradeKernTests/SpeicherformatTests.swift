@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import ZielgeradeKern
 
-/// Tests zu NFA-DAT-03 (Daten bleiben über Versionen erhalten, Q-INT-01-48) und ADR-0007.
+/// Tests zu NFA-DAT-03 (Daten bleiben über Versionen erhalten, Q-INT-01-48), ADR-0007 und ADR-0008 (Format 2).
 @MainActor
 @Suite("NFA-DAT-03 Speicherformat und Migration")
 struct SpeicherformatTests {
@@ -26,6 +26,32 @@ struct SpeicherformatTests {
         #expect(erstes.termine.first?.beginn == ISO8601DateFormatter().date(from: "2027-01-27T18:00:00Z"))
         let zweites = vorhaben[1]
         #expect(zweites.ziel == nil && zweites.startdatum == nil && zweites.kritikalitaet == .tief)
+    }
+
+    @Test("NFA-DAT-03: Formatversion 1 wird auf Version 2 migriert – Aufgaben lokal, Priorität keine (A-32)")
+    func migrationV1nachV2() throws {
+        let vorhaben = try Speicherformat.lesen(beispiel("format-v1"))
+        let aufgaben = vorhaben.flatMap(\.aufgaben)
+        #expect(aufgaben.count == 2)
+        #expect(aufgaben.allSatisfy { !$0.istErinnerung && $0.prioritaet == .keine && $0.beschreibung == nil })
+        #expect(vorhaben.allSatisfy { $0.erinnerungsliste == nil })
+        // Nach dem Schreiben liegt Version 2 vor, die dasselbe ergibt.
+        let neu = try Speicherformat.schreiben(vorhaben)
+        #expect(try JSONDecoder().decode(Speicherformat.Kopf.self, from: neu).formatVersion == 2)
+        #expect(try Speicherformat.lesen(neu) == vorhaben)
+    }
+
+    @Test("NFA-DAT-03: Formatversion 2 wird vollständig gelesen (ADR-0008)")
+    func formatV2() throws {
+        let vorhaben = try Speicherformat.lesen(beispiel("format-v2"))
+        let erstes = try #require(vorhaben.first)
+        #expect(erstes.erinnerungsliste == "liste-1")
+        let erinnerung = erstes.aufgaben[0]
+        #expect(erinnerung.beschreibung == "Drei Angebote einholen")
+        #expect(erinnerung.prioritaet == .hoch)
+        #expect(erinnerung.verknuepfung?.kennung == ErinnerungsKennung(lokal: "e-1", extern: "x-1"))
+        #expect(erinnerung.verknuepfung?.listenName == "Beispielvorhaben")
+        #expect(erstes.aufgaben[1].istErinnerung == false)
     }
 
     @Test("NFA-DAT-03: Schreiben und wieder Lesen ergibt denselben Bestand")

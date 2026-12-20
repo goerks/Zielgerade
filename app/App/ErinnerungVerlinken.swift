@@ -1,0 +1,108 @@
+import SwiftUI
+import ZielgeradeKern
+
+/// UC-12.1b: bestehende Erinnerungen suchen und mit dem Vorhaben verlinken (FA-AUF-11, A-34, A-35).
+struct ErinnerungVerlinken: View {
+    let vorhabenID: Vorhaben.ID
+
+    @Environment(Bestand.self) private var bestand
+    @Environment(\.dismiss) private var dismiss
+    @State private var stichwort = ""
+    @State private var auchErledigte = false
+    @State private var treffer: [GeleseneErinnerung] = []
+    @State private var gewaehlt: Set<String> = []
+    @State private var gesucht = false
+    @State private var fehlermeldung: String?
+    @FocusState private var fokus: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    TextField("Stichwort", text: $stichwort, prompt: Text("Stichwort, z. B. Offerte"))
+                        .labelsHidden()
+                        .focused($fokus)
+                        .accessibilityIdentifier("suche.stichwort")
+                    Toggle("Auch erledigte", isOn: $auchErledigte)
+                } footer: {
+                    Text("Gesucht wird in Titel und Notizen aller Listen. Die Erinnerungen bleiben in ihren Listen.")
+                }
+                Section {
+                    if treffer.isEmpty {
+                        Text(gesucht ? "Keine passenden Erinnerungen." : "Stichwort eingeben.")
+                            .foregroundStyle(.secondary)
+                    }
+                    ForEach(treffer) { erinnerung in
+                        Button {
+                            if gewaehlt.contains(erinnerung.id) { gewaehlt.remove(erinnerung.id) } else { gewaehlt.insert(erinnerung.id) }
+                        } label: {
+                            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                Image(systemName: gewaehlt.contains(erinnerung.id) ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(gewaehlt.contains(erinnerung.id) ? Color.alpenAkzent : .secondary)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(erinnerung.daten.titel)
+                                        .foregroundStyle(.primary)
+                                    HStack(spacing: 8) {
+                                        Label(erinnerung.listenName, systemImage: "bell.fill")
+                                        if let faellig = erinnerung.daten.faellig { Text("fällig \(faellig.anzeige)") }
+                                        if erinnerung.daten.erledigt { Text("erledigt") }
+                                    }
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("treffer.\(erinnerung.daten.titel)")
+                    }
+                } header: {
+                    Text("Treffer")
+                }
+            }
+            .navigationTitle("Erinnerung verlinken")
+            .blattGestaltung()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Abbrechen") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Verlinken", action: verlinken).disabled(gewaehlt.isEmpty)
+                }
+            }
+            .alert("Nicht möglich", isPresented: Binding(get: { fehlermeldung != nil }, set: { if !$0 { fehlermeldung = nil } })) {
+                Button("OK") {}
+            } message: {
+                Text(fehlermeldung ?? "")
+            }
+        }
+        .onAppear { fokus = true }
+        // Kurz nach der Eingabe suchen.
+        .task(id: "\(stichwort)|\(auchErledigte)") {
+            try? await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled else { return }
+            await suchen()
+        }
+    }
+
+    private func suchen() async {
+        guard !stichwort.trimmingCharacters(in: .whitespaces).isEmpty else {
+            treffer = []
+            gesucht = false
+            return
+        }
+        do {
+            treffer = try await bestand.erinnerungenSuchen(stichwort, auchErledigte: auchErledigte)
+            gewaehlt.formIntersection(treffer.map(\.id))
+            gesucht = true
+        } catch {
+            fehlermeldung = VorhabenDetail.meldung(error)
+        }
+    }
+
+    private func verlinken() {
+        do {
+            try bestand.verlinken(treffer.filter { gewaehlt.contains($0.id) }, zu: vorhabenID)
+            dismiss()
+        } catch {
+            fehlermeldung = VorhabenDetail.meldung(error)
+        }
+    }
+}

@@ -1,13 +1,19 @@
 import SwiftUI
 import ZielgeradeKern
 
-/// UC-02 v1.0, Art «Aufgabe»: Bezeichnung (Pflicht), Fälligkeitsdatum (freiwillig).
+/// UC-02 v1.1, Art «Aufgabe»: Bezeichnung (Pflicht); Beschreibung, Fälligkeitsdatum, Priorität (freiwillig);
+/// gleich als Erinnerung in Apple Erinnerungen führen (5a, 6b).
 struct AufgabeErfassen: View {
     let vorhabenID: Vorhaben.ID
 
     @Environment(Bestand.self) private var bestand
     @Environment(\.dismiss) private var dismiss
     @State private var bezeichnung = ""
+    @State private var beschreibung = ""
+    @State private var prioritaet = Prioritaet.anfangswert
+    @State private var alsErinnerung = false
+    @State private var ohneZugriff = false
+    @State private var speichert = false
     @State private var mitFaelligkeit = false
     @State private var faellig = Calendar.current.date(byAdding: .day, value: 7, to: .now) ?? .now
     @State private var fehler: Erfassungsfehler?
@@ -16,7 +22,7 @@ struct AufgabeErfassen: View {
     @FocusState private var fokus: Bool
 
     private var entwurf: AufgabeEntwurf {
-        AufgabeEntwurf(bezeichnung: bezeichnung, faelligkeitsdatum: mitFaelligkeit ? Kalendertag(faellig) : nil)
+        AufgabeEntwurf(bezeichnung: bezeichnung, beschreibung: beschreibung, faelligkeitsdatum: mitFaelligkeit ? Kalendertag(faellig) : nil, prioritaet: prioritaet)
     }
 
     var body: some View {
@@ -36,12 +42,31 @@ struct AufgabeErfassen: View {
                     Text("Bezeichnung (Pflicht)")
                 }
                 Section {
+                    TextField("Beschreibung", text: $beschreibung, prompt: Text("Beschreibung (freiwillig)"), axis: .vertical)
+                        .lineLimit(2...5)
+                        .labelsHidden()
+                        .accessibilityIdentifier("aufgabe.beschreibung")
                     Toggle("Fälligkeitsdatum", isOn: $mitFaelligkeit.animation())
                     if mitFaelligkeit {
                         DatePicker("Fällig am", selection: $faellig, displayedComponents: .date)
                     }
+                    Picker("Priorität", selection: $prioritaet) {
+                        ForEach(Prioritaet.allCases, id: \.self) { stufe in
+                            Text(stufe.anzeige).tag(stufe)
+                        }
+                    }
+                    .accessibilityIdentifier("aufgabe.prioritaet")
                 } footer: {
                     Text("Freiwillig. Aufgaben ohne Datum stehen am Schluss.")
+                }
+                Section {
+                    // UC-02.5a
+                    Toggle("In Apple Erinnerungen führen", isOn: $alsErinnerung)
+                        .accessibilityIdentifier("aufgabe.alsErinnerung")
+                } footer: {
+                    Text(alsErinnerung
+                         ? "Die Aufgabe kommt in die Liste des Vorhabens in Erinnerungen und wird von dort gelesen."
+                         : "Die Aufgabe liegt nur im Vorhaben.")
                 }
             }
             .navigationTitle("Neue Aufgabe")
@@ -49,9 +74,20 @@ struct AufgabeErfassen: View {
             .eckpunktToolbar(abbrechen: abbrechen, sichern: sichern, verwerfen: { dismiss() }, verwerfenFragen: $verwerfenFragen, speicherfehler: $speicherfehler)
         }
         .interactiveDismissDisabled(entwurf.hatEingaben)
+        .disabled(speichert)
+        // UC-02.6b: ohne Zugriff anbieten, die Aufgabe nur im Vorhaben zu speichern.
+        .alert("Kein Zugriff auf Erinnerungen", isPresented: $ohneZugriff) {
+            Button("Nur im Vorhaben speichern") {
+                alsErinnerung = false
+                sichern()
+            }
+            Button("Weiter bearbeiten", role: .cancel) {}
+        } message: {
+            Text(Erinnerungsfehler.keinZugriff.meldung)
+        }
         .onAppear {
             fokus = true
-            if Start.ansicht == "aufgabe" { bezeichnung = "Offerten vergleichen"; mitFaelligkeit = true }
+            if Start.ansicht == "aufgabe" { bezeichnung = "Offerten vergleichen"; mitFaelligkeit = true; prioritaet = .hoch }
         }
     }
 
@@ -60,14 +96,31 @@ struct AufgabeErfassen: View {
     }
 
     private func sichern() {
-        do {
-            try bestand.hinzufuegen(entwurf, zu: vorhabenID)
-            dismiss()
-        } catch let erfassungsfehler as Erfassungsfehler {
-            fehler = erfassungsfehler
+        if let fehlt = entwurf.pruefen().first {
+            fehler = fehlt
             fokus = true
-        } catch {
-            speicherfehler = String(describing: error)
+            return
+        }
+        guard alsErinnerung else {
+            do {
+                try bestand.hinzufuegen(entwurf, zu: vorhabenID)
+                dismiss()
+            } catch {
+                speicherfehler = String(describing: error)
+            }
+            return
+        }
+        speichert = true
+        Task {
+            defer { speichert = false }
+            do {
+                try await bestand.alsErinnerungHinzufuegen(entwurf, zu: vorhabenID)
+                dismiss()
+            } catch Erinnerungsfehler.keinZugriff {
+                ohneZugriff = true
+            } catch {
+                speicherfehler = VorhabenDetail.meldung(error)
+            }
         }
     }
 }

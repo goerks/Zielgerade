@@ -1,6 +1,6 @@
 import Foundation
 
-// Entitäten gemäss docs/30-datenmodell/datenmodell.md (v0.3), Umfang Inkrement 1.
+// Entitäten gemäss docs/30-datenmodell/datenmodell.md (v0.4), Umfang Inkrement 2.
 // Noch nicht enthalten (spätere Inkremente): Frist, Arbeitsblock, Kontakt, Dokument- und Mailverweis.
 
 /// Kritikalität eines Vorhabens (FA-VOR-13, A-26). Anfangswert *hoch* (Q-INT-01-43, UC-01.3a).
@@ -29,10 +29,13 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
     public var termine: [Termin]
     public var abgeschlossenAm: Kalendertag?
     public let erstelltAm: Date
+    /// Kennung der eigenen Liste in Apple Erinnerungen (FA-INT-04). Leer, bis die erste Aufgabe zur Erinnerung wird (A-33).
+    public var erinnerungsliste: String?
 
     public init(id: UUID = UUID(), bezeichnung: String, ziel: String? = nil, startdatum: Kalendertag? = nil, geplantesEnde: Kalendertag? = nil,
                 kritikalitaet: Kritikalitaet = .anfangswert, abschlusskriterien: [Abschlusskriterium] = [],
-                aufgaben: [Aufgabe] = [], termine: [Termin] = [], abgeschlossenAm: Kalendertag? = nil, erstelltAm: Date = .now) {
+                aufgaben: [Aufgabe] = [], termine: [Termin] = [], abgeschlossenAm: Kalendertag? = nil, erstelltAm: Date = .now,
+                erinnerungsliste: String? = nil) {
         self.id = id
         self.bezeichnung = bezeichnung
         self.ziel = ziel
@@ -44,6 +47,7 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
         self.termine = termine
         self.abgeschlossenAm = abgeschlossenAm
         self.erstelltAm = erstelltAm
+        self.erinnerungsliste = erinnerungsliste
     }
 
     /// *geplant* ohne oder vor dem Startdatum, *laufend* ab dem Startdatum (Q-INT-01-44, FA-VOR-15).
@@ -93,19 +97,76 @@ public enum Aufgabenstand: String, Codable, Sendable {
     case offen, erledigt
 }
 
-/// DM-Aufgabe (Umfang Inkrement 1: Bezeichnung, Fälligkeitsdatum, Stand).
+/// Priorität einer Aufgabe mit den Stufen von Apple Erinnerungen (FA-AUF-07, A-32). Anfangswert *keine*.
+public enum Prioritaet: String, Codable, CaseIterable, Sendable {
+    case keine, tief, mittel, hoch
+
+    public static let anfangswert: Prioritaet = .keine
+}
+
+/// Kennung einer Erinnerung in Apple Erinnerungen (ADR-0008): gerätebezogen und, falls vorhanden, geräteübergreifend.
+public struct ErinnerungsKennung: Codable, Hashable, Sendable {
+    /// Gerätebezogene Kennung (EventKit `calendarItemIdentifier`).
+    public var lokal: String
+    /// Geräteübergreifende Kennung (EventKit `calendarItemExternalIdentifier`); bleibt beim Abgleich über iCloud gleich.
+    public var extern: String?
+
+    public init(lokal: String, extern: String? = nil) {
+        self.lokal = lokal
+        self.extern = extern
+    }
+
+    /// Bezeichnen beide Kennungen dieselbe Erinnerung?
+    public func gleicheErinnerung(wie andere: ErinnerungsKennung) -> Bool {
+        if lokal == andere.lokal { return true }
+        if let extern, let anderes = andere.extern { return extern == anderes }
+        return false
+    }
+}
+
+/// Verknüpfung einer Aufgabe mit ihrer Erinnerung (DM-Aufgabe.erinnerung, ADR-0008).
+public struct Verknuepfung: Codable, Equatable, Sendable {
+    public var kennung: ErinnerungsKennung
+    /// Name der Liste in Erinnerungen, in der die Erinnerung liegt (Anzeige, FA-AUF-08).
+    public var listenName: String
+    /// Wann die Kopie der Angaben zuletzt aus Erinnerungen gelesen wurde.
+    public var zuletztGelesen: Date?
+    /// In Erinnerungen nicht mehr gefunden (UC-12*b); die Aufgabe wird nicht stillschweigend entfernt (NFA-DAT-04).
+    public var nichtGefunden: Bool
+
+    public init(kennung: ErinnerungsKennung, listenName: String, zuletztGelesen: Date? = nil, nichtGefunden: Bool = false) {
+        self.kennung = kennung
+        self.listenName = listenName
+        self.zuletztGelesen = zuletztGelesen
+        self.nichtGefunden = nichtGefunden
+    }
+}
+
+/// DM-Aufgabe (Umfang Inkrement 2). Ohne `verknuepfung` ist sie eine *lokale Aufgabe*; mit `verknuepfung` eine *Erinnerung*,
+/// deren Angaben eine Kopie aus Apple Erinnerungen sind (Erinnerungen ist massgebend, FA-AUF-05).
 public struct Aufgabe: Identifiable, Codable, Equatable, Sendable {
     public let id: UUID
     public var bezeichnung: String
+    /// Freiwillig (FA-AUF-06).
+    public var beschreibung: String?
     public var faelligkeitsdatum: Kalendertag?
+    public var prioritaet: Prioritaet
     public var stand: Aufgabenstand
+    public var verknuepfung: Verknuepfung?
 
-    public init(id: UUID = UUID(), bezeichnung: String, faelligkeitsdatum: Kalendertag? = nil, stand: Aufgabenstand = .offen) {
+    public init(id: UUID = UUID(), bezeichnung: String, beschreibung: String? = nil, faelligkeitsdatum: Kalendertag? = nil,
+                prioritaet: Prioritaet = .anfangswert, stand: Aufgabenstand = .offen, verknuepfung: Verknuepfung? = nil) {
         self.id = id
         self.bezeichnung = bezeichnung
+        self.beschreibung = beschreibung
         self.faelligkeitsdatum = faelligkeitsdatum
+        self.prioritaet = prioritaet
         self.stand = stand
+        self.verknuepfung = verknuepfung
     }
+
+    /// Art der Aufgabe (DM-Aufgabe.art, FA-AUF-08).
+    public var istErinnerung: Bool { verknuepfung != nil }
 }
 
 /// DM-Termin (Umfang Inkrement 1: Bezeichnung, Beginn).

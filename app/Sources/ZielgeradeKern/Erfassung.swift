@@ -58,18 +58,26 @@ public struct VorhabenEntwurf: Equatable, Sendable {
     }
 }
 
-/// Angaben zu einer neuen Aufgabe (UC-02.4, FA-AUF-01, FA-AUF-02).
+/// Angaben zu einer neuen Aufgabe (UC-02.4 v1.1: FA-AUF-01, FA-AUF-02, FA-AUF-06, FA-AUF-07).
 public struct AufgabeEntwurf: Equatable, Sendable {
     public var bezeichnung = ""
+    /// Freiwillig (FA-AUF-06).
+    public var beschreibung = ""
     /// Freiwillig (A-22).
     public var faelligkeitsdatum: Kalendertag?
+    /// Anfangswert *keine* (A-32).
+    public var prioritaet: Prioritaet = .anfangswert
 
-    public init(bezeichnung: String = "", faelligkeitsdatum: Kalendertag? = nil) {
+    public init(bezeichnung: String = "", beschreibung: String = "", faelligkeitsdatum: Kalendertag? = nil, prioritaet: Prioritaet = .anfangswert) {
         self.bezeichnung = bezeichnung
+        self.beschreibung = beschreibung
         self.faelligkeitsdatum = faelligkeitsdatum
+        self.prioritaet = prioritaet
     }
 
-    public var hatEingaben: Bool { !bereinigt(bezeichnung).isEmpty || faelligkeitsdatum != nil }
+    public var hatEingaben: Bool {
+        !bereinigt(bezeichnung).isEmpty || !bereinigt(beschreibung).isEmpty || faelligkeitsdatum != nil || prioritaet != .anfangswert
+    }
 
     public func pruefen() -> [Erfassungsfehler] {
         bereinigt(bezeichnung).isEmpty ? [.bezeichnungFehlt] : []
@@ -77,7 +85,9 @@ public struct AufgabeEntwurf: Equatable, Sendable {
 
     public func aufgabe() throws(Erfassungsfehler) -> Aufgabe {
         if let fehler = pruefen().first { throw fehler }
-        return Aufgabe(bezeichnung: bereinigt(bezeichnung), faelligkeitsdatum: faelligkeitsdatum)
+        let beschreibung = bereinigt(self.beschreibung)
+        return Aufgabe(bezeichnung: bereinigt(bezeichnung), beschreibung: beschreibung.isEmpty ? nil : beschreibung,
+                       faelligkeitsdatum: faelligkeitsdatum, prioritaet: prioritaet)
     }
 }
 
