@@ -22,8 +22,12 @@ struct Chip: View {
     let text: String
     var symbol: String?
     var farbe: Color = .secondary
+    /// In einer gewählten Zeile (Mac: farbige Auswahl der Seitenleiste) wäre die eigene Farbe auf dem Akzent kaum lesbar;
+    /// dort zeigt die Markierung Weiss auf leicht aufgehelltem Grund, wie die Texte der Zeile.
+    @Environment(\.backgroundProminence) private var prominenz
 
     var body: some View {
+        let hervorgehoben = prominenz == .increased
         HStack(spacing: 4) {
             if let symbol { Image(systemName: symbol).imageScale(.small) }
             Text(text)
@@ -31,8 +35,8 @@ struct Chip: View {
         .font(.caption.weight(.semibold))
         .padding(.horizontal, 8)
         .padding(.vertical, 3)
-        .foregroundStyle(farbe)
-        .background(farbe.opacity(0.14), in: Capsule())
+        .foregroundStyle(hervorgehoben ? AnyShapeStyle(.white) : AnyShapeStyle(farbe))
+        .background(hervorgehoben ? Color.white.opacity(0.22) : farbe.opacity(0.14), in: Capsule())
     }
 }
 
