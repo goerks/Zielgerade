@@ -30,7 +30,8 @@ Technische Grundlage: [ADR-0008](../40-architektur/entscheidungen/0008-verknuepf
 
 - Der Auftraggeber hat Inkrement 2 auf dem eigenen Mac getestet; die Verknüpfung mit Erinnerungen funktioniert (Q-INT-01-64).
 - **Suchen und Verlinken auch über das Plus** (Q-INT-01-65): Das Plus-Menü der Vorhabenansicht bietet neben «Aufgabe» und «Termin» neu «Bestehende Erinnerung …» an. Es öffnet dieselbe Suche wie «Erinnerung verlinken» (UC-12.1b). Die Spezifikation ändert sich dadurch nicht.
-- **Abbrechen ohne Rückfrage** (Q-INT-01-66) ändert UC-01 \*a und UC-02 \*a: Umsetzung erst nach Freigabe von UC-01 v1.1 und UC-02 v1.2.
+- **Abbrechen ohne Rückfrage** (Q-INT-01-66) ändert UC-01 \*a und UC-02 \*a. Nach der Freigabe von UC-01 v1.1 und UC-02 v1.2 (Q-INT-01-67) umgesetzt: «Abbrechen» schliesst die Erfassung sofort, auch das Wegwischen des Blatts auf iPhone und iPad. Geprüft im UI-Test `test_UC01_Abbruch_OhneRueckfrage`.
+- Danach wird der Stand in den Hauptzweig main übernommen; Korrekturen aus der Prüfung des Auftraggebers folgen in einem neuen Branch (Q-INT-01-67).
 
 ## Testen ohne Mac (Q-INT-01-62)
 
