@@ -1,11 +1,11 @@
 ---
-status: Freigegeben
-version: 1.1
+status: Entwurf
+version: 1.2
 ---
 
 # UC-02: Eckpunkte eines Vorhabens erfassen
 
-> **Status: Freigegeben 2026-12-20, v1.1** (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · v1.0 freigegeben 2026-12-19, Baseline Commit `8ce6601` ([Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
+> **Status: Entwurf v1.2, Änderung von v1.1** (Abbrechen ohne Rückfrage wie UC-01 \*a, B-44 / Q-INT-01-66) · v1.1: Freigegeben 2026-12-20 (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · v1.0 freigegeben 2026-12-19, Baseline Commit `8ce6601` ([Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
 >
 > **Gegenüber v1.0 (für Inkrement 2):** Die Aufgabe hat zusätzlich eine **Beschreibung** und eine **Priorität** (Q-INT-01-59); der Nutzer kann sie gleich als **Erinnerung** in Apple Erinnerungen führen (Erweiterung 5a, Q-INT-01-56); neue Erweiterung 6b (kein Zugriff auf Erinnerungen). Unverändert: Hauptszenario, Termine.
 >
@@ -64,7 +64,7 @@ Der Nutzer wiederholt die Schritte 3–6, bis alle bekannten Eckpunkte erfasst s
 - **6b. Das System darf nicht auf Apple Erinnerungen zugreifen** (nur bei 5a):
   - 6b1. Wie UC-12 Erweiterung 2a: Das System erklärt, wofür es den Zugriff braucht, und bittet darum. Erlaubt der Nutzer ihn nicht, bietet das System an, die Aufgabe als lokale Aufgabe zu speichern; sonst bleibt die Erfassung offen.
 - **\*a. Der Nutzer bricht die Erfassung ab:**
-  - \*a1. Wie UC-01 \*a: Es entsteht kein Eckpunkt (A-10).
+  - \*a1. Wie UC-01 \*a: Das System verwirft die Eingaben ohne Rückfrage; es entsteht kein Eckpunkt (A-10, Q-INT-01-66). Der Use Case endet.
 
 ## Technologie- und Datenvariationen
 
@@ -91,7 +91,7 @@ Nicht Teil dieses Use Case: Kontakte zuordnen (UC-05), Aufgabe erledigen (UC-04)
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-02, Q-INT-01-04, Q-INT-01-45, Q-INT-01-47, Q-INT-01-49, Q-INT-01-52, Q-INT-01-56, Q-INT-01-59, Q-INT-01-63 |
+| Quellen | Q-INT-01-02, Q-INT-01-04, Q-INT-01-45, Q-INT-01-47, Q-INT-01-49, Q-INT-01-52, Q-INT-01-56, Q-INT-01-59, Q-INT-01-63, Q-INT-01-66 |
 | Anforderungen | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-03 |
 | Datenmodell | DM-Vorhaben, DM-Aufgabe, DM-Termin, DM-Frist |
 | Annahmen | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24, A-32 |

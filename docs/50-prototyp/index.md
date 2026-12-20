@@ -48,7 +48,7 @@ Der Prototyp speichert nichts. Die Beispieldaten sind fiktiv, angelehnt an die B
 | Ziel noch nicht formulierbar | UC-01.4a | Ziel leer lassen, Kennzeichnung «Ziel noch offen», später «Ziel ergänzen» (⚠️ A-08) |
 | Ende ist ein Ereignis | UC-01.5a | «Ereignis» oder «Ungefähr» (⚠️ A-11) |
 | Sichern ohne Bezeichnung | UC-01.7a | Hinweis direkt beim Feld, kein Speichern (⚠️ A-09) |
-| Abbrechen | UC-01 \*a, UC-02 \*a | Rückfrage «Eingaben verwerfen?» (⚠️ A-10) |
+| Abbrechen | UC-01 \*a, UC-02 \*a | Rückfrage «Eingaben verwerfen?» (⚠️ A-10; ab UC-01 v1.1 ohne Rückfrage, Q-INT-01-66) |
 | Hauptszenario «Eckpunkt hinzufügen» | UC-02.1 bis UC-02.7 | Auswahl Aufgabe / Frist / Termin (⚠️ A-14), passende Angaben, chronologische Anzeige (⚠️ A-12) |
 | Aufgabe ohne Datum | UC-02.5a | Fälligkeitsdatum ausschaltbar, Anzeige unter «Ohne Datum» |
 | Termin online | UC-02.5b | Link-Feld, Schaltfläche «Online-Sitzung öffnen» |

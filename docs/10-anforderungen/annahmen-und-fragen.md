@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.4
+version: 0.5
 ---
 
 # Annahmen und offene Fragen
 
-> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: A-02 bestätigt, A-32 bis A-35, F-02 beantwortet, F-20 teilweise, F-21 bis F-23) · Version 0.3: Bestätigungen aus B-29, A-31 · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
+> **Status: Entwurf** · Version 0.5 (gegenüber v0.4: A-10 geändert, ohne Rückfrage beim Abbrechen; F-24) · Version 0.4 (gegenüber v0.3: A-02 bestätigt, A-32 bis A-35, F-02 beantwortet, F-20 teilweise, F-21 bis F-23) · Version 0.3: Bestätigungen aus B-29, A-31 · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
 > Wird eine Annahme bestätigt, wird die Bestätigung als neuer Beitrag im [Interview-Protokoll](../00-quellen/interview-protokoll.md) erfasst. Die betroffenen Artefakte verweisen dann auf diese Quelle statt auf die Annahme.
 
 ## Annahmen
@@ -21,7 +21,7 @@ version: 0.4
 | A-07 | Die zwei wichtigsten Use Cases sind **UC-01 Vorhaben aufsetzen** und **UC-02 Eckpunkte eines Vorhabens erfassen**. | Im Interview zuerst und am ausführlichsten genannt: Ziel beschreiben, Eckpunkte (Termine, Deadlines, Aufgaben) festhalten (B-01). | UC-01, UC-02 | offen |
 | A-08 | Ein Vorhaben darf **ohne Ziel** gespeichert und das Ziel später ergänzt werden. | Erleichtert den Start, wenn das Ziel noch unklar ist. | UC-01.4a | offen |
 | A-09 | Die **Bezeichnung** ist die einzige Pflichtangabe eines Vorhabens. | Minimale Hürde beim Erfassen. | UC-01.7a, DM-Vorhaben | offen |
-| A-10 | Wer die Erfassung **abbricht**, wird gefragt, ob die Eingaben verworfen werden sollen. Es entstehen keine halb erfassten Einträge. | Übliches Verhalten, im Interview nicht besprochen. | UC-01 \*a, UC-02 \*a | bestätigt (B-29, Q-INT-01-42) |
+| A-10 | Wer die Erfassung **abbricht**, wird ~~gefragt, ob die Eingaben verworfen werden sollen~~ **ohne Rückfrage** zurückgeführt; die Eingaben gehen verloren. Es entstehen keine halb erfassten Einträge. | Übliches Verhalten, im Interview nicht besprochen. Rückfrage zuerst bestätigt (B-29, Q-INT-01-42), dann vom Auftraggeber gestrichen (B-44, Q-INT-01-66). | UC-01 \*a, UC-02 \*a | bestätigt, geändert (B-44, Q-INT-01-66) |
 | A-11 | Das **geplante Ende** darf leer bleiben oder ungefähr sein, wenn das Ende ein Ereignis statt eines Datums ist. | Beispiel PV-Anlage: abgeschlossen, wenn Förderbeiträge verteilt sind und die Anlage läuft (B-01). | UC-01.5a, DM-Vorhaben | offen |
 | A-12 | Eckpunkte werden im Vorhaben **chronologisch** angezeigt, solche ohne Datum am Schluss. | Übersichtlichkeit; nicht besprochen. | UC-02.7 | offen |
 | A-13 | Ein Termin hat optional ein **Ende** und einen **Ort**, eine Aufgabe optional eine **Notiz**. **Pflicht** sind: Bezeichnung; bei Frist und Termin zusätzlich das Datum. | Übliche Angaben, im Interview nicht genannt. | UC-02.6a, DM-Termin, DM-Aufgabe | offen |
@@ -77,3 +77,4 @@ version: 0.4
 | F-21 | Wenn ich ein Vorhaben **umbenenne**: Soll die zugehörige Liste in Erinnerungen mit umbenannt werden? | FA-INT-04, UC-08 | offen |
 | F-22 | Was soll mit der **Liste in Erinnerungen** geschehen, wenn ein Vorhaben **abgeschlossen** wird: behalten, löschen oder umbenennen (z. B. «✓ Solaranlage»)? | FA-INT-04, UC-09 | offen |
 | F-23 | Was soll es per **In-App-Kauf** geben, und ab wann? | RB-ORG-04 | offen |
+| F-24 | «Danach kannst du das Ganze auf mein chen» (B-44): Ist gemeint, den Stand in den Hauptzweig **main** zu übernehmen (Pull Request zusammenführen)? | UC-01, UC-02 | offen |

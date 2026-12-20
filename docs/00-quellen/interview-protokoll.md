@@ -195,3 +195,11 @@ B-31 bis B-40 als Q-INT-01-53 bis Q-INT-01-62 aufgenommen. Spezifikation für In
 ## B-43 · Agent (gekürzt)
 
 Freigabe als Q-INT-01-63 aufgenommen: UC-02 v1.1 und UC-12 v1.0 freigegeben, die darin markierten Annahmen A-32 bis A-35 damit bestätigt. «Integration prüfen» gedeutet als: die Verknüpfung mit Apple Erinnerungen wird an der echten App mit echten Erinnerungen getestet (UI-Tests in der CI), nicht nur mit einer Nachbildung. Umsetzung von [Inkrement 2](../70-umsetzung/inkrement-2.md) begonnen.
+
+## B-44 · Auftraggeber · Test auf dem Mac, Suche über das Plus, Abbrechen ohne Rückfrage
+
+> ich habe es am PC ausgetestet und es funktioniert wunderbar. Es funktioniert wunderbar mit den Erinnerungen was noch nicht    man noch eine Erinnerung suchen   du das eventuell auch noch   sprich irgendwie die Möglichkeit, dass man nicht nur hinzufügen kann, sondern  Plus, sondern dass man auch suchen kann und dann eine bestehende Erinnerung direkt einbindet. Zudem möchte ich noch eine kleine Korrektur für  Anfang und zwar  im im wenn ich  muss ich verwerfen drücken. Ich will kein verwerfen   es soll einfach bei abbrechen soll es einfach abgebrochen werden und nichts   muss nicht noch einmal irgendwie bestätigt werden. Danach kannst du das Ganze auf mein chen
+
+## B-45 · Agent (gekürzt)
+
+B-44 als Q-INT-01-64 bis Q-INT-01-66 aufgenommen. Suchen und Verlinken bestehender Erinnerungen (UC-12 1b) gibt es schon («Erinnerung verlinken» unter der Aufgabenliste); neu auch im Plus-Menü, ohne Änderung der Spezifikation. Abbrechen ohne Rückfrage ändert die bestätigte Annahme A-10: UC-01 v1.1 und UC-02 v1.2 als Entwurf zur Freigabe vorgelegt. «auf mein chen» ist unklar (F-24).

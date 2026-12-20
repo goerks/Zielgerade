@@ -117,6 +117,27 @@ final class ErinnerungenUITests: UITestBasis {
         foto("UC12-1b-verlinkt")
     }
 
+    /// UC-12.1b über das Plus (Q-INT-01-65): Das Plus-Menü bietet die Suche nach bestehenden Erinnerungen an.
+    func test_UC12_1b_UeberPlus() {
+        neuesVorhabenOeffnen()
+        eingeben("vorhaben.bezeichnung", "Integration Epsilon")
+        knopf("Sichern").druecken()
+        let plus = app.descendants(matching: .any)["eckpunkt.plus"].firstMatch
+        XCTAssertTrue(plus.waitForExistence(timeout: 5), "Plus-Menü fehlt")
+        plus.druecken()
+        #if os(macOS)
+        let eintrag = app.menuItems["Bestehende Erinnerung …"].firstMatch
+        #else
+        let eintrag = app.buttons["Bestehende Erinnerung …"].firstMatch
+        #endif
+        XCTAssertTrue(eintrag.waitForExistence(timeout: 5), "Kein Eintrag «Bestehende Erinnerung …» im Plus-Menü (Q-INT-01-65)")
+        foto("UC12-1b-plus")
+        eintrag.druecken()
+        eingeben("suche.stichwort", "Suchziel")
+        XCTAssertTrue(app.descendants(matching: .any)["treffer.Suchziel Gamma"].firstMatch.waitForExistence(timeout: 10),
+                      "Suche über das Plus findet die vorbereitete Erinnerung nicht (UC-12.1b1)")
+    }
+
     // MARK: Hilfen
 
     /// Tippt sich durch Einführungsbildschirme der Erinnerungen-App; liefert, ob es welche gab.
