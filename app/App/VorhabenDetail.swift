@@ -151,8 +151,11 @@ extension VorhabenDetail {
     /// UC-12*d1: direkt bei der Erinnerung, sonst die Erinnerungen-App allgemein.
     func oeffnen(_ verknuepfung: Verknuepfung) {
         guard let direkt = ErinnerungenApp.url(fuer: verknuepfung.kennung) else { return }
-        openURL(direkt) { angenommen in
-            if !angenommen, let allgemein = ErinnerungenApp.allgemein { openURL(allgemein) }
+        let oeffnen = openURL
+        // @Sendable: Das System meldet das Ergebnis auf einem Hintergrund-Thread (auf dem Mac sonst Absturz, CI-Lauf fb5697a).
+        oeffnen(direkt) { @Sendable angenommen in
+            guard !angenommen, let allgemein = ErinnerungenApp.allgemein else { return }
+            Task { @MainActor in oeffnen(allgemein) }
         }
     }
 

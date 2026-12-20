@@ -29,8 +29,16 @@ final class ErinnerungenUITests: UITestBasis {
         // UC-12*d1 und Prüfung, ob das Öffnen direkt bei der Erinnerung landet (ADR-0008, Punkt 7).
         aktion("Erinnerung Eins", "In Erinnerungen öffnen")
         let erinnerungenApp = XCUIApplication(bundleIdentifier: "com.apple.reminders")
-        let geoeffnet = erinnerungenApp.wait(for: .runningForeground, timeout: 15)
+        var geoeffnet = erinnerungenApp.wait(for: .runningForeground, timeout: 15)
         sleep(3)
+        foto("UC12-d-erinnerungen-app-1", von: erinnerungenApp)
+        // Beim ersten Start zeigt Erinnerungen einen Willkommensbildschirm: bestätigen und nochmals öffnen.
+        if willkommenBestaetigen(erinnerungenApp) {
+            app.activate()
+            aktion("Erinnerung Eins", "In Erinnerungen öffnen")
+            geoeffnet = erinnerungenApp.wait(for: .runningForeground, timeout: 15)
+            sleep(3)
+        }
         foto("UC12-d-erinnerungen-app", von: erinnerungenApp)
         let direkt = geoeffnet && erinnerungenApp.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "Erinnerung Eins", "Erinnerung Eins")).firstMatch.exists
@@ -69,7 +77,12 @@ final class ErinnerungenUITests: UITestBasis {
         eingeben("aufgabe.bezeichnung", "Gleich erinnern")
         let schalter = app.descendants(matching: .any)["aufgabe.alsErinnerung"].firstMatch
         XCTAssertTrue(schalter.waitForExistence(timeout: 5))
+        #if os(macOS)
         schalter.druecken()
+        #else
+        // Auf iOS schaltet nur der Schalter selbst am rechten Rand, nicht die Beschriftung.
+        schalter.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
+        #endif
         foto("UC02-5a-erfassen")
         knopf("Sichern").druecken()
         XCTAssertTrue(text("Gleich erinnern").waitForExistence(timeout: 10))
@@ -99,6 +112,21 @@ final class ErinnerungenUITests: UITestBasis {
     }
 
     // MARK: Hilfen
+
+    /// Tippt sich durch Einführungsbildschirme der Erinnerungen-App; liefert, ob es welche gab.
+    func willkommenBestaetigen(_ erinnerungenApp: XCUIApplication) -> Bool {
+        var gab = false
+        for _ in 0..<4 {
+            let knopf = ["Continue", "Fortfahren", "Weiter", "Not Now", "Später", "Get Started", "OK"].lazy
+                .map { erinnerungenApp.buttons[$0].firstMatch }
+                .first { $0.exists }
+            guard let knopf else { break }
+            knopf.druecken()
+            gab = true
+            sleep(2)
+        }
+        return gab
+    }
 
     func vorhabenMitAufgabe(_ vorhaben: String, _ aufgabe: String) {
         neuesVorhabenOeffnen()
