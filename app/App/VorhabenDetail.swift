@@ -90,8 +90,11 @@ struct VorhabenDetail: View {
                 .onAppear {
                     guard !startAngewandt else { return }
                     startAngewandt = true
-                    // Auf iPad und Mac ist der Inspektor eine Spalte und anfangs offen (A-46); auf dem iPhone ein Blatt.
-                    if groesse == .regular { inspektor = true }
+                    // A-46: Der Inspektor lässt sich einblenden. Nur auf dem Mac ist er anfangs offen: Im iPad-Hochformat
+                    // legt iPadOS ihn über die Vorhabenansicht und blendet diese ab (CI-Lauf 7627458); dort öffnet ihn ⓘ.
+                    #if os(macOS)
+                    inspektor = true
+                    #endif
                     if Start.ansicht == "aufgabe" { neueAufgabe = true }
                     if Start.ansicht == "termin" { neuerTermin = true }
                 }
