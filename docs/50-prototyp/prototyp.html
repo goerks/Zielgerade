@@ -435,43 +435,43 @@ const SPEC = {
 "FA-AUF-05": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, eine Aufgabe als Erinnerung in Apple Erinnerungen zu führen. Eine solche Aufgabe liegt in Erinnerungen und wird von dort gelesen; Erinnerungen ist für sie massgebend.",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-AUF-06": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, einer Aufgabe eine Beschreibung zu geben. Die Beschreibung ist freiwillig.",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-AUF-07": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, einer Aufgabe eine Priorität zuzuordnen. ⚠️ A-32",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-AUF-08": {
 "k": "Anforderung",
 "x": "Die App muss die Aufgaben eines Vorhabens als eine Liste zeigen, lokale Aufgaben und Erinnerungen gemeinsam, und die beiden Arten unterscheidbar darstellen (Kästchen bzw. Erinnerung mit Name der Liste).",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-AUF-09": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, eine lokale Aufgabe in eine Erinnerung umzuwandeln. Dabei gehen keine Angaben verloren.",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-AUF-10": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, eine Erinnerung in eine lokale Aufgabe umzuwandeln; die Erinnerung wird danach in Erinnerungen gelöscht. Vorher fragt die App nach.",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-AUF-11": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, nach bestehenden Erinnerungen zu suchen und sie mit einem Vorhaben zu verlinken. ⚠️ A-34, A-35",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-TER-01": {
@@ -591,7 +591,7 @@ const SPEC = {
 "FA-INT-04": {
 "k": "Anforderung",
 "x": "Die App muss zu einem Vorhaben eine eigene Liste in Apple Erinnerungen führen. Erinnerungen, die ich direkt in dieser Liste erfasse, erscheinen im Vorhaben. ⚠️ A-33",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#17-zusammenführen-mit-anderen-apps-int"
 },
 "FA-INT-05": {
@@ -645,7 +645,7 @@ const SPEC = {
 "NFA-DAT-04": {
 "k": "Anforderung",
 "x": "Die Verknüpfung zwischen einer Aufgabe und ihrer Erinnerung muss sauber sein: Beim Umwandeln entsteht zuerst das Neue und erst danach wird das Alte ersetzt; schlägt ein Schritt fehl, bleibt alles unverändert. Eine in Erinnerungen gelöschte Erinnerung entfernt die App nicht stillschweigend.",
-"s": "Entwurf",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
 },
 "NFA-MEN-01": {
@@ -800,8 +800,8 @@ const SPEC = {
 },
 "A-10": {
 "k": "Annahme",
-"x": "Wer die Erfassung abbricht, wird gefragt, ob die Eingaben verworfen werden sollen. Es entstehen keine halb erfassten Einträge.",
-"s": "bestätigt (B-29, Q-INT-01-42)",
+"x": "Wer die Erfassung abbricht, wird ~~gefragt, ob die Eingaben verworfen werden sollen~~ ohne Rückfrage zurückgeführt; die Eingaben gehen verloren. Es entstehen keine halb erfassten Einträge.",
+"s": "bestätigt, geändert (B-44, Q-INT-01-66)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "A-11": {
@@ -933,25 +933,25 @@ const SPEC = {
 "A-32": {
 "k": "Annahme",
 "x": "Die Priorität einer Aufgabe hat die Stufen von Apple Erinnerungen: keine, tief, mittel, hoch. Anfangswert keine.",
-"s": "offen",
+"s": "bestätigt (Freigabe UC-12, Q-INT-01-63)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "A-33": {
 "k": "Annahme",
 "x": "Die Liste in Erinnerungen trägt die Bezeichnung des Vorhabens und wird erst angelegt, wenn die erste Aufgabe des Vorhabens zur Erinnerung wird (keine leeren Listen).",
-"s": "offen",
+"s": "bestätigt (Freigabe UC-12, Q-INT-01-63)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "A-34": {
 "k": "Annahme",
 "x": "Eine verlinkte bestehende Erinnerung bleibt in ihrer bisherigen Liste; die App merkt sich nur die Verknüpfung und verschiebt sie nicht.",
-"s": "offen",
+"s": "bestätigt (Freigabe UC-12, Q-INT-01-63)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "A-35": {
 "k": "Annahme",
 "x": "Die Suche nach Erinnerungen findet ein Stichwort in Titel und Beschreibung, über alle Listen. Zuerst erscheinen offene Erinnerungen, erledigte auf Wunsch; jeder Treffer zeigt Liste und Fälligkeit; mehrere Treffer lassen sich auf einmal verlinken.",
-"s": "offen",
+"s": "bestätigt (Freigabe UC-12, Q-INT-01-63)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "F-01": {
@@ -1089,6 +1089,12 @@ const SPEC = {
 "F-23": {
 "k": "Offene Frage",
 "x": "Was soll es per In-App-Kauf geben, und ab wann?",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-24": {
+"k": "Offene Frage",
+"x": "«Danach kannst du das Ganze auf mein chen» (B-44): Ist gemeint, den Stand in den Hauptzweig main zu übernehmen (Pull Request zusammenführen)?",
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
@@ -1464,16 +1470,40 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
 },
+"Q-INT-01-63": {
+"k": "Aussage aus dem Interview (B-42)",
+"x": "Freigabe von UC-02 v1.1 und UC-12. Die Integration soll ebenfalls geprüft werden.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-64": {
+"k": "Aussage aus dem Interview (B-44)",
+"x": "Inkrement 2 auf dem eigenen Mac getestet: Die Verknüpfung mit Erinnerungen funktioniert.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-65": {
+"k": "Aussage aus dem Interview (B-44)",
+"x": "Bestehende Erinnerungen sollen sich auch über das Plus (Hinzufügen) suchen und direkt einbinden lassen, nicht nur neue Aufgaben anlegen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-66": {
+"k": "Aussage aus dem Interview (B-44)",
+"x": "Abbrechen ohne Rückfrage: Wer die Erfassung abbricht, bricht ab; es braucht keine Bestätigung («Verwerfen») mehr. Ersetzt Q-INT-01-42, soweit dort die Rückfrage bestätigt wurde.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
 "UC-01": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben aufsetzen",
-"s": "Freigegeben (v1.0)",
+"s": "Entwurf (v1.1, Änderung von v1.0)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md"
 },
 "UC-02": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Eckpunkte eines Vorhabens erfassen",
-"s": "Entwurf (v1.1, Änderung von v1.0; v1.0 freigegeben)",
+"s": "Entwurf (v1.2, Änderung von v1.1)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md"
 },
 "UC-03": {
@@ -1533,7 +1563,7 @@ const SPEC = {
 "UC-12": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Aufgaben mit Apple Erinnerungen verknüpfen",
-"s": "Entwurf (v0.1)",
+"s": "Entwurf (v1.1, Änderung von v1.0)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md"
 },
 "UC-01.1": {
@@ -1622,13 +1652,7 @@ const SPEC = {
 },
 "UC-01*a1": {
 "k": "UC-01 Erweiterung, Schritt *a1",
-"x": "Hat der Nutzer schon etwas eingegeben, fragt das System, ob die Eingaben verworfen werden sollen (A-10, bestätigt mit Q-INT-01-42).",
-"s": "",
-"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
-},
-"UC-01*a2": {
-"k": "UC-01 Erweiterung, Schritt *a2",
-"x": "Bestätigt der Nutzer, verwirft das System die Eingaben; es entsteht kein Vorhaben. Sonst geht es bei Schritt 3 weiter.",
+"x": "Das System verwirft die Eingaben ohne Rückfrage; es entsteht kein Vorhaben (A-10, geändert mit Q-INT-01-66). Der Use Case endet.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
 },
@@ -1712,7 +1736,7 @@ const SPEC = {
 },
 "UC-02*a1": {
 "k": "UC-02 Erweiterung, Schritt *a1",
-"x": "Wie UC-01 *a: Es entsteht kein Eckpunkt (A-10).",
+"x": "Wie UC-01 *a: Das System verwirft die Eingaben ohne Rückfrage; es entsteht kein Eckpunkt (A-10, Q-INT-01-66). Der Use Case endet.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
 },

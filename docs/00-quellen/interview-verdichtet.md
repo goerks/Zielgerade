@@ -111,3 +111,6 @@ version: 0.2
 | Q-INT-01-61 | Auch **bestehende Erinnerungen** sollen sich einem Vorhaben zuordnen lassen: nach Erinnerungen **suchen** und sie **verlinken**. Der Agent soll einen passenden Weg finden; das **kann auch im Anschluss** erfolgen. | B-40 |
 | Q-INT-01-62 | Frage: Kann die App **ohne Mac** getestet werden, am liebsten **remote im Browser**, und was kostet das (Apple-Gebühr von 99 USD, Testangebote)? | B-31, B-37 |
 | Q-INT-01-63 | **Freigabe von UC-02 v1.1 und UC-12.** Die **Integration** soll ebenfalls geprüft werden. | B-42 |
+| Q-INT-01-64 | Inkrement 2 auf dem eigenen Mac getestet: Die Verknüpfung mit Erinnerungen **funktioniert**. | B-44 |
+| Q-INT-01-65 | Bestehende Erinnerungen sollen sich auch **über das Plus** (Hinzufügen) **suchen und direkt einbinden** lassen, nicht nur neue Aufgaben anlegen. | B-44 |
+| Q-INT-01-66 | **Abbrechen ohne Rückfrage:** Wer die Erfassung abbricht, bricht ab; es braucht **keine Bestätigung** («Verwerfen») mehr. Ersetzt Q-INT-01-42, soweit dort die Rückfrage bestätigt wurde. | B-44 |

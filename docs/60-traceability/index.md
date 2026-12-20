@@ -10,12 +10,12 @@ status: Entwurf
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 63 | – |
+| Quellen (Interview) | 66 | – |
 | Anforderungen | 72 | 44 Entwurf, 28 Freigegeben |
-| Use Cases | 12 | 9 Entwurf, 3 Freigegeben |
+| Use Cases | 12 | 12 Entwurf |
 | Entitäten | 11 | – |
-| Annahmen | 35 | 7 bestätigt, 28 offen |
-| Offene Fragen | 23 | 2 beantwortet:, 20 offen, 1 teilweise |
+| Annahmen | 35 | 6 bestätigt, 1 bestätigt,, 28 offen |
+| Offene Fragen | 24 | 2 beantwortet:, 21 offen, 1 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
@@ -163,6 +163,9 @@ status: Entwurf
 | Q-INT-01-61 | FA-AUF-11 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md, 70-umsetzung/inkrement-2.md |
 | Q-INT-01-62 | – | 70-umsetzung/inkrement-2.md |
 | Q-INT-01-63 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 70-umsetzung/inkrement-2.md |
+| Q-INT-01-64 | – | 70-umsetzung/inkrement-2.md |
+| Q-INT-01-65 | – | 70-umsetzung/inkrement-2.md |
+| Q-INT-01-66 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md, 70-umsetzung/inkrement-2.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -194,7 +197,7 @@ status: Entwurf
 | A-07 | offen | 20-use-cases/index.md |
 | A-08 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
 | A-09 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
-| A-10 | bestätigt (B-29, Q-INT-01-42) | 00-quellen/interview-verdichtet.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
+| A-10 | bestätigt, geändert (B-44, Q-INT-01-66) | 00-quellen/interview-protokoll.md, 00-quellen/interview-verdichtet.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
 | A-11 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
 | A-12 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
 | A-13 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |

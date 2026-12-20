@@ -24,9 +24,12 @@ struct VorhabenDetail: View {
                         Menu {
                             Button("Aufgabe", systemImage: "checkmark.circle") { neueAufgabe = true }
                             Button("Termin", systemImage: "calendar") { neuerTermin = true }
+                            // UC-12.1b über das Plus (Q-INT-01-65): bestehende Erinnerung suchen und einbinden.
+                            Button("Bestehende Erinnerung …", systemImage: "magnifyingglass") { verlinken = true }
                         } label: {
                             Label("Eckpunkt hinzufügen", systemImage: "plus")
                         }
+                        .accessibilityIdentifier("eckpunkt.plus")
                     }
                 }
                 .sheet(isPresented: $neueAufgabe) { AufgabeErfassen(vorhabenID: id).blattUmgebung(bestand) }

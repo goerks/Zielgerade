@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Inkrement 2: Aufgaben und Apple Erinnerungen
 
-> **Status: Entwurf** · Version 0.2 · Umsetzung der am 20.12.2026 freigegebenen UC-02 v1.1 und UC-12 v1.0 (B-42, Q-INT-01-63).
+> **Status: Entwurf** · Version 0.3 · Umsetzung der am 20.12.2026 freigegebenen UC-02 v1.1 und UC-12 v1.0 (B-42, Q-INT-01-63).
 
 ## Umfang
 
@@ -26,6 +26,12 @@ Technische Grundlage: [ADR-0008](../40-architektur/entscheidungen/0008-verknuepf
 5. **Integration prüfen** (Q-INT-01-63): UI-Tests auf Mac und iOS (RB-PRO-07) mit **echten** Erinnerungen. Im iPhone-Simulator erlaubt die CI der App den Zugriff auf Erinnerungen; auf dem Mac versucht sie es über die Datenschutz-Datenbank des Rechners. Wo das nicht geht, überspringen die Tests diesen Teil mit Begründung, statt still grün zu sein.
 6. **Im Anschluss:** Suche und Verlinken (UC-12.1b).
 
+## Rückmeldung nach dem Test auf dem Mac (B-44)
+
+- Der Auftraggeber hat Inkrement 2 auf dem eigenen Mac getestet; die Verknüpfung mit Erinnerungen funktioniert (Q-INT-01-64).
+- **Suchen und Verlinken auch über das Plus** (Q-INT-01-65): Das Plus-Menü der Vorhabenansicht bietet neben «Aufgabe» und «Termin» neu «Bestehende Erinnerung …» an. Es öffnet dieselbe Suche wie «Erinnerung verlinken» (UC-12.1b). Die Spezifikation ändert sich dadurch nicht.
+- **Abbrechen ohne Rückfrage** (Q-INT-01-66) ändert UC-01 \*a und UC-02 \*a: Umsetzung erst nach Freigabe von UC-01 v1.1 und UC-02 v1.2.
+
 ## Testen ohne Mac (Q-INT-01-62)
 
 Die Möglichkeiten stehen in [Inkrement 1](inkrement-1.md#testen-ohne-mac-q-int-01-51); zusätzlich laufen die UI-Tests der echten App bei jeder Änderung auf GitHub (RB-PRO-07). Remote im Browser ginge mit Appetize (Simulator-Version, nur Testdaten); eingerichtet wird das erst auf Wunsch.
@@ -38,6 +44,6 @@ Jeder Test nennt im Namen den Use-Case-Schritt oder die Anforderung, die er prü
 |---|---|
 | UC-02 v1.1 (Beschreibung, Priorität, 5a, 6a, 6b); UC-12 Hauptszenario, 1a, 1b, 2a, 2b, \*a, \*b, \*c; NFA-DAT-04; ADR-0008 (Rückverweis, Kennungswechsel) – mit nachgebildeten Erinnerungen | `app/Tests/ZielgeradeKernTests/UC12ErinnerungenTests.swift` |
 | NFA-DAT-03: Format 1 → 2, Format 2 | `app/Tests/ZielgeradeKernTests/SpeicherformatTests.swift` |
-| **Integration mit echten Apple Erinnerungen** (Q-INT-01-63): UC-12 Hauptszenario, \*d (Öffnen, mit Befund «direkt bei der Erinnerung?»), 1a, 1b; UC-02.5a – auf dem Mac und im iPhone-Simulator | `app/UITests/ErinnerungenUITests.swift` |
+| **Integration mit echten Apple Erinnerungen** (Q-INT-01-63): UC-12 Hauptszenario, \*d (Öffnen, mit Befund «direkt bei der Erinnerung?»), 1a, 1b (auch über das Plus, Q-INT-01-65); UC-02.5a – auf dem Mac und im iPhone-Simulator | `app/UITests/ErinnerungenUITests.swift` |
 
 Die Integrationstests laufen nur, wenn die CI der App den Zugriff auf Erinnerungen erteilen konnte (`tools/ci-erinnerungen-zugriff.sh`); sonst werden sie **mit Begründung übersprungen** und das Protokoll zeigt es. Im iPhone-Simulator geht das offiziell; auf dem Mac nur versuchsweise über die Datenschutz-Datenbank des Rechners.
