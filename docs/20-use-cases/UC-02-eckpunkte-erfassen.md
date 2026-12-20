@@ -1,11 +1,11 @@
 ---
-status: Entwurf
+status: Freigegeben
 version: 1.1
 ---
 
 # UC-02: Eckpunkte eines Vorhabens erfassen
 
-> **Status: Entwurf, v1.1 – Änderung von v1.0** (v1.0 freigegeben 2026-12-19, Baseline Commit `8ce6601`, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
+> **Status: Freigegeben 2026-12-20, v1.1** (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · v1.0 freigegeben 2026-12-19, Baseline Commit `8ce6601` ([Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
 >
 > **Gegenüber v1.0 (für Inkrement 2):** Die Aufgabe hat zusätzlich eine **Beschreibung** und eine **Priorität** (Q-INT-01-59); der Nutzer kann sie gleich als **Erinnerung** in Apple Erinnerungen führen (Erweiterung 5a, Q-INT-01-56); neue Erweiterung 6b (kein Zugriff auf Erinnerungen). Unverändert: Hauptszenario, Termine.
 >
@@ -91,7 +91,7 @@ Nicht Teil dieses Use Case: Kontakte zuordnen (UC-05), Aufgabe erledigen (UC-04)
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-02, Q-INT-01-04, Q-INT-01-45, Q-INT-01-47, Q-INT-01-49, Q-INT-01-52, Q-INT-01-56, Q-INT-01-59 |
+| Quellen | Q-INT-01-02, Q-INT-01-04, Q-INT-01-45, Q-INT-01-47, Q-INT-01-49, Q-INT-01-52, Q-INT-01-56, Q-INT-01-59, Q-INT-01-63 |
 | Anforderungen | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-03 |
 | Datenmodell | DM-Vorhaben, DM-Aufgabe, DM-Termin, DM-Frist |
 | Annahmen | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24, A-32 |

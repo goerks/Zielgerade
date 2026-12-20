@@ -110,3 +110,4 @@ version: 0.2
 | Q-INT-01-60 | **Vorschlag B-39 freigegeben** («Empfehlung so umsetzen»): eigene **Liste pro Vorhaben** in Apple Erinnerungen, Verknüpfung über Kennung und Rückverweis, Umwandeln ohne Datenverlust, unterschiedliche Darstellung, Bearbeiten der gemeinsamen Angaben in Zielgerade. | B-39, B-40 |
 | Q-INT-01-61 | Auch **bestehende Erinnerungen** sollen sich einem Vorhaben zuordnen lassen: nach Erinnerungen **suchen** und sie **verlinken**. Der Agent soll einen passenden Weg finden; das **kann auch im Anschluss** erfolgen. | B-40 |
 | Q-INT-01-62 | Frage: Kann die App **ohne Mac** getestet werden, am liebsten **remote im Browser**, und was kostet das (Apple-Gebühr von 99 USD, Testangebote)? | B-31, B-37 |
+| Q-INT-01-63 | **Freigabe von UC-02 v1.1 und UC-12.** Die **Integration** soll ebenfalls geprüft werden. | B-42 |

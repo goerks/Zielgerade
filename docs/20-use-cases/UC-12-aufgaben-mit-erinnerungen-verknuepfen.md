@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.1
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-12: Aufgaben mit Apple Erinnerungen verknüpfen
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: freigegebener Vorschlag B-39 (Q-INT-01-60) und B-38, B-40
+> **Status: Freigegeben 2026-12-20, v1.0** (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · Notation nach Cockburn (Fully Dressed) · Grundlage: freigegebener Vorschlag B-39 (Q-INT-01-60) und B-38, B-40
 
 | | |
 |---|---|
@@ -97,7 +97,7 @@ Umgesetzt werden das Hauptszenario und die Erweiterungen 1a, 2a, 2b, \*a, \*b, \
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-38, Q-INT-01-56, Q-INT-01-57, Q-INT-01-58, Q-INT-01-59, Q-INT-01-60, Q-INT-01-61 |
+| Quellen | Q-INT-01-38, Q-INT-01-56, Q-INT-01-57, Q-INT-01-58, Q-INT-01-59, Q-INT-01-60, Q-INT-01-61, Q-INT-01-63 |
 | Anforderungen | FA-AUF-05, FA-AUF-08, FA-AUF-09, FA-AUF-10, FA-AUF-11, FA-INT-01, FA-INT-03, FA-INT-04, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-04 |
 | Datenmodell | DM-Vorhaben, DM-Aufgabe |
 | Annahmen | A-32, A-33, A-34, A-35 |

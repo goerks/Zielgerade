@@ -5,7 +5,7 @@ version: 0.4
 
 # Anforderungen
 
-> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
+> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) bzw. UC-02 v1.1 und UC-12 v1.0 (B-42, 20.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
 >
 > Satzschablone, Verbindlichkeit (muss/soll/kann) und IDs: siehe [Konventionen](../90-vorgehen/konventionen.md). «Ich» bezeichnet den Nutzer (= Auftraggeber). Begriffe in **Fettschrift** sind im [Datenmodell](../30-datenmodell/datenmodell.md) bzw. [Glossar](../30-datenmodell/glossar.md) erklärt.
 > Annahmen (⚠️ `A-nn`) und offene Fragen (`F-nn`): [Annahmen und offene Fragen](annahmen-und-fragen.md).
@@ -41,13 +41,13 @@ version: 0.4
 | FA-AUF-02 | Die App muss mir die Möglichkeit bieten, einer Aufgabe ein **Fälligkeitsdatum** zuzuordnen. Das Fälligkeitsdatum ist freiwillig («vielleicht auch mit Fälligkeitsdatum»). ⚠️ A-22 | Q-INT-01-04, A-22 | Freigegeben |
 | FA-AUF-03 | Die App muss mir die Möglichkeit bieten, eine Aufgabe als **erledigt** zu kennzeichnen. ⚠️ A-01 | A-01 | Entwurf |
 | FA-AUF-04 | Die App muss mir die Möglichkeit bieten, eine Aufgabe mit **Kontakten** zu verknüpfen. | Q-INT-01-06 | Entwurf |
-| FA-AUF-05 | Die App muss mir die Möglichkeit bieten, eine Aufgabe als **Erinnerung in Apple Erinnerungen** zu führen. Eine solche Aufgabe liegt in Erinnerungen und wird **von dort gelesen**; Erinnerungen ist für sie massgebend. | Q-INT-01-56, Q-INT-01-60 | Entwurf |
-| FA-AUF-06 | Die App muss mir die Möglichkeit bieten, einer Aufgabe eine **Beschreibung** zu geben. Die Beschreibung ist freiwillig. | Q-INT-01-59 | Entwurf |
-| FA-AUF-07 | Die App muss mir die Möglichkeit bieten, einer Aufgabe eine **Priorität** zuzuordnen. ⚠️ A-32 | Q-INT-01-59, A-32 | Entwurf |
-| FA-AUF-08 | Die App muss die Aufgaben eines Vorhabens als **eine Liste** zeigen, lokale Aufgaben und Erinnerungen gemeinsam, und die beiden Arten **unterscheidbar darstellen** (Kästchen bzw. Erinnerung mit Name der Liste). | Q-INT-01-56, Q-INT-01-58, Q-INT-01-60 | Entwurf |
-| FA-AUF-09 | Die App muss mir die Möglichkeit bieten, eine **lokale Aufgabe in eine Erinnerung umzuwandeln**. Dabei gehen keine Angaben verloren. | Q-INT-01-57 | Entwurf |
-| FA-AUF-10 | Die App muss mir die Möglichkeit bieten, eine **Erinnerung in eine lokale Aufgabe umzuwandeln**; die Erinnerung wird danach in Erinnerungen **gelöscht**. Vorher fragt die App nach. | Q-INT-01-57, Q-INT-01-60 | Entwurf |
-| FA-AUF-11 | Die App muss mir die Möglichkeit bieten, nach **bestehenden Erinnerungen zu suchen** und sie mit einem Vorhaben zu **verlinken**. ⚠️ A-34, A-35 | Q-INT-01-61, A-34, A-35 | Entwurf |
+| FA-AUF-05 | Die App muss mir die Möglichkeit bieten, eine Aufgabe als **Erinnerung in Apple Erinnerungen** zu führen. Eine solche Aufgabe liegt in Erinnerungen und wird **von dort gelesen**; Erinnerungen ist für sie massgebend. | Q-INT-01-56, Q-INT-01-60 | Freigegeben |
+| FA-AUF-06 | Die App muss mir die Möglichkeit bieten, einer Aufgabe eine **Beschreibung** zu geben. Die Beschreibung ist freiwillig. | Q-INT-01-59 | Freigegeben |
+| FA-AUF-07 | Die App muss mir die Möglichkeit bieten, einer Aufgabe eine **Priorität** zuzuordnen. ⚠️ A-32 | Q-INT-01-59, A-32 | Freigegeben |
+| FA-AUF-08 | Die App muss die Aufgaben eines Vorhabens als **eine Liste** zeigen, lokale Aufgaben und Erinnerungen gemeinsam, und die beiden Arten **unterscheidbar darstellen** (Kästchen bzw. Erinnerung mit Name der Liste). | Q-INT-01-56, Q-INT-01-58, Q-INT-01-60 | Freigegeben |
+| FA-AUF-09 | Die App muss mir die Möglichkeit bieten, eine **lokale Aufgabe in eine Erinnerung umzuwandeln**. Dabei gehen keine Angaben verloren. | Q-INT-01-57 | Freigegeben |
+| FA-AUF-10 | Die App muss mir die Möglichkeit bieten, eine **Erinnerung in eine lokale Aufgabe umzuwandeln**; die Erinnerung wird danach in Erinnerungen **gelöscht**. Vorher fragt die App nach. | Q-INT-01-57, Q-INT-01-60 | Freigegeben |
+| FA-AUF-11 | Die App muss mir die Möglichkeit bieten, nach **bestehenden Erinnerungen zu suchen** und sie mit einem Vorhaben zu **verlinken**. ⚠️ A-34, A-35 | Q-INT-01-61, A-34, A-35 | Freigegeben |
 
 ### 1.3 Termine und Fristen (TER)
 
@@ -92,7 +92,7 @@ version: 0.4
 | FA-INT-01 | Die App muss Einträge aus anderen Apps, die zu einem Vorhaben gehören (z. B. Aufgaben aus Apple Erinnerungen, Mails mit Erinnerung), **im Vorhaben zusammengeführt** anzeigen. *Für Erinnerungen geklärt: Liste des Vorhabens oder Verlinkung (FA-INT-04, FA-AUF-11); für andere Apps offen (F-20).* | Q-INT-01-38 | Entwurf |
 | FA-INT-02 | Die App muss **Mails, die mit einer Erinnerung versehen sind**, im zugehörigen Vorhaben mit dem Erinnerungszeitpunkt anzeigen. *Machbarkeit ungeklärt (F-19, Risiko in arc42 Kap. 11).* | Q-INT-01-38 | Entwurf |
 | FA-INT-03 | Die App muss mir die Möglichkeit bieten, von einem zusammengeführten Eintrag **direkt in die Ursprungs-App** zu wechseln (z. B. die Mail in Apple Mail oder die Erinnerung in Apple Erinnerungen öffnen). *Auf iOS ist das Öffnen direkt bei der Erinnerung ungeklärt (Spike, ADR-0008).* ⚠️ A-29 | Q-INT-01-38, Q-INT-01-59, A-29 | Entwurf |
-| FA-INT-04 | Die App muss zu einem Vorhaben eine **eigene Liste in Apple Erinnerungen** führen. Erinnerungen, die ich direkt in dieser Liste erfasse, erscheinen im Vorhaben. ⚠️ A-33 | Q-INT-01-60, A-33 | Entwurf |
+| FA-INT-04 | Die App muss zu einem Vorhaben eine **eigene Liste in Apple Erinnerungen** führen. Erinnerungen, die ich direkt in dieser Liste erfasse, erscheinen im Vorhaben. ⚠️ A-33 | Q-INT-01-60, A-33 | Freigegeben |
 | FA-INT-05 | Die App kann **Mails** seit der letzten Suche nach **Stichworten** durchsuchen und gefundene Mails mit einem Vorhaben verknüpfen. *Vom Auftraggeber zurückgestellt (Q-INT-01-54); technisch nur über eine direkte Verbindung zum Mailserver machbar.* | Q-INT-01-54 | Entwurf |
 
 ## 2. Nicht-funktionale Anforderungen
@@ -113,7 +113,7 @@ version: 0.4
 | NFA-DAT-01 | Die App darf Daten nur auf meinen Geräten, in meiner **iCloud** oder in meinem **OneDrive** speichern, nirgends sonst. | Q-INT-01-10 | Freigegeben |
 | NFA-DAT-02 | Die App soll auf iPhone, iPad und Mac denselben Datenstand zeigen (**Abgleich**). ⚠️ A-05 | A-05 | Entwurf |
 | NFA-DAT-03 | Die App muss beim Wechsel auf eine neue Version alle bisherigen Daten **übernehmen**: ältere Datenstände werden automatisch auf das neue Format **migriert**, ohne Verlust. Prüfbar: Für jedes frühere Datenformat gibt es einen Test, der es fehlerfrei einliest. | Q-INT-01-48 | Freigegeben |
-| NFA-DAT-04 | Die Verknüpfung zwischen einer Aufgabe und ihrer Erinnerung muss **sauber** sein: Beim Umwandeln entsteht zuerst das Neue und erst danach wird das Alte ersetzt; schlägt ein Schritt fehl, bleibt alles unverändert. Eine in Erinnerungen gelöschte Erinnerung entfernt die App nicht stillschweigend. | Q-INT-01-57, Q-INT-01-60 | Entwurf |
+| NFA-DAT-04 | Die Verknüpfung zwischen einer Aufgabe und ihrer Erinnerung muss **sauber** sein: Beim Umwandeln entsteht zuerst das Neue und erst danach wird das Alte ersetzt; schlägt ein Schritt fehl, bleibt alles unverändert. Eine in Erinnerungen gelöschte Erinnerung entfernt die App nicht stillschweigend. | Q-INT-01-57, Q-INT-01-60 | Freigegeben |
 
 ### 2.3 Mengengerüst (MEN)
 

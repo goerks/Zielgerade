@@ -187,3 +187,11 @@ Zwei Arten von Aufgaben in einer Liste: **lokale Aufgabe** (nur in Zielgerade, e
 ## B-41 · Agent (gekürzt)
 
 B-31 bis B-40 als Q-INT-01-53 bis Q-INT-01-62 aufgenommen. Spezifikation für Inkrement 2 als Entwurf: UC-02 v1.1 (Aufgabe mit Beschreibung und Priorität, als Erinnerung führen), neuer UC-12 «Aufgaben mit Apple Erinnerungen verknüpfen», Anforderungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07, ADR-0008, Plan [Inkrement 2](../70-umsetzung/inkrement-2.md). Zur Freigabe vorgelegt.
+
+## B-42 · Auftraggeber · Freigabe UC-02 v1.1 und UC-12
+
+> freigegeben, prüfe auch die integration
+
+## B-43 · Agent (gekürzt)
+
+Freigabe als Q-INT-01-63 aufgenommen: UC-02 v1.1 und UC-12 v1.0 freigegeben, die darin markierten Annahmen A-32 bis A-35 damit bestätigt. «Integration prüfen» gedeutet als: die Verknüpfung mit Apple Erinnerungen wird an der echten App mit echten Erinnerungen getestet (UI-Tests in der CI), nicht nur mit einer Nachbildung. Umsetzung von [Inkrement 2](../70-umsetzung/inkrement-2.md) begonnen.
