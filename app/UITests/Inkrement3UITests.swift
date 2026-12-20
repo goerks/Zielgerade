@@ -43,7 +43,7 @@ final class Inkrement3UITests: UITestBasis {
         #endif
         XCTAssertTrue(hoch.waitForExistence(timeout: 5))
         hoch.druecken()
-        XCTAssertTrue(text("!!!").waitForExistence(timeout: 5), "Prioritätszeichen fehlt (A-32)")
+        XCTAssertTrue(text("Priorität hoch").waitForExistence(timeout: 5), "Prioritätszeichen «!!!» fehlt (A-32)")
         foto("UC13-prioritaet")
     }
 

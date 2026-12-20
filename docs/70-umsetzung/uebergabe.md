@@ -52,7 +52,9 @@ git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && gi
 
 ## Offen in Inkrement 3
 
-- Das Ergebnis des CI-Laufs mit den neuen UI-Tests steht im Pull Request #2. Ist etwas rot, zuerst dort beheben. Die Bildschirmfotos aus `ci-ergebnisse/neueste/{mac,ios,ipad}-ui/` auf Darstellungsfehler prüfen.
+- **Letzter vollständig ausgewerteter Lauf** (`ci-ergebnisse/laeufe/9056793`, 20.12. 13:29): Die App baut für iOS und macOS. UI-Tests auf dem Mac 15 von 16, auf dem iPhone 14 von 16 bestanden. Danach brach der Lauf an der Zeitgrenze von 45 Minuten ab, bevor das iPad fertig war.
+  - Behoben im folgenden Commit: Auf dem iPhone übernahm `.inspector` die Werkzeugleiste der Vorhabenansicht (Plus und ⓘ fehlten). Er ist dort jetzt ein Blatt (`InspektorDarstellung`). Der Prioritätstest prüft jetzt die Bedienungshilfe-Beschriftung «Priorität hoch». Die Zeitgrenze liegt jetzt bei 80 Minuten.
+  - **Als Erstes prüfen:** Ist der Lauf auf dem neuesten Commit grün, auch auf dem iPad? Danach die Bildschirmfotos in `ci-ergebnisse/neueste/{mac,ios,ipad}-ui/` auf Darstellungsfehler durchsehen.
 - UC-15 (Termine) wartet auf die Freigabe; danach wie UC-13 und UC-14 bauen.
 - Die Kommentare im Code zu UC-12.1b nennen teils noch die alte Schrittnummer (1b3 statt 1b4). Beim nächsten Anfassen nachführen.
 - Die Nummerierung der Schritte in `docs/70-umsetzung/inkrement-3.md` (Tabelle «Tests») ergänzen, sobald die CI grün ist.
