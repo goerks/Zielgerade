@@ -12,7 +12,7 @@ status: Entwurf
 |---|---|---|
 | Quellen (Interview) | 67 | – |
 | Anforderungen | 72 | 44 Entwurf, 28 Freigegeben |
-| Use Cases | 12 | 12 Entwurf |
+| Use Cases | 12 | 9 Entwurf, 3 Freigegeben |
 | Entitäten | 11 | – |
 | Annahmen | 35 | 6 bestätigt, 1 bestätigt,, 28 offen |
 | Offene Fragen | 24 | 3 beantwortet:, 20 offen, 1 teilweise |
@@ -166,7 +166,7 @@ status: Entwurf
 | Q-INT-01-64 | – | 70-umsetzung/inkrement-2.md |
 | Q-INT-01-65 | – | 70-umsetzung/inkrement-2.md |
 | Q-INT-01-66 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md, 70-umsetzung/inkrement-2.md |
-| Q-INT-01-67 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md |
+| Q-INT-01-67 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 70-umsetzung/inkrement-2.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
