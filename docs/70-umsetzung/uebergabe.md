@@ -52,6 +52,12 @@ git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && gi
 
 ## Offen in Inkrement 3
 
+- ✅ **CI grün (Lauf d726d76, Merge-Commit bf1d852, 20.12. 17:55):**
+  - UI-Tests **Mac 16 von 16, iPhone 16 von 16, iPad 16 von 16**, keiner übersprungen, auch die mit echten Erinnerungen.
+  - Kern und Rückverfolgbarkeit grün.
+  - Dauer **22 Minuten** mit der parallelen CI, vorher 50 bis 60.
+  - Die Einträge unten dokumentieren den Weg dorthin.
+
 - **Letzter vollständig ausgewerteter Lauf** (`ci-ergebnisse/laeufe/9056793`, 20.12. 13:29): Die App baut für iOS und macOS. UI-Tests auf dem Mac 15 von 16, auf dem iPhone 14 von 16 bestanden. Danach brach der Lauf an der Zeitgrenze von 45 Minuten ab, bevor das iPad fertig war.
   - Behoben im folgenden Commit: Auf dem iPhone übernahm `.inspector` die Werkzeugleiste der Vorhabenansicht (Plus und ⓘ fehlten). Er ist dort jetzt ein Blatt (`InspektorDarstellung`). Der Prioritätstest prüft jetzt die Bedienungshilfe-Beschriftung «Priorität hoch». Die Zeitgrenze liegt jetzt bei 80 Minuten.
 - **Lauf 7627458** (`ci-ergebnisse/laeufe/7627458`, 20.12. 14:19): **Mac 16 von 16, iPhone 16 von 16 bestanden.** Auf dem iPad bestanden 3 von 16. Die übrigen Tests scheiterten mit «Failed to not hittable» an Knöpfen der Vorhabenansicht. Ursache: Der Inspektor war auf dem iPad gleich offen. Im Hochformat fehlt der Platz für eine Spalte, deshalb legt iPadOS ihn über die Vorhabenansicht und blendet diese ab (siehe Bildschirmfoto `ipad-UC01-3-detail`).
