@@ -58,7 +58,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | ID | Use Case (Ziel des Nutzers) | Ebene | Ausarbeitung | Deckt ab | Status |
 |---|---|---|---|---|---|
 | UC-01 | [Vorhaben aufsetzen](UC-01-vorhaben-aufsetzen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-VOR-01, FA-VOR-02, FA-VOR-03, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-08, FA-VOR-13, FA-VOR-15 | Freigegeben (v1.0) |
-| UC-02 | [Eckpunkte eines Vorhabens erfassen](UC-02-eckpunkte-erfassen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | Entwurf (v1.1, Änderung von v1.0; v1.0 freigegeben) |
+| UC-02 | [Eckpunkte eines Vorhabens erfassen](UC-02-eckpunkte-erfassen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | Freigegeben (v1.1) |
 | UC-03 | Arbeitszeit für ein Vorhaben einplanen | 🌊 Benutzerziel | identifiziert | FA-ZEI-01, FA-ZEI-02 | Entwurf |
 | UC-04 | Aufgabe erledigen | 🌊 Benutzerziel | identifiziert | FA-AUF-03 | Entwurf |
 | UC-05 | Kontakt einem Vorhaben zuordnen | 🌊 Benutzerziel | identifiziert | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-AUF-04, FA-TER-04 | Entwurf |
@@ -68,7 +68,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | UC-09 | Vorhaben abschliessen | 🌊 Benutzerziel | identifiziert | FA-VOR-07 | Entwurf |
 | UC-10 | Vorhaben mit anderen Apps zusammenführen (Kalender, Erinnerungen, Mail) ⚠️ A-02, A-03, A-29 | 🐟 Teilfunktion | identifiziert, im Prototyp skizziert | FA-AUF-05, FA-TER-05, FA-ZEI-03, FA-INT-01, FA-INT-02, FA-INT-03, FA-INT-05 | Entwurf |
 | UC-11 | Vorhaben überblicken (Zustand, Fortschritt, Sortierung) | 🌊 Benutzerziel | identifiziert, im Prototyp skizziert | FA-VOR-10, FA-VOR-11, FA-VOR-12 | Entwurf |
-| UC-12 | [Aufgaben mit Apple Erinnerungen verknüpfen](UC-12-aufgaben-mit-erinnerungen-verknuepfen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-05, FA-AUF-08, FA-AUF-09, FA-AUF-10, FA-AUF-11, FA-INT-01, FA-INT-03, FA-INT-04 | Entwurf (v0.1) |
+| UC-12 | [Aufgaben mit Apple Erinnerungen verknüpfen](UC-12-aufgaben-mit-erinnerungen-verknuepfen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-05, FA-AUF-08, FA-AUF-09, FA-AUF-10, FA-AUF-11, FA-INT-01, FA-INT-03, FA-INT-04 | Freigegeben (v1.0) |
 
 Nicht-funktionale Anforderungen und Randbedingungen gelten für alle Use Cases und sind in den ausgearbeiteten Use Cases unter *Rückverfolgbarkeit* aufgeführt.
 
