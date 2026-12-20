@@ -5,16 +5,17 @@ import XCTest
 @MainActor
 final class Inkrement3UITests: UITestBasis {
     /// UC-04.1–2 und 1a: abhaken und wieder öffnen.
+    /// Wartezeit 15 s: Im langsameren iPad-Lauf 61f7672 reichten 5 s nicht (die App war dort unverändert).
     func test_UC04_AbhakenUndWiederOeffnen() {
         vorhabenMitAufgabe("Bedienung Abhaken", "Abhaken Eins")
         let kaestchen = app.descendants(matching: .any)["art.lokal"].firstMatch
         XCTAssertTrue(kaestchen.waitForExistence(timeout: 5))
         kaestchen.druecken()
-        XCTAssertTrue(waitForLabel(kaestchen, "Wieder öffnen"), "Aufgabe ist nicht erledigt (UC-04.2)")
+        XCTAssertTrue(waitForLabel(kaestchen, "Wieder öffnen", timeout: 15), "Aufgabe ist nicht erledigt (UC-04.2)")
         XCTAssertTrue(text("1 von 1 Aufgaben erledigt").waitForExistence(timeout: 5), "Fortschritt fehlt (A-44)")
         foto("UC04-erledigt")
         kaestchen.druecken()
-        XCTAssertTrue(waitForLabel(kaestchen, "Abhaken"), "Aufgabe ist nicht wieder offen (UC-04.1a)")
+        XCTAssertTrue(waitForLabel(kaestchen, "Abhaken", timeout: 15), "Aufgabe ist nicht wieder offen (UC-04.1a)")
     }
 
     /// UC-13.3a: Bezeichnung direkt in der Zeile ändern.
