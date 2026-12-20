@@ -51,13 +51,19 @@ final class Inkrement3UITests: UITestBasis {
     /// UC-14.2 und 2a: lokale Aufgabe ohne Rückfrage entfernen, dann rückgängig machen.
     func test_UC14_EntfernenUndRueckgaengig() {
         vorhabenMitAufgabe("Bedienung Entfernen", "Wegwerfen")
+        // «Rückgängig» verschwindet nach wenigen Sekunden (A-42): sofort tippen, ohne Zwischenschritte
+        // (im überlasteten Lauf c5a43d8 war der Hinweis nach Prüfung und Foto schon weg).
         aktion("Wegwerfen", "Entfernen")
         let rueckgaengig = knopf("rueckgaengig")
         XCTAssertTrue(rueckgaengig.waitForExistence(timeout: 5), "Kein «Rückgängig» (A-42)")
-        XCTAssertFalse(app.descendants(matching: .any)["aktionen.Wegwerfen"].exists, "Aufgabe ist noch da (UC-14.2)")
-        foto("UC14-entfernt")
         rueckgaengig.druecken()
-        XCTAssertTrue(app.descendants(matching: .any)["aktionen.Wegwerfen"].waitForExistence(timeout: 5), "Rückgängig stellt die Aufgabe nicht wieder her (UC-14.2a)")
+        let zeile = app.descendants(matching: .any)["aktionen.Wegwerfen"].firstMatch
+        XCTAssertTrue(zeile.waitForExistence(timeout: 5), "Rückgängig stellt die Aufgabe nicht wieder her (UC-14.2a)")
+        // Erneut entfernen, diesmal ohne Rückgängig: Die Aufgabe ist weg (UC-14.2).
+        aktion("Wegwerfen", "Entfernen")
+        let weg = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: zeile)
+        XCTAssertEqual(XCTWaiter().wait(for: [weg], timeout: 5), .completed, "Aufgabe ist noch da (UC-14.2)")
+        foto("UC14-entfernt")
     }
 
     /// UC-08.5a: Die Bezeichnung des Vorhabens wird schon während der Eingabe geprüft (mindestens 2 Zeichen).
