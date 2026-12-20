@@ -119,16 +119,23 @@ jobs:
           aufnahme -demo -ansicht detail
           xcrun simctl io "$SIM" screenshot ci/iphone-3-detail-dunkel.png
 
-      - name: Mac-App bedienen (UI-Tests UC-01, UC-02)
+      - name: Mac-App bedienen (UI-Tests UC-01, UC-02, UC-12 mit echten Erinnerungen)
         run: |
+          # Zugriff auf Erinnerungen erteilen (Q-INT-01-63); gelingt es nicht, überspringen die Erinnerungen-Tests mit Begründung.
+          ZUGRIFF=$(tools/ci-erinnerungen-zugriff.sh mac)
+          echo "Zugriff auf Erinnerungen (Mac): $ZUGRIFF" | tee ci/erinnerungen-zugriff-mac.txt
+          [ "$ZUGRIFF" = ja ] && export TEST_RUNNER_ZG_ERINNERUNGEN=1
           # «Sign to Run Locally»: ohne Apple-Account, damit Sandbox und UI-Tests wie auf einem echten Mac laufen.
           tools/ci-uitest.sh mac -scheme ZielgeradeMac -destination "platform=macOS" \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
 
-      - name: iOS-App bedienen (UI-Tests UC-01, UC-02, iPhone-Simulator)
+      - name: iOS-App bedienen (UI-Tests UC-01, UC-02, UC-12 mit echten Erinnerungen, iPhone-Simulator)
         if: success() || failure()
         run: |
           xcrun simctl ui "${{ steps.sim.outputs.udid }}" appearance light || true
+          ZUGRIFF=$(tools/ci-erinnerungen-zugriff.sh ios "${{ steps.sim.outputs.udid }}")
+          echo "Zugriff auf Erinnerungen (iOS-Simulator): $ZUGRIFF" | tee ci/erinnerungen-zugriff-ios.txt
+          [ "$ZUGRIFF" = ja ] && export TEST_RUNNER_ZG_ERINNERUNGEN=1
           tools/ci-uitest.sh ios -scheme ZielgeradeIOS -destination "id=${{ steps.sim.outputs.udid }}" \
             CODE_SIGNING_ALLOWED=NO
 

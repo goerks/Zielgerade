@@ -12,9 +12,12 @@ public final class Bestand {
     public private(set) var ladefehler: Speicherfehler?
 
     private let speicher: any Speicher
+    /// Zugang zu Apple Erinnerungen (UC-12, ADR-0008); `nil`, wo es keine gibt (z. B. unter Linux).
+    public let erinnerungen: (any Erinnerungsquelle)?
 
-    public init(speicher: any Speicher) {
+    public init(speicher: any Speicher, erinnerungen: (any Erinnerungsquelle)? = nil) {
         self.speicher = speicher
+        self.erinnerungen = erinnerungen
         do {
             if let daten = try speicher.laden() {
                 vorhaben = try Speicherformat.lesen(daten)
@@ -52,14 +55,14 @@ public final class Bestand {
         return termin
     }
 
-    private func aendern(_ id: Vorhaben.ID, _ aenderung: (inout Vorhaben) -> Void) throws {
+    func aendern(_ id: Vorhaben.ID, _ aenderung: (inout Vorhaben) -> Void) throws {
         guard let index = vorhaben.firstIndex(where: { $0.id == id }) else { return }
         var neu = vorhaben
         aenderung(&neu[index])
         try uebernehmen(neu)
     }
 
-    private func uebernehmen(_ neu: [Vorhaben]) throws {
+    func uebernehmen(_ neu: [Vorhaben]) throws {
         if ladefehler != nil { throw Speicherfehler.schreibschutz }
         try speicher.sichern(Speicherformat.schreiben(neu))
         vorhaben = neu

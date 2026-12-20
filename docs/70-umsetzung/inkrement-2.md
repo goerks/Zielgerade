@@ -29,3 +29,15 @@ Technische Grundlage: [ADR-0008](../40-architektur/entscheidungen/0008-verknuepf
 ## Testen ohne Mac (Q-INT-01-62)
 
 Die Möglichkeiten stehen in [Inkrement 1](inkrement-1.md#testen-ohne-mac-q-int-01-51); zusätzlich laufen die UI-Tests der echten App bei jeder Änderung auf GitHub (RB-PRO-07). Remote im Browser ginge mit Appetize (Simulator-Version, nur Testdaten); eingerichtet wird das erst auf Wunsch.
+
+## Tests und Rückverfolgbarkeit
+
+Jeder Test nennt im Namen den Use-Case-Schritt oder die Anforderung, die er prüft.
+
+| Prüft | Testdatei |
+|---|---|
+| UC-02 v1.1 (Beschreibung, Priorität, 5a, 6a, 6b); UC-12 Hauptszenario, 1a, 1b, 2a, 2b, \*a, \*b, \*c; NFA-DAT-04; ADR-0008 (Rückverweis, Kennungswechsel) – mit nachgebildeten Erinnerungen | `app/Tests/ZielgeradeKernTests/UC12ErinnerungenTests.swift` |
+| NFA-DAT-03: Format 1 → 2, Format 2 | `app/Tests/ZielgeradeKernTests/SpeicherformatTests.swift` |
+| **Integration mit echten Apple Erinnerungen** (Q-INT-01-63): UC-12 Hauptszenario, \*d (Öffnen, mit Befund «direkt bei der Erinnerung?»), 1a, 1b; UC-02.5a – auf dem Mac und im iPhone-Simulator | `app/UITests/ErinnerungenUITests.swift` |
+
+Die Integrationstests laufen nur, wenn die CI der App den Zugriff auf Erinnerungen erteilen konnte (`tools/ci-erinnerungen-zugriff.sh`); sonst werden sie **mit Begründung übersprungen** und das Protokoll zeigt es. Im iPhone-Simulator geht das offiziell; auf dem Mac nur versuchsweise über die Datenschutz-Datenbank des Rechners.

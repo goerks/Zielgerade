@@ -12,7 +12,7 @@ cd "$WURZEL/app"
 STATUS=0
 xcodebuild -project Zielgerade.xcodeproj -configuration Debug -derivedDataPath "build-ui-$PLATTFORM" \
   -resultBundlePath "$ZIEL.xcresult" "$@" test > "$ZIEL/protokoll.txt" 2>&1 || STATUS=$?
-grep -E "Test Case .*(passed|failed)|error:|crash|\*\* TEST" "$ZIEL/protokoll.txt" | tee "$ZIEL/zusammenfassung.txt" || true
+grep -E "Test Case .*(passed|failed|skipped)|error:|crash|\*\* TEST" "$ZIEL/protokoll.txt" | tee "$ZIEL/zusammenfassung.txt" || true
 
 # Anhänge (Bildschirmfotos) exportieren und nach ihrem Namen im Test benennen.
 xcrun xcresulttool export attachments --path "$ZIEL.xcresult" --output-path "$ZIEL" > /dev/null 2>&1 || true

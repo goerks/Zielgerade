@@ -2,13 +2,18 @@ import SwiftUI
 import ZielgeradeKern
 
 /// Ein Vorhaben mit Aufgaben und Terminen in eigenen Abschnitten (UC-02.2, Q-INT-01-47).
+/// Die Aufgaben sind eine Liste, lokale Aufgaben und Erinnerungen unterscheidbar (FA-AUF-08, UC-12).
 struct VorhabenDetail: View {
     let id: Vorhaben.ID
 
     @Environment(Bestand.self) private var bestand
+    @Environment(\.openURL) private var openURL
     @State private var neueAufgabe = false
     @State private var neuerTermin = false
+    @State private var verlinken = false
     @State private var startAngewandt = false
+    @State private var umwandelnFragen: Aufgabe?
+    @State private var fehlermeldung: String?
 
     var body: some View {
         if let vorhaben = bestand.vorhaben(id) {
@@ -26,6 +31,21 @@ struct VorhabenDetail: View {
                 }
                 .sheet(isPresented: $neueAufgabe) { AufgabeErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .sheet(isPresented: $neuerTermin) { TerminErfassen(vorhabenID: id).blattUmgebung(bestand) }
+                .sheet(isPresented: $verlinken) { ErinnerungVerlinken(vorhabenID: id).blattUmgebung(bestand) }
+                // UC-12.1a1: Rückfrage, bevor die Erinnerung in Apple Erinnerungen gelöscht wird.
+                .confirmationDialog("In eine Aufgabe nur im Vorhaben umwandeln?", isPresented: Binding(get: { umwandelnFragen != nil }, set: { if !$0 { umwandelnFragen = nil } }),
+                                    titleVisibility: .visible, presenting: umwandelnFragen) { aufgabe in
+                    Button("Umwandeln und Erinnerung löschen", role: .destructive) { ausfuehren { try bestand.zurLokalenAufgabeMachen(aufgabe.id) } }
+                    Button("Abbrechen", role: .cancel) {}
+                } message: { _ in
+                    Text("Die Erinnerung wird in Apple Erinnerungen gelöscht. Angaben, die nur Erinnerungen kennt (z. B. Unteraufgaben, Ort, Anhänge), gehen verloren.")
+                }
+                .alert("Nicht möglich", isPresented: Binding(get: { fehlermeldung != nil }, set: { if !$0 { fehlermeldung = nil } })) {
+                    Button("OK") {}
+                } message: {
+                    Text(fehlermeldung ?? "")
+                }
+                .task { await bestand.abgleichen() }
                 .onAppear {
                     guard !startAngewandt else { return }
                     startAngewandt = true
@@ -75,9 +95,23 @@ struct VorhabenDetail: View {
 
             Section {
                 ForEach(vorhaben.aufgabenGeordnet) { aufgabe in
-                    AufgabeZeile(aufgabe: aufgabe)
+                    HStack {
+                        AufgabeZeile(aufgabe: aufgabe)
+                        Spacer(minLength: 8)
+                        Menu {
+                            aufgabenAktionen(aufgabe)
+                        } label: {
+                            Label("Aktionen für \(aufgabe.bezeichnung)", systemImage: "ellipsis.circle")
+                                .labelStyle(.iconOnly)
+                        }
+                        .menuIndicator(.hidden)
+                        .fixedSize()
+                        .accessibilityIdentifier("aktionen.\(aufgabe.bezeichnung)")
+                    }
+                    .contextMenu { aufgabenAktionen(aufgabe) }
                 }
                 Button("Aufgabe hinzufügen", systemImage: "plus") { neueAufgabe = true }
+                Button("Erinnerung verlinken", systemImage: "link") { verlinken = true }
             } header: {
                 Text("Aufgaben")
             }
@@ -94,19 +128,98 @@ struct VorhabenDetail: View {
     }
 }
 
+extension VorhabenDetail {
+    /// UC-12: Umwandeln, Öffnen und Umgang mit nicht mehr gefundenen Erinnerungen.
+    @ViewBuilder
+    func aufgabenAktionen(_ aufgabe: Aufgabe) -> some View {
+        if let verknuepfung = aufgabe.verknuepfung {
+            if verknuepfung.nichtGefunden {
+                // UC-12*b2
+                Button("Als Aufgabe im Vorhaben behalten", systemImage: "checkmark.square") { ausfuehren { try bestand.alsLokaleAufgabeBehalten(aufgabe.id) } }
+                Button("Aus dem Vorhaben entfernen", systemImage: "trash", role: .destructive) { ausfuehren { try bestand.entfernen(aufgabe.id) } }
+            } else {
+                Button("In Erinnerungen öffnen", systemImage: "arrow.up.forward.app") { oeffnen(verknuepfung) }
+                Button("Nur im Vorhaben führen", systemImage: "checkmark.square") { umwandelnFragen = aufgabe }
+            }
+        } else {
+            Button("In Erinnerungen führen", systemImage: "bell") {
+                Task { await ausfuehrenAsync { try await bestand.zurErinnerungMachen(aufgabe.id) } }
+            }
+        }
+    }
+
+    /// UC-12*d1: direkt bei der Erinnerung, sonst die Erinnerungen-App allgemein.
+    func oeffnen(_ verknuepfung: Verknuepfung) {
+        guard let direkt = ErinnerungenApp.url(fuer: verknuepfung.kennung) else { return }
+        openURL(direkt) { angenommen in
+            if !angenommen, let allgemein = ErinnerungenApp.allgemein { openURL(allgemein) }
+        }
+    }
+
+    func ausfuehren(_ aktion: () throws -> Void) {
+        do { try aktion() } catch { fehlermeldung = Self.meldung(error) }
+    }
+
+    func ausfuehrenAsync(_ aktion: () async throws -> Void) async {
+        do { try await aktion() } catch { fehlermeldung = Self.meldung(error) }
+    }
+
+    static func meldung(_ fehler: any Error) -> String {
+        if let erinnerung = fehler as? Erinnerungsfehler { return erinnerung.meldung }
+        return String(describing: fehler)
+    }
+}
+
 struct AufgabeZeile: View {
     let aufgabe: Aufgabe
 
+    /// FA-AUF-08: eckiges Kästchen = nur im Vorhaben; rundes Kästchen mit Glocke = Erinnerung (wie Apple Erinnerungen).
+    private var symbol: String {
+        let erledigt = aufgabe.stand == .erledigt
+        if aufgabe.istErinnerung { return erledigt ? "checkmark.circle.fill" : "circle" }
+        return erledigt ? "checkmark.square.fill" : "square"
+    }
+
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: aufgabe.stand == .erledigt ? "checkmark.circle.fill" : "circle")
+            Image(systemName: symbol)
                 .foregroundStyle(aufgabe.stand == .erledigt ? Color.alpenAkzent : .secondary)
+                .accessibilityIdentifier(aufgabe.istErinnerung ? "art.erinnerung" : "art.lokal")
+                .accessibilityLabel(aufgabe.istErinnerung ? "Erinnerung" : "Aufgabe im Vorhaben")
             VStack(alignment: .leading, spacing: 2) {
-                Text(aufgabe.bezeichnung)
-                    .strikethrough(aufgabe.stand == .erledigt)
-                Text(aufgabe.faelligkeitsdatum.map { "fällig \($0.anzeige)" } ?? "ohne Fälligkeitsdatum")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    if let zeichen = aufgabe.prioritaet.zeichen {
+                        Text(zeichen)
+                            .fontWeight(.bold)
+                            .foregroundStyle(Color.alpenAkzent)
+                            .accessibilityLabel("Priorität \(aufgabe.prioritaet.anzeige)")
+                    }
+                    Text(aufgabe.bezeichnung)
+                        .strikethrough(aufgabe.stand == .erledigt)
+                }
+                if let beschreibung = aufgabe.beschreibung {
+                    Text(beschreibung)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
+                HStack(spacing: 8) {
+                    Text(aufgabe.faelligkeitsdatum.map { "fällig \($0.anzeige)" } ?? "ohne Fälligkeitsdatum")
+                    if let verknuepfung = aufgabe.verknuepfung {
+                        Label(verknuepfung.listenName, systemImage: "bell.fill")
+                            .labelStyle(.titleAndIcon)
+                            .foregroundStyle(Color.alpenViolett)
+                            .accessibilityIdentifier("liste.\(verknuepfung.listenName)")
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                if aufgabe.verknuepfung?.nichtGefunden == true {
+                    // UC-12*b1
+                    Label("In Erinnerungen nicht mehr gefunden", systemImage: "exclamationmark.triangle")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
             }
         }
     }

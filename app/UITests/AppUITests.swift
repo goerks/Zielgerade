@@ -5,21 +5,7 @@ import XCTest
 /// Die App startet mit `-uitest`: echter Dateispeicher in einem leeren temporären Ordner, keine echten Daten.
 /// Jeder Schritt hinterlässt ein Bildschirmfoto im Testergebnis (die CI legt sie in «ci-ergebnisse» ab).
 @MainActor
-final class AppUITests: XCTestCase {
-    private var app: XCUIApplication!
-
-    override func setUp() async throws {
-        continueAfterFailure = false
-        app = XCUIApplication()
-        app.launchArguments = ["-uitest"]
-        app.launch()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "App läuft nach dem Start nicht")
-    }
-
-    override func tearDown() async throws {
-        app.terminate()
-    }
-
+final class AppUITests: UITestBasis {
     // MARK: UC-01 Vorhaben aufsetzen
 
     /// UC-01 Hauptszenario 1–5: Bezeichnung eingeben, sichern, das System zeigt das Vorhaben.
@@ -94,59 +80,5 @@ final class AppUITests: XCTestCase {
         knopf("Sichern").druecken()
         XCTAssertTrue(text("Ein Termin braucht Datum und Zeit.").waitForExistence(timeout: 5), "Keine Meldung (UC-02.6a)")
         foto("UC02-6a-meldung")
-    }
-
-    // MARK: Hilfen
-
-    private func neuesVorhabenOeffnen() {
-        let plus = knopf("neuesVorhaben")
-        XCTAssertTrue(plus.waitForExistence(timeout: 10), "Knopf «Neues Vorhaben» fehlt")
-        plus.druecken()
-        XCTAssertTrue(app.textFields["vorhaben.bezeichnung"].waitForExistence(timeout: 5), "Erfassung öffnet sich nicht (UC-01.2)")
-    }
-
-    private func eingeben(_ kennung: String, _ wert: String) {
-        let feld = app.textFields[kennung].firstMatch
-        XCTAssertTrue(feld.waitForExistence(timeout: 5), "Feld \(kennung) fehlt")
-        feld.druecken()
-        feld.typeText(wert)
-    }
-
-    private func knopf(_ beschriftung: String) -> XCUIElement {
-        #if os(macOS)
-        // Nur im Fenster suchen: Die simulierte Touch Bar hat Knöpfe mit gleicher Beschriftung.
-        app.windows.buttons[beschriftung].firstMatch
-        #else
-        app.buttons[beschriftung].firstMatch
-        #endif
-    }
-
-    private func text(_ inhalt: String) -> XCUIElement {
-        app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == %@ OR value == %@ OR title == %@", inhalt, inhalt, inhalt))
-            .firstMatch
-    }
-
-    private func foto(_ name: String) {
-        #if os(macOS)
-        let plattform = "mac"
-        #else
-        let plattform = "ios"
-        #endif
-        let anhang = XCTAttachment(screenshot: app.screenshot())
-        anhang.name = "\(plattform)-\(name)"
-        anhang.lifetime = .keepAlways
-        add(anhang)
-    }
-}
-
-private extension XCUIElement {
-    /// Klicken auf dem Mac, Tippen auf iPhone und iPad.
-    func druecken() {
-        #if os(macOS)
-        click()
-        #else
-        tap()
-        #endif
     }
 }

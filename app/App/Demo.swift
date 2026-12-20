@@ -6,7 +6,8 @@ import ZielgeradeKern
 @MainActor
 enum Demo {
     static func bestand() -> Bestand {
-        let bestand = Bestand(speicher: ArbeitsspeicherSpeicher())
+        let erinnerungen = NachgebildeteErinnerungen()
+        let bestand = Bestand(speicher: ArbeitsspeicherSpeicher(), erinnerungen: erinnerungen)
         let heute = Date.now
         func tag(_ tage: Int) -> Kalendertag { Kalendertag(Calendar.current.date(byAdding: .day, value: tage, to: heute) ?? heute) }
         func zeit(_ tage: Int, _ stunde: Int) -> Date {
@@ -40,7 +41,12 @@ enum Demo {
         solar.startdatum = tag(-10)
         solar.abschlusskriterien = ["Anlage ist am Netz", "Förderbeiträge sind verteilt"]
         if let neu = try? bestand.anlegen(solar) {
-            _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Offerten vergleichen", faelligkeitsdatum: tag(3)), zu: neu.id)
+            _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Offerten vergleichen", beschreibung: "Mindestens drei Anbieter", faelligkeitsdatum: tag(3), prioritaet: .hoch), zu: neu.id)
+            // UC-12: zwei Aufgaben als Erinnerungen in der Liste des Vorhabens (nachgebildet, keine echten Daten).
+            let liste = erinnerungen.listeAnlegen("Solaranlage Mehrfamilienhaus")
+            let gesuch = try? erinnerungen.neu(ErinnerungsDaten(titel: "Fördergesuch einreichen", faellig: tag(8), prioritaet: .mittel), liste: liste)
+            let netz = try? erinnerungen.neu(ErinnerungsDaten(titel: "Netzanschluss anmelden", notizen: "Formular beim Elektrizitätswerk"), liste: liste)
+            try? bestand.verlinken([gesuch, netz].compactMap { $0 }, zu: neu.id)
             _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Anforderungen zusammenstellen", faelligkeitsdatum: tag(12)), zu: neu.id)
             _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Referenzen einholen"), zu: neu.id)
             _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Versammlung der Eigentümer", beginn: zeit(14, 19)), zu: neu.id)

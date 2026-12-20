@@ -33,6 +33,12 @@ struct VorhabenListe: View {
                 }
         }
         .onAppear(perform: startansichtAnwenden)
+        // Rückverweis aus Apple Erinnerungen (ADR-0008, Punkt 3): zum Vorhaben der Aufgabe.
+        .onOpenURL { url in
+            if let aufgabe = Rueckverweis.aufgabe(aus: url), let vorhaben = bestand.vorhaben(zuAufgabe: aufgabe) {
+                pfad = [vorhaben]
+            }
+        }
     }
 
     @ViewBuilder private var inhalt: some View {
