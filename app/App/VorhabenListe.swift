@@ -1,20 +1,19 @@
 import SwiftUI
 import ZielgeradeKern
 
-/// Übersicht der Vorhaben (FA-VOR-06). Sortieren und Fortschritt folgen mit UC-11 (nicht in Inkrement 1).
+/// Gerüst je Gerät (ADR-0009, NFA-BEN-05): Seitenleiste mit allen Vorhaben neben dem gewählten Vorhaben auf iPad und Mac;
+/// auf dem iPhone ordnet SwiftUI daraus einen Stapel (Liste → Vorhaben) an (A-46).
 struct VorhabenListe: View {
     @Environment(Bestand.self) private var bestand
-    @State private var pfad: [Vorhaben.ID] = []
+    @State private var auswahl: Vorhaben.ID?
     @State private var neuesVorhaben = false
     @State private var startAngewandt = false
+    @State private var spalten: NavigationSplitViewVisibility = .all
 
     var body: some View {
-        NavigationStack(path: $pfad) {
-            inhalt
+        NavigationSplitView(columnVisibility: $spalten) {
+            seitenleiste
                 .navigationTitle("Vorhaben")
-                .navigationDestination(for: Vorhaben.ID.self) { id in
-                    VorhabenDetail(id: id)
-                }
                 .toolbar {
                     ToolbarItem(placement: .primaryAction) {
                         Button {
@@ -22,26 +21,48 @@ struct VorhabenListe: View {
                         } label: {
                             Label("Neues Vorhaben", systemImage: "plus")
                         }
-                        .keyboardShortcut("n", modifiers: .command)
+                        .keyboardShortcut("n", modifiers: [.command, .shift])  // A-47: ⇧⌘N
                         .accessibilityIdentifier("neuesVorhaben")
                     }
                 }
-                .sheet(isPresented: $neuesVorhaben) {
-                    // UC-01.5: nach dem Speichern zeigt das System das Vorhaben an.
-                    NeuesVorhabenView { neu in pfad = [neu.id] }
-                        .blattUmgebung(bestand)
+                #if os(macOS)
+                .navigationSplitViewColumnWidth(min: 220, ideal: 270, max: 360)
+                #endif
+        } detail: {
+            if let auswahl, bestand.vorhaben(auswahl) != nil {
+                NavigationStack {
+                    VorhabenDetail(id: auswahl)
                 }
+                .id(auswahl)
+            } else {
+                ContentUnavailableView("Kein Vorhaben gewählt", systemImage: "sidebar.left",
+                                       description: Text(bestand.vorhaben.isEmpty ? "Legen Sie Ihr erstes Vorhaben an." : "Wählen Sie ein Vorhaben in der Seitenleiste."))
+            }
+        }
+        .sheet(isPresented: $neuesVorhaben) {
+            // UC-01.5: nach dem Speichern zeigt das System das Vorhaben an.
+            NeuesVorhabenView { neu in auswahl = neu.id }
+                .blattUmgebung(bestand)
         }
         .onAppear(perform: startansichtAnwenden)
         // Rückverweis aus Apple Erinnerungen (ADR-0008, Punkt 3): zum Vorhaben der Aufgabe.
         .onOpenURL { url in
             if let aufgabe = Rueckverweis.aufgabe(aus: url), let vorhaben = bestand.vorhaben(zuAufgabe: aufgabe) {
-                pfad = [vorhaben]
+                auswahl = vorhaben
             }
         }
     }
 
-    @ViewBuilder private var inhalt: some View {
+    /// Vorhaben gruppiert nach Stand (A-46): laufend, geplant, abgeschlossen.
+    private var gruppen: [(titel: String, vorhaben: [Vorhaben])] {
+        let heute = Kalendertag.heute()
+        return [("Laufend", Stand.laufend), ("Geplant", .geplant), ("Abgeschlossen", .abgeschlossen)].compactMap { titel, stand in
+            let liste = bestand.vorhaben.filter { $0.stand(heute: heute) == stand }
+            return liste.isEmpty ? nil : (titel, liste)
+        }
+    }
+
+    @ViewBuilder private var seitenleiste: some View {
         if let fehler = bestand.ladefehler {
             ContentUnavailableView {
                 Label("Daten nicht lesbar", systemImage: "exclamationmark.triangle")
@@ -58,11 +79,21 @@ struct VorhabenListe: View {
                     .buttonStyle(.borderedProminent)
             }
         } else {
-            List(bestand.vorhaben) { vorhaben in
-                NavigationLink(value: vorhaben.id) {
-                    VorhabenZeile(vorhaben: vorhaben)
+            List(selection: $auswahl) {
+                ForEach(gruppen, id: \.titel) { gruppe in
+                    Section(gruppe.titel) {
+                        ForEach(gruppe.vorhaben) { vorhaben in
+                            NavigationLink(value: vorhaben.id) {
+                                VorhabenZeile(vorhaben: vorhaben)
+                            }
+                            .accessibilityIdentifier("vorhaben.\(vorhaben.bezeichnung)")
+                        }
+                    }
                 }
             }
+            #if os(macOS)
+            .listStyle(.sidebar)
+            #endif
         }
     }
 
@@ -73,7 +104,7 @@ struct VorhabenListe: View {
         case "neu": neuesVorhaben = true
         case "detail", "aufgabe", "termin":
             // Für die Bildschirmfotos das Vorhaben mit den meisten Eckpunkten zeigen.
-            if let beispiel = bestand.vorhaben.max(by: { $0.aufgaben.count + $0.termine.count < $1.aufgaben.count + $1.termine.count }) { pfad = [beispiel.id] }
+            if let beispiel = bestand.vorhaben.max(by: { $0.aufgaben.count + $0.termine.count < $1.aufgaben.count + $1.termine.count }) { auswahl = beispiel.id }
         default: break
         }
     }
