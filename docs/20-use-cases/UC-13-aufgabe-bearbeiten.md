@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.1
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-13: Aufgabe bearbeiten
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-69, Q-INT-01-73) · Form der Bearbeitung gemäss Prototyp, Entscheid offen (F-26)
+> **Status: Freigegeben 2026-12-20, v1.0** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77) · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-69, Q-INT-01-73) · Form der Bearbeitung: Variante C (F-26, Q-INT-01-77)
 
 | | |
 |---|---|
@@ -83,7 +83,7 @@ Etwas an einer Aufgabe ändert sich, z. B. «Offerten vergleichen» verschiebt s
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-68, Q-INT-01-69, Q-INT-01-73, Q-INT-01-66 |
+| Quellen | Q-INT-01-77, Q-INT-01-68, Q-INT-01-69, Q-INT-01-73, Q-INT-01-66 |
 | Anforderungen | FA-AUF-12, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, NFA-BEN-05, NFA-BEN-06, NFA-BEN-07, NFA-DAT-04 |
 | Datenmodell | DM-Aufgabe |
 | Annahmen | A-32, A-36, A-37, A-47 |

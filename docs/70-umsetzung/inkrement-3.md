@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
 # Inkrement 3: Bearbeiten und Bedienung
 
-> **Status: Entwurf** · Version 0.1 · Paketvorschlag zu B-48 (Q-INT-01-68 bis Q-INT-01-76). Wird gebaut, sobald die betroffenen Use Cases freigegeben sind, auf einem Branch ab **main** (Q-INT-01-76).
+> **Status: Entwurf** · Version 0.2 · Paketvorschlag zu B-48 (Q-INT-01-68 bis Q-INT-01-76), **angenommen** mit B-50 (Q-INT-01-77): Variante C, UC-04 im Paket, Termine ebenfalls (UC-15, Entwurf). In Umsetzung auf dem Branch `inkrement/3-bearbeiten-bedienung` ab **main**.
 
 ## Warum dieses Paket
 
@@ -24,7 +24,7 @@ Mit Inkrement 2 lassen sich Aufgaben anlegen, aber nicht mehr ändern, abhaken o
 | **3b Geräte** | iPhone: Stapel (Vorhaben → Vorhaben). iPad und Mac: **Seitenleiste** mit allen Vorhaben (laufend, geplant) neben dem Vorhaben, **Inspektor** rechts | NFA-BEN-05, ⚠️ A-46 |
 | | Geräteoptimierte Bedienung: Touch (Wischen, langes Drücken, grosse Trefferflächen), Maus und Trackpad (Hover, Rechtsklick, Doppelklick), Tastatur (Kurzbefehle); iPad beides | NFA-BEN-06, ⚠️ A-47 |
 | | Bearbeiten nach der Variante, die Sie im Prototyp wählen | NFA-BEN-07, F-26 |
-| *Option* | Termine bearbeiten und entfernen mit demselben Muster | F-25 |
+| 3a | Termine bearbeiten und entfernen mit demselben Muster (F-25 mit Ja beantwortet) | [UC-15](../20-use-cases/UC-15-termin-bearbeiten-entfernen.md) v0.1, **Entwurf**: wird erst nach seiner Freigabe gebaut |
 
 ## Prototyp (Q-INT-01-73)
 
@@ -40,7 +40,7 @@ Dazu zeigt er die Seitenleiste mit allen Vorhaben, die Rückfrage beim Entfernen
 
 ## Reihenfolge
 
-1. **Entscheid zur Form** (F-26) und zur Navigation; festgehalten als neue Architekturentscheidung «Navigation und Bearbeiten je Gerät».
+1. **Entscheid zur Form** (F-26: Variante C) und zur Navigation: [ADR-0009](../40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md).
 2. **Kern:** Formatversion 3 mit Migration von Version 2 (NFA-DAT-03): Beschreibung des Vorhabens, gelöste Verknüpfungen. Regel für die Bezeichnung. Bearbeiten, Erledigen und Entfernen, bei Erinnerungen in zwei Phasen (zuerst Erinnerungen, dann Vorhaben, NFA-DAT-04). Rückverweis entfernen, Liste umbenennen. Tests im Container.
 3. **Anbindung an EventKit:** Erinnerung ändern, abhaken, Rückverweis entfernen; Liste umbenennen; alle Erinnerungen ohne Suchbegriff.
 4. **Gerüst je Gerät:** Seitenleiste und Inspektor auf iPad und Mac, Stapel auf dem iPhone; Tastaturkurzbefehle und Menüleiste auf dem Mac.

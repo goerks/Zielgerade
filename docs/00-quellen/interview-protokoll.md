@@ -231,3 +231,11 @@ B-46 als Q-INT-01-67 aufgenommen, gedeutet als Antwort auf die beiden Fragen in 
 ## B-49 · Agent (gekürzt)
 
 B-48 als Q-INT-01-68 bis Q-INT-01-76 aufgenommen. «Erinnerung» in B-48 gedeutet als **Aufgabe** beider Arten (lokale Aufgabe und verknüpfte Erinnerung, ⚠️ A-36). Als Entwurf: neue UC-13 «Aufgabe bearbeiten» und UC-14 «Aufgabe entfernen», UC-08 ausgearbeitet («Vorhaben bearbeiten»), UC-04 «Aufgabe erledigen» ausgearbeitet (gehört zum Bearbeiten), UC-12 v1.1 (alle Erinnerungen ohne Suchbegriff), UC-01 v1.2 (Regel für die Bezeichnung auch beim Aufsetzen, ⚠️ A-39), neue Anforderungen und ein Klick-Prototyp mit drei Bearbeitungsvarianten für iPhone, iPad und Mac. Paket «Inkrement 3: Bearbeiten und Bedienung» und mögliche weitere Pakete in [Inkrement 3](../70-umsetzung/inkrement-3.md). Zur Freigabe vorgelegt.
+
+## B-50 · Auftraggeber · Freigabe Inkrement 3
+
+> perfekt, setzte die empfehlung nun auf diesem pr um. ich freue mich auf die prüfung.
+
+## B-51 · Agent (gekürzt)
+
+B-50 als Q-INT-01-77 aufgenommen, gedeutet als Annahme aller Empfehlungen aus B-49: Variante **C** (Kombination) zum Bearbeiten (F-26), **UC-04** gehört ins Paket, **Termine** sollen sich ebenfalls bearbeiten und entfernen lassen (F-25), und UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 sind freigegeben; die darin markierten Annahmen sind damit bestätigt. Für Termine gibt es noch keinen ausgearbeiteten Use Case: UC-15 «Termin bearbeiten oder entfernen» folgt als Entwurf zur Freigabe. Umsetzung auf dem Pull Request des Inkrements 3 begonnen.
