@@ -70,6 +70,7 @@ nav:
   - Datenmodell:
       - Datenmodell: 30-datenmodell/datenmodell.md
       - Glossar: 30-datenmodell/glossar.md
+      - CRUD-Matrix: 30-datenmodell/crud-matrix.md
   - Architektur:
       - arc42: 40-architektur/arc42.md
       - Entscheidungen: 40-architektur/entscheidungen/README.md
@@ -91,6 +92,7 @@ nav:
   - Rückverfolgbarkeit: 60-traceability/index.md
   - Vorgehen:
       - Vorgehen: 90-vorgehen/vorgehen.md
+      - Backlog: 90-vorgehen/backlog.md
       - Konventionen: 90-vorgehen/konventionen.md
       - Namensfindung: 90-vorgehen/namensfindung.md
       - Protokoll: 90-vorgehen/protokoll/README.md
