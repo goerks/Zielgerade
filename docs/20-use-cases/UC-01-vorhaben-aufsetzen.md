@@ -1,11 +1,11 @@
 ---
-status: Entwurf
+status: Freigegeben
 version: 1.1
 ---
 
 # UC-01: Vorhaben aufsetzen
 
-> **Status: Entwurf v1.1, Änderung von v1.0** (Abbrechen ohne Rückfrage, B-44 / Q-INT-01-66) · v1.0: Freigegeben 2026-12-19 (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline: Commit `8ce6601` (Git-Tag `baseline/uc-01-v1.0` noch zu setzen, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
+> **Status: Freigegeben 2026-12-20, v1.1** (Freigabe durch den Auftraggeber, B-46 / Q-INT-01-67; Änderung von v1.0: Abbrechen ohne Rückfrage, B-44 / Q-INT-01-66) · v1.0: Freigegeben 2026-12-19 (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline: Commit `8ce6601` (Git-Tag `baseline/uc-01-v1.0` noch zu setzen, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
 >
 > Gegenüber v0.2: nur noch **Nutzer** und **System**, keine Oberflächenbegriffe (Q-INT-01-45); **Startdatum** und Stand *geplant* / *laufend* (Q-INT-01-44); Kritikalität mit Anfangswert **hoch** (Q-INT-01-43); Leitfragen nur als freiwillige Hilfe (Q-INT-01-46). Die Schritte sind neu nummeriert.
 
@@ -86,7 +86,7 @@ Umgesetzt wird das Hauptszenario mit den Erweiterungen 2a, 3a, 3b, 5a und \*a. G
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-01, Q-INT-01-02, Q-INT-01-03, Q-INT-01-34, Q-INT-01-36, Q-INT-01-42, Q-INT-01-43, Q-INT-01-44, Q-INT-01-45, Q-INT-01-46, Q-INT-01-52, Q-INT-01-66 |
+| Quellen | Q-INT-01-01, Q-INT-01-02, Q-INT-01-03, Q-INT-01-34, Q-INT-01-36, Q-INT-01-42, Q-INT-01-43, Q-INT-01-44, Q-INT-01-45, Q-INT-01-46, Q-INT-01-52, Q-INT-01-66, Q-INT-01-67 |
 | Anforderungen | FA-VOR-01, FA-VOR-02, FA-VOR-03, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-08, FA-VOR-13, FA-VOR-15, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-BEN-04, NFA-DAT-01, NFA-DAT-03, RB-KI-01 |
 | Datenmodell | DM-Vorhaben, DM-Abschlusskriterium |
 | Annahmen | A-08, A-09, A-10, A-11, A-20, A-23, A-26, A-31 |

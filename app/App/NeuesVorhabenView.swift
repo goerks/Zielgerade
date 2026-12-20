@@ -16,7 +16,6 @@ struct NeuesVorhabenView: View {
     @State private var leitfragen = false
     @State private var fehler: Erfassungsfehler?
     @State private var speicherfehler: String?
-    @State private var verwerfenFragen = false
     @FocusState private var bezeichnungFokus: Bool
 
     var body: some View {
@@ -126,20 +125,12 @@ struct NeuesVorhabenView: View {
                     Button("Sichern", action: sichern)
                 }
             }
-            // UC-01.*a (A-10, Q-INT-01-42)
-            .confirmationDialog("Eingaben verwerfen?", isPresented: $verwerfenFragen, titleVisibility: .visible) {
-                Button("Verwerfen", role: .destructive) { dismiss() }
-                Button("Weiter bearbeiten", role: .cancel) {}
-            } message: {
-                Text("Es entsteht kein Vorhaben.")
-            }
             .alert("Speichern nicht möglich", isPresented: Binding(get: { speicherfehler != nil }, set: { if !$0 { speicherfehler = nil } })) {
                 Button("OK") {}
             } message: {
                 Text(speicherfehler ?? "")
             }
         }
-        .interactiveDismissDisabled(vollstaendigerEntwurf.hatEingaben)
         .onAppear {
             bezeichnungFokus = true
             if Start.ansicht == "neu" {
@@ -156,12 +147,9 @@ struct NeuesVorhabenView: View {
         return ergebnis
     }
 
+    /// UC-01.*a (A-10, Q-INT-01-66): Abbrechen verwirft die Eingaben ohne Rückfrage.
     private func abbrechen() {
-        if vollstaendigerEntwurf.hatEingaben {
-            verwerfenFragen = true
-        } else {
-            dismiss()
-        }
+        dismiss()
     }
 
     /// UC-01.4 und UC-01.5

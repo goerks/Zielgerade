@@ -18,7 +18,6 @@ struct AufgabeErfassen: View {
     @State private var faellig = Calendar.current.date(byAdding: .day, value: 7, to: .now) ?? .now
     @State private var fehler: Erfassungsfehler?
     @State private var speicherfehler: String?
-    @State private var verwerfenFragen = false
     @FocusState private var fokus: Bool
 
     private var entwurf: AufgabeEntwurf {
@@ -71,9 +70,8 @@ struct AufgabeErfassen: View {
             }
             .navigationTitle("Neue Aufgabe")
             .blattGestaltung()
-            .eckpunktToolbar(abbrechen: abbrechen, sichern: sichern, verwerfen: { dismiss() }, verwerfenFragen: $verwerfenFragen, speicherfehler: $speicherfehler)
+            .eckpunktToolbar(abbrechen: abbrechen, sichern: sichern, speicherfehler: $speicherfehler)
         }
-        .interactiveDismissDisabled(entwurf.hatEingaben)
         .disabled(speichert)
         // UC-02.6b: ohne Zugriff anbieten, die Aufgabe nur im Vorhaben zu speichern.
         .alert("Kein Zugriff auf Erinnerungen", isPresented: $ohneZugriff) {
@@ -92,7 +90,7 @@ struct AufgabeErfassen: View {
     }
 
     private func abbrechen() {
-        if entwurf.hatEingaben { verwerfenFragen = true } else { dismiss() }
+        dismiss()  // UC-02.*a (A-10, Q-INT-01-66): ohne Rückfrage
     }
 
     private func sichern() {
@@ -135,7 +133,6 @@ struct TerminErfassen: View {
     @State private var beginn: Date?
     @State private var fehler: [Erfassungsfehler] = []
     @State private var speicherfehler: String?
-    @State private var verwerfenFragen = false
     @FocusState private var fokus: Bool
 
     private var entwurf: TerminEntwurf { TerminEntwurf(bezeichnung: bezeichnung, beginn: beginn) }
@@ -179,9 +176,8 @@ struct TerminErfassen: View {
             }
             .navigationTitle("Neuer Termin")
             .blattGestaltung()
-            .eckpunktToolbar(abbrechen: abbrechen, sichern: sichern, verwerfen: { dismiss() }, verwerfenFragen: $verwerfenFragen, speicherfehler: $speicherfehler)
+            .eckpunktToolbar(abbrechen: abbrechen, sichern: sichern, speicherfehler: $speicherfehler)
         }
-        .interactiveDismissDisabled(entwurf.hatEingaben)
         .onAppear {
             fokus = true
             if Start.ansicht == "termin" { bezeichnung = "Versammlung" }
@@ -189,7 +185,7 @@ struct TerminErfassen: View {
     }
 
     private func abbrechen() {
-        if entwurf.hatEingaben { verwerfenFragen = true } else { dismiss() }
+        dismiss()  // UC-02.*a (A-10, Q-INT-01-66): ohne Rückfrage
     }
 
     private func sichern() {
@@ -208,17 +204,13 @@ struct TerminErfassen: View {
 }
 
 private extension View {
-    /// Abbrechen mit Rückfrage (UC-02.*a, A-10) und Sichern (UC-02.5).
-    func eckpunktToolbar(abbrechen: @escaping () -> Void, sichern: @escaping () -> Void, verwerfen: @escaping () -> Void,
-                         verwerfenFragen: Binding<Bool>, speicherfehler: Binding<String?>) -> some View {
+    /// Abbrechen ohne Rückfrage (UC-02.*a, A-10, Q-INT-01-66) und Sichern (UC-02.5).
+    func eckpunktToolbar(abbrechen: @escaping () -> Void, sichern: @escaping () -> Void,
+                         speicherfehler: Binding<String?>) -> some View {
         self
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Abbrechen", action: abbrechen) }
                 ToolbarItem(placement: .confirmationAction) { Button("Sichern", action: sichern) }
-            }
-            .confirmationDialog("Eingaben verwerfen?", isPresented: verwerfenFragen, titleVisibility: .visible) {
-                Button("Verwerfen", role: .destructive, action: verwerfen)
-                Button("Weiter bearbeiten", role: .cancel) {}
             }
             .alert("Speichern nicht möglich", isPresented: Binding(get: { speicherfehler.wrappedValue != nil }, set: { if !$0 { speicherfehler.wrappedValue = nil } })) {
                 Button("OK") {}

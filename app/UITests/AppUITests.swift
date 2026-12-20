@@ -34,15 +34,15 @@ final class AppUITests: UITestBasis {
         XCTAssertTrue(text("Noch keine Vorhaben").waitForExistence(timeout: 5), "Es wurde trotzdem ein Vorhaben erstellt (A-10)")
     }
 
-    /// UC-01.*a: Abbrechen nach Eingaben fragt nach; nach «Verwerfen» entsteht nichts.
-    func test_UC01_Abbruch_MitRueckfrage() {
+    /// UC-01.*a (Q-INT-01-66): Abbrechen nach Eingaben bricht ohne Rückfrage ab; es entsteht nichts.
+    func test_UC01_Abbruch_OhneRueckfrage() {
         neuesVorhabenOeffnen()
         eingeben("vorhaben.bezeichnung", "Wird verworfen")
         knopf("Abbrechen").druecken()
-        XCTAssertTrue(knopf("Verwerfen").waitForExistence(timeout: 5), "Keine Rückfrage beim Abbrechen (UC-01.*a)")
-        foto("UC01-a-rueckfrage")
-        knopf("Verwerfen").druecken()
-        XCTAssertTrue(text("Noch keine Vorhaben").waitForExistence(timeout: 5))
+        XCTAssertTrue(text("Noch keine Vorhaben").waitForExistence(timeout: 5), "Abbrechen sollte ohne Rückfrage zurückführen (UC-01.*a)")
+        XCTAssertFalse(knopf("Verwerfen").exists, "Es darf keine Rückfrage mehr kommen (Q-INT-01-66)")
+        XCTAssertFalse(text("Wird verworfen").exists, "Abgebrochenes Vorhaben darf nicht entstehen")
+        foto("UC01-a-abgebrochen")
     }
 
     // MARK: UC-02 Eckpunkte erfassen
