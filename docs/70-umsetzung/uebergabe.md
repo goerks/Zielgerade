@@ -82,6 +82,14 @@ git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && gi
 - **Werkzeuge im Container:** `source tools/env.sh` (Swift 6.4 und XcodeGen unter `/opt`). Prüfen mit `swift test` in `app/`, `python3 tools/trace.py` und `tools/docs-build.sh`. Neue Dateien in `app/App` oder `app/UITests` brauchen `xcodegen generate` in `app/`.
 - **SwiftUI** lässt sich im Container nur auf Syntax prüfen (`swiftc -parse`). Ob es kompiliert, zeigt erst die CI auf macOS. Bei Swift 6 laufen Abschlüsse von System-APIs auf Hintergrund-Threads und müssen `@Sendable` sein, sonst stürzt die App ab (`dispatch_assert_queue`).
 - **CI:** Ein neuer Push bricht den laufenden Lauf ab. Ergebnisse lassen sich ohne Actions-API über `gh api repos/goerks/Zielgerade/commits/<sha>/check-runs` und den Branch `ci-ergebnisse` lesen.
+- **CI beschleunigt (20.12.):**
+  - Mac, iPhone und iPad laufen **parallel** als Matrix-Job `app` («App bedienen (mac|iphone|ipad)»).
+  - Jedes Gerät baut einmal (`build-for-testing`) und testet dann mit `test-without-building`.
+  - Push-Läufe nur auf main; auf anderen Branches läuft nur der Pull Request. Ohne PR startet man den Lauf über `workflow_dispatch`.
+  - Sind nur Doku oder Spezifikation geändert, laufen keine App-Jobs (Filter im Job `aenderungen`).
+  - Jeder Job legt seine Ergebnisse selbst ab (`tools/ci-ergebnisse-ablegen.sh`), auch die `status-<gerät>.txt`.
+  - Die Fotos des iPhones liegen weiter in `ios-ui/`.
+  - Ideen für später: UI-Tests auf mehrere Simulator-Klone verteilen (`-parallel-testing-enabled`; offen ist, ob die Freigabe für Erinnerungen auf die Klone übergeht), DerivedData zwischenspeichern.
 - **Pull Requests** über die REST-API anlegen (`gh api repos/…/pulls`), weil `gh pr create` (GraphQL) über den Proxy scheitert.
 - **Hilfsagenten:** wo möglich mit Sonnet starten (Wunsch des Auftraggebers, Tokenverbrauch).
 - **Mit dem Auftraggeber:** Deutsch mit Schweizer Rechtschreibung, Anrede «Sie». Bei Artifacts «erstellt» bzw. «aktualisiert» sagen. Keine echten Projektdaten.
