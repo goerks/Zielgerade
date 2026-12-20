@@ -38,7 +38,7 @@ struct VorhabenListe: View {
                     VorhabenDetail(id: auswahl, auswahl: $aufgabe, inspektor: $inspektor)
                 }
                 .id(auswahl)
-                .modifier(InspektorDarstellung(zeigen: $inspektor, kompakt: groesse == .compact) {
+                .modifier(InspektorDarstellung(zeigen: $inspektor, art: groesse == .compact ? .keine : .spalte) {
                     Inspektor(vorhabenID: auswahl, aufgabeID: aufgabe) { inspektor = false }
                         .blattUmgebung(bestand)
                 })
