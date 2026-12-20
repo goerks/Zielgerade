@@ -77,6 +77,17 @@ jobs:
                   print(phones[0]["udid"]); break')
           echo "udid=$SIM" >> "$GITHUB_OUTPUT"
           xcrun simctl list devices | grep "$SIM" | tee ci/simulator.txt
+          # iPad für Inkrement 3 (ADR-0009: Seitenleiste und Inspektor nebeneinander)
+          IPAD=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          ios = sorted([r for r in d if "iOS" in r], key=lambda r: [int(x) for x in r.split("iOS-")[-1].split("-")])
+          for r in reversed(ios):
+              pads = [x for x in d[r] if x["name"].startswith("iPad Pro") and "11" in x["name"]] or [x for x in d[r] if x["name"].startswith("iPad")]
+              if pads:
+                  print(pads[0]["udid"]); break')
+          echo "ipad=$IPAD" >> "$GITHUB_OUTPUT"
+          xcrun simctl list devices | grep "$IPAD" | tee -a ci/simulator.txt
 
       - name: iOS bauen (Simulator)
         run: |
@@ -139,6 +150,19 @@ jobs:
           tools/ci-uitest.sh ios -scheme ZielgeradeIOS -destination "id=${{ steps.sim.outputs.udid }}" \
             CODE_SIGNING_ALLOWED=NO
 
+      - name: iPad-App bedienen (UI-Tests mit Seitenleiste und Inspektor, iPad-Simulator)
+        if: (success() || failure()) && steps.sim.outputs.ipad != ''
+        run: |
+          IPAD="${{ steps.sim.outputs.ipad }}"
+          xcrun simctl boot "$IPAD" || true
+          xcrun simctl bootstatus "$IPAD" -b
+          xcrun simctl status_bar "$IPAD" override --time "09:41" --batteryState charged --batteryLevel 100 || true
+          ZUGRIFF=$(tools/ci-erinnerungen-zugriff.sh ios "$IPAD")
+          echo "Zugriff auf Erinnerungen (iPad-Simulator): $ZUGRIFF" | tee ci/erinnerungen-zugriff-ipad.txt
+          [ "$ZUGRIFF" = ja ] && export TEST_RUNNER_ZG_ERINNERUNGEN=1
+          tools/ci-uitest.sh ipad -scheme ZielgeradeIOS -destination "id=$IPAD" \
+            CODE_SIGNING_ALLOWED=NO
+
       - name: Ergebnisse in Branch «ci-ergebnisse» ablegen
         if: always()
         env:
@@ -149,7 +173,7 @@ jobs:
             echo
             echo "Branch: ${GITHUB_REF_NAME} · Lauf: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo
-            for f in ci/*.png ci/mac-ui/*.png ci/ios-ui/*.png; do [ -e "$f" ] && echo "![${f#ci/}](${f#ci/})"; done
+            for f in ci/*.png ci/mac-ui/*.png ci/ios-ui/*.png ci/ipad-ui/*.png; do [ -e "$f" ] && echo "![${f#ci/}](${f#ci/})"; done
           } > ci/README.md
           ZIEL="laeufe/${GITHUB_SHA::7}"
           cd "$RUNNER_TEMP"
