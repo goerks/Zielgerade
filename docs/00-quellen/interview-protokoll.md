@@ -239,3 +239,15 @@ B-48 als Q-INT-01-68 bis Q-INT-01-76 aufgenommen. «Erinnerung» in B-48 gedeute
 ## B-51 · Agent (gekürzt)
 
 B-50 als Q-INT-01-77 aufgenommen, gedeutet als Annahme aller Empfehlungen aus B-49: Variante **C** (Kombination) zum Bearbeiten (F-26), **UC-04** gehört ins Paket, **Termine** sollen sich ebenfalls bearbeiten und entfernen lassen (F-25), und UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 sind freigegeben; die darin markierten Annahmen sind damit bestätigt. Für Termine gibt es noch keinen ausgearbeiteten Use Case: UC-15 «Termin bearbeiten oder entfernen» folgt als Entwurf zur Freigabe. Umsetzung auf dem Pull Request des Inkrements 3 begonnen.
+
+## B-52 · Auftraggeber · CRUD-Matrix und Website für die Rückverfolgbarkeit
+
+> ich habe noch eine neue anfrage, der re soll eine tabelle führen, wo in. der einen achse die use cases und in der zweiten achse die datenobjekte gelistet sind. bitte führe nach CRUD nach, wo welche verwendung zwischen use case und datenobjekt stattfindet. aktuell sollst du dies führen und aktuell halten. später möchte ich noch eine eigene webseite (wird auf github pages veröffentlich), welche die anforderungen und die traceability (inkl. interaktiven prototypen wie zu vor präsentiert) darstellt und somit die idee mit dem tracing darstellt. dies kommt aber in einem späteren schritt. bitte ins backlog aufnehmen.
+
+## B-53 · Auftraggeber · Kontakte (später)
+
+> ein weiteres feature für die zukunft ist die verwendung von kontakten. es soll möglich sein kontakte zu führen. Halte dich dabei wenn möglich an die minimalen vorgaben des apple contacts formulars (nickname oder vorname im minimum), zuden sollen vorgehens-übergreifende und auch sonstige wichtige kontakte (auch bestehende) ins adresbuch überführt oder von dort verlinkt werden können. die grundidee ist dies analog zu den erinnerungen zu halten. also entweder einen lokalen kontakt, einen globelen verlinken (nur schreibend mit link) oder das umwandeln eines lokalen in einen globalen (nicht anders herum). es orientiert sich an den erinnerungen, ist aber nicht ganz das gleiche.
+
+## B-54 · Agent (gekürzt)
+
+B-52 und B-53 als Q-INT-01-78 bis Q-INT-01-80 aufgenommen. Die [CRUD-Matrix](../30-datenmodell/crud-matrix.md) (Use Cases × Datenobjekte) ist angelegt; der Requirements Engineer führt sie nach, `tools/trace.py` prüft sie. Website auf GitHub Pages und Kontakte stehen im [Backlog](../90-vorgehen/backlog.md). Zu den Kontakten offen: F-28 («nur schreibend mit Link»).

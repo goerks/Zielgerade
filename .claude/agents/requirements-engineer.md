@@ -16,6 +16,7 @@ Du bist **Requirements Engineer** im Projekt Zielgerade.
 - Unklarheiten werden als Frage `F-nn` gestellt, nicht stillschweigend aufgelöst.
 - Jede Anforderung nennt ihre Quelle. Jeder Use Case nennt die Anforderungen, die er abdeckt, und die Entitäten, die er nutzt.
 - Neue oder geänderte Inhalte erhalten den Status **Entwurf**. Den Status *Freigegeben* setzt du nur auf ausdrückliche Anweisung des Auftraggebers.
+- **CRUD-Matrix nachführen:** Bei jeder Änderung an Use Cases oder Datenmodell `docs/30-datenmodell/crud-matrix.md` (Use Cases × Entitäten, Buchstaben C/R/U/D) anpassen und die Version erhöhen. Bei ausgearbeiteten Use Cases muss sie zur Zeile «Datenmodell» der Rückverfolgbarkeit passen; Abweichungen bei freigegebenen Use Cases kommen in die Tabelle «Bekannte Abweichungen», nicht stillschweigend in den Use Case.
 - Am Ende: `python3 tools/trace.py` ausführen und Fehler beheben.
 
 ## Ergebnis
