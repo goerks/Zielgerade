@@ -70,7 +70,7 @@ git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && gi
   - **Als Erstes prüfen:** Sind auf dem neuesten Commit alle drei Geräte grün? Scheitert UC-04 auf dem iPad erneut, dann ist es kein Zeitproblem: Die Elementliste unter `ci-ergebnisse/laeufe/<sha>/ipad-ui/` zeigt, ob das Kästchen nach dem zweiten Tippen noch existiert. Falls im Hochformat weiterhin etwas verdeckt ist, kommt als Ursache auch die Seitenleiste in Frage (`spalten = .all` in `VorhabenListe.swift`); dann im iPad-Hochformat nach dem Anlegen eines Vorhabens `.detailOnly` setzen. Danach die Bildschirmfotos in `ci-ergebnisse/neueste/{mac,ios,ipad}-ui/` auf Darstellungsfehler durchsehen.
 - UC-15 (Termine) wartet auf die Freigabe; danach wie UC-13 und UC-14 bauen.
 - Die Kommentare im Code zu UC-12.1b nennen teils noch die alte Schrittnummer (1b3 statt 1b4). Beim nächsten Anfassen nachführen.
-- Die Nummerierung der Schritte in `docs/70-umsetzung/inkrement-3.md` (Tabelle «Tests») ergänzen, sobald die CI grün ist.
+- Tabelle «Tests» in `docs/70-umsetzung/inkrement-3.md` ist ergänzt. Es fehlt noch ein UI-Test für die Rückfrage beim Entfernen einer verknüpften Erinnerung (UC-14.1a); im Kern ist sie getestet.
 
 ## Nächstes Paket
 

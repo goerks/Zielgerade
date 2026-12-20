@@ -64,3 +64,19 @@ Meine Empfehlung für die Reihenfolge danach: **Abgleich zwischen Geräten** (so
 ## Rückverfolgbarkeit
 
 Quellen: Q-INT-01-68 bis Q-INT-01-76. Die Tests werden wie bisher nach den Use-Case-Schritten benannt.
+
+## Tests (Stand 20.12.2026, CI grün auf Mac, iPhone und iPad)
+
+| Test | Prüft | Mac | iPhone | iPad |
+|---|---|---|---|---|
+| Kern `Inkrement3BearbeitenTests`, `SpeicherformatTests` (Format 3) | Regel für die Bezeichnung (UC-01.5a, UC-08.5a), Bearbeiten (UC-08, UC-13), Erledigen (UC-04), Entfernen und Rückgängig (UC-14), Migration 2 → 3 (NFA-DAT-03) | 62 Kerntests grün (Linux und macOS) | | |
+| `test_UC04_AbhakenUndWiederOeffnen` | UC-04.1–2, 1a; Fortschritt (A-44) | ✅ | ✅ | ✅ |
+| `test_UC08_BezeichnungPruefen` | UC-08.2–3, 5a (mindestens 2 Zeichen, Prüfung während der Eingabe) | ✅ | ✅ | ✅ |
+| `test_UC13_UmbenennenInDerZeile` | UC-13.3a, 5 | ✅ | ✅ | ✅ |
+| `test_UC13_PrioritaetInDerZeile` | UC-13 (Priorität in der Zeile) | ✅ | ✅ | ✅ |
+| `test_UC14_EntfernenUndRueckgaengig` | UC-14.2, 2a (lokal ohne Rückfrage, «Rückgängig», A-42) | ✅ | ✅ | ✅ |
+| `test_ADR0009_Geruest` | ADR-0009 (Seitenleiste und Inspektor bzw. Stapel und Blatt), UC-13.2 | ✅ | ✅ | ✅ |
+| `test_UC12_1b_UeberPlus`, `test_UC12_1b_SuchenUndVerlinken` | UC-12.1b1–1b4 mit echten Erinnerungen, Suche über das Plus (Q-INT-01-65) | ✅ | ✅ | ✅ |
+| Tests aus Inkrement 1 und 2 (UC-01, UC-02, UC-12) | unverändert | ✅ | ✅ | ✅ |
+
+Nicht als UI-Test abgedeckt: Rückfrage beim Entfernen einer verknüpften Erinnerung (UC-14.1a). Sie ist im Kern getestet; in der App fehlt noch ein UI-Test.
