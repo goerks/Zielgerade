@@ -1,0 +1,46 @@
+{
+  "formatVersion": 3,
+  "vorhaben": [
+    {
+      "abschlusskriterien": [],
+      "aufgaben": [
+        {
+          "beschreibung": "Drei Angebote einholen",
+          "bezeichnung": "Offerten vergleichen",
+          "faelligkeitsdatum": "2027-01-15",
+          "id": "7D2F3E20-0000-4000-8000-000000000002",
+          "prioritaet": "hoch",
+          "stand": "offen",
+          "verknuepfung": {
+            "kennung": {
+              "extern": "x-1",
+              "lokal": "e-1"
+            },
+            "listenName": "Beispielvorhaben",
+            "nichtGefunden": false,
+            "zuletztGelesen": "2027-01-02T08:00:00Z"
+          }
+        },
+        {
+          "bezeichnung": "Referenzen einholen",
+          "id": "7D2F3E20-0000-4000-8000-000000000003",
+          "prioritaet": "keine",
+          "stand": "erledigt"
+        }
+      ],
+      "beschreibung": "Hintergrund des Beispiels",
+      "bezeichnung": "Beispielvorhaben",
+      "erinnerungsliste": "liste-1",
+      "erstelltAm": "2027-01-01T10:00:00Z",
+      "geloesteErinnerungen": [
+        {
+          "extern": "x-9",
+          "lokal": "e-9"
+        }
+      ],
+      "id": "7D2F3E20-0000-4000-8000-000000000000",
+      "kritikalitaet": "mittel",
+      "termine": []
+    }
+  ]
+}

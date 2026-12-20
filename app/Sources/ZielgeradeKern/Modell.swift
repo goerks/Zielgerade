@@ -1,6 +1,6 @@
 import Foundation
 
-// Entitäten gemäss docs/30-datenmodell/datenmodell.md (v0.4), Umfang Inkrement 2.
+// Entitäten gemäss docs/30-datenmodell/datenmodell.md (v0.5), Umfang Inkrement 3.
 // Noch nicht enthalten (spätere Inkremente): Frist, Arbeitsblock, Kontakt, Dokument- und Mailverweis.
 
 /// Kritikalität eines Vorhabens (FA-VOR-13, A-26). Anfangswert *hoch* (Q-INT-01-43, UC-01.3a).
@@ -21,6 +21,8 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
     public var bezeichnung: String
     /// Leer bzw. `nil` = «Ziel noch offen» (A-08).
     public var ziel: String?
+    /// Hintergrund und Rahmen, freiwillig (FA-VOR-17, A-40).
+    public var beschreibung: String?
     public var startdatum: Kalendertag?
     public var geplantesEnde: Kalendertag?
     public var kritikalitaet: Kritikalitaet
@@ -31,14 +33,17 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
     public let erstelltAm: Date
     /// Kennung der eigenen Liste in Apple Erinnerungen (FA-INT-04). Leer, bis die erste Aufgabe zur Erinnerung wird (A-33).
     public var erinnerungsliste: String?
+    /// Erinnerungen, deren Verknüpfung der Nutzer gelöst hat; sie werden nicht wieder hereingeholt (UC-14.1a2, A-41).
+    public var geloesteErinnerungen: [ErinnerungsKennung]
 
-    public init(id: UUID = UUID(), bezeichnung: String, ziel: String? = nil, startdatum: Kalendertag? = nil, geplantesEnde: Kalendertag? = nil,
+    public init(id: UUID = UUID(), bezeichnung: String, ziel: String? = nil, beschreibung: String? = nil, startdatum: Kalendertag? = nil, geplantesEnde: Kalendertag? = nil,
                 kritikalitaet: Kritikalitaet = .anfangswert, abschlusskriterien: [Abschlusskriterium] = [],
                 aufgaben: [Aufgabe] = [], termine: [Termin] = [], abgeschlossenAm: Kalendertag? = nil, erstelltAm: Date = .now,
-                erinnerungsliste: String? = nil) {
+                erinnerungsliste: String? = nil, geloesteErinnerungen: [ErinnerungsKennung] = []) {
         self.id = id
         self.bezeichnung = bezeichnung
         self.ziel = ziel
+        self.beschreibung = beschreibung
         self.startdatum = startdatum
         self.geplantesEnde = geplantesEnde
         self.kritikalitaet = kritikalitaet
@@ -48,6 +53,7 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
         self.abgeschlossenAm = abgeschlossenAm
         self.erstelltAm = erstelltAm
         self.erinnerungsliste = erinnerungsliste
+        self.geloesteErinnerungen = geloesteErinnerungen
     }
 
     /// *geplant* ohne oder vor dem Startdatum, *laufend* ab dem Startdatum (Q-INT-01-44, FA-VOR-15).
@@ -60,9 +66,11 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
     /// «Ziel noch offen» (A-08).
     public var zielOffen: Bool { (ziel ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    /// Aufgaben zeitlich geordnet, solche ohne Fälligkeitsdatum am Schluss (UC-02.6, A-12).
+    /// Aufgaben zeitlich geordnet, solche ohne Fälligkeitsdatum am Schluss (UC-02.6, A-12);
+    /// erledigte nach den offenen (UC-04.2, A-44).
     public var aufgabenGeordnet: [Aufgabe] {
         aufgaben.enumerated().sorted { a, b in
+            if a.element.stand != b.element.stand { return a.element.stand == .offen }
             switch (a.element.faelligkeitsdatum, b.element.faelligkeitsdatum) {
             case let (x?, y?): return x == y ? a.offset < b.offset : x < y
             case (.some, .none): return true
