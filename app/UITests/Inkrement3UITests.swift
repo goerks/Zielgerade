@@ -98,6 +98,14 @@ final class Inkrement3UITests: UITestBasis {
         info.druecken()
         XCTAssertTrue(app.textFields["inspektor.aufgabe.bezeichnung"].waitForExistence(timeout: 5), "Inspektor zeigt die Aufgabe nicht (UC-13.2)")
         foto("ADR0009-geruest")
+        #if os(macOS)
+        // Gewählte Zeile in der aktiven Seitenleiste (farbige Auswahl): Markierungen müssen lesbar bleiben.
+        let zeile = app.descendants(matching: .any)["vorhaben.Bedienung Gerüst"].firstMatch
+        if zeile.waitForExistence(timeout: 5) {
+            zeile.click()
+            foto("ADR0009-seitenleiste-gewaehlt")
+        }
+        #endif
     }
 
     // MARK: Hilfen
