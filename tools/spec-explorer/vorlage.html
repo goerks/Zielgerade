@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zielgerade – Spec-Explorer (Prototyp)</title>
+<!-- WEGWERF-PROTOTYP · Status: Entwurf · erzeugt von tools/spec-explorer.py – nicht von Hand bearbeiten -->
+<style>
+:root {
+  --bg: #f7f5f2; --panel: #ffffff; --ink: #1d1b19; --muted: #6b655e; --line: #e6e1da; --soft: #f1ede7;
+  --brand1: #f08c2b; --brand2: #d6402f; --brand3: #7b3fa0; --focus: #d6402f;
+  --c-Quelle: #64748b; --c-Annahme: #b7791f; --c-Frage: #8b5cf6; --c-Anforderung: #2563eb;
+  --c-UseCase: #0f8b8d; --c-Schritt: #0f8b8d; --c-Entitaet: #3f8f3a; --c-Mock: #d6402f;
+  --ok: #2f7d32; --draft: #9a6b00;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161412; --panel: #201d1a; --ink: #f1ece6; --muted: #a39b91; --line: #37322d; --soft: #2a2622;
+    --c-Quelle: #94a3b8; --c-Annahme: #e0a43a; --c-Frage: #a78bfa; --c-Anforderung: #6b9cff; --c-UseCase: #2fbfc1;
+    --c-Schritt: #2fbfc1; --c-Entitaet: #6cc165; --c-Mock: #ff7a5c; --ok: #6cc165; --draft: #e0a43a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.45; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+header { position: sticky; top: 0; z-index: 10; display: flex; gap: 16px; align-items: center; padding: 10px 18px;
+  background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; }
+.logo { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--brand1), var(--brand2) 55%, var(--brand3)); display: grid; place-items: center; color: #fff; font-size: 16px; }
+.brand small { font-weight: 500; color: var(--muted); }
+.proto { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--soft); color: var(--draft); border: 1px dashed var(--draft); }
+.tabs { display: flex; gap: 4px; margin-left: auto; }
+.tabs a { text-decoration: none; padding: 6px 12px; border-radius: 8px; color: var(--muted); font-weight: 600; }
+.tabs a[aria-current="page"] { background: var(--soft); color: var(--ink); }
+#q { width: 240px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+main { display: grid; grid-template-columns: 320px minmax(0, 1fr) 330px; gap: 16px; padding: 16px 18px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+aside.list { position: sticky; top: 68px; max-height: calc(100vh - 84px); display: flex; flex-direction: column; overflow: hidden; }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; border-bottom: 1px solid var(--line); }
+.cat { border: 1px solid var(--line); background: var(--panel); border-radius: 99px; padding: 3px 10px; font-size: 12px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.cat[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.cat i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.cat b { font-weight: 500; opacity: .7; }
+#items { overflow: auto; padding: 4px 0; }
+.it { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 7px 12px 7px 14px; cursor: pointer; border-left: 3px solid transparent; }
+.it:hover { background: var(--soft); }
+.it[aria-current="true"] { background: var(--soft); border-left-color: var(--focus); }
+.it .id { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; font-weight: 600; }
+.it .x { color: var(--muted); font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.it .row1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.st { font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; border: 1px solid currentColor; }
+.st.Freigegeben { color: var(--ok); } .st.Entwurf, .st.other { color: var(--draft); }
+article { padding: 22px 26px; min-height: 60vh; }
+.kicker { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 12.5px; }
+.kicker .dot { width: 10px; height: 10px; border-radius: 3px; }
+h1 { font-size: 22px; line-height: 1.3; margin: 8px 0 6px; font-weight: 650; }
+h1 code { font-size: 15px; color: var(--muted); font-weight: 600; margin-right: 6px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
+.btn { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 13px; background: var(--panel); cursor: pointer; }
+.btn:hover { border-color: var(--muted); }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 26px 0 10px; font-weight: 700; }
+.chain { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.col { background: var(--soft); border-radius: 10px; padding: 8px; min-height: 64px; }
+.col .chip { font-size: 10.5px; padding: 1px 5px; display: inline-block; }
+.col h3 { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; display: flex; justify-content: space-between; color: var(--muted); }
+.col.self { outline: 2px solid var(--focus); outline-offset: -2px; }
+.arrow { display: none; }
+.chip { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 4px; margin: 2px 3px 2px 0; padding: 2px 7px; border-radius: 6px; font: 600 11.5px ui-monospace, "SF Mono", Menlo, monospace;
+  text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--c); cursor: pointer; }
+.chip.d2 { opacity: .55; border-style: dashed; border-left-style: solid; }
+.chip.me { background: var(--ink); color: var(--panel); }
+.chip:hover { border-color: var(--c); opacity: 1; }
+.legend { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.steps { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.steps li { display: grid; grid-template-columns: 84px 1fr auto; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--line); align-items: baseline; cursor: pointer; }
+.steps li:first-child { border-top: 0; }
+.steps li:hover { background: var(--soft); }
+.steps li.ext { padding-left: 24px; }
+.steps code { font-weight: 600; font-size: 12px; }
+.mk { font-size: 11px; color: var(--c-Mock); font-weight: 700; white-space: nowrap; }
+.mk.none { color: var(--muted); font-weight: 500; }
+.pages { margin: 0; padding-left: 18px; color: var(--muted); }
+.pages a { color: var(--ink); }
+/* Telefon-Mock */
+aside.phonebox { position: sticky; top: 68px; padding: 14px; }
+.ptabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 10px; }
+.ptabs button { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; padding: 3px 8px; font: 600 11.5px ui-monospace, Menlo, monospace; cursor: pointer; }
+.ptabs button[aria-pressed="true"] { border-color: var(--c-Mock); color: var(--c-Mock); }
+.ptabs button.rel { box-shadow: inset 0 -2px 0 var(--c-Mock); }
+.phone { width: 270px; margin: 0 auto; border-radius: 34px; padding: 10px; background: #111; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.scr { border-radius: 26px; background: #f2f2f7; color: #111; overflow: hidden; min-height: 470px; padding: 26px 0 14px; position: relative; font-size: 12px; }
+@media (prefers-color-scheme: dark) { .scr { background: #000; color: #f2f2f2; } .scr .grp, .scr .fld, .scr .disc, .scr .srch { background: #1c1c1e !important; } }
+.scr::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 72px; height: 18px; background: #111; border-radius: 99px; }
+.el { position: relative; margin: 0 10px 6px; border-radius: 8px; transition: box-shadow .15s, background .15s; }
+.el.has { cursor: pointer; }
+.el.has:hover { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c-Mock) 50%, transparent); }
+.el.hl { box-shadow: 0 0 0 2px var(--c-Mock); background: color-mix(in srgb, var(--c-Mock) 10%, transparent); }
+.el.sel { box-shadow: 0 0 0 2.5px var(--c-Mock), 0 0 0 6px color-mix(in srgb, var(--c-Mock) 20%, transparent); }
+.nv { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px; color: #d6402f; font-weight: 500; min-height: 26px; }
+.nv b { color: inherit; font-weight: 650; } .nv .t { color: currentColor; font-weight: 650; }
+.scr .nv .t { color: #111; } @media (prefers-color-scheme: dark) { .scr .nv .t { color: #f2f2f2; } }
+.big { font-size: 22px; font-weight: 750; padding: 2px 6px; line-height: 1.15; }
+.grp { background: #fff; border-radius: 10px; padding: 8px 10px; }
+.sum { display: flex; gap: 6px; } .sum div { flex: 1; background: #fff; border-radius: 10px; padding: 6px; text-align: center; } .sum b { display: block; font-size: 16px; }
+@media (prefers-color-scheme: dark) { .sum div { background: #1c1c1e; } }
+.sum span { font-size: 10px; color: #888; }
+.rw { display: flex; gap: 8px; align-items: center; }
+.rw .ic { width: 26px; height: 26px; flex: none; display: grid; place-items: center; }
+.rw .t { font-weight: 600; font-size: 12px; } .rw .s { font-size: 10.5px; color: #888; }
+.cb { width: 16px; height: 16px; border: 1.5px solid #aaa; border-radius: 50%; }
+.lbl { font-size: 10.5px; color: #888; text-transform: uppercase; letter-spacing: .03em; padding: 2px 6px; }
+.fld { background: #fff; border-radius: 8px; padding: 7px 9px; color: #aaa; } .fld.tall { min-height: 46px; }
+.err { color: #d6402f; font-size: 11px; padding: 0 6px; }
+.sec { font-size: 11px; font-weight: 700; color: #888; text-transform: uppercase; padding: 6px 6px 0; }
+.pbtn { background: linear-gradient(135deg, #f08c2b, #d6402f); color: #fff; text-align: center; padding: 9px; border-radius: 10px; font-weight: 650; }
+.lnk { color: #d6402f; text-align: center; padding: 8px; font-weight: 600; background: #fff; border-radius: 10px; }
+@media (prefers-color-scheme: dark) { .lnk { background: #1c1c1e; } }
+.tg { display: flex; justify-content: space-between; align-items: center; } .sw { width: 30px; height: 18px; border-radius: 99px; background: #ccc; position: relative; } .sw.on { background: #34c759; }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; } .sw.on::after { left: 14px; }
+.sg { display: flex; background: #e3e3e8; border-radius: 7px; padding: 2px; margin-top: 4px; } .sg span { flex: 1; text-align: center; padding: 3px 0; font-size: 10.5px; border-radius: 5px; } .sg span:first-child { background: #fff; color: #111; }
+@media (prefers-color-scheme: dark) { .sg { background: #2c2c2e; } }
+.nt { font-size: 10.5px; color: #888; padding: 2px 6px; font-style: italic; }
+.disc { background: #fff; border-radius: 8px; padding: 7px 9px; display: flex; justify-content: space-between; } .disc small { color: #888; display: block; }
+.srch { background: #e3e3e8; border-radius: 8px; padding: 6px 9px; color: #888; }
+.srt { text-align: right; color: #d6402f; font-size: 11px; padding: 2px 6px; }
+.act { background: #fff; padding: 9px; text-align: center; color: #0a84ff; border-radius: 10px; font-weight: 500; }
+.sht { text-align: center; font-weight: 650; padding: 6px; color: #888; }
+.pins { display: none; flex-wrap: wrap; gap: 2px; padding: 2px 2px 0; }
+.hints .pins { display: flex; }
+.pins .chip { font-size: 9.5px; padding: 0 4px; margin: 0; }
+.pcap { text-align: center; margin: 10px 0 2px; font-weight: 650; }
+.pcap small { display: block; color: var(--muted); font-weight: 500; }
+.ptools { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.ptools label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+/* Matrix und Screens */
+.wide { grid-column: 2 / 4; }
+.mx { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mx th, .mx td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.mx th { position: sticky; top: 56px; background: var(--panel); font-size: 11px; color: var(--muted); }
+.mx td.c { text-align: center; } .mx tr:hover td { background: var(--soft); cursor: pointer; }
+.mx .gap { color: var(--brand2); font-weight: 700; }
+.dotm { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c-Mock); }
+.kpis { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.kpi { background: var(--soft); border-radius: 10px; padding: 10px 14px; min-width: 150px; }
+.kpi b { font-size: 22px; display: block; } .kpi span { color: var(--muted); font-size: 12px; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; margin-top: 6px; overflow: hidden; } .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand1), var(--brand2)); }
+.screens { display: flex; flex-wrap: wrap; gap: 22px; }
+.filters { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+footer { padding: 6px 18px 24px; color: var(--muted); font-size: 12px; }
+@media (max-width: 1180px) { main { grid-template-columns: 280px minmax(0, 1fr); } aside.phonebox { grid-column: 2; position: static; } .wide { grid-column: 2; } .chain { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; padding: 10px; } aside.list { position: static; max-height: 320px; } aside.phonebox, .wide { grid-column: 1; } header { flex-wrap: wrap; } #q { width: 100%; order: 3; } .chain { grid-template-columns: 1fr 1fr; } article { padding: 16px; } aside.list { max-height: 230px; } .steps li { grid-template-columns: 38px 1fr; } .steps li .mk { grid-column: 2; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">⚑</div><div>Zielgerade <small>· Spec-Explorer</small></div></div>
+  <span class="proto" title="Wegwerf-Prototyp, erzeugt aus der Spezifikation">Prototyp · Entwurf</span>
+  <nav class="tabs">
+    <a href="#" data-view="spec">Spezifikation</a>
+    <a href="#matrix" data-view="matrix">Abdeckung</a>
+    <a href="#screens" data-view="screens">Screens</a>
+  </nav>
+  <input id="q" type="search" placeholder="Suchen: Kennung oder Text …  ( / )" autocomplete="off">
+</header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<script>
+const D = /*DATA*/null;
+const LAYER = { Quelle: 0, Annahme: 1, Frage: 1, Anforderung: 2, "Use Case": 3, Schritt: 3, "Entität": 4, Mock: 5 };
+const COLS = [["Quelle", ["Quelle"]], ["Annahme · Frage", ["Annahme", "Frage"]], ["Anforderung", ["Anforderung"]],
+  ["Use Case", ["Use Case", "Schritt"]], ["Datenmodell", ["Entität"]], ["Mock-Screen", ["Mock"]]];
+const CATNAME = { Anforderung: "Anforderungen", "Use Case": "Use Cases", "Entität": "Datenmodell", Annahme: "Annahmen", Frage: "Fragen", Quelle: "Quellen", Mock: "Mock-Screens" };
+const CATS = ["Anforderung", "Use Case", "Entität", "Annahme", "Frage", "Quelle", "Mock"];
+const cvar = k => `var(--c-${k.replace(" ", "").replace("ä", "ae")})`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const I = D.items, adj = {};
+for (const [a, b] of D.edges) { (adj[a] ??= new Set()).add(b); (adj[b] ??= new Set()).add(a); }
+const nb = id => adj[id] ?? new Set();
+const stepsOf = uc => Object.keys(I).filter(k => I[k].p === uc);
+const sortIds = arr => [...arr].sort((a, b) => a.localeCompare(b, "de", { numeric: true }));
+// Mock-Abdeckung je Kennung (über Mock-Elemente)
+const inMock = {};
+for (const m of D.mocks) for (const el of m.elemente) for (const id of el.ids) {
+  (inMock[id] ??= new Set()).add(m.id);
+  if (I[id]?.p) (inMock[I[id].p] ??= new Set()).add(m.id);
+}
+let S = { view: "spec", sel: null, cat: "Anforderung", q: "", mock: null, hints: localStorage.getItem("se-hints") !== "0", gaps: false };
+
+function trace(id) {
+  // Kennung, Tiefe 1 und Tiefe 2 (nur in derselben Richtung der Kette weiter)
+  const res = new Map(), L = x => LAYER[I[x]?.k] ?? 9;
+  const base = new Set([id]);
+  if (I[id].k === "Use Case") stepsOf(id).forEach(s => base.add(s));
+  if (I[id].k === "Schritt") base.add(I[id].p);
+  for (const b of base) for (const n of nb(b)) if (!base.has(n)) res.set(n, 1);
+  for (const [n] of [...res]) {
+    const dir = Math.sign(L(n) - L(id)); if (!dir) continue;
+    for (const m of nb(n)) if (!base.has(m) && !res.has(m) && Math.sign(L(m) - L(n)) === dir) res.set(m, 2);
+  }
+  return res;
+}
+const chip = (id, cls = "") => I[id] ? `<a class="chip ${cls}" style="--c:${cvar(I[id].k)}" href="#${encodeURIComponent(id)}" title="${esc(I[id].x)}">${esc(id)}</a>` : "";
+const st = s => s ? `<span class="st ${/^Freigegeben/.test(s) ? "Freigegeben" : /^Entwurf/.test(s) ? "Entwurf" : "other"}">${esc(s.split(" ")[0])}</span>` : "";
+
+// ---------- Liste links ----------
+function listHTML() {
+  const counts = Object.fromEntries(CATS.map(c => [c, Object.values(I).filter(e => e.k === c).length]));
+  const q = S.q.trim().toLowerCase();
+  const ids = sortIds(Object.keys(I).filter(k => q ? I[k].k !== "Schritt" && (k.toLowerCase().includes(q) || I[k].x.toLowerCase().includes(q)) : I[k].k === S.cat));
+  return `<aside class="list panel"><div class="cats">${CATS.map(c => `<button class="cat" data-cat="${c}" aria-pressed="${!q && S.cat === c}"><i style="background:${cvar(c)}"></i>${CATNAME[c]} <b>${counts[c]}</b></button>`).join("")}</div>
+    <div id="items">${ids.map(k => `<button class="it" data-go="${esc(k)}" aria-current="${S.sel === k}"><div class="row1"><span class="id" style="color:${cvar(I[k].k)}">${esc(k)}</span>${st(I[k].s)}</div><div class="x">${esc(I[k].x)}</div></button>`).join("") || `<p style="padding:12px;color:var(--muted)">Keine Treffer.</p>`}</div></aside>`;
+}
+
+// ---------- Detail Mitte ----------
+function detailHTML() {
+  const id = S.sel, e = I[id];
+  if (!e) return `<article class="panel">${welcomeHTML()}</article>`;
+  const t = trace(id);
+  const cols = COLS.map(([title, kinds]) => {
+    const ids = sortIds([...t.keys()].filter(k => kinds.includes(I[k].k) && !(I[k].k === "Schritt" && t.has(I[k].p) && t.get(I[k].p) === 1 && kinds.includes("Use Case") && e.k !== "Use Case")));
+    const self = kinds.includes(e.k);
+    const shown = ids.filter(k => !(e.k === "Use Case" && I[k].p === id));
+    return `<div class="col ${self ? "self" : ""}"><h3>${title}<span>${shown.length || ""}</span></h3>
+      ${self ? chip(id, "me") : ""}${shown.map(k => chip(k, t.get(k) === 2 ? "d2" : "")).join("")}${!self && !shown.length ? `<span style="color:var(--muted);font-size:12px">–</span>` : ""}</div>`;
+  }).join("");
+  const steps = e.k === "Use Case" ? stepsOf(id) : [];
+  const pages = (D.erw[id] || []).map(r => `<li><a href="${D.seiten[r].u}" target="_blank" rel="noopener">${esc(D.seiten[r].t)}</a> <small>${esc(r)}</small></li>`).join("");
+  return `<article class="panel">
+    <div class="kicker"><span class="dot" style="background:${cvar(e.k)}"></span>${esc(e.d)} ${st(e.s)}</div>
+    <h1><code>${esc(id)}</code>${esc(e.x)}</h1>
+    <div class="actions">
+      ${e.u ? `<a class="btn" href="${e.u}" target="_blank" rel="noopener">In der Spezifikation öffnen ↗</a>` : ""}
+      ${e.p ? `<a class="btn" href="#${e.p}">Zum Use Case ${e.p}</a>` : ""}
+      ${e.k === "Mock" ? `<a class="btn" href="${D.meta.prototyp}" target="_blank">Klick-Prototyp öffnen ↗</a>` : ""}
+    </div>
+    <h2>Rückverfolgbarkeit</h2>
+    <div class="chain">${cols}</div>
+    <div class="legend">Durchgezogen: direkt verknüpft · gestrichelt: über eine Zwischenstufe (z. B. Quelle → Anforderung → Use Case). Kette von links (Herkunft) nach rechts (Umsetzung).</div>
+    ${steps.length ? `<h2>Ablauf (${steps.length} Schritte und Erweiterungen)</h2><ul class="steps">${sortSteps(steps).map(s => {
+      const m = inMock[s], par = !m && Object.keys(inMock).filter(k => I[k]?.p === id && s.startsWith(k) && k.length < s.length).sort((a, b) => b.length - a.length)[0]; return `<li class="${/\d[a-z*]|\*/.test(s.slice(6)) ? "ext" : ""}" data-go="${esc(s)}"><code>${esc(s[5] === "." ? s.slice(6) : s.slice(5))}</code><span>${esc(I[s].x)}</span>${m ? `<span class="mk">▣ ${[...m].join(", ")}</span>` : par ? `<span class="mk none">↳ ${[...inMock[par]].join(", ")}</span>` : `<span class="mk none">kein Mock</span>`}</li>`; }).join("")}</ul>` : ""}
+    ${pages ? `<h2>Erwähnt in</h2><ul class="pages">${pages}</ul>` : ""}
+  </article>`;
+}
+function sortSteps(a) {
+  const key = s => { const r = s.slice(6); const m = r.match(/^(\d+)?([a-z*]*)(\d*)/) || []; return [r.startsWith("*") || s[5] === "*" ? 99 : +(m[1] || 0), m[2] || "", +(m[3] || 0)]; };
+  return [...a].sort((x, y) => { const p = key(x), q = key(y); return p[0] - q[0] || (p[1] > q[1]) - (p[1] < q[1]) || p[2] - q[2]; });
+}
+function welcomeHTML() {
+  const fa = Object.keys(I).filter(k => I[k].k === "Anforderung");
+  return `<div class="kicker">Spezifikation · Stand ${esc(D.meta.datum)}${D.meta.commit ? " · Commit " + esc(D.meta.commit) : ""}</div>
+    <h1>Von der Aussage im Interview bis zum Screen</h1>
+    <p>Diese Seite ist aus der Spezifikation <b>erzeugt</b>. Wähle links eine Kennung: Du siehst Wortlaut, Status und die ganze Kette
+    <b>Quelle → Anforderung → Use Case → Datenmodell → Mock-Screen</b>. Rechts leuchten die Stellen im Mock auf, die sie umsetzen;
+    ein Klick auf ein Mock-Element führt zurück in die Spezifikation.</p>
+    <div class="actions"><a class="btn" href="#UC-01">Beispiel: UC-01 Vorhaben aufsetzen</a><a class="btn" href="#FA-AUF-11">Beispiel: FA-AUF-11</a><a class="btn" href="#Q-INT-01-36">Beispiel: eine Interview-Aussage</a></div>
+    <h2>Prüfung</h2><p>${esc(D.meta.pruefung || "–")} (tools/trace.py)</p>`;
+}
+
+// ---------- Mock rechts ----------
+function elHTML(el) {
+  const ic = { check: `<div class="cb"></div>`, bell: "🔔", cal: "🗓" };
+  const ring = p => `<svg width="24" height="24" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#ddd" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#d6402f" stroke-width="5" stroke-dasharray="${p * .94} 100" transform="rotate(-90 18 18)"/></svg>`;
+  switch (el.t) {
+    case "nav": return `<div class="nv"><span>${esc(el.l || "")}</span><span class="t">${esc(el.title || "")}</span><b>${esc(el.r || "")}</b></div>`;
+    case "h1": return `<div class="big">${esc(el.label)}</div>`;
+    case "summary": return `<div class="sum">${el.werte.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
+    case "sort": return `<div class="srt">${esc(el.label)}</div>`;
+    case "row": return `<div class="grp rw"><div class="ic">${el.icon.startsWith("ring") ? ring(+el.icon.split(":")[1]) : ic[el.icon]}</div><div><div class="t">${esc(el.label)}</div><div class="s">${esc(el.sub)}</div></div></div>`;
+    case "field": return `<div class="lbl">${esc(el.label)}</div><div class="fld ${el.big ? "tall" : ""}">${esc(el.ph)}</div>`;
+    case "error": return `<div class="err">⚠︎ ${esc(el.label)}</div>`;
+    case "disclosure": return `<div class="disc"><div>${esc(el.label)}<small>${esc(el.sub)}</small></div><span>▾</span></div>`;
+    case "button": return `<div class="pbtn">${esc(el.label)}</div>`;
+    case "section": return `<div class="sec">${esc(el.label)}</div>`;
+    case "toggle": return `<div class="grp tg"><span>${esc(el.label)}</span><span class="sw ${el.on ? "on" : ""}"></span></div>`;
+    case "seg": return `<div class="grp">${esc(el.label)}<div class="sg">${el.opts.map(o => `<span>${esc(o)}</span>`).join("")}</div></div>`;
+    case "note": return `<div class="nt">${esc(el.label)}</div>`;
+    case "search": return `<div class="srch">🔍 ${esc(el.ph)}</div>`;
+    case "action": return `<div class="act">${esc(el.label)}</div>`;
+    case "sheettitle": return `<div class="sht">${esc(el.label)}</div>`;
+  }
+  return "";
+}
+function phoneHTML(m, focus) {
+  const fs = focus ?? new Set();
+  return `<div class="phone"><div class="scr">${m.elemente.map((el, i) => {
+    const hit = el.ids.some(x => fs.has(x));
+    return `<div class="el ${el.ids.length ? "has" : ""} ${hit ? (el.ids.includes(S.sel) ? "sel" : "hl") : ""}" ${el.ids.length ? `data-el="${m.id}:${i}"` : ""}>${elHTML(el)}
+      ${el.ids.length ? `<div class="pins">${el.ids.map(x => chip(x)).join("")}</div>` : ""}</div>`;
+  }).join("")}</div></div>
+  <div class="pcap">${m.id} ${esc(m.titel)}<small>${m.uc.map(u => chip(u)).join("")}</small></div>`;
+}
+function focusSet(id) {
+  if (!id || !I[id]) return new Set();
+  const f = new Set([id]);
+  if (I[id].k === "Use Case") stepsOf(id).forEach(s => f.add(s));
+  return f;
+}
+function phoneboxHTML() {
+  const rel = S.sel ? D.mocks.filter(m => m.id === S.sel || m.elemente.some(el => el.ids.some(x => focusSet(S.sel).has(x)))) : [];
+  let cur = D.mocks.find(m => m.id === S.mock) || (I[S.sel]?.k === "Mock" ? D.mocks.find(m => m.id === S.sel) : null) || rel[0] || D.mocks[0];
+  if (S.sel && rel.length && !rel.includes(cur) && I[S.sel]?.k !== "Mock") cur = rel[0];
+  const relIds = new Set(rel.map(m => m.id));
+  return `<aside class="phonebox panel ${S.hints ? "hints" : ""}">
+    <div class="ptabs">${D.mocks.map(m => `<button data-mock="${m.id}" aria-pressed="${m === cur}" class="${relIds.has(m.id) ? "rel" : ""}" title="${esc(m.titel)}">${m.id}</button>`).join("")}</div>
+    ${phoneHTML(cur, focusSet(S.sel))}
+    <div class="ptools"><label><input type="checkbox" id="hints" ${S.hints ? "checked" : ""}> Spec-Hinweise (H)</label>
+      <span>${S.sel ? (rel.length ? `${rel.length} Screen${rel.length > 1 ? "s" : ""} betroffen` : "in keinem Mock") : "Element anklicken"}</span></div>
+  </aside>`;
+}
+
+// ---------- Abdeckung ----------
+function matrixHTML() {
+  const reqs = sortIds(Object.keys(I).filter(k => I[k].k === "Anforderung"));
+  const fa = reqs.filter(k => k.startsWith("FA-"));
+  const cov = ids => ids.filter(k => inMock[k]).length;
+  const frei = fa.filter(k => /^Freigegeben/.test(I[k].s));
+  const kpi = (n, of, label) => `<div class="kpi"><b>${n}<small style="font-size:13px;color:var(--muted)"> / ${of}</small></b><span>${label}</span><div class="bar"><i style="width:${of ? Math.round(100 * n / of) : 0}%"></i></div></div>`;
+  const ucsOf = k => sortIds([...nb(k)].filter(x => I[x].k === "Use Case"));
+  const rows = reqs.filter(k => !S.gaps || !inMock[k]).map(k => {
+    const q = [...nb(k)].filter(x => ["Quelle", "Annahme"].includes(I[x].k));
+    const dm = [...nb(k)].filter(x => I[x].k === "Entität");
+    return `<tr data-go="${k}"><td>${chip(k)}</td><td>${st(I[k].s)}</td><td style="max-width:420px">${esc(I[k].x.slice(0, 120))}${I[k].x.length > 120 ? " …" : ""}</td>
+      <td class="c">${q.length || `<span class="gap">–</span>`}</td><td>${ucsOf(k).map(u => chip(u)).join("") || (k.startsWith("FA-") ? `<span class="gap">–</span>` : "–")}</td>
+      <td class="c">${dm.length || "–"}</td>${D.mocks.map(m => `<td class="c">${inMock[k]?.has(m.id) ? `<span class="dotm" title="${m.id}"></span>` : ""}</td>`).join("")}</tr>`;
+  }).join("");
+  return `<article class="panel wide">
+    <div class="kicker">Abdeckung · aus der Spezifikation berechnet</div><h1>Wie weit ist die Spezifikation in Screens umgesetzt?</h1>
+    <div class="kpis">${kpi(cov(frei), frei.length, "freigegebene FA mit Mock")}${kpi(cov(fa), fa.length, "alle FA mit Mock")}${kpi(fa.filter(k => ucsOf(k).length).length, fa.length, "FA mit Use Case")}${kpi(reqs.filter(k => [...nb(k)].some(x => ["Quelle", "Annahme"].includes(I[x].k))).length, reqs.length, "Anforderungen mit Quelle")}</div>
+    <div class="filters"><label><input type="checkbox" id="gaps" ${S.gaps ? "checked" : ""}> nur Anforderungen ohne Mock</label></div>
+    <table class="mx"><thead><tr><th>Kennung</th><th>Status</th><th>Anforderung</th><th>Quellen</th><th>Use Cases</th><th>Entitäten</th>${D.mocks.map(m => `<th class="c" title="${esc(m.titel)}">${m.id.slice(2)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+  </article>`;
+}
+function screensHTML() {
+  return `<article class="panel wide ${S.hints ? "hints" : ""}"><div class="kicker">Mock-Screens · Wegwerf-Prototyp · Beispieldaten fiktiv</div>
+    <h1>Alle Screens mit ihren Kennungen</h1>
+    <div class="filters"><label><input type="checkbox" id="hints" ${S.hints ? "checked" : ""}> Spec-Hinweise einblenden (H)</label> · ausführlich und bedienbar: <a href="${D.meta.prototyp}" target="_blank">Klick-Prototyp ↗</a></div>
+    <div class="screens">${D.mocks.map(m => `<div>${phoneHTML(m, focusSet(S.sel))}</div>`).join("")}</div></article>`;
+}
+
+// ---------- Steuerung ----------
+function render() {
+  document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === S.view ? "page" : "false"));
+  const main = document.getElementById("main");
+  const keep = document.getElementById("items")?.scrollTop;
+  main.innerHTML = listHTML() + (S.view === "matrix" ? matrixHTML() : S.view === "screens" ? screensHTML() : detailHTML() + phoneboxHTML());
+  const items = document.getElementById("items");
+  const cur = items?.querySelector('[aria-current="true"]');
+  if (keep != null) items.scrollTop = keep;
+  if (cur && S.scrollList) { cur.scrollIntoView({ block: "nearest" }); S.scrollList = false; }
+  document.getElementById("foot").textContent = `Erzeugt von tools/spec-explorer.py am ${D.meta.datum}${D.meta.commit ? " aus Commit " + D.meta.commit : ""} · ${Object.keys(I).length} Elemente, ${D.edges.length} Verknüpfungen · Wegwerf-Prototyp, Status Entwurf.`;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === "matrix" || h === "screens") { S.view = h; }
+  else { S.view = "spec"; S.sel = I[h] ? h : null; if (S.sel) { S.mock = null; if (I[h].k !== "Schritt") S.cat = I[h].k; S.scrollList = true; } }
+  render(); window.scrollTo({ top: 0 });
+}
+document.addEventListener("click", ev => {
+  const t = ev.target;
+  const go = t.closest("[data-go]"); if (go && !t.closest("a")) { location.hash = encodeURIComponent(go.dataset.go); return; }
+  const cat = t.closest("[data-cat]"); if (cat) { S.cat = cat.dataset.cat; S.q = ""; document.getElementById("q").value = ""; render(); return; }
+  const mk = t.closest("[data-mock]"); if (mk) { S.mock = mk.dataset.mock; render(); return; }
+  const el = t.closest("[data-el]"); if (el && !t.closest("a")) {
+    const [mid, i] = el.dataset.el.split(":"); const ids = D.mocks.find(m => m.id === mid).elemente[+i].ids;
+    const pick = ids.find(x => I[x].k === "Anforderung") || ids[0]; S.mock = mid; location.hash = encodeURIComponent(pick); setTimeout(() => { S.mock = mid; render(); });
+  }
+});
+document.addEventListener("change", ev => {
+  if (ev.target.id === "hints") { S.hints = ev.target.checked; localStorage.setItem("se-hints", S.hints ? "1" : "0"); render(); }
+  if (ev.target.id === "gaps") { S.gaps = ev.target.checked; render(); }
+});
+document.getElementById("q").addEventListener("input", ev => {
+  S.q = ev.target.value; if (S.view !== "spec") { S.view = "spec"; history.replaceState(null, "", "#"); }
+  render();
+});
+document.addEventListener("keydown", ev => {
+  if (ev.target.matches("input")) { if (ev.key === "Escape") ev.target.blur(); return; }
+  if (ev.key === "/") { ev.preventDefault(); document.getElementById("q").focus(); }
+  if (ev.key === "h" || ev.key === "H") { S.hints = !S.hints; localStorage.setItem("se-hints", S.hints ? "1" : "0"); render(); }
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

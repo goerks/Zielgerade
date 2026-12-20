@@ -77,7 +77,9 @@ nav:
       - ADR-0007 Datenhaltung: 40-architektur/entscheidungen/0007-datenhaltung-inkrement-1.md
       - ADR-0008 Erinnerungen: 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md
       - ADR-Vorlage: 40-architektur/entscheidungen/vorlage.md
-  - Prototyp: 50-prototyp/index.md
+  - Prototyp:
+      - Klick-Prototyp: 50-prototyp/index.md
+      - Spec-Explorer: 50-prototyp/spec-explorer.md
   - Umsetzung:
       - Inkrement 1: 70-umsetzung/inkrement-1.md
       - Inkrement 2 (Entwurf): 70-umsetzung/inkrement-2.md

@@ -1,0 +1,85 @@
+{
+  "_hinweis": "Wegwerf-Prototyp (Status: Entwurf). Mock-Screens für den Spec-Explorer; jedes Element nennt die Kennungen, die es umsetzt. Stand: UC-01 v1.1, UC-02 v1.2, UC-12 v1.0. Beispieldaten fiktiv.",
+  "mocks": [
+    {
+      "id": "M-01", "titel": "Übersicht der Vorhaben", "uc": ["UC-11", "UC-01"],
+      "elemente": [
+        {"t": "nav", "r": "+", "ids": ["UC-01.1"]},
+        {"t": "h1", "label": "Vorhaben", "ids": ["FA-VOR-06"]},
+        {"t": "summary", "werte": [["2", "laufend"], ["1", "überfällig"], ["3", "in 7 Tagen"]], "ids": ["FA-VOR-10", "F-04"]},
+        {"t": "sort", "label": "Sortiert nach: Kritikalität ▾", "ids": ["FA-VOR-11", "FA-VOR-12", "A-25", "F-18"]},
+        {"t": "row", "icon": "ring:60", "label": "Renovation Eigentümergemeinschaft", "sub": "▲ hoch · überfällig · Offerten vergleichen", "ids": ["FA-VOR-10", "FA-VOR-13", "A-27", "F-16"]},
+        {"t": "row", "icon": "ring:25", "label": "Modul Datenbanken aufbauen", "sub": "■ mittel · im Plan · Frist in 12 Tagen", "ids": ["FA-VOR-10", "A-27"]},
+        {"t": "row", "icon": "ring:0", "label": "Reise Gebirge", "sub": "geplant ab 1.3. · Ziel noch offen", "ids": ["FA-VOR-15", "A-08"]}
+      ]
+    },
+    {
+      "id": "M-02", "titel": "Neues Vorhaben (eine Maske)", "uc": ["UC-01"],
+      "elemente": [
+        {"t": "nav", "l": "Abbrechen", "title": "Neues Vorhaben", "r": "Sichern", "ids": ["UC-01*a", "UC-01.4", "NFA-BEN-04"]},
+        {"t": "field", "label": "Bezeichnung *", "ph": "z. B. Renovation", "ids": ["UC-01.3", "FA-VOR-01", "A-09"]},
+        {"t": "error", "label": "Bitte eine Bezeichnung eingeben.", "ids": ["UC-01.5a"]},
+        {"t": "field", "label": "Ziel  ⓘ", "ph": "Was soll erreicht werden?", "big": true, "ids": ["FA-VOR-02", "FA-VOR-03", "UC-01.2a", "A-06", "A-08"]},
+        {"t": "field", "label": "Startdatum", "ph": "leer = geplant", "ids": ["FA-VOR-15", "UC-01.3b", "A-31"]},
+        {"t": "field", "label": "Geplantes Ende", "ph": "Datum, ungefähr oder Ereignis", "ids": ["FA-VOR-05", "A-11", "F-12"]},
+        {"t": "disclosure", "label": "Weitere Angaben", "sub": "Abschlusskriterien · Kritikalität hoch", "ids": ["A-28", "F-17", "FA-VOR-04", "FA-VOR-13", "UC-01.3a", "A-26"]},
+        {"t": "button", "label": "Vorhaben anlegen", "ids": ["UC-01.4", "UC-01.5"]}
+      ]
+    },
+    {
+      "id": "M-03", "titel": "Vorhaben mit Aufgaben und Terminen", "uc": ["UC-02", "UC-08", "UC-12"],
+      "elemente": [
+        {"t": "nav", "l": "‹ Vorhaben", "r": "Bearbeiten", "ids": ["UC-02.1", "FA-VOR-14"]},
+        {"t": "h1", "label": "Renovation Eigentümergemeinschaft", "ids": ["UC-02.2", "FA-VOR-09"]},
+        {"t": "section", "label": "Aufgaben", "ids": ["UC-02.6", "A-12", "FA-AUF-08"]},
+        {"t": "row", "icon": "check", "label": "Offerten vergleichen", "sub": "fällig 15.1. · Priorität hoch", "ids": ["FA-AUF-01", "FA-AUF-02", "FA-AUF-07", "FA-AUF-03"]},
+        {"t": "row", "icon": "bell", "label": "Förderantrag einreichen", "sub": "Erinnerung · Liste «Renovation»", "ids": ["FA-AUF-05", "FA-AUF-08", "FA-INT-04", "UC-12.4"]},
+        {"t": "section", "label": "Termine", "ids": ["UC-02.2"]},
+        {"t": "row", "icon": "cal", "label": "Eigentümerversammlung", "sub": "28.1., 19:00 · ▶︎ Online-Sitzung", "ids": ["FA-TER-01", "FA-TER-02"]},
+        {"t": "button", "label": "＋ Aufgabe oder Termin", "ids": ["UC-02.3", "A-14"]}
+      ]
+    },
+    {
+      "id": "M-04", "titel": "Aufgabe erfassen", "uc": ["UC-02", "UC-12"],
+      "elemente": [
+        {"t": "nav", "l": "Abbrechen", "title": "Aufgabe", "r": "Sichern", "ids": ["UC-02.4", "UC-02*a", "A-30"]},
+        {"t": "field", "label": "Bezeichnung *", "ph": "z. B. Offerten vergleichen", "ids": ["FA-AUF-01", "A-13"]},
+        {"t": "error", "label": "Bitte eine Bezeichnung eingeben.", "ids": ["UC-02.6a"]},
+        {"t": "field", "label": "Beschreibung", "ph": "freiwillig", "big": true, "ids": ["FA-AUF-06"]},
+        {"t": "toggle", "label": "Fälligkeitsdatum", "on": true, "ids": ["FA-AUF-02", "A-22"]},
+        {"t": "seg", "label": "Priorität", "opts": ["keine", "tief", "mittel", "hoch"], "ids": ["FA-AUF-07", "A-32"]},
+        {"t": "toggle", "label": "In Apple Erinnerungen führen", "on": false, "ids": ["UC-02.5a", "FA-AUF-05", "UC-02.6b"]}
+      ]
+    },
+    {
+      "id": "M-05", "titel": "Termin erfassen", "uc": ["UC-02"],
+      "elemente": [
+        {"t": "nav", "l": "Abbrechen", "title": "Termin", "r": "Sichern", "ids": ["UC-02.4", "UC-02*a"]},
+        {"t": "field", "label": "Bezeichnung *", "ph": "z. B. Eigentümerversammlung", "ids": ["FA-TER-01", "A-13"]},
+        {"t": "field", "label": "Datum und Zeit *", "ph": "28.1.2027, 19:00", "ids": ["FA-TER-01", "F-13", "UC-02.6a"]},
+        {"t": "field", "label": "Link zur Online-Sitzung", "ph": "https://…", "ids": ["FA-TER-02"]},
+        {"t": "note", "label": "Kontakte zuordnen folgt mit UC-05.", "ids": ["FA-TER-04", "UC-05"]}
+      ]
+    },
+    {
+      "id": "M-06", "titel": "Bestehende Erinnerung verlinken", "uc": ["UC-12"],
+      "elemente": [
+        {"t": "nav", "l": "Abbrechen", "title": "Erinnerung verlinken", "ids": ["UC-12.1b"]},
+        {"t": "search", "ph": "Stichwort, z. B. Förder", "ids": ["FA-AUF-11", "A-35"]},
+        {"t": "row", "icon": "bell", "label": "Förderbeitrag Gemeinde abklären", "sub": "Liste «Haus» · offen", "ids": ["FA-AUF-11", "A-34"]},
+        {"t": "row", "icon": "bell", "label": "Förderprogramm Kanton lesen", "sub": "Liste «Erinnerungen» · erledigt", "ids": ["A-35"]},
+        {"t": "note", "label": "Ohne Zugriff auf Erinnerungen: Hinweis und Weg in die Einstellungen.", "ids": ["UC-12.2a"]}
+      ]
+    },
+    {
+      "id": "M-07", "titel": "Aufgabe umwandeln", "uc": ["UC-12"],
+      "elemente": [
+        {"t": "sheettitle", "label": "Offerten vergleichen", "ids": []},
+        {"t": "action", "label": "In Apple Erinnerungen führen", "ids": ["UC-12.1", "FA-AUF-09", "NFA-DAT-04"]},
+        {"t": "action", "label": "Nur im Vorhaben führen …", "ids": ["UC-12.1a", "FA-AUF-10"]},
+        {"t": "action", "label": "↗ In Erinnerungen öffnen", "ids": ["UC-12*d", "FA-INT-03"]},
+        {"t": "note", "label": "Rückfrage vor dem Löschen der Erinnerung.", "ids": ["FA-AUF-10"]}
+      ]
+    }
+  ]
+}
