@@ -5,7 +5,7 @@ version: 0.5
 
 # Annahmen und offene Fragen
 
-> **Status: Entwurf** · Version 0.5 (gegenüber v0.4: A-10 geändert, ohne Rückfrage beim Abbrechen; F-24) · Version 0.4 (gegenüber v0.3: A-02 bestätigt, A-32 bis A-35, F-02 beantwortet, F-20 teilweise, F-21 bis F-23) · Version 0.3: Bestätigungen aus B-29, A-31 · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
+> **Status: Entwurf** · Version 0.5 (gegenüber v0.4: A-10 geändert, ohne Rückfrage beim Abbrechen; F-24 gestellt und beantwortet) · Version 0.4 (gegenüber v0.3: A-02 bestätigt, A-32 bis A-35, F-02 beantwortet, F-20 teilweise, F-21 bis F-23) · Version 0.3: Bestätigungen aus B-29, A-31 · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
 > Wird eine Annahme bestätigt, wird die Bestätigung als neuer Beitrag im [Interview-Protokoll](../00-quellen/interview-protokoll.md) erfasst. Die betroffenen Artefakte verweisen dann auf diese Quelle statt auf die Annahme.
 
 ## Annahmen
@@ -77,4 +77,4 @@ version: 0.5
 | F-21 | Wenn ich ein Vorhaben **umbenenne**: Soll die zugehörige Liste in Erinnerungen mit umbenannt werden? | FA-INT-04, UC-08 | offen |
 | F-22 | Was soll mit der **Liste in Erinnerungen** geschehen, wenn ein Vorhaben **abgeschlossen** wird: behalten, löschen oder umbenennen (z. B. «✓ Solaranlage»)? | FA-INT-04, UC-09 | offen |
 | F-23 | Was soll es per **In-App-Kauf** geben, und ab wann? | RB-ORG-04 | offen |
-| F-24 | «Danach kannst du das Ganze auf mein chen» (B-44): Ist gemeint, den Stand in den Hauptzweig **main** zu übernehmen (Pull Request zusammenführen)? | UC-01, UC-02 | offen |
+| F-24 | «Danach kannst du das Ganze auf mein chen» (B-44): Ist gemeint, den Stand in den Hauptzweig **main** zu übernehmen (Pull Request zusammenführen)? | UC-01, UC-02 | beantwortet: ja, in main übernehmen; Korrekturen danach in einem neuen Branch (B-46, Q-INT-01-67) |

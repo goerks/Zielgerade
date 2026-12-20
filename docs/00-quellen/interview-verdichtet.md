@@ -114,3 +114,4 @@ version: 0.2
 | Q-INT-01-64 | Inkrement 2 auf dem eigenen Mac getestet: Die Verknüpfung mit Erinnerungen **funktioniert**. | B-44 |
 | Q-INT-01-65 | Bestehende Erinnerungen sollen sich auch **über das Plus** (Hinzufügen) **suchen und direkt einbinden** lassen, nicht nur neue Aufgaben anlegen. | B-44 |
 | Q-INT-01-66 | **Abbrechen ohne Rückfrage:** Wer die Erfassung abbricht, bricht ab; es braucht **keine Bestätigung** («Verwerfen») mehr. Ersetzt Q-INT-01-42, soweit dort die Rückfrage bestätigt wurde. | B-44 |
+| Q-INT-01-67 | **Freigabe von UC-01 v1.1 und UC-02 v1.2** (Abbrechen ohne Rückfrage). Der Stand soll in den Hauptzweig **main** übernommen werden; Korrekturen nach der Prüfung durch den Auftraggeber folgen in einem **neuen Branch**. | B-46 |

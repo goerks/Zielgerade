@@ -203,3 +203,11 @@ Freigabe als Q-INT-01-63 aufgenommen: UC-02 v1.1 und UC-12 v1.0 freigegeben, die
 ## B-45 · Agent (gekürzt)
 
 B-44 als Q-INT-01-64 bis Q-INT-01-66 aufgenommen. Suchen und Verlinken bestehender Erinnerungen (UC-12 1b) gibt es schon («Erinnerung verlinken» unter der Aufgabenliste); neu auch im Plus-Menü, ohne Änderung der Spezifikation. Abbrechen ohne Rückfrage ändert die bestätigte Annahme A-10: UC-01 v1.1 und UC-02 v1.2 als Entwurf zur Freigabe vorgelegt. «auf mein chen» ist unklar (F-24).
+
+## B-46 · Auftraggeber · Freigabe UC-01 v1.1 und UC-02 v1.2, Übernahme in main
+
+> du kannst den aktuellen Stand jetzt Emer ist so freigegeben. Anschliessend werde ich das Ganze dann nachher zu prüfen und ihr Feedback gegebenenfalls noch aus korrigiert werden. Muss es noch in den Abend einen neuen Brunch.
+
+## B-47 · Agent (gekürzt)
+
+B-46 als Q-INT-01-67 aufgenommen, gedeutet als Antwort auf die beiden Fragen in B-45: UC-01 v1.1 und UC-02 v1.2 sind freigegeben; der Stand wird in den Hauptzweig main übernommen («Emer» = mergen, F-24); Rückmeldungen aus der anschliessenden Prüfung werden in einem neuen Branch korrigiert. Abbrechen ohne Rückfrage umgesetzt.
