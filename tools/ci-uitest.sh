@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Führt die UI-Tests (app/UITests) in der CI aus und legt Bildschirmfotos, Protokoll und
 # allfällige Absturzberichte unter ci/<plattform>-ui/ ab.
-# Aufruf: tools/ci-uitest.sh <mac|ios> <weitere xcodebuild-Argumente …>
+# Aufruf: tools/ci-uitest.sh <mac|ios|ipad> <weitere xcodebuild-Argumente …>
+# UITEST_AKTION=test-without-building, wenn vorher mit build-for-testing gebaut wurde (gleicher derivedDataPath).
 set -u
 PLATTFORM=$1; shift
 WURZEL=$(cd "$(dirname "$0")/.." && pwd)
@@ -11,7 +12,7 @@ cd "$WURZEL/app"
 
 STATUS=0
 xcodebuild -project Zielgerade.xcodeproj -configuration Debug -derivedDataPath "build-ui-$PLATTFORM" \
-  -resultBundlePath "$ZIEL.xcresult" "$@" test > "$ZIEL/protokoll.txt" 2>&1 || STATUS=$?
+  -resultBundlePath "$ZIEL.xcresult" "$@" "${UITEST_AKTION:-test}" > "$ZIEL/protokoll.txt" 2>&1 || STATUS=$?
 grep -E "Test Case .*(passed|failed|skipped)|error:|crash|\*\* TEST" "$ZIEL/protokoll.txt" | tee "$ZIEL/zusammenfassung.txt" || true
 
 # Anhänge (Bildschirmfotos) exportieren und nach ihrem Namen im Test benennen.
