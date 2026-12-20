@@ -38,6 +38,7 @@ enum Demo {
         var Renovation = VorhabenEntwurf()
         Renovation.bezeichnung = "Renovation Liegenschaft"
         Renovation.ziel = "Eine Renovation auf dem Dach realisieren, gemeinsam beschlossen und mit Förderbeiträgen finanziert."
+        Renovation.beschreibung = "Dach mit Südausrichtung, Batteriespeicher optional. Entscheid an der Versammlung."
         Renovation.startdatum = tag(-10)
         Renovation.abschlusskriterien = ["Anlage ist am Netz", "Förderbeiträge sind verteilt"]
         if let neu = try? bestand.anlegen(Renovation) {
@@ -48,7 +49,9 @@ enum Demo {
             let netz = try? erinnerungen.neu(ErinnerungsDaten(titel: "Netzanschluss anmelden", notizen: "Formular beim Elektrizitätswerk"), liste: liste)
             try? bestand.verlinken([gesuch, netz].compactMap { $0 }, zu: neu.id)
             _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Anforderungen zusammenstellen", faelligkeitsdatum: tag(12)), zu: neu.id)
-            _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Referenzen einholen"), zu: neu.id)
+            if let referenzen = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Referenzen einholen"), zu: neu.id) {
+                try? bestand.erledigtUmschalten(referenzen.id)  // UC-04: erledigte am Ende
+            }
             _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Versammlung der Eigentümer", beginn: zeit(14, 19)), zu: neu.id)
             _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Besichtigung mit Anbieter", beginn: zeit(6, 10)), zu: neu.id)
         }

@@ -1,7 +1,8 @@
 import SwiftUI
 import ZielgeradeKern
 
-/// UC-01 «Vorhaben aufsetzen» v1.0: Das System fordert alle Angaben auf einmal an (UC-01.2, NFA-BEN-04).
+/// UC-01 «Vorhaben aufsetzen» v1.2: Das System fordert alle Angaben auf einmal an (UC-01.2, NFA-BEN-04);
+/// die Bezeichnung wird schon während der Eingabe geprüft (UC-01.5a, FA-VOR-18).
 struct NeuesVorhabenView: View {
     var gesichert: (Vorhaben) -> Void
 
@@ -28,7 +29,7 @@ struct NeuesVorhabenView: View {
                         .accessibilityIdentifier("vorhaben.bezeichnung")
                         .submitLabel(.done)
                         .onSubmit(sichern)
-                        .onChange(of: entwurf.bezeichnung) { if fehler != nil { fehler = nil } }
+                        .onChange(of: entwurf.bezeichnung) { fehler = laufendePruefung }
                     if let fehler {
                         // UC-01.5a
                         Label(fehler.meldung, systemImage: "exclamationmark.circle")
@@ -66,6 +67,16 @@ struct NeuesVorhabenView: View {
                             Text("• Was gehört ausdrücklich nicht dazu?")
                         }
                     }
+                }
+
+                Section {
+                    // FA-VOR-17 (A-40): freiwillig
+                    TextField("Beschreibung", text: $entwurf.beschreibung, prompt: Text("Hintergrund, Rahmen, Notizen"), axis: .vertical)
+                        .labelsHidden()
+                        .lineLimit(2...6)
+                        .accessibilityIdentifier("vorhaben.beschreibung")
+                } header: {
+                    Text("Beschreibung")
                 }
 
                 Section {
@@ -145,6 +156,12 @@ struct NeuesVorhabenView: View {
         ergebnis.startdatum = mitStart ? Kalendertag(start) : nil
         ergebnis.geplantesEnde = mitEnde ? Kalendertag(ende) : nil
         return ergebnis
+    }
+
+    /// Während der Eingabe: zu kurz oder vergeben sofort zeigen, «fehlt» erst beim Sichern (UC-01.5a v1.2).
+    private var laufendePruefung: Erfassungsfehler? {
+        let fehler = bestand.bezeichnungPruefen(entwurf.bezeichnung, fuer: nil)
+        return fehler == .bezeichnungFehlt ? nil : fehler
     }
 
     /// UC-01.*a (A-10, Q-INT-01-66): Abbrechen verwirft die Eingaben ohne Rückfrage.
