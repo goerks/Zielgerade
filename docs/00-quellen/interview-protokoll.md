@@ -259,3 +259,36 @@ B-52 und B-53 als Q-INT-01-78 bis Q-INT-01-80 aufgenommen. Die [CRUD-Matrix](../
 ## B-56 · Agent (gekürzt)
 
 B-55 als Q-INT-01-81 aufgenommen und im [Backlog](../90-vorgehen/backlog.md) als BL-06 «Terminverwaltung und Kalender» geführt (mit UC-03, UC-10, A-03).
+
+## B-57 · Auftraggeber · Abgleich zwischen Geräten
+
+> welche möglichkeiten stehen zur verfügung, um die daten zwische osx, ipad und iphone zu synchronisieren
+
+## B-58 · Agent (gekürzt)
+
+Zulässig nach NFA-DAT-01 sind nur iCloud und OneDrive. Fünf Wege: (1) CloudKit, private Datenbank mit `CKSyncEngine`; (2) JSON-Dokument im iCloud-Ordner der App; (3) SwiftData oder Core Data mit CloudKit; (4) Datei in OneDrive; (5) ohne Cloud (Export, AirDrop, lokales Netz). Empfehlung: Weg 1. Für die Wege 1 bis 3 braucht es das kostenpflichtige Apple-Developer-Konto.
+
+## B-59 · Auftraggeber · Bewertung ohne bezahltes Konto
+
+> gut und welche dieser  auch ohne  bezahl Abo für die also sprich dort wo ich die iPhone und iPad App nur sieben Tage verwenden kann. Ich hab gedacht das ist  mässig eingeschränkt. Nimm das als zusätzliche Bewertung Spalte mit auf
+
+## B-60 · Agent (gekürzt)
+
+Ohne bezahltes Konto fehlt die iCloud-Berechtigung der App; CloudKit und der iCloud-Ordner der App entfallen. Möglich bleiben: Datei in einem **selbst gewählten Ordner in iCloud Drive** (neu ergänzt), Datei in einem selbst gewählten OneDrive-Ordner, OneDrive über die Microsoft-Schnittstelle, ohne Cloud. Empfehlung ohne Abo: iCloud-Drive-Ordner; mit Abo später: CloudKit. Die Bewertung steht im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten) unter BL-03.
+
+## B-61 · Auftraggeber · Methode mit späterem Wechsel zu CloudKit
+
+> finde für mich die beste Methode um jetzt mit dem  Abo eine Synchronisation zwischen den  weisses Herz zu   aber anschliessend möglichst einfach überführen lässt in  der offiziellen Synchronisation  die das
+
+## B-62 · Agent (gekürzt)
+
+Verstanden als: jetzt **ohne** Abo abgleichen, später möglichst einfach auf die offizielle Synchronisation (CloudKit) wechseln. Empfehlung: gemeinsamer Ordner in iCloud Drive mit **einem Gerätebuch pro Gerät** (jedes Gerät schreibt nur seine eigene Datei, liest die anderen und führt zusammen); Änderungszeitpunkt und Löschvermerk je Eintrag; Regeln zum Zusammenführen im Kern; Schnittstelle «Abgleich» mit den Umsetzungen «Ordner» und später «CloudKit». Vorher ein Spike auf den echten Geräten.
+
+## B-63 · Auftraggeber · Abgleich als Nächstes, Entscheid später
+
+> merke dir, dass wir das als Nächstes umsetzen werde mit die Synchronisierung Adress gesagt nein lege dafür ihren Back Look ein Punkt an und beschreibe das ganz genau so wie es jetzt besprochen haben. Entscheiden werde ich mich später. Wo genau liegt der neue Bier mit den zusätzlichen U Cases, den ich vorhin angefordert haben, kannst du mir das angeben
+
+## B-64 · Agent (gekürzt)
+
+B-57 bis B-63 als Q-INT-01-82 bis Q-INT-01-84 aufgenommen. BL-03 im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten) ausführlich beschrieben und als **nächstes Paket** markiert; der Entscheid für einen Weg bleibt beim Auftraggeber.
+
