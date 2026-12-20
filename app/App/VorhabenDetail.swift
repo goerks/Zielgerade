@@ -10,7 +10,6 @@ struct VorhabenDetail: View {
     @Environment(Bestand.self) private var bestand
     @Environment(\.openURL) private var openURL
     @Environment(\.undoManager) private var undoManager
-    @Environment(\.horizontalSizeClass) private var groesse
     @State private var neueAufgabe = false
     @State private var neuerTermin = false
     @State private var verlinken = false
@@ -19,8 +18,10 @@ struct VorhabenDetail: View {
     @State private var entfernenFragen: Aufgabe?
     @State private var fehlermeldung: String?
     /// Gewählte Aufgabe; der Inspektor zeigt sie, sonst das Vorhaben.
-    @State private var auswahl: Aufgabe.ID?
-    @State private var inspektor = false
+    /// Auswahl und Inspektor gehören der Detailspalte in `VorhabenListe`, die den Inspektor ausserhalb des
+    /// `NavigationStack` anhängt (sonst fehlt unter iOS die Navigationsleiste, CI-Läufe 9056793 und bbe9898).
+    @Binding var auswahl: Aufgabe.ID?
+    @Binding var inspektor: Bool
     /// Aufgabe, deren Bezeichnung gerade in der Zeile geändert wird (UC-13.3a).
     @State private var umbenennen: Aufgabe.ID?
     @State private var titelEntwurf = ""
@@ -55,10 +56,6 @@ struct VorhabenDetail: View {
                         .accessibilityIdentifier("inspektor")
                     }
                 }
-                .modifier(InspektorDarstellung(zeigen: $inspektor, kompakt: groesse == .compact) {
-                    Inspektor(vorhabenID: id, aufgabeID: auswahl) { inspektor = false }
-                        .blattUmgebung(bestand)
-                })
                 .sheet(isPresented: $neueAufgabe) { AufgabeErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .sheet(isPresented: $neuerTermin) { TerminErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .sheet(isPresented: $verlinken) { ErinnerungVerlinken(vorhabenID: id).blattUmgebung(bestand) }
@@ -575,6 +572,8 @@ struct TerminZeile: View {
 
 /// ADR-0009, Punkt 2: auf iPad und Mac eine Spalte rechts (`.inspector`), auf dem iPhone ein Blatt.
 /// Auf dem iPhone nicht `.inspector` verwenden: dort übernimmt er sonst die Werkzeugleiste der Vorhabenansicht (CI-Lauf 9056793).
+/// Anhängen am `NavigationStack` der Detailspalte, nicht an der Ansicht darin: Innerhalb des Stapels verlor das iPad
+/// Titel, Plus und ⓘ (CI-Lauf bbe9898).
 struct InspektorDarstellung<Inhalt: View>: ViewModifier {
     @Binding var zeigen: Bool
     let kompakt: Bool
