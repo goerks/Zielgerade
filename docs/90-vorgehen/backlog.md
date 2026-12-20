@@ -14,7 +14,7 @@ version: 0.1
 | BL-03 | Abgleich zwischen Geräten (iCloud) | NFA-DAT-02, ⚠️ A-05 | vorgeschlagen | Empfohlen als nächstes Paket nach Inkrement 3. |
 | BL-04 | Überblick: Zustand, Fortschritt, Sortierung, Sammelansichten | UC-11 | vorgeschlagen | |
 | BL-05 | Abschliessen und Archiv | UC-09, F-22 | vorgeschlagen | |
-| BL-06 | Termine und Kalender, Fristen | UC-10, F-13 | vorgeschlagen | |
+| BL-06 | **Terminverwaltung und Kalender:** Blocker für Arbeiten und Termine (z. B. Besuche, Telefonate) einplanen; **lokal** im Vorhaben oder **global** im Apple Kalender; **umwandeln** und **abgleichen** analog zu den Erinnerungen (UC-12, ADR-0008). Dazu Fristen und ganztägige Termine. | Q-INT-01-81, UC-03, UC-10, FA-TER-05, ⚠️ A-03, F-13 | später | Ob das Umwandeln in beide Richtungen geht (wie bei Erinnerungen) oder nur lokal → global (wie bei Kontakten), wird bei der Ausarbeitung gefragt. |
 | BL-07 | Dokumente, Mail, Projektordner | UC-06, UC-07 | vorgeschlagen | |
-| BL-08 | Arbeitszeit einplanen | UC-03 | vorgeschlagen | |
+| BL-08 | Arbeitszeit einplanen | UC-03 | in BL-06 enthalten | Arbeitsblöcke sind Teil der Terminverwaltung (Q-INT-01-81). |
 | BL-09 | Verteilung: TestFlight, App Store, In-App-Käufe | F-23, RB-ORG-04 | vorgeschlagen | |

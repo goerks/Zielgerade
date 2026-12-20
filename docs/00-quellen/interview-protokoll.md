@@ -251,3 +251,11 @@ B-50 als Q-INT-01-77 aufgenommen, gedeutet als Annahme aller Empfehlungen aus B-
 ## B-54 · Agent (gekürzt)
 
 B-52 und B-53 als Q-INT-01-78 bis Q-INT-01-80 aufgenommen. Die [CRUD-Matrix](../30-datenmodell/crud-matrix.md) (Use Cases × Datenobjekte) ist angelegt; der Requirements Engineer führt sie nach, `tools/trace.py` prüft sie. Website auf GitHub Pages und Kontakte stehen im [Backlog](../90-vorgehen/backlog.md). Zu den Kontakten offen: F-28 («nur schreibend mit Link»).
+
+## B-55 · Auftraggeber · Terminverwaltung (später)
+
+> ebenfalls ein feature für später ist die Terminverwaltung. hier können blocker für arbeiten oder termine (z.B. besuche oder Telefonate), eingeplant werden. hier soll es möglich sein dies mit dem kalender abzugleichen. die termine sollen lokal oder global möglich sein und sollen konvertiert werden können. dies ist analog zu den erinnerungen.
+
+## B-56 · Agent (gekürzt)
+
+B-55 als Q-INT-01-81 aufgenommen und im [Backlog](../90-vorgehen/backlog.md) als BL-06 «Terminverwaltung und Kalender» geführt (mit UC-03, UC-10, A-03).
