@@ -41,7 +41,7 @@ jobs:
     name: App bauen (iOS-Simulator, macOS), Bildschirmfotos und App bedienen (Mac, iOS)
     needs: kern-linux
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 

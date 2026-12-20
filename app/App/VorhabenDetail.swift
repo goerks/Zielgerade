@@ -55,11 +55,10 @@ struct VorhabenDetail: View {
                         .accessibilityIdentifier("inspektor")
                     }
                 }
-                .inspector(isPresented: $inspektor) {
+                .modifier(InspektorDarstellung(zeigen: $inspektor, kompakt: groesse == .compact) {
                     Inspektor(vorhabenID: id, aufgabeID: auswahl) { inspektor = false }
                         .blattUmgebung(bestand)
-                        .inspectorColumnWidth(min: 260, ideal: 320, max: 440)
-                }
+                })
                 .sheet(isPresented: $neueAufgabe) { AufgabeErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .sheet(isPresented: $neuerTermin) { TerminErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .sheet(isPresented: $verlinken) { ErinnerungVerlinken(vorhabenID: id).blattUmgebung(bestand) }
@@ -566,6 +565,24 @@ struct TerminZeile: View {
                 Text(termin.beginn.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year().hour().minute().locale(Locale(identifier: "de_CH"))))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+/// ADR-0009, Punkt 2: auf iPad und Mac eine Spalte rechts (`.inspector`), auf dem iPhone ein Blatt.
+/// Auf dem iPhone nicht `.inspector` verwenden: dort übernimmt er sonst die Werkzeugleiste der Vorhabenansicht (CI-Lauf 9056793).
+struct InspektorDarstellung<Inhalt: View>: ViewModifier {
+    @Binding var zeigen: Bool
+    let kompakt: Bool
+    @ViewBuilder var inhalt: () -> Inhalt
+
+    func body(content: Content) -> some View {
+        if kompakt {
+            content.sheet(isPresented: $zeigen) { inhalt() }
+        } else {
+            content.inspector(isPresented: $zeigen) {
+                inhalt().inspectorColumnWidth(min: 260, ideal: 320, max: 440)
             }
         }
     }
