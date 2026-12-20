@@ -66,6 +66,10 @@ git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && gi
 - Die Kommentare im Code zu UC-12.1b nennen teils noch die alte Schrittnummer (1b3 statt 1b4). Beim nächsten Anfassen nachführen.
 - Die Nummerierung der Schritte in `docs/70-umsetzung/inkrement-3.md` (Tabelle «Tests») ergänzen, sobald die CI grün ist.
 
+## Nächstes Paket
+
+**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84). Die Ausarbeitung steht im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten): bewertete Wege, Empfehlung «Gerätebücher im iCloud-Drive-Ordner, später CloudKit» und Vorgehen. **Der Auftraggeber entscheidet den Weg noch.** Vorher nichts spezifizieren oder bauen.
+
 ## Offene Fragen an den Auftraggeber
 
 - F-22: Liste in Erinnerungen beim Abschliessen eines Vorhabens
