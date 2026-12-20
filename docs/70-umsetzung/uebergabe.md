@@ -1,0 +1,74 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# Übergabe: Stand am 20.12.2026
+
+> **Status: Entwurf** · Version 0.1 · Zusammenfassung für die nächste Sitzung (Mensch oder Agent). Vor dem Weiterarbeiten lesen, zusammen mit [CLAUDE.md](https://github.com/goerks/Zielgerade/blob/main/CLAUDE.md), dem [Backlog](../90-vorgehen/backlog.md) und [Inkrement 3](inkrement-3.md).
+
+## Wo was liegt
+
+| Was | Wo |
+|---|---|
+| Hauptzweig | `main`: Inkrement 1 und 2, UC-01 v1.1, UC-02 v1.2, UC-12 v1.0 (Pull Request #1, zusammengeführt per Fast-Forward am 20.12.) |
+| Laufende Arbeit | Branch `inkrement/3-bearbeiten-bedienung`, Entwurfs-Pull-Request #2 |
+| CI-Ergebnisse (Bildschirmfotos, Protokolle) | Branch `ci-ergebnisse`, Ordner `laeufe/<Commit>/` und `neueste/` mit `mac-ui/`, `ios-ui/`, neu `ipad-ui/` |
+| Prototyp Inkrement 3 | `docs/50-prototyp/inkrement-3.html` (Variante C gewählt) |
+| CRUD-Matrix | `docs/30-datenmodell/crud-matrix.md`, geprüft von `tools/trace.py` |
+
+## Freigaben
+
+| Artefakt | Stand |
+|---|---|
+| UC-01 | v1.2 freigegeben (B-50) |
+| UC-02 | v1.2 freigegeben (B-46) |
+| UC-04, UC-08, UC-13, UC-14 | v1.0 freigegeben (B-50) |
+| UC-12 | v1.1 freigegeben (B-50) |
+| UC-15 Termin bearbeiten oder entfernen | **Entwurf v0.1**: erst nach Freigabe bauen (F-25 mit Ja beantwortet) |
+| ADR-0008, ADR-0009 | Entwurf (vorgeschlagen) |
+
+**Baseline-Tags** setzt der Auftraggeber selbst (für Agenten gesperrt):
+
+```bash
+git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && git push origin --tags
+```
+
+## Inkrement 3: was gebaut ist
+
+- **Kern** (`app/Sources/ZielgeradeKern`, 62 Tests unter Linux grün):
+  - Speicherformat 3 mit Migration 2 → 3 (Beschreibung des Vorhabens, gelöste Verknüpfungen).
+  - Regel für die Bezeichnung (`Bezeichnungsregel`).
+  - `BestandBearbeiten.swift`: Vorhaben bearbeiten inkl. Liste umbenennen; Aufgabe bearbeiten, erledigen, entfernen, wiederherstellen; Verknüpfung lösen; mit Erinnerung löschen.
+  - Erinnerungsquelle erweitert um `speichern`, `rueckverweisEntfernen` und `listeUmbenennen`; ohne Stichwort liefert `suchen` alle Erinnerungen.
+- **App** (Variante C, ADR-0009):
+  - `NavigationSplitView` mit Seitenleiste (laufend, geplant, abgeschlossen).
+  - `.inspector` mit `AufgabeInspektor` und `VorhabenInspektor` (`app/App/Inspektor.swift`).
+  - In der Zeile: Kästchen zum Abhaken, Umbenennen, Menüs für Fälligkeit und Priorität.
+  - Wischen, Kontextmenü, ⌫ (Mac) und «Rückgängig» als Hinweis und mit ⌘Z.
+  - Rückfrage beim Entfernen einer Erinnerung.
+  - Kurzbefehle: ⌘N, ⇧⌘N, ⌘I, ⌘E, Leertaste, ↩.
+- **UI-Tests:** `app/UITests/Inkrement3UITests.swift` (UC-04, UC-08, UC-13, UC-14, ADR-0009). Die CI führt sie neu auch im **iPad-Simulator** aus.
+
+## Offen in Inkrement 3
+
+- Das Ergebnis des CI-Laufs mit den neuen UI-Tests steht im Pull Request #2. Ist etwas rot, zuerst dort beheben. Die Bildschirmfotos aus `ci-ergebnisse/neueste/{mac,ios,ipad}-ui/` auf Darstellungsfehler prüfen.
+- UC-15 (Termine) wartet auf die Freigabe; danach wie UC-13 und UC-14 bauen.
+- Die Kommentare im Code zu UC-12.1b nennen teils noch die alte Schrittnummer (1b3 statt 1b4). Beim nächsten Anfassen nachführen.
+- Die Nummerierung der Schritte in `docs/70-umsetzung/inkrement-3.md` (Tabelle «Tests») ergänzen, sobald die CI grün ist.
+
+## Offene Fragen an den Auftraggeber
+
+- F-22: Liste in Erinnerungen beim Abschliessen eines Vorhabens
+- F-23: In-App-Käufe
+- F-28: Was heisst «nur schreibend mit Link» bei verlinkten Kontakten?
+- Ältere offene Fragen: siehe [Annahmen und offene Fragen](../10-anforderungen/annahmen-und-fragen.md)
+
+## Arbeitsweise und Stolpersteine
+
+- **Werkzeuge im Container:** `source tools/env.sh` (Swift 6.4 und XcodeGen unter `/opt`). Prüfen mit `swift test` in `app/`, `python3 tools/trace.py` und `tools/docs-build.sh`. Neue Dateien in `app/App` oder `app/UITests` brauchen `xcodegen generate` in `app/`.
+- **SwiftUI** lässt sich im Container nur auf Syntax prüfen (`swiftc -parse`). Ob es kompiliert, zeigt erst die CI auf macOS. Bei Swift 6 laufen Abschlüsse von System-APIs auf Hintergrund-Threads und müssen `@Sendable` sein, sonst stürzt die App ab (`dispatch_assert_queue`).
+- **CI:** Ein neuer Push bricht den laufenden Lauf ab. Ergebnisse lassen sich ohne Actions-API über `gh api repos/goerks/Zielgerade/commits/<sha>/check-runs` und den Branch `ci-ergebnisse` lesen.
+- **Pull Requests** über die REST-API anlegen (`gh api repos/…/pulls`), weil `gh pr create` (GraphQL) über den Proxy scheitert.
+- **Hilfsagenten:** wo möglich mit Sonnet starten (Wunsch des Auftraggebers, Tokenverbrauch).
+- **Mit dem Auftraggeber:** Deutsch mit Schweizer Rechtschreibung, Anrede «Sie». Bei Artifacts «erstellt» bzw. «aktualisiert» sagen. Keine echten Projektdaten.
