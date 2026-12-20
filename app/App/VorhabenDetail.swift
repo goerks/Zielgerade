@@ -10,6 +10,7 @@ struct VorhabenDetail: View {
     @Environment(Bestand.self) private var bestand
     @Environment(\.openURL) private var openURL
     @Environment(\.undoManager) private var undoManager
+    @Environment(\.horizontalSizeClass) private var groesse
     @State private var neueAufgabe = false
     @State private var neuerTermin = false
     @State private var verlinken = false
@@ -56,6 +57,10 @@ struct VorhabenDetail: View {
                         .accessibilityIdentifier("inspektor")
                     }
                 }
+                .modifier(InspektorDarstellung(zeigen: $inspektor, art: groesse == .compact ? .blatt : .keine) {
+                    Inspektor(vorhabenID: id, aufgabeID: auswahl) { inspektor = false }
+                        .blattUmgebung(bestand)
+                })
                 .sheet(isPresented: $neueAufgabe) { AufgabeErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .sheet(isPresented: $neuerTermin) { TerminErfassen(vorhabenID: id).blattUmgebung(bestand) }
                 .sheet(isPresented: $verlinken) { ErinnerungVerlinken(vorhabenID: id).blattUmgebung(bestand) }
@@ -574,18 +579,24 @@ struct TerminZeile: View {
 /// Auf dem iPhone nicht `.inspector` verwenden: dort übernimmt er sonst die Werkzeugleiste der Vorhabenansicht (CI-Lauf 9056793).
 /// Anhängen am `NavigationStack` der Detailspalte, nicht an der Ansicht darin: Innerhalb des Stapels verlor das iPad
 /// Titel, Plus und ⓘ (CI-Lauf bbe9898).
+/// Das Blatt hängt in `VorhabenDetail` (aussen am Stapel öffnete es sich auf dem iPhone nicht, CI-Lauf 7d0f989),
+/// die Spalte in `VorhabenListe`; die jeweils andere Stelle setzt `.keine`.
 struct InspektorDarstellung<Inhalt: View>: ViewModifier {
+    enum Art { case spalte, blatt, keine }
     @Binding var zeigen: Bool
-    let kompakt: Bool
+    let art: Art
     @ViewBuilder var inhalt: () -> Inhalt
 
     func body(content: Content) -> some View {
-        if kompakt {
+        switch art {
+        case .blatt:
             content.sheet(isPresented: $zeigen) { inhalt() }
-        } else {
+        case .spalte:
             content.inspector(isPresented: $zeigen) {
                 inhalt().inspectorColumnWidth(min: 260, ideal: 320, max: 440)
             }
+        case .keine:
+            content
         }
     }
 }
