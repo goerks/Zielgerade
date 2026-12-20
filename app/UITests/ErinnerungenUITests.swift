@@ -117,9 +117,14 @@ final class ErinnerungenUITests: UITestBasis {
     func willkommenBestaetigen(_ erinnerungenApp: XCUIApplication) -> Bool {
         var gab = false
         for _ in 0..<4 {
+            #if os(macOS)
+            let bereich = erinnerungenApp.windows  // nicht die simulierte Touch Bar
+            #else
+            let bereich = erinnerungenApp
+            #endif
             let knopf = ["Continue", "Fortfahren", "Weiter", "Not Now", "Später", "Get Started", "OK"].lazy
-                .map { erinnerungenApp.buttons[$0].firstMatch }
-                .first { $0.exists }
+                .map { bereich.buttons[$0].firstMatch }
+                .first { $0.exists && $0.isHittable }
             guard let knopf else { break }
             knopf.druecken()
             gab = true
