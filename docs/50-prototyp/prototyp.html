@@ -392,7 +392,7 @@ const SPEC = {
 },
 "FA-VOR-14": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, die Angaben eines Vorhabens nachträglich zu ergänzen und zu ändern (Ziel, geplantes Ende, Abschlusskriterien, Kritikalität).",
+"x": "Die App muss mir die Möglichkeit bieten, die Angaben eines Vorhabens nachträglich zu ergänzen und zu ändern: Bezeichnung, Ziel, Beschreibung, Startdatum, geplantes Ende, Abschlusskriterien und Kritikalität.",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
 },
@@ -405,6 +405,18 @@ const SPEC = {
 "FA-VOR-16": {
 "k": "Anforderung",
 "x": "Die App muss mir die Möglichkeit bieten, ein geplantes Vorhaben manuell zu starten. ⚠️ A-31",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-17": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, ein Vorhaben mit einer Beschreibung (freier Text) zu ergänzen. ⚠️ A-40",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
+},
+"FA-VOR-18": {
+"k": "Anforderung",
+"x": "Die Bezeichnung eines Vorhabens muss eindeutig sein, darf nicht leer sein und muss mindestens 2 Zeichen haben. Verletzt eine Eingabe die Regel, muss die App es beim Feld anzeigen und darf nicht speichern. ⚠️ A-38, A-39",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
 },
@@ -422,7 +434,7 @@ const SPEC = {
 },
 "FA-AUF-03": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, eine Aufgabe als erledigt zu kennzeichnen. ⚠️ A-01",
+"x": "Die App muss mir die Möglichkeit bieten, eine Aufgabe als erledigt zu kennzeichnen. Erledigte Aufgaben bleiben sichtbar. ⚠️ A-01, A-44",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
@@ -470,8 +482,26 @@ const SPEC = {
 },
 "FA-AUF-11": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, nach bestehenden Erinnerungen zu suchen und sie mit einem Vorhaben zu verlinken. ⚠️ A-34, A-35",
-"s": "Freigegeben",
+"x": "Die App muss mir die Möglichkeit bieten, nach bestehenden Erinnerungen zu suchen und sie mit einem Vorhaben zu verlinken. Ohne Suchbegriff listet sie alle Erinnerungen auf. ⚠️ A-34, A-35, A-43",
+"s": "Entwurf (Änderung von Freigegeben)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-AUF-12": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, eine Aufgabe nachträglich zu bearbeiten, als lokale Aufgabe wie als verknüpfte Erinnerung. ⚠️ A-36, A-37",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-AUF-13": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, eine lokale Aufgabe ohne Rückfrage zu löschen. ⚠️ A-42",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
+},
+"FA-AUF-14": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, eine verknüpfte Erinnerung aus dem Vorhaben zu entfernen. Vorher fragt sie, ob nur die Verknüpfung oder auch die Erinnerung in Apple Erinnerungen gelöscht werden soll; Abbrechen ist möglich. ⚠️ A-41",
+"s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#12-aufgaben-auf"
 },
 "FA-TER-01": {
@@ -622,6 +652,24 @@ const SPEC = {
 "k": "Anforderung",
 "x": "Ein Vorhaben (und ⚠️ A-30 auch ein Eckpunkt) muss sich in einer einzigen Erfassungsmaske anlegen lassen, ohne Schrittfolge mit «Weiter». Die wesentlichen Angaben stehen direkt in der Maske, optionale Angaben weiter unten (eingeklappt) oder lassen sich später ergänzen. Prüfbar: Anlegen mit Bezeichnung erfordert höchstens eine Eingabe und eine Bestätigung. ⚠️ A-28",
 "s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
+},
+"NFA-BEN-05": {
+"k": "Anforderung",
+"x": "Auf Geräten mit genügend Platz (iPad, Mac) muss die App den Platz sinnvoll nutzen: Die Vorhaben stehen neben dem gewählten Vorhaben, sodass man zwischen Vorhaben wechselt, ohne zurückzugehen. ⚠️ A-46",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
+},
+"NFA-BEN-06": {
+"k": "Anforderung",
+"x": "Die Bedienung muss geräteoptimiert sein: auf iPhone und iPad für Touch, auf dem Mac für Maus, Trackpad und Tastatur; auf dem iPad zusätzlich für Maus und Tastatur, wenn sie angeschlossen sind. ⚠️ A-47",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
+},
+"NFA-BEN-07": {
+"k": "Anforderung",
+"x": "Aufgaben müssen sich schnell bearbeiten lassen: häufige Änderungen (umbenennen, abhaken, Fälligkeit, Priorität) ohne Wechsel in eine andere Ansicht; alle Angaben an einem Ort. Die Form (Dialog, inline oder Kombination) wird anhand des Prototyps entschieden (F-26).",
+"s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#21-benutzbarkeit-und-geräte-ben"
 },
 "NFA-DAT-01": {
@@ -954,6 +1002,78 @@ const SPEC = {
 "s": "bestätigt (Freigabe UC-12, Q-INT-01-63)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
+"A-36": {
+"k": "Annahme",
+"x": "Mit «Erinnerung bearbeiten bzw. löschen» (B-48) ist eine Aufgabe beider Arten gemeint: die lokale Aufgabe und die verknüpfte Erinnerung.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-37": {
+"k": "Annahme",
+"x": "Bearbeiten lassen sich dieselben Angaben wie beim Erfassen: Bezeichnung (darf nicht leer sein), Beschreibung, Fälligkeit, Priorität. Bei einer Erinnerung schreibt das System die Änderung sofort nach Apple Erinnerungen; Angaben, die nur Erinnerungen kennt (Unteraufgaben, Ort, Anhänge), bleiben unberührt.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-38": {
+"k": "Annahme",
+"x": "Die Bezeichnung eines Vorhabens gilt als eindeutig, wenn kein anderes Vorhaben (auch kein abgeschlossenes) dieselbe Bezeichnung hat. Verglichen wird ohne Gross-/Kleinschreibung und ohne Leerzeichen am Anfang und Ende; die 2 Zeichen zählen ebenfalls ohne diese Leerzeichen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-39": {
+"k": "Annahme",
+"x": "Die Regel für die Bezeichnung (eindeutig, nicht leer, mindestens 2 Zeichen) gilt auch beim Aufsetzen (UC-01), nicht nur beim nachträglichen Ändern.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-40": {
+"k": "Annahme",
+"x": "Die Beschreibung eines Vorhabens ist eine neue, freiwillige Angabe (freier Text) für Hintergrund und Rahmen; das Ziel bleibt, was erreicht werden soll. Sie lässt sich auch beim Aufsetzen erfassen (bei den weiteren Angaben).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-41": {
+"k": "Annahme",
+"x": "Wird bei einer Erinnerung nur die Verknüpfung entfernt, bleibt die Erinnerung in ihrer Liste in Apple Erinnerungen; das System entfernt den Rückverweis aus der Erinnerung und merkt sich, dass sie nicht mehr zum Vorhaben gehört. Liegt sie in der Liste des Vorhabens, holt das System sie deshalb nicht wieder herein (UC-12 *c).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-42": {
+"k": "Annahme",
+"x": "Eine lokale Aufgabe wird ohne Rückfrage gelöscht; das System bietet danach kurz «Rückgängig» an (Mac: auch ⌘Z).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-43": {
+"k": "Annahme",
+"x": "Ohne Suchbegriff zeigt die Suche alle offenen Erinnerungen aus allen Listen, nach Liste gruppiert und innerhalb nach Fälligkeit; bereits verknüpfte fehlen. Mit «Auch erledigte» kommen die erledigten dazu. Sobald ein Suchbegriff eingegeben ist, gilt A-35.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-44": {
+"k": "Annahme",
+"x": "Eine erledigte Aufgabe bleibt in der Liste des Vorhabens sichtbar, durchgestrichen und am Ende der Liste; nochmals Abhaken macht sie wieder offen. Bei einer Erinnerung setzt das System «erledigt» auch in Apple Erinnerungen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-45": {
+"k": "Annahme",
+"x": "Wird ein Vorhaben umbenannt, benennt das System die zugehörige Liste in Erinnerungen mit um (Vorschlag zu F-21).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-46": {
+"k": "Annahme",
+"x": "Platz nutzen: Auf iPhone wechselt man zwischen der Liste der Vorhaben und einem Vorhaben (Stapel). Auf iPad und Mac zeigt eine Seitenleiste alle Vorhaben (gruppiert nach laufend und geplant) neben dem gewählten Vorhaben; man wechselt ohne zurückzugehen. Rechts lässt sich ein Inspektor mit allen Angaben der gewählten Aufgabe einblenden. Im iPad-Hochformat lässt sich die Seitenleiste ein- und ausblenden.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-47": {
+"k": "Annahme",
+"x": "Geräteoptimierte Bedienung: Touch mit Trefferflächen von mindestens 44 Punkten, Wischen (links: entfernen, rechts: erledigt) und langem Drücken für das Kontextmenü; Maus und Trackpad mit Hervorhebung beim Überfahren, Rechtsklick-Kontextmenü und Doppelklick zum Umbenennen; Tastatur mit Kurzbefehlen (⌘N neue Aufgabe, ⇧⌘N neues Vorhaben, ↩ sichern, Esc abbrechen, ⌫ entfernen, ⌘I Inspektor). Auf dem iPad gilt beides: Touch immer, Maus und Tastatur, sobald sie angeschlossen sind.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
 "F-01": {
 "k": "Offene Frage",
 "x": "Wie soll die Unterstützung beim Beschreiben des Ziels aussehen: Leitfragen, Beispiele, eine Vorlage, Apple-KI auf dem Gerät?",
@@ -1077,7 +1197,7 @@ const SPEC = {
 "F-21": {
 "k": "Offene Frage",
 "x": "Wenn ich ein Vorhaben umbenenne: Soll die zugehörige Liste in Erinnerungen mit umbenannt werden?",
-"s": "offen",
+"s": "offen, Vorschlag A-45",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "F-22": {
@@ -1096,6 +1216,24 @@ const SPEC = {
 "k": "Offene Frage",
 "x": "«Danach kannst du das Ganze auf mein chen» (B-44): Ist gemeint, den Stand in den Hauptzweig main zu übernehmen (Pull Request zusammenführen)?",
 "s": "beantwortet: ja, in main übernehmen; Korrekturen danach in einem neuen Branch (B-46, Q-INT-01-67)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-25": {
+"k": "Offene Frage",
+"x": "Sollen sich auch Termine nachträglich bearbeiten und löschen lassen, mit demselben Muster wie Aufgaben? Vorschlag: ja, im selben Paket.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-26": {
+"k": "Offene Frage",
+"x": "Welche Variante zum Bearbeiten von Aufgaben wählen Sie: A Dialog, B inline in der Zeile oder C Kombination (inline für Schnelles, Inspektor bzw. Blatt für alle Angaben)? Siehe Prototyp Inkrement 3. Vorschlag: C.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-27": {
+"k": "Offene Frage",
+"x": "Sollen erledigte Aufgaben in der Liste bleiben (durchgestrichen, am Ende) oder ausgeblendet werden (mit «Erledigte anzeigen»)? Vorschlag: A-44.",
+"s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "Q-INT-01-01": {
@@ -1500,10 +1638,64 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
 },
+"Q-INT-01-68": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Die nächste Iteration umfasst weitere Use Cases und vor allem UI-Design und Bedienbarkeit. Die neuen Use Cases sollen erfasst und ausgeschmückt werden.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-69": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Eine Aufgabe («Erinnerung») muss sich bearbeiten lassen, sowohl als lokale Aufgabe als auch als verknüpfte Erinnerung.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-70": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Eine Aufgabe muss sich löschen lassen. Eine lokale Aufgabe wird ohne Bestätigung gelöscht. Bei einer verlinkten Erinnerung fragt die App, ob nur der Link oder auch die Erinnerung gelöscht werden soll; Abbrechen muss möglich sein.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-71": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Bezeichnung, Ziel und Beschreibung eines Vorhabens müssen sich nachträglich ändern lassen. Die Bezeichnung muss eindeutig sein, darf nicht leer sein und hat mindestens 2 Zeichen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-72": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Beim Verlinken einer Erinnerung sollen sich ohne Suchbegriff alle Erinnerungen auflisten lassen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-73": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Für das Bearbeiten von Aufgaben soll es einen oder mehrere Prototypen geben: im Dialog, inline oder als Kombination von beidem.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-74": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Es braucht eine Mac-, iPad- und iPhone-Variante (allenfalls als eigenes Paket). Ist genügend Platz vorhanden, soll er sinnvoll genutzt werden, z. B. für eine bessere Navigation über die Vorhaben hinweg.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-75": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Die Bedienung soll geräteoptimiert sein: Touch bzw. Maus; auf dem iPad wird teilweise auch die Maus verwendet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-76": {
+"k": "Aussage aus dem Interview (B-48)",
+"x": "Der Agent schnürt ein sinnvolles Paket für die nächste Runde, baut es danach auf Basis von main (vorher zusammenführen) und beschreibt mögliche weitere Pakete.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
 "UC-01": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben aufsetzen",
-"s": "Freigegeben (v1.1)",
+"s": "Entwurf (v1.2, Änderung von v1.1)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md"
 },
 "UC-02": {
@@ -1519,10 +1711,10 @@ const SPEC = {
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
 },
 "UC-04": {
-"k": "Use Case, identifiziert",
+"k": "Use Case, ★ ausgearbeitet",
 "x": "Aufgabe erledigen",
 "s": "Entwurf",
-"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md"
 },
 "UC-05": {
 "k": "Use Case, identifiziert",
@@ -1543,10 +1735,10 @@ const SPEC = {
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
 },
 "UC-08": {
-"k": "Use Case, identifiziert, im Prototyp skizziert",
+"k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben einsehen, bearbeiten und starten",
 "s": "Entwurf",
-"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md"
 },
 "UC-09": {
 "k": "Use Case, identifiziert",
@@ -1569,8 +1761,20 @@ const SPEC = {
 "UC-12": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Aufgaben mit Apple Erinnerungen verknüpfen",
-"s": "Freigegeben (v1.0)",
+"s": "Entwurf (v1.1, Änderung von v1.0)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md"
+},
+"UC-13": {
+"k": "Use Case, ★ ausgearbeitet",
+"x": "Aufgabe bearbeiten",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md"
+},
+"UC-14": {
+"k": "Use Case, ★ ausgearbeitet",
+"x": "Aufgabe entfernen",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md"
 },
 "UC-01.1": {
 "k": "UC-01 Hauptszenario, Schritt 1",
@@ -1580,7 +1784,7 @@ const SPEC = {
 },
 "UC-01.2": {
 "k": "UC-01 Hauptszenario, Schritt 2",
-"x": "Das System fordert die Angaben zum Vorhaben an: Bezeichnung (Pflicht), Ziel, Startdatum, geplantes Ende, Abschlusskriterien und Kritikalität.",
+"x": "Das System fordert die Angaben zum Vorhaben an: Bezeichnung (Pflicht), Ziel, Beschreibung, Startdatum, geplantes Ende, Abschlusskriterien und Kritikalität.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#hauptszenario"
 },
@@ -1640,13 +1844,13 @@ const SPEC = {
 },
 "UC-01.5a": {
 "k": "UC-01 Erweiterung 5a",
-"x": "Die Bezeichnung fehlt",
+"x": "Die Bezeichnung fehlt, ist kürzer als 2 Zeichen oder gehört schon einem anderen Vorhaben",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
 },
 "UC-01.5a1": {
 "k": "UC-01 Erweiterung, Schritt 5a1",
-"x": "Das System weist darauf hin, dass ein Vorhaben eine Bezeichnung braucht, und speichert nicht. ⚠️ Annahme A-09: Die Bezeichnung ist die einzige Pflichtangabe. Das Szenario geht bei Schritt 3 weiter.",
+"x": "Das System weist beim Feld darauf hin, schon während der Eingabe, und speichert nicht. ⚠️ Annahme A-09: Die Bezeichnung ist die einzige Pflichtangabe. ⚠️ Annahmen A-38, A-39: Regel und Vergleich. Das Szenario geht bei Schritt 3 weiter.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md#erweiterungen"
 },
@@ -1746,6 +1950,180 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md#erweiterungen"
 },
+"UC-04.1": {
+"k": "UC-04 Hauptszenario, Schritt 1",
+"x": "Der Nutzer hakt eine offene Aufgabe ab.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#hauptszenario"
+},
+"UC-04.2": {
+"k": "UC-04 Hauptszenario, Schritt 2",
+"x": "Das System kennzeichnet die Aufgabe als erledigt und zeigt sie durchgestrichen am Ende der Aufgabenliste an. ⚠️ Annahme A-44.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#hauptszenario"
+},
+"UC-04.1a": {
+"k": "UC-04 Erweiterung 1a",
+"x": "Der Nutzer hakt eine erledigte Aufgabe nochmals ab",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
+},
+"UC-04.1a1": {
+"k": "UC-04 Erweiterung, Schritt 1a1",
+"x": "Das System macht sie wieder offen und zeigt sie wieder bei den offenen Aufgaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
+},
+"UC-04.2a": {
+"k": "UC-04 Erweiterung 2a",
+"x": "Die Aufgabe ist eine Erinnerung",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
+},
+"UC-04.2a1": {
+"k": "UC-04 Erweiterung, Schritt 2a1",
+"x": "Das System setzt «erledigt» in Apple Erinnerungen und erst danach im Vorhaben. Schlägt das fehl, meldet es das System, und die Aufgabe bleibt offen (NFA-DAT-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
+},
+"UC-04*a": {
+"k": "UC-04 Erweiterung *a",
+"x": "Eine verknüpfte Erinnerung wird in Apple Erinnerungen abgehakt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
+},
+"UC-04*a1": {
+"k": "UC-04 Erweiterung, Schritt *a1",
+"x": "Das System zeigt sie beim nächsten Lesen als erledigt an (UC-12 *a).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
+},
+"UC-08.1": {
+"k": "UC-08 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt ein Vorhaben. Das System zeigt alle Angaben an einem Ort (FA-VOR-09).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#hauptszenario"
+},
+"UC-08.2": {
+"k": "UC-08 Hauptszenario, Schritt 2",
+"x": "Der Nutzer wählt, die Angaben zu bearbeiten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#hauptszenario"
+},
+"UC-08.3": {
+"k": "UC-08 Hauptszenario, Schritt 3",
+"x": "Das System zeigt die Angaben mit ihren aktuellen Werten: Bezeichnung, Ziel, Beschreibung, Startdatum, geplantes Ende, Abschlusskriterien und Kritikalität (FA-VOR-14).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#hauptszenario"
+},
+"UC-08.4": {
+"k": "UC-08 Hauptszenario, Schritt 4",
+"x": "Der Nutzer ändert eine oder mehrere Angaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#hauptszenario"
+},
+"UC-08.5": {
+"k": "UC-08 Hauptszenario, Schritt 5",
+"x": "Das System prüft die Bezeichnung schon während der Eingabe: nicht leer, mindestens 2 Zeichen, eindeutig (FA-VOR-18). ⚠️ Annahme A-38.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#hauptszenario"
+},
+"UC-08.6": {
+"k": "UC-08 Hauptszenario, Schritt 6",
+"x": "Der Nutzer bestätigt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#hauptszenario"
+},
+"UC-08.7": {
+"k": "UC-08 Hauptszenario, Schritt 7",
+"x": "Das System speichert die Angaben und zeigt das Vorhaben mit den neuen Angaben und seinem Stand an.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#hauptszenario"
+},
+"UC-08.4a": {
+"k": "UC-08 Erweiterung 4a",
+"x": "Der Nutzer ändert nur rasch die Bezeichnung oder das Ziel",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.4a1": {
+"k": "UC-08 Erweiterung, Schritt 4a1",
+"x": "Der Nutzer ändert die Angabe direkt in der Ansicht des Vorhabens (NFA-BEN-07); das Verlassen des Feldes gilt als Bestätigung. Weiter bei Schritt 5.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.4b": {
+"k": "UC-08 Erweiterung 4b",
+"x": "Der Nutzer möchte Hilfe beim Formulieren des Ziels",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.4b1": {
+"k": "UC-08 Erweiterung, Schritt 4b1",
+"x": "Wie UC-01 2a: Das System zeigt auf Wunsch Leitfragen (FA-VOR-03).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.4c": {
+"k": "UC-08 Erweiterung 4c",
+"x": "Der Nutzer will ein geplantes Vorhaben jetzt starten",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.4c1": {
+"k": "UC-08 Erweiterung, Schritt 4c1",
+"x": "Der Nutzer setzt das Startdatum auf heute. ⚠️ Annahme A-31. Weiter bei Schritt 6.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.5a": {
+"k": "UC-08 Erweiterung 5a",
+"x": "Die Bezeichnung ist leer oder kürzer als 2 Zeichen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.5a1": {
+"k": "UC-08 Erweiterung, Schritt 5a1",
+"x": "Das System zeigt beim Feld «Mindestens 2 Zeichen» und lässt nicht speichern. Weiter bei Schritt 4.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.5b": {
+"k": "UC-08 Erweiterung 5b",
+"x": "Ein anderes Vorhaben hat bereits diese Bezeichnung",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.5b1": {
+"k": "UC-08 Erweiterung, Schritt 5b1",
+"x": "Das System zeigt beim Feld, welches Vorhaben die Bezeichnung schon trägt, und lässt nicht speichern. Weiter bei Schritt 4.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.7a": {
+"k": "UC-08 Erweiterung 7a",
+"x": "Die Bezeichnung wurde geändert und das Vorhaben hat eine Liste in Apple Erinnerungen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08.7a1": {
+"k": "UC-08 Erweiterung, Schritt 7a1",
+"x": "Das System benennt die Liste mit um (A-45). Gelingt das nicht, speichert es die Angaben trotzdem und meldet, dass die Liste ihren alten Namen behält.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08*a": {
+"k": "UC-08 Erweiterung *a",
+"x": "Der Nutzer bricht ab",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-08*a1": {
+"k": "UC-08 Erweiterung, Schritt *a1",
+"x": "Das System verwirft die Änderungen ohne Rückfrage, wie UC-01 *a (Q-INT-01-66).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
 "UC-12.1a": {
 "k": "UC-12 Erweiterung 1a",
 "x": "Der Nutzer wählt bei einer Erinnerung, sie nur im Vorhaben zu führen",
@@ -1778,18 +2156,24 @@ const SPEC = {
 },
 "UC-12.1b1": {
 "k": "UC-12 Erweiterung, Schritt 1b1",
-"x": "Das System fordert ein Stichwort an und zeigt die passenden Erinnerungen aus allen Listen, jeweils mit Liste und Fälligkeit. ⚠️ Annahme A-35: Suche und Anzeige.",
+"x": "Das System zeigt alle offenen Erinnerungen aus allen Listen, nach Liste gruppiert, jeweils mit Fälligkeit (Q-INT-01-72). ⚠️ Annahme A-43.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#erweiterungen"
 },
 "UC-12.1b2": {
 "k": "UC-12 Erweiterung, Schritt 1b2",
-"x": "Der Nutzer wählt eine oder mehrere Erinnerungen.",
+"x": "Der Nutzer gibt ein Stichwort ein; das System zeigt nur noch die passenden Erinnerungen. ⚠️ Annahme A-35: Suche und Anzeige. (Ohne Stichwort weiter bei 1b3.)",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#erweiterungen"
 },
 "UC-12.1b3": {
 "k": "UC-12 Erweiterung, Schritt 1b3",
+"x": "Der Nutzer wählt eine oder mehrere Erinnerungen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#erweiterungen"
+},
+"UC-12.1b4": {
+"k": "UC-12 Erweiterung, Schritt 1b4",
 "x": "Das System verknüpft sie mit dem Vorhaben und zeigt sie in seiner Aufgabenliste an. Die Erinnerungen bleiben in ihren bisherigen Listen. ⚠️ Annahme A-34. Das Szenario endet.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#erweiterungen"
@@ -1877,6 +2261,192 @@ const SPEC = {
 "x": "Das System öffnet die Erinnerungen-App, nach Möglichkeit direkt bei dieser Erinnerung (siehe Technologievariationen).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#erweiterungen"
+},
+"UC-13.1": {
+"k": "UC-13 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt eine Aufgabe zum Bearbeiten. ⚠️ Annahme A-36: gilt für beide Arten von Aufgaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#hauptszenario"
+},
+"UC-13.2": {
+"k": "UC-13 Hauptszenario, Schritt 2",
+"x": "Das System zeigt die bearbeitbaren Angaben der Aufgabe mit ihren aktuellen Werten: Bezeichnung, Beschreibung, Fälligkeit und Priorität (A-37), dazu die Art der Aufgabe (lokal oder Erinnerung mit Liste).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#hauptszenario"
+},
+"UC-13.3": {
+"k": "UC-13 Hauptszenario, Schritt 3",
+"x": "Der Nutzer ändert eine oder mehrere Angaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#hauptszenario"
+},
+"UC-13.4": {
+"k": "UC-13 Hauptszenario, Schritt 4",
+"x": "Der Nutzer bestätigt die Änderung.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#hauptszenario"
+},
+"UC-13.5": {
+"k": "UC-13 Hauptszenario, Schritt 5",
+"x": "Das System prüft, dass die Bezeichnung nicht leer ist, speichert die Änderung und zeigt die Aufgabe mit den neuen Angaben an.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#hauptszenario"
+},
+"UC-13.3a": {
+"k": "UC-13 Erweiterung 3a",
+"x": "Der Nutzer ändert nur rasch eine einzelne Angabe",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.3a1": {
+"k": "UC-13 Erweiterung, Schritt 3a1",
+"x": "Der Nutzer ändert die Angabe direkt dort, wo die Aufgabe in der Liste steht (NFA-BEN-07); das Verlassen der Angabe gilt als Bestätigung. Weiter bei Schritt 5.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.3b": {
+"k": "UC-13 Erweiterung 3b",
+"x": "Der Nutzer will die Aufgabe zur Erinnerung machen oder wieder nur im Vorhaben führen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.3b1": {
+"k": "UC-13 Erweiterung, Schritt 3b1",
+"x": "Weiter mit UC-12 (Hauptszenario bzw. Erweiterung 1a).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.3c": {
+"k": "UC-13 Erweiterung 3c",
+"x": "Der Nutzer will Angaben ändern, die nur Apple Erinnerungen kennt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.3c1": {
+"k": "UC-13 Erweiterung, Schritt 3c1",
+"x": "Das System öffnet die Erinnerung in der Erinnerungen-App (UC-12 *d).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.5a": {
+"k": "UC-13 Erweiterung 5a",
+"x": "Die Bezeichnung ist leer",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.5a1": {
+"k": "UC-13 Erweiterung, Schritt 5a1",
+"x": "Das System weist beim Feld darauf hin und speichert nicht. Weiter bei Schritt 3.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.5b": {
+"k": "UC-13 Erweiterung 5b",
+"x": "Die Aufgabe ist eine Erinnerung",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.5b1": {
+"k": "UC-13 Erweiterung, Schritt 5b1",
+"x": "Das System speichert die Änderung zuerst in Apple Erinnerungen und übernimmt sie erst danach im Vorhaben (NFA-DAT-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13.5b2": {
+"k": "UC-13 Erweiterung, Schritt 5b2",
+"x": "Schlägt das Speichern in Erinnerungen fehl (kein Zugriff, Erinnerung nicht mehr vorhanden), meldet das System es; die Aufgabe bleibt unverändert. Ist die Erinnerung nicht mehr vorhanden, weiter mit UC-12 *b.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13*a": {
+"k": "UC-13 Erweiterung *a",
+"x": "Der Nutzer bricht ab",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13*a1": {
+"k": "UC-13 Erweiterung, Schritt *a1",
+"x": "Das System verwirft die Änderungen ohne Rückfrage, wie UC-01 *a (Q-INT-01-66).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13*b": {
+"k": "UC-13 Erweiterung *b",
+"x": "Die Erinnerung wird gleichzeitig in Apple Erinnerungen geändert",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-13*b1": {
+"k": "UC-13 Erweiterung, Schritt *b1",
+"x": "Erinnerungen ist massgebend: Das System zeigt nach dem Speichern den Stand aus Erinnerungen an (FA-AUF-05).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
+},
+"UC-14.1a": {
+"k": "UC-14 Erweiterung 1a",
+"x": "Die Aufgabe ist eine Erinnerung",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1a1": {
+"k": "UC-14 Erweiterung, Schritt 1a1",
+"x": "Das System fragt, ob es nur die Verknüpfung entfernen oder auch die Erinnerung in Apple Erinnerungen löschen soll, oder ob der Nutzer abbricht.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1a2": {
+"k": "UC-14 Erweiterung, Schritt 1a2",
+"x": "Der Nutzer wählt «nur die Verknüpfung»: Das System entfernt die Aufgabe aus dem Vorhaben und den Rückverweis aus der Erinnerung; die Erinnerung bleibt in ihrer Liste. Das System holt sie nicht wieder ins Vorhaben, auch wenn sie in der Liste des Vorhabens liegt (UC-12 *c). ⚠️ Annahme A-41. Das Szenario endet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1a3": {
+"k": "UC-14 Erweiterung, Schritt 1a3",
+"x": "Der Nutzer wählt «auch die Erinnerung»: Das System löscht die Erinnerung in Apple Erinnerungen und entfernt danach die Aufgabe aus dem Vorhaben. Das Szenario endet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1a4": {
+"k": "UC-14 Erweiterung, Schritt 1a4",
+"x": "Der Nutzer bricht ab: Alles bleibt unverändert.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1b": {
+"k": "UC-14 Erweiterung 1b",
+"x": "Die Erinnerung ist in Apple Erinnerungen nicht mehr vorhanden",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1b1": {
+"k": "UC-14 Erweiterung, Schritt 1b1",
+"x": "Das System entfernt die Aufgabe ohne Rückfrage, wie eine lokale Aufgabe.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1a3a": {
+"k": "UC-14 Erweiterung 1a3a",
+"x": "Das Löschen in Apple Erinnerungen schlägt fehl",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.1a3a1": {
+"k": "UC-14 Erweiterung, Schritt 1a3a1",
+"x": "Das System meldet es; die Aufgabe bleibt im Vorhaben (NFA-DAT-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.2a": {
+"k": "UC-14 Erweiterung 2a",
+"x": "Der Nutzer macht das Entfernen rückgängig",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-14.2a1": {
+"k": "UC-14 Erweiterung, Schritt 2a1",
+"x": "Das System stellt die Aufgabe mit allen Angaben am selben Platz wieder her.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
 }
 };
 /* SPEC-END */

@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.4
+version: 0.5
 ---
 
 # Anforderungen
 
-> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) bzw. UC-02 v1.1 und UC-12 v1.0 (B-42, 20.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
+> **Status: Entwurf** · Version 0.5 (gegenüber v0.4: Bearbeiten und Bedienung FA-VOR-17, FA-VOR-18, FA-AUF-12 bis FA-AUF-14, NFA-BEN-05 bis NFA-BEN-07; FA-VOR-14, FA-AUF-03 ergänzt; FA-AUF-11 geändert, wieder Entwurf; B-48) · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) bzw. UC-02 v1.1 und UC-12 v1.0 (B-42, 20.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
 >
 > Satzschablone, Verbindlichkeit (muss/soll/kann) und IDs: siehe [Konventionen](../90-vorgehen/konventionen.md). «Ich» bezeichnet den Nutzer (= Auftraggeber). Begriffe in **Fettschrift** sind im [Datenmodell](../30-datenmodell/datenmodell.md) bzw. [Glossar](../30-datenmodell/glossar.md) erklärt.
 > Annahmen (⚠️ `A-nn`) und offene Fragen (`F-nn`): [Annahmen und offene Fragen](annahmen-und-fragen.md).
@@ -29,9 +29,11 @@ version: 0.4
 | FA-VOR-11 | Die App muss die Übersicht der Vorhaben **sortiert** anzeigen, mindestens nach **Kritikalität**, **Name** und **nächstem Termin**. ⚠️ A-25 | Q-INT-01-36, A-25 | Entwurf |
 | FA-VOR-12 | Die App muss mir die Möglichkeit bieten, die **Sortierung** der Übersicht zu **ändern**. *Standardsortierung offen (F-18).* | Q-INT-01-36 | Entwurf |
 | FA-VOR-13 | Die App muss mir die Möglichkeit bieten, einem Vorhaben eine **Kritikalität** zuzuordnen. ⚠️ A-26, F-15 | Q-INT-01-36, A-26 | Freigegeben |
-| FA-VOR-14 | Die App muss mir die Möglichkeit bieten, die Angaben eines Vorhabens **nachträglich zu ergänzen und zu ändern** (Ziel, geplantes Ende, Abschlusskriterien, Kritikalität). | Q-INT-01-34 | Entwurf |
+| FA-VOR-14 | Die App muss mir die Möglichkeit bieten, die Angaben eines Vorhabens **nachträglich zu ergänzen und zu ändern**: **Bezeichnung**, **Ziel**, **Beschreibung**, Startdatum, geplantes Ende, Abschlusskriterien und Kritikalität. | Q-INT-01-34, Q-INT-01-71 | Entwurf |
 | FA-VOR-15 | Die App muss mir die Möglichkeit bieten, das **Startdatum** eines Vorhabens festzuhalten. Ein Vorhaben ist *geplant* bis zum Startdatum und *laufend* ab dem Startdatum. | Q-INT-01-44 | Freigegeben |
 | FA-VOR-16 | Die App muss mir die Möglichkeit bieten, ein geplantes Vorhaben **manuell zu starten**. ⚠️ A-31 | Q-INT-01-44, A-31 | Entwurf |
+| FA-VOR-17 | Die App muss mir die Möglichkeit bieten, ein Vorhaben mit einer **Beschreibung** (freier Text) zu ergänzen. ⚠️ A-40 | Q-INT-01-71, A-40 | Entwurf |
+| FA-VOR-18 | Die **Bezeichnung** eines Vorhabens muss **eindeutig** sein, darf **nicht leer** sein und muss **mindestens 2 Zeichen** haben. Verletzt eine Eingabe die Regel, muss die App es beim Feld anzeigen und darf nicht speichern. ⚠️ A-38, A-39 | Q-INT-01-71, A-38, A-39 | Entwurf |
 
 ### 1.2 Aufgaben (AUF)
 
@@ -39,7 +41,7 @@ version: 0.4
 |---|---|---|---|
 | FA-AUF-01 | Die App muss mir die Möglichkeit bieten, zu einem Vorhaben **Aufgaben** zu erfassen. | Q-INT-01-02, Q-INT-01-04 | Freigegeben |
 | FA-AUF-02 | Die App muss mir die Möglichkeit bieten, einer Aufgabe ein **Fälligkeitsdatum** zuzuordnen. Das Fälligkeitsdatum ist freiwillig («vielleicht auch mit Fälligkeitsdatum»). ⚠️ A-22 | Q-INT-01-04, A-22 | Freigegeben |
-| FA-AUF-03 | Die App muss mir die Möglichkeit bieten, eine Aufgabe als **erledigt** zu kennzeichnen. ⚠️ A-01 | A-01 | Entwurf |
+| FA-AUF-03 | Die App muss mir die Möglichkeit bieten, eine Aufgabe als **erledigt** zu kennzeichnen. Erledigte Aufgaben bleiben sichtbar. ⚠️ A-01, A-44 | A-01, A-44 | Entwurf |
 | FA-AUF-04 | Die App muss mir die Möglichkeit bieten, eine Aufgabe mit **Kontakten** zu verknüpfen. | Q-INT-01-06 | Entwurf |
 | FA-AUF-05 | Die App muss mir die Möglichkeit bieten, eine Aufgabe als **Erinnerung in Apple Erinnerungen** zu führen. Eine solche Aufgabe liegt in Erinnerungen und wird **von dort gelesen**; Erinnerungen ist für sie massgebend. | Q-INT-01-56, Q-INT-01-60 | Freigegeben |
 | FA-AUF-06 | Die App muss mir die Möglichkeit bieten, einer Aufgabe eine **Beschreibung** zu geben. Die Beschreibung ist freiwillig. | Q-INT-01-59 | Freigegeben |
@@ -47,7 +49,10 @@ version: 0.4
 | FA-AUF-08 | Die App muss die Aufgaben eines Vorhabens als **eine Liste** zeigen, lokale Aufgaben und Erinnerungen gemeinsam, und die beiden Arten **unterscheidbar darstellen** (Kästchen bzw. Erinnerung mit Name der Liste). | Q-INT-01-56, Q-INT-01-58, Q-INT-01-60 | Freigegeben |
 | FA-AUF-09 | Die App muss mir die Möglichkeit bieten, eine **lokale Aufgabe in eine Erinnerung umzuwandeln**. Dabei gehen keine Angaben verloren. | Q-INT-01-57 | Freigegeben |
 | FA-AUF-10 | Die App muss mir die Möglichkeit bieten, eine **Erinnerung in eine lokale Aufgabe umzuwandeln**; die Erinnerung wird danach in Erinnerungen **gelöscht**. Vorher fragt die App nach. | Q-INT-01-57, Q-INT-01-60 | Freigegeben |
-| FA-AUF-11 | Die App muss mir die Möglichkeit bieten, nach **bestehenden Erinnerungen zu suchen** und sie mit einem Vorhaben zu **verlinken**. ⚠️ A-34, A-35 | Q-INT-01-61, A-34, A-35 | Freigegeben |
+| FA-AUF-11 | Die App muss mir die Möglichkeit bieten, nach **bestehenden Erinnerungen zu suchen** und sie mit einem Vorhaben zu **verlinken**. **Ohne Suchbegriff** listet sie **alle** Erinnerungen auf. ⚠️ A-34, A-35, A-43 | Q-INT-01-61, Q-INT-01-72, A-34, A-35, A-43 | Entwurf (Änderung von Freigegeben) |
+| FA-AUF-12 | Die App muss mir die Möglichkeit bieten, eine **Aufgabe nachträglich zu bearbeiten**, als lokale Aufgabe wie als verknüpfte Erinnerung. ⚠️ A-36, A-37 | Q-INT-01-69, A-36, A-37 | Entwurf |
+| FA-AUF-13 | Die App muss mir die Möglichkeit bieten, eine **lokale Aufgabe ohne Rückfrage zu löschen**. ⚠️ A-42 | Q-INT-01-70, A-42 | Entwurf |
+| FA-AUF-14 | Die App muss mir die Möglichkeit bieten, eine **verknüpfte Erinnerung** aus dem Vorhaben zu **entfernen**. Vorher fragt sie, ob **nur die Verknüpfung** oder **auch die Erinnerung** in Apple Erinnerungen gelöscht werden soll; **Abbrechen** ist möglich. ⚠️ A-41 | Q-INT-01-70, A-41 | Entwurf |
 
 ### 1.3 Termine und Fristen (TER)
 
@@ -105,6 +110,9 @@ version: 0.4
 | NFA-BEN-02 | Die App muss auf dem **Mac** (Hauptgerät neben dem iPhone) nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar. | Q-INT-01-09 | Freigegeben |
 | NFA-BEN-03 | Die App muss auf dem **iPad** nutzbar sein: Alle Funktionen der ausgearbeiteten Use Cases sind dort ausführbar. | Q-INT-01-09 | Freigegeben |
 | NFA-BEN-04 | Ein Vorhaben (und ⚠️ A-30 auch ein Eckpunkt) muss sich in **einer einzigen Erfassungsmaske** anlegen lassen, ohne Schrittfolge mit «Weiter». Die wesentlichen Angaben stehen direkt in der Maske, optionale Angaben weiter unten (eingeklappt) oder lassen sich später ergänzen. Prüfbar: Anlegen mit Bezeichnung erfordert höchstens eine Eingabe und eine Bestätigung. ⚠️ A-28 | Q-INT-01-34, A-28, A-30 | Freigegeben |
+| NFA-BEN-05 | Auf Geräten mit **genügend Platz** (iPad, Mac) muss die App den Platz **sinnvoll nutzen**: Die Vorhaben stehen **neben** dem gewählten Vorhaben, sodass man zwischen Vorhaben wechselt, ohne zurückzugehen. ⚠️ A-46 | Q-INT-01-74, A-46 | Entwurf |
+| NFA-BEN-06 | Die Bedienung muss **geräteoptimiert** sein: auf iPhone und iPad für **Touch**, auf dem Mac für **Maus, Trackpad und Tastatur**; auf dem iPad zusätzlich für **Maus und Tastatur**, wenn sie angeschlossen sind. ⚠️ A-47 | Q-INT-01-75, A-47 | Entwurf |
+| NFA-BEN-07 | Aufgaben müssen sich **schnell** bearbeiten lassen: häufige Änderungen (umbenennen, abhaken, Fälligkeit, Priorität) ohne Wechsel in eine andere Ansicht; alle Angaben an einem Ort. Die Form (Dialog, inline oder Kombination) wird anhand des Prototyps entschieden (F-26). | Q-INT-01-73, Q-INT-01-74 | Entwurf |
 
 ### 2.2 Datenschutz und Datenhaltung (DAT)
 

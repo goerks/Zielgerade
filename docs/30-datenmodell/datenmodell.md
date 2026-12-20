@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.4
+version: 0.5
 ---
 
 # Datenmodell (fachlich) – zugleich Glossar
 
-> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> **Status: Entwurf** · Version 0.5 (gegenüber v0.4: Vorhaben mit Beschreibung und Regel für die Bezeichnung; gelöste Verknüpfungen; B-48) · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
 > Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
 > Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
 
@@ -18,12 +18,14 @@ classDiagram
     class Vorhaben {
         Text bezeichnung
         Text ziel ?
+        Text beschreibung ?
         Datum startdatum ?
         Datum geplantesEnde ?
         Aufzählung kritikalitaet
         Aufzählung status
         Datum abgeschlossenAm ?
         Kennung erinnerungsliste ?
+        Kennung geloesteErinnerungen ?
     }
     class Abschlusskriterium {
         Text beschreibung
@@ -101,14 +103,16 @@ Ein zeitlich begrenztes Unterfangen mit klarem Umfang, einem Ziel und einem klar
 
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
-| bezeichnung | Text | Kurzer Name, z. B. «Renovation Eigentümergemeinschaft». Einzige Pflichtangabe. | FA-VOR-01, ⚠️ A-09 |
+| bezeichnung | Text | Kurzer Name, z. B. «Renovation Eigentümergemeinschaft». Einzige Pflichtangabe; eindeutig über alle Vorhaben, mindestens 2 Zeichen (verglichen ohne Gross-/Kleinschreibung und Randleerzeichen). | FA-VOR-01, FA-VOR-18, ⚠️ A-09, A-38 |
+| beschreibung | Text? | Hintergrund und Rahmen des Vorhabens, in eigenen Worten; ergänzt das Ziel. | FA-VOR-17, ⚠️ A-40 |
 | ziel | Text? | Was mit dem Vorhaben erreicht werden soll, in eigenen Worten. Leer = «Ziel noch offen». | FA-VOR-02, ⚠️ A-08 |
 | geplantesEnde | Datum? | Wann das Vorhaben voraussichtlich abgeschlossen ist. Darf leer oder ungefähr sein; wie «ungefähr» abgebildet wird (z. B. Datum mit Genauigkeit), ist offen (F-12). | FA-VOR-05, ⚠️ A-11 |
 | kritikalitaet | Aufzählung: *hoch*, *mittel*, *tief* | Wie kritisch das Vorhaben ist; Grundlage der Sortierung. Anfangswert *hoch* (Q-INT-01-43). | FA-VOR-13, A-26 |
 | startdatum | Datum? | Ab wann das Vorhaben läuft. Manuell starten = Startdatum auf heute setzen (⚠️ A-31). | FA-VOR-15, FA-VOR-16 |
 | status | Aufzählung: *geplant*, *laufend*, *abgeschlossen* | Stand des Vorhabens: *geplant* ohne oder vor dem Startdatum, *laufend* ab dem Startdatum, *abgeschlossen* nach UC-09. *Geplant* und *laufend* ergeben sich aus dem Startdatum. | FA-VOR-07, FA-VOR-15, Q-INT-01-44 |
 | abgeschlossenAm | Datum? | Wann das Vorhaben als abgeschlossen gekennzeichnet wurde. | FA-VOR-07, ⚠️ A-23 |
-| erinnerungsliste | Kennung? | Die eigene Liste des Vorhabens in Apple Erinnerungen. Leer, bis die erste Aufgabe zur Erinnerung wird (⚠️ A-33). | FA-INT-04 |
+| erinnerungsliste | Kennung? | Die eigene Liste des Vorhabens in Apple Erinnerungen. Leer, bis die erste Aufgabe zur Erinnerung wird (⚠️ A-33). Trägt die Bezeichnung des Vorhabens, auch nach dem Umbenennen (⚠️ A-45). | FA-INT-04 |
+| geloesteErinnerungen | Kennung (mehrere) | Erinnerungen, deren Verknüpfung der Nutzer entfernt hat; das System holt sie nicht wieder ins Vorhaben (UC-14 1a2). | FA-AUF-14, ⚠️ A-41 |
 
 **Zustand** und **Fortschritt** in der Übersicht sind abgeleitete Grössen, keine gespeicherten Attribute (⚠️ A-27, siehe Glossar).
 

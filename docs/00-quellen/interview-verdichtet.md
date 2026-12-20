@@ -115,3 +115,12 @@ version: 0.2
 | Q-INT-01-65 | Bestehende Erinnerungen sollen sich auch **über das Plus** (Hinzufügen) **suchen und direkt einbinden** lassen, nicht nur neue Aufgaben anlegen. | B-44 |
 | Q-INT-01-66 | **Abbrechen ohne Rückfrage:** Wer die Erfassung abbricht, bricht ab; es braucht **keine Bestätigung** («Verwerfen») mehr. Ersetzt Q-INT-01-42, soweit dort die Rückfrage bestätigt wurde. | B-44 |
 | Q-INT-01-67 | **Freigabe von UC-01 v1.1 und UC-02 v1.2** (Abbrechen ohne Rückfrage). Der Stand soll in den Hauptzweig **main** übernommen werden; Korrekturen nach der Prüfung durch den Auftraggeber folgen in einem **neuen Branch**. | B-46 |
+| Q-INT-01-68 | Die nächste Iteration umfasst **weitere Use Cases** und vor allem **UI-Design und Bedienbarkeit**. Die neuen Use Cases sollen erfasst und **ausgeschmückt** werden. | B-48 |
+| Q-INT-01-69 | Eine Aufgabe («Erinnerung») muss sich **bearbeiten** lassen, sowohl als **lokale** Aufgabe als auch als verknüpfte **Erinnerung**. | B-48 |
+| Q-INT-01-70 | Eine Aufgabe muss sich **löschen** lassen. Eine **lokale** Aufgabe wird **ohne Bestätigung** gelöscht. Bei einer **verlinkten Erinnerung** fragt die App, ob **nur der Link** oder **auch die Erinnerung** gelöscht werden soll; **Abbrechen** muss möglich sein. | B-48 |
+| Q-INT-01-71 | **Bezeichnung**, **Ziel** und **Beschreibung** eines Vorhabens müssen sich **nachträglich ändern** lassen. Die Bezeichnung muss **eindeutig** sein, darf **nicht leer** sein und hat **mindestens 2 Zeichen**. | B-48 |
+| Q-INT-01-72 | Beim **Verlinken** einer Erinnerung sollen sich **ohne Suchbegriff alle Erinnerungen auflisten** lassen. | B-48 |
+| Q-INT-01-73 | Für das Bearbeiten von Aufgaben soll es **einen oder mehrere Prototypen** geben: im **Dialog**, **inline** oder als **Kombination** von beidem. | B-48 |
+| Q-INT-01-74 | Es braucht eine **Mac-, iPad- und iPhone-Variante** (allenfalls als eigenes Paket). Ist **genügend Platz** vorhanden, soll er **sinnvoll genutzt** werden, z. B. für eine bessere **Navigation über die Vorhaben hinweg**. | B-48 |
+| Q-INT-01-75 | Die Bedienung soll **geräteoptimiert** sein: **Touch** bzw. **Maus**; auf dem **iPad** wird teilweise auch die **Maus** verwendet. | B-48 |
+| Q-INT-01-76 | Der Agent schnürt ein **sinnvolles Paket** für die nächste Runde, baut es danach auf Basis von **main** (vorher zusammenführen) und beschreibt **mögliche weitere Pakete**. | B-48 |

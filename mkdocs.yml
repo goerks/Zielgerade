@@ -60,7 +60,11 @@ nav:
       - Übersicht: 20-use-cases/index.md
       - UC-01 Vorhaben aufsetzen: 20-use-cases/UC-01-vorhaben-aufsetzen.md
       - UC-02 Eckpunkte erfassen: 20-use-cases/UC-02-eckpunkte-erfassen.md
+      - UC-04 Aufgabe erledigen: 20-use-cases/UC-04-aufgabe-erledigen.md
+      - UC-08 Vorhaben bearbeiten: 20-use-cases/UC-08-vorhaben-bearbeiten.md
       - UC-12 Aufgaben mit Erinnerungen verknüpfen: 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md
+      - UC-13 Aufgabe bearbeiten: 20-use-cases/UC-13-aufgabe-bearbeiten.md
+      - UC-14 Aufgabe entfernen: 20-use-cases/UC-14-aufgabe-entfernen.md
       - Vorlage: 20-use-cases/vorlage.md
   - Datenmodell:
       - Datenmodell: 30-datenmodell/datenmodell.md
@@ -81,6 +85,7 @@ nav:
   - Umsetzung:
       - Inkrement 1: 70-umsetzung/inkrement-1.md
       - Inkrement 2 (Entwurf): 70-umsetzung/inkrement-2.md
+      - Inkrement 3 (Entwurf): 70-umsetzung/inkrement-3.md
   - Rückverfolgbarkeit: 60-traceability/index.md
   - Vorgehen:
       - Vorgehen: 90-vorgehen/vorgehen.md
