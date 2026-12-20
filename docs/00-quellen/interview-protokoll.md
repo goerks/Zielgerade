@@ -211,3 +211,23 @@ B-44 als Q-INT-01-64 bis Q-INT-01-66 aufgenommen. Suchen und Verlinken bestehend
 ## B-47 · Agent (gekürzt)
 
 B-46 als Q-INT-01-67 aufgenommen, gedeutet als Antwort auf die beiden Fragen in B-45: UC-01 v1.1 und UC-02 v1.2 sind freigegeben; der Stand wird in den Hauptzweig main übernommen («Emer» = mergen, F-24); Rückmeldungen aus der anschliessenden Prüfung werden in einem neuen Branch korrigiert. Abbrechen ohne Rückfrage umgesetzt.
+
+## B-48 · Auftraggeber · Nächste Iteration: weitere Use Cases, UI-Design und Bedienbarkeit
+
+> Hier ist bereits die Aufgabe für die nächste Iteration. Hierbei geht es um mehrere zusätzliche use cases und vor allem ui design/usability. Ich starte mit den neuen Use Cases (bitte als use cases erfassen und ausschmücken):
+>
+> * Erinnerung bearbeiten (beides lokal und in erinnerung)
+> * Erinnerung löschen (bei lokalen erinnerungen ist keine bestätigung nötig, bei verlinkten erinnerungen schon, dort muss abgefragt werden, ob nur der link oder auch die erinnerung gelöscht werden soll oder abbrechen erlauben)
+> * Ziel und beschreibung des vorhabens, sowie name nachträglich editierbar machen. der name muss eindeutig sein und darf nicht leer sein (mind. 2 zeichen)
+> * Bei Erinnerung verlinken soll es auch möglich sein alle erinnerungen aufzulisten, wenn kein suchbegriff vorliegt.
+>
+> Usabiltiy:
+>
+> * Entwerfe einen oder mehrere prototypen, um erinnerungen in einem dialog oder inline zu editieren (oder auch eine kombination von beidem)
+> * Desktop (mac), ipad und iphone variante bauen (vielleicht ein eigenes ticket). dabei ist es wichtig dass bei genügend platz dieser auch sinnvoll genutzt wird (z.B. eine bessere navibation vorgehensübergreifend). zudem soll die bedienung device-optimiert sein (also touch vs. maus, obwohl ich beim ipad auch z.T. die Maus verwende)
+>
+> Schnüre ein sinnvolles packet für die nächste Runde, welches du anschliessend basierend auf main (zuvor muss gemerged sein) bauen wirst. definiere mögliche andere packete.
+
+## B-49 · Agent (gekürzt)
+
+B-48 als Q-INT-01-68 bis Q-INT-01-76 aufgenommen. «Erinnerung» in B-48 gedeutet als **Aufgabe** beider Arten (lokale Aufgabe und verknüpfte Erinnerung, ⚠️ A-36). Als Entwurf: neue UC-13 «Aufgabe bearbeiten» und UC-14 «Aufgabe entfernen», UC-08 ausgearbeitet («Vorhaben bearbeiten»), UC-04 «Aufgabe erledigen» ausgearbeitet (gehört zum Bearbeiten), UC-12 v1.1 (alle Erinnerungen ohne Suchbegriff), UC-01 v1.2 (Regel für die Bezeichnung auch beim Aufsetzen, ⚠️ A-39), neue Anforderungen und ein Klick-Prototyp mit drei Bearbeitungsvarianten für iPhone, iPad und Mac. Paket «Inkrement 3: Bearbeiten und Bedienung» und mögliche weitere Pakete in [Inkrement 3](../70-umsetzung/inkrement-3.md). Zur Freigabe vorgelegt.

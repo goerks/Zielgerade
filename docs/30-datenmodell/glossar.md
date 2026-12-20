@@ -1,17 +1,21 @@
 ---
 status: Entwurf
-version: 0.3
+version: 0.4
 ---
 
 # Glossar (ergänzend zum Datenmodell)
 
-> **Status: Entwurf** · Version 0.3 (gegenüber v0.2: Erinnerung, lokale Aufgabe, Liste des Vorhabens, Umwandeln, Verlinken) · Version 0.2: Fortschritt, Kritikalität, Zustand · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
+> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: Entfernen, Inspektor, Seitenleiste, Verknüpfung lösen) · Version 0.3 (gegenüber v0.2: Erinnerung, lokale Aufgabe, Liste des Vorhabens, Umwandeln, Verlinken) · Version 0.2: Fortschritt, Kritikalität, Zustand · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
 
 ## Fachbegriffe
 
 | Begriff | Bedeutung |
 |---|---|
 | **Abgleich** | Alle Geräte (iPhone, iPad, Mac) zeigen denselben Datenstand. ⚠️ A-05 |
+| **Entfernen** (einer Aufgabe) | Die Aufgabe verschwindet aus dem Vorhaben. Bei einer Erinnerung entweder durch **Verknüpfung lösen** oder zusätzlich durch Löschen in Apple Erinnerungen (UC-14). |
+| **Inspektor** | Bereich mit allen Angaben der gewählten Aufgabe; auf iPad und Mac rechts neben der Liste, auf dem iPhone als Blatt (⚠️ A-46, F-26). |
+| **Seitenleiste** | Spalte links mit allen Vorhaben auf iPad und Mac, zum Wechseln zwischen Vorhaben ohne zurückzugehen (⚠️ A-46). |
+| **Verknüpfung lösen** | Eine Erinnerung gehört nicht mehr zum Vorhaben, bleibt aber in Apple Erinnerungen bestehen (⚠️ A-41). |
 | **Adressbuch** | Die Apple-App *Kontakte* des Nutzers (iCloud). |
 | **Apple Kalender** | Die Kalender-App des Nutzers (iCloud). |
 | **Apple Erinnerungen** | Die Aufgabenliste von Apple («Erinnerungen»). |
