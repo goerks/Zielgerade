@@ -147,7 +147,11 @@ def main() -> int:
                 continue
             except Exception as e:  # noqa: BLE001
                 print(f"Hinweis: {kandidat} nicht verwendbar ({e}), nehme Vorlage")
-        shutil.copy(VORLAGE / "bilder" / f"{name}.jpg", ziel / "bilder" / f"{name}.jpg")
+        vorlage = VORLAGE / "bilder" / f"{name}.jpg"
+        if vorlage.exists():
+            shutil.copy(vorlage, ziel / "bilder" / f"{name}.jpg")
+        else:
+            print(f"Hinweis: kein Bild für {name} (weder aus der CI noch als Vorlage)")
     print(f"Website erzeugt in {ziel}: {len(BILDER)} Bilder ({neu} aus der CI), Datenschutzprüfung bestanden.")
     return 0
 
