@@ -7,9 +7,8 @@ extension Color {
     static let alpenAkzent = Color(red: 0xD9 / 255, green: 0x54 / 255, blue: 0x2B / 255)
     static let alpenOrange = Color(red: 0xF3 / 255, green: 0x9A / 255, blue: 0x4A / 255)
     static let alpenViolett = Color(red: 0x8E / 255, green: 0x3B / 255, blue: 0x8A / 255)
-    /// Gedämpfter Ton für die Auswahl in der Seitenleiste auf dem Mac (Wunsch Auftraggeber 21.12.: Rot «abschwächen»);
-    /// ruhiges Terrakotta, weisse Schrift bleibt lesbar.
-    static let alpenAuswahl = Color(red: 0xA8 / 255, green: 0x6E / 255, blue: 0x5C / 255)
+    // Auswahl in der Seitenleiste auf dem Mac (Wunsch Auftraggeber 21.12.: Rot «abschwächen»): gedämpftes Terrakotta #A86E5C
+    // als Mac-Variante von AccentColor im Asset-Katalog. `.tint` wirkt auf die Auswahl der Seitenleiste nicht (CI-Lauf 9dcb0a9).
 }
 
 enum Alpenglühen {
