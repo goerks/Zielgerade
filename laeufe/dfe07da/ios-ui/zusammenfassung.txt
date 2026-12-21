@@ -1,0 +1,18 @@
+objc[15131]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106064310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10610c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (42.087 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (17.320 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (17.689 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (25.169 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (30.095 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (30.918 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (41.359 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (28.261 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (27.505 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (58.066 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (35.939 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (31.190 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (27.058 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (32.071 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (34.599 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (44.358 seconds).
+** TEST EXECUTE SUCCEEDED **
