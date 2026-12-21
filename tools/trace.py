@@ -19,7 +19,7 @@ DOCS = ROOT / "docs"
 OUT = DOCS / "60-traceability" / "index.md"
 
 F_INTERVIEW = DOCS / "00-quellen" / "interview-verdichtet.md"
-F_PROTOKOLL = DOCS / "00-quellen" / "interview-protokoll.md"
+F_PROTOKOLL = DOCS / "00-quellen" / "interview-anonymisiert.md"
 F_ANF = DOCS / "10-anforderungen" / "anforderungen.md"
 F_ANN = DOCS / "10-anforderungen" / "annahmen-und-fragen.md"
 F_UC_INDEX = DOCS / "20-use-cases" / "index.md"
@@ -287,7 +287,7 @@ def main() -> int:
     for a in annahmen:
         if verwendet.get(a, set()) <= {"10-anforderungen/annahmen-und-fragen.md"}:
             befunde.add("Warnung", a, "Annahme wird ausserhalb der Liste nirgends verwendet")
-    quell_dateien = {"00-quellen/interview-verdichtet.md", "00-quellen/interview-protokoll.md"}
+    quell_dateien = {"00-quellen/interview-verdichtet.md", "00-quellen/interview-anonymisiert.md"}
     for q in quellen:
         genutzt = any(q in r["quellen"] for r in anforderungen.values())
         andere = verwendet.get(q, set()) - quell_dateien
@@ -307,6 +307,14 @@ def main() -> int:
             befunde.add("Fehler", ident, f"unbekannter Status «{req['status']}»")
         if req["status"] == "Freigegeben" and front_status(F_ANF) == "Entwurf":
             pass  # einzelne Freigaben in einem Entwurfsdokument sind erlaubt
+
+    # --- Datenschutz: keine Begriffe aus der Sperrliste (CLAUDE.md Regel 6) -------
+    import sperrliste
+    if sperrliste.begriffe():
+        for datei in sperrliste.treffer_im_repository():
+            befunde.add("Fehler", datei, "enthält einen Begriff aus der Sperrliste (Wert nicht ausgegeben)")
+    else:
+        befunde.add("Hinweis", "Sperrliste", "keine Sperrliste gesetzt (SPERRLISTE oder .sperrliste), Prüfung übersprungen")
 
     # --- Ausgabe ----------------------------------------------------------------
     for level, where, text in befunde.items:
@@ -362,7 +370,7 @@ def render(quellen, anforderungen, use_cases, entitaeten, annahmen, fragen, fa_z
     out += ["", "## Quelle → Anforderungen und weitere Artefakte", "", "| Quelle | Anforderungen | weitere Artefakte |", "|---|---|---|"]
     for q in quellen:
         reqs = [i for i, r in anforderungen.items() if q in r["quellen"]]
-        andere = sorted(verwendet.get(q, set()) - {"00-quellen/interview-verdichtet.md", "00-quellen/interview-protokoll.md", "10-anforderungen/anforderungen.md"})
+        andere = sorted(verwendet.get(q, set()) - {"00-quellen/interview-verdichtet.md", "00-quellen/interview-anonymisiert.md", "10-anforderungen/anforderungen.md"})
         out.append(f"| {q} | {', '.join(reqs) or '–'} | {', '.join(andere) or '–'} |")
 
     out += ["", "## Use Case → Anforderungen, Entitäten, Annahmen", "",

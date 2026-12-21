@@ -27,7 +27,7 @@ Regeln:
 
 | Präfix | Artefakt | Beispiel | Ort |
 |---|---|---|---|
-| `B-nn` | Beitrag im wortgetreuen Interview-Protokoll | `B-07` | [Interview-Protokoll](../00-quellen/interview-protokoll.md) |
+| `B-nn` | Beitrag im Interview (sinngemäss, anonymisiert) | `B-07` | [Interview (anonymisiert)](../00-quellen/interview-anonymisiert.md) |
 | `Q-INT-01-nn` | Verdichtete Aussage aus dem Interview | `Q-INT-01-05` | [Interview verdichtet](../00-quellen/interview-verdichtet.md) |
 | `FA-<BER>-nn` | Funktionale Anforderung, `<BER>` = Bereich | `FA-AUF-02` | [Anforderungen](../10-anforderungen/anforderungen.md) |
 | `NFA-<KAT>-nn` | Nicht-funktionale Anforderung, `<KAT>` = Qualitätsmerkmal | `NFA-DAT-01` | ebd. |

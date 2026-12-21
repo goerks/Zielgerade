@@ -147,7 +147,7 @@ tr.draft td:first-child{box-shadow:inset 3px 0 0 var(--org)}
 .lb img{max-width:96vw;max-height:78vh;border-radius:8px;background:#fff}
 .lb .lc{color:#fff;margin-top:.8rem;text-align:center} .lb .lc a{color:var(--org)}
 .lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
-.lb .x{top:14px;right:14px} .lb .pv{left:14px;top:50%} .lb .nx{right:14px;top:50%}
+.lb .x{top:14px;right:14px} .lb .zurueck{left:14px;top:50%} .lb .nx{right:14px;top:50%}
 .thumbs{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
 .thumbs img{height:130px;max-width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
 #tip{position:fixed;z-index:60;max-width:340px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:.5rem .7rem;font-size:.82rem;display:none;pointer-events:none}
@@ -288,7 +288,7 @@ ol.haupt>li::before{content:counter(s);position:absolute;left:.8rem;top:.6rem;wi
 </div>
 <footer>Zielgerade · Prototyp Variante D «Kombination» · Entwurf, Wegwerf-Code · Alle Inhalte stammen aus daten.js</footer>
 <div id="tip"></div>
-<div class="lb" id="lb"><button class="x" aria-label="Schliessen">✕</button><button class="pv" aria-label="Zurück">‹</button><button class="nx" aria-label="Weiter">›</button><img id="lbimg" alt=""><div class="lc" id="lbcap"></div></div>
+<div class="lb" id="lb"><button class="x" aria-label="Schliessen">✕</button><button class="zurueck" aria-label="Zurück">‹</button><button class="nx" aria-label="Weiter">›</button><img id="lbimg" alt=""><div class="lc" id="lbcap"></div></div>
 <script src="daten.js"></script>
 <script>
 'use strict';
@@ -742,8 +742,8 @@ function ucStory(u){
   h+='<section id="s4"><h2><span class="st">4</span>Gezeigt</h2>'+(screensOf(id).length?'<div class="geraete">'+dev(['Mac','mac'])+dev(['iPad','ipad'])+dev(['iPhone','iphone'])+'</div>':'<div class="leerhinweis">Bildschirmfotos auf Mac, iPad und iPhone: noch nicht vorhanden.</div>')+'</section>';
   h+='<section id="s5"><h2><span class="st">5</span>Gespeichert</h2>'+(cr&&cr.length?'<div class="crudg">'+cr.map(c=>'<div class="crow"><span class="e">'+chip(c.e)+'</span>'+['C','R','U','D'].map(k=>'<span class="cb '+(c.v.indexOf(k)>=0?k:'x')+'" title="'+{C:'Create: anlegen',R:'Read: lesen',U:'Update: ändern',D:'Delete: löschen'}[k]+'">'+k+'</span>').join('')+'</div>').join('')+'</div>':'<div class="leerhinweis">Keine Einträge in der CRUD-Matrix (noch nicht vorhanden).</div>')+'</section>';
   h+='</div></div>'+relBlock(id);
-  const pv=D.usecases[idx-1],nx=D.usecases[idx+1];
-  h+='<div class="nav2">'+(pv?'<a href="'+hashOf(pv.id)+'">← '+esc(pv.id)+' '+esc(stripMd(pv.titel).replace(/\s*⚠️.*$/,''))+'</a>':'<span></span>')+(nx?'<a href="'+hashOf(nx.id)+'">'+esc(nx.id)+' '+esc(stripMd(nx.titel).replace(/\s*⚠️.*$/,''))+' →</a>':'<span></span>')+'</div>';
+  const vor=D.usecases[idx-1],nx=D.usecases[idx+1];
+  h+='<div class="nav2">'+(vor?'<a href="'+hashOf(vor.id)+'">← '+esc(vor.id)+' '+esc(stripMd(vor.titel).replace(/\s*⚠️.*$/,''))+'</a>':'<span></span>')+(nx?'<a href="'+hashOf(nx.id)+'">'+esc(nx.id)+' '+esc(stripMd(nx.titel).replace(/\s*⚠️.*$/,''))+' →</a>':'<span></span>')+'</div>';
   AFTER.push(()=>spurSpy());
   return h;
 }
@@ -872,7 +872,7 @@ window.addEventListener('hashchange',route);
     if(g){e.preventDefault();const t=document.getElementById(g.dataset.go);if(t)t.scrollIntoView();return}
     if(lb.classList.contains('open')){
       if(e.target.closest('.x')||e.target===lb||e.target.closest('.lc a'))lb.classList.remove('open');
-      else if(e.target.closest('.pv'))show(cur-1);else if(e.target.closest('.nx'))show(cur+1);
+      else if(e.target.closest('.zurueck'))show(cur-1);else if(e.target.closest('.nx'))show(cur+1);
     }
   });
   document.addEventListener('keydown',e=>{

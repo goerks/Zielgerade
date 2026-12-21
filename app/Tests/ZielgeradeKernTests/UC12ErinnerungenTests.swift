@@ -250,20 +250,20 @@ struct UC12ErinnerungenTests {
     func suchenUndVerlinken() async throws {
         let u = try umgebung()
         let andere = u.erinnerungen.listeAnlegen("Privat")
-        try u.erinnerungen.neu(ErinnerungsDaten(titel: "Renovationzellen reinigen", notizen: nil), liste: andere)
-        try u.erinnerungen.neu(ErinnerungsDaten(titel: "Velo flicken", notizen: "für die Renovation-Tour"), liste: andere)
+        try u.erinnerungen.neu(ErinnerungsDaten(titel: "Renovation planen", notizen: nil), liste: andere)
+        try u.erinnerungen.neu(ErinnerungsDaten(titel: "Velo flicken", notizen: "für die Renovation im Frühling"), liste: andere)
         try u.erinnerungen.neu(ErinnerungsDaten(titel: "Renovation alt", erledigt: true), liste: andere)
         try u.erinnerungen.neu(ErinnerungsDaten(titel: "Einkaufen"), liste: andere)
 
-        let treffer = try await u.bestand.erinnerungenSuchen("Renovation")
-        #expect(treffer.map(\.daten.titel) == ["Renovationzellen reinigen", "Velo flicken"], "A-35: Titel und Notizen, nur offene")
-        #expect(try await u.bestand.erinnerungenSuchen("Renovation", auchErledigte: true).count == 3)
+        let treffer = try await u.bestand.erinnerungenSuchen("renovation")
+        #expect(treffer.map(\.daten.titel) == ["Renovation planen", "Velo flicken"], "A-35: Titel und Notizen, nur offene")
+        #expect(try await u.bestand.erinnerungenSuchen("renovation", auchErledigte: true).count == 3)
 
         try u.bestand.verlinken(treffer, zu: u.vorhaben)
         let aufgaben = try u.vorhabenJetzt().aufgaben
         #expect(aufgaben.count == 2 && aufgaben.allSatisfy { $0.istErinnerung && $0.verknuepfung?.listenName == "Privat" })
         #expect(u.erinnerungen.erinnerungen.allSatisfy { $0.listenKennung == andere }, "A-34: nicht verschoben")
-        #expect(try await u.bestand.erinnerungenSuchen("Renovation").isEmpty, "bereits verlinkte erscheinen nicht mehr")
+        #expect(try await u.bestand.erinnerungenSuchen("renovation").isEmpty, "bereits verlinkte erscheinen nicht mehr")
 
         await u.bestand.abgleichen()
         #expect(try u.vorhabenJetzt().aufgaben.allSatisfy { $0.verknuepfung?.nichtGefunden == false }, "verlinkte werden mitgelesen")

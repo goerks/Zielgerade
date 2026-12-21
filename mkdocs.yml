@@ -1,5 +1,5 @@
 site_name: Zielgerade – Spezifikation
-site_description: Persönliche App für zeitlich begrenzte Vorhaben – agentisch und spec-driven entwickelt (Lehrbeispiel-Vorzeigebeispiel)
+site_description: Persönliche App für zeitlich begrenzte Vorhaben – agentisch und spec-driven entwickelt (Lehrbeispiel)
 repo_url: https://github.com/goerks/Zielgerade
 repo_name: goerks/Zielgerade
 edit_uri: edit/main/docs/
@@ -51,7 +51,7 @@ markdown_extensions:
 nav:
   - Start: index.md
   - Quellen:
-      - Interview-Protokoll (wortgetreu): 00-quellen/interview-protokoll.md
+      - Interview (anonymisiert): 00-quellen/interview-anonymisiert.md
       - Interview verdichtet: 00-quellen/interview-verdichtet.md
   - Anforderungen:
       - Anforderungsliste: 10-anforderungen/anforderungen.md

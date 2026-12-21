@@ -5,11 +5,11 @@ Liest die Spezifikation unter docs/ und schreibt eine statische Website nach <zi
 index.html (Vorlage website/index.html), daten.js (aus der Spezifikation) und bilder/.
 
 Datenschutz (Q-INT-01-87, Q-INT-01-88, A-48):
-- Das wortgetreue Interview-Protokoll (docs/00-quellen/interview-protokoll.md) wird NICHT gelesen
-  und darf nicht in der Website stehen. Die Prüfung am Ende bricht ab, wenn ein Zitat daraus auftaucht.
-- Die Website darf keine E-Mail-Adressen und keine Begriffe aus der Sperrliste enthalten.
-  Die Sperrliste (Namen, Konten) kommt aus der Umgebungsvariable WEBSITE_SPERRLISTE
-  (kommagetrennt, z. B. als Actions-Secret), damit die Namen selbst nicht im öffentlichen Repository stehen.
+- Ein wortgetreues Interview gibt es nicht mehr; das sinngemässe, anonymisierte Interview
+  (docs/00-quellen/interview-anonymisiert.md, Beiträge B-nn) wird nicht gelesen, B-nn erscheinen nur als Text.
+- Die Website darf keine E-Mail-Adressen und keine Begriffe aus der Sperrliste enthalten
+  (tools/sperrliste.py: Secret WEBSITE_SPERRLISTE oder lokale Datei .sperrliste),
+  damit die Begriffe selbst nicht im öffentlichen Repository stehen.
 
 Aufruf:  python3 tools/website.py <ziel> [--bilder <ordner>]
          --bilder: Ordner mit neueren Bildschirmfotos (z. B. ci-ergebnisse/neueste); fehlt ein Bild dort,
@@ -28,7 +28,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "docs"
 VORLAGE = ROOT / "website"
-PROTOKOLL = D / "00-quellen" / "interview-protokoll.md"
 
 # Bilder, die die Website zeigt (Dateiname ohne Endung). Quelle: UI-Tests in app/UITests (Name des Fotos).
 BILDER = [
@@ -48,8 +47,7 @@ def zeilen(pfad: Path):
 
 
 def ohne_links(t: str) -> str:
-    """Markdown-Links als reiner Text; Links auf das Protokoll verschwinden ganz."""
-    t = re.sub(r"\[([^\]]+)\]\([^)]*interview-protokoll[^)]*\)", r"\1", t)
+    """Markdown-Links als reiner Text."""
     return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
 
 
@@ -101,20 +99,13 @@ def daten() -> dict:
 def pruefen(text: str) -> list[str]:
     """Datenschutzprüfung der fertigen Website (Q-INT-01-87, Q-INT-01-88)."""
     fehler = []
-    # 1. Kein Zitat aus dem wortgetreuen Protokoll (Beiträge des Auftraggebers stehen dort als «> …»).
-    if PROTOKOLL.exists():
-        for l in PROTOKOLL.read_text(encoding="utf-8").splitlines():
-            if l.startswith("> ") and len(l) > 40:
-                stueck = l[2:].strip()[:60]
-                if len(stueck) >= 40 and stueck in text:
-                    fehler.append(f"Zitat aus dem Interview-Protokoll gefunden: «{stueck}…»")
-    # 2. Keine E-Mail-Adressen.
+    # 1. Keine E-Mail-Adressen.
     for m in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
         fehler.append(f"E-Mail-Adresse gefunden: {m}")
-    # 3. Keine Begriffe aus der Sperrliste (Namen, Konten), die nur als Secret vorliegt.
-    for begriff in [b.strip() for b in os.environ.get("WEBSITE_SPERRLISTE", "").split(",") if b.strip()]:
-        if re.search(re.escape(begriff), text, re.I):
-            fehler.append("Begriff aus der Sperrliste gefunden (Wert nicht ausgegeben)")
+    # 2. Keine Begriffe aus der Sperrliste (Namen, Konten, konkrete Projekte), die nur als Secret vorliegt.
+    import sperrliste
+    if sperrliste.treffer_im_text(text):
+        fehler.append("Begriff aus der Sperrliste gefunden (Wert nicht ausgegeben)")
     return fehler
 
 

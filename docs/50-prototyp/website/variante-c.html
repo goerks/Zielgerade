@@ -301,8 +301,8 @@ function uc(id){
   if(!cr||!cr.length)h+='<div class="leerhinweis">Keine Einträge in der CRUD-Matrix (noch nicht vorhanden).</div>';
   else h+='<div class="crudg">'+cr.map(function(c){return '<div class="crow"><span class="e">'+esc(c.e)+'</span>'+['C','R','U','D'].map(function(k){return '<span class="cb '+(c.v.indexOf(k)>=0?k:'x')+'" title="'+{C:'Create',R:'Read',U:'Update',D:'Delete'}[k]+'">'+k+'</span>'}).join('')+'</div>'}).join('')+'</div>';
   h+='</section>';
-  var pv=UC[idx-1],nx=UC[idx+1];
-  h+='<div class="nav2">'+(pv?'<a href="#/uc/'+pv.id+'">← '+pv.id+' '+esc(pv.titel)+'</a>':'<span></span>')+(nx?'<a href="#/uc/'+nx.id+'">'+nx.id+' '+esc(nx.titel)+' →</a>':'<span></span>')+'</div></div></div>';
+  var vor=UC[idx-1],nx=UC[idx+1];
+  h+='<div class="nav2">'+(vor?'<a href="#/uc/'+vor.id+'">← '+vor.id+' '+esc(vor.titel)+'</a>':'<span></span>')+(nx?'<a href="#/uc/'+nx.id+'">'+nx.id+' '+esc(nx.titel)+' →</a>':'<span></span>')+'</div></div></div>';
   return h;
 }
 function zit(id){var q=QU[id];return '<blockquote class="zitat">«'+inl(q.text)+'»<span class="q">'+q.id+' · Beitrag '+esc(q.beitrag)+'</span></blockquote>'}

@@ -41,7 +41,7 @@ struct Inkrement3BearbeitenTests {
         #expect(u.bestand.bezeichnungPruefen("  ", fuer: nil) == .bezeichnungFehlt)
         #expect(u.bestand.bezeichnungPruefen(" X ", fuer: nil) == .bezeichnungZuKurz)
         #expect(u.bestand.bezeichnungPruefen("Xy", fuer: nil) == nil)
-        #expect(u.bestand.bezeichnungPruefen(" testvorhaben Renovation ", fuer: nil) == .bezeichnungVergeben("Testvorhaben Renovation"))
+        #expect(u.bestand.bezeichnungPruefen(" testvorhaben RENOVATION ", fuer: nil) == .bezeichnungVergeben("Testvorhaben Renovation"))
         #expect(u.bestand.bezeichnungPruefen("Testvorhaben Renovation", fuer: u.vorhaben) == nil, "UC-08: die eigene Bezeichnung ist erlaubt")
     }
 
@@ -49,7 +49,7 @@ struct Inkrement3BearbeitenTests {
     func aufsetzenMitRegel() throws {
         let u = try umgebung()
         var entwurf = VorhabenEntwurf()
-        entwurf.bezeichnung = "TESTVORHABEN Renovation"
+        entwurf.bezeichnung = "TESTVORHABEN renovation"
         #expect(throws: Erfassungsfehler.bezeichnungVergeben("Testvorhaben Renovation")) { try u.bestand.anlegen(entwurf) }
         entwurf.bezeichnung = "A"
         #expect(throws: Erfassungsfehler.bezeichnungZuKurz) { try u.bestand.anlegen(entwurf) }
@@ -67,13 +67,13 @@ struct Inkrement3BearbeitenTests {
         _ = try lokal(u)
         var angaben = VorhabenAngaben(try u.vorhabenJetzt())
         angaben.bezeichnung = "  Renovation  "
-        angaben.ziel = "Eigenverbrauch über 60 %"
-        angaben.beschreibung = "12 kWp"
+        angaben.ziel = "Kosten unter 20 000 Franken"
+        angaben.beschreibung = "12 Quadratmeter"
         angaben.kritikalitaet = .mittel
         angaben.startdatum = Kalendertag(jahr: 2026, monat: 10, tag: 1)
         try u.bestand.bearbeiten(u.vorhaben, angaben)
         let v = try u.vorhabenJetzt()
-        #expect(v.bezeichnung == "Renovation" && v.ziel == "Eigenverbrauch über 60 %" && v.beschreibung == "12 kWp")
+        #expect(v.bezeichnung == "Renovation" && v.ziel == "Kosten unter 20 000 Franken" && v.beschreibung == "12 Quadratmeter")
         #expect(v.kritikalitaet == .mittel && v.aufgaben.count == 1)
         angaben = VorhabenAngaben(v)
         angaben.ziel = " "
@@ -85,11 +85,11 @@ struct Inkrement3BearbeitenTests {
     func vorhabenBearbeitenUngueltig() throws {
         let u = try umgebung()
         var entwurf = VorhabenEntwurf()
-        entwurf.bezeichnung = "Reise Gebirge"
+        entwurf.bezeichnung = "Reise in die Berge"
         try u.bestand.anlegen(entwurf)
         var angaben = VorhabenAngaben(try u.vorhabenJetzt())
-        angaben.bezeichnung = "reise Gebirge"
-        #expect(throws: Erfassungsfehler.bezeichnungVergeben("Reise Gebirge")) { try u.bestand.bearbeiten(u.vorhaben, angaben) }
+        angaben.bezeichnung = "reise in die berge"
+        #expect(throws: Erfassungsfehler.bezeichnungVergeben("Reise in die Berge")) { try u.bestand.bearbeiten(u.vorhaben, angaben) }
         angaben.bezeichnung = "F"
         #expect(throws: Erfassungsfehler.bezeichnungZuKurz) { try u.bestand.bearbeiten(u.vorhaben, angaben) }
         #expect(try u.vorhabenJetzt().bezeichnung == "Testvorhaben Renovation")

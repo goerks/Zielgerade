@@ -1,11 +1,11 @@
 ---
-status: Freigegeben
-version: 1.0
+status: Entwurf
+version: 1.1
 ---
 
 # UC-08: Vorhaben einsehen, bearbeiten und starten
 
-> **Status: Freigegeben 2026-12-20, v1.0** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77) · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-71), Q-INT-01-34, Q-INT-01-44 · Bisher nur identifiziert und im Prototyp skizziert
+> **Status: Entwurf, v1.1** (Änderung von v1.0, nur redaktionell: Beispiel anonymisiert, Q-INT-01-89; Sammelfreigabe ausstehend) · v1.0: Freigegeben 2026-12-20 (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77) · Notation nach Cockburn (Fully Dressed) · Grundlage: B-48 (Q-INT-01-71), Q-INT-01-34, Q-INT-01-44 · Bisher nur identifiziert und im Prototyp skizziert
 
 | | |
 |---|---|
@@ -39,7 +39,7 @@ version: 1.0
 
 ## Auslöser
 
-Der Nutzer weiss mehr über sein Vorhaben, z. B. ist das Ziel der Renovation jetzt «Eigenverbrauch über 60 %», oder die Bezeichnung soll kürzer werden.
+Der Nutzer weiss mehr über sein Vorhaben, z. B. ist das Ziel der Renovation jetzt «Raum bis Ende Mai nutzbar», oder die Bezeichnung soll kürzer werden.
 
 ## Hauptszenario
 

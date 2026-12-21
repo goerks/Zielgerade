@@ -99,11 +99,11 @@ Eckpunkte (Oberbegriff im Glossar) sind **Aufgabe**, **Frist** und **Termin**.
 
 ### DM-Vorhaben
 
-Ein zeitlich begrenztes Unterfangen mit klarem Umfang, einem Ziel und einem klaren Ende, z. B. Renovation, Abschlussarbeit, Modul, Reise. Wird in der Umgangssprache oft «Projekt» genannt.
+Ein zeitlich begrenztes Unterfangen mit klarem Umfang, einem Ziel und einem klaren Ende, z. B. ein Bauvorhaben, eine Weiterbildung, eine Lehrveranstaltung, eine Reise. Wird in der Umgangssprache oft «Projekt» genannt.
 
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
-| bezeichnung | Text | Kurzer Name, z. B. «Renovation Eigentümergemeinschaft». Einzige Pflichtangabe; eindeutig über alle Vorhaben, mindestens 2 Zeichen (verglichen ohne Gross-/Kleinschreibung und Randleerzeichen). | FA-VOR-01, FA-VOR-18, ⚠️ A-09, A-38 |
+| bezeichnung | Text | Kurzer Name, z. B. «Renovation Gemeinschaftsraum». Einzige Pflichtangabe; eindeutig über alle Vorhaben, mindestens 2 Zeichen (verglichen ohne Gross-/Kleinschreibung und Randleerzeichen). | FA-VOR-01, FA-VOR-18, ⚠️ A-09, A-38 |
 | beschreibung | Text? | Hintergrund und Rahmen des Vorhabens, in eigenen Worten; ergänzt das Ziel. | FA-VOR-17, ⚠️ A-40 |
 | ziel | Text? | Was mit dem Vorhaben erreicht werden soll, in eigenen Worten. Leer = «Ziel noch offen». | FA-VOR-02, ⚠️ A-08 |
 | geplantesEnde | Datum? | Wann das Vorhaben voraussichtlich abgeschlossen ist. Darf leer oder ungefähr sein; wie «ungefähr» abgebildet wird (z. B. Datum mit Genauigkeit), ist offen (F-12). | FA-VOR-05, ⚠️ A-11 |
@@ -183,7 +183,7 @@ Verwendet in: UC-03.
 
 ### DM-Kontakt
 
-Eine Person oder Firma, mit der der Nutzer im Rahmen von Vorhaben zu tun hat, z. B. ein Anbieter oder ein anderer Nutzer.
+Eine Person oder Firma, mit der der Nutzer im Rahmen von Vorhaben zu tun hat, z. B. ein Anbieter oder eine Fachkollegin.
 
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|

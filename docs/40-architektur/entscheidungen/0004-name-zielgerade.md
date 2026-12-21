@@ -7,7 +7,7 @@
 
 ## Kontext
 
-Der Name trägt die App auf iPhone, iPad und Mac sowie das Vorzeigeprojekt im Lehrbeispiel. In drei Runden wurden rund 60 Kandidaten gesammelt und gegen die Titel im App Store geprüft (CH, DE, AT, US).
+Der Name trägt die App auf iPhone, iPad und Mac sowie das Lehrbeispiel. In drei Runden wurden rund 60 Kandidaten gesammelt und gegen die Titel im App Store geprüft (CH, DE, AT, US).
 
 ## Entscheid
 

@@ -5,7 +5,7 @@ version: 0.2
 
 # Interview verdichtet
 
-> **Status: Entwurf** · Die Aussagen des Auftraggebers aus dem [wortgetreuen Protokoll](interview-protokoll.md), nach Themen geordnet und nummeriert. Anforderungen verweisen mit `Q-INT-01-nn` hierher, jede Aussage nennt ihren Beleg (`B-nn`).
+> **Status: Entwurf** · Die Aussagen des Auftraggebers aus dem [anonymisierten Fassung des Interviews](interview-anonymisiert.md), nach Themen geordnet und nummeriert. Anforderungen verweisen mit `Q-INT-01-nn` hierher, jede Aussage nennt ihren Beleg (`B-nn`).
 >
 > Wo die Spracheingabe unverständlich ist, steht das ausdrücklich dabei. Die Deutung ist dann eine Annahme oder eine offene Frage.
 
@@ -14,7 +14,7 @@ version: 0.2
 | ID | Aussage | Beleg |
 |---|---|---|
 | Q-INT-01-01 | Es gibt viele **projektartige Vorhaben**, zeitlich **sehr beschränkt**, mit **klarem Umfang und klarem Ende**; darin kommen Aufgaben, Termine usw. vor. Geschätzt **4–5 pro Jahr**, die aber **sehr umfangreich** sein können. | B-01 |
-| Q-INT-01-02 | Beispiele: **Renovation** der Eigentümergemeinschaft (Dokumente, Mailverkehr, mehrere eingeholte [Offerten], Kriterien/Anforderungskatalog, Termine für Förderanträge, Sitzungen mit Links, Aufgaben wie Anforderungskatalog erfassen/prüfen/freigeben; *abgeschlossen, wenn [Förderbeiträge] verteilt und die Anlage live ist*). **[Abschlussarbeit]** (einreichen, Umsetzung zeitlich einplanen, Prüfung, Termin für die Bekanntgabe). **Module an der Organisation** (fünf anpassen, eines neu aufbauen: Requirements und KI; Zielsetzung; Termine z. B. zum Hochladen von Dokumenten). **Reiseplanung** (verlinkte Dokumente, Zeiten). | B-01 |
+| Q-INT-01-02 | Beispiele: **Bauvorhaben einer Eigentümergemeinschaft** (Dokumente, Mailverkehr, mehrere eingeholte Angebote, Kriterien/Anforderungskatalog, Termine für das Fördergesuch, Sitzungen mit Links, Aufgaben wie Anforderungskatalog erfassen/prüfen/freigeben; *abgeschlossen, wenn die Anlage in Betrieb ist bzw. das Vorhaben abgerechnet ist*). **Abschlussarbeit einer Weiterbildung** (einreichen, Umsetzung zeitlich einplanen, Prüfung, Termin für die Bekanntgabe). **Lehrtätigkeit** (mehrere Lehrveranstaltungen überarbeiten, eine neu aufbauen; Zielsetzung; Termine z. B. zum Hochladen von Dokumenten). **Private Reiseplanung** (verlinkte Dokumente, Zeiten). | B-01 |
 
 ## Gewünschte Unterstützung
 
@@ -23,7 +23,7 @@ version: 0.2
 | Q-INT-01-03 | Ein kleines Hilfsmittel, das **unterstützt, das Ziel zu beschreiben**, das mit dem Vorhaben erreicht werden soll. | B-01 |
 | Q-INT-01-04 | Die **wichtigsten Eckpunkte** festhalten: **Termine oder Deadlines**, **Aufgaben, auch mit Fälligkeitsdatum**. | B-01 |
 | Q-INT-01-05 | **Einplanen, wann ich mir Zeit nehme**, um etwas umzusetzen, und das **nachlesen** können. Dazu eine «Klammerbemerkung Kalender» (Rest unverständlich). | B-01 |
-| Q-INT-01-06 | **Kontakte** (z. B. Anbieter, andere Fachpersonen): teils schon **im Adressbuch**, teils Anbieter, die nicht ins Adressbuch sollen; manche will man vielleicht doch im Adressbuch haben. Kontakte mit **Terminen und Aufgaben verlinken**; eventuell **nur im Tool** führen. | B-01 |
+| Q-INT-01-06 | **Kontakte** (z. B. Anbieter, Fachkolleginnen und -kollegen): teils schon **im Adressbuch**, teils Anbieter, die nicht ins Adressbuch sollen; manche will man vielleicht doch im Adressbuch haben. Kontakte mit **Terminen und Aufgaben verlinken**; eventuell **nur im Tool** führen. | B-01 |
 | Q-INT-01-07 | **Dokumente verlinken**; sie liegen in einem **spezifischen Ordner**. Das Tool darf diesen Ordner (**iCloud oder OneDrive**) **verwalten**, dort wird abgelegt. | B-01, B-03 |
 | Q-INT-01-08 | **Mails nur verlinken**, nicht kopieren und ablegen, ausser in ganz seltenen Fällen («sollte nicht vorkommen»). | B-03 |
 
@@ -33,7 +33,7 @@ version: 0.2
 |---|---|---|
 | Q-INT-01-09 | **Geräte:** hauptsächlich **iPhone** und **Mac**, gelegentlich **iPad**; der PC ist nicht wichtig. Genutzt werden **Apple Mail, Kalender, die Aufgabenliste von Apple** (Erinnerungen); die Apple-Welt mit iCloud ist überall da. | B-01, B-03 |
 | Q-INT-01-10 | **Daten** möglichst nicht in der Cloud; höchstens **Apple iCloud**, maximal **OneDrive**, nicht weiter. | B-01 |
-| Q-INT-01-11 | Das Tool muss **ohne KI** auskommen. Apple-eigene KI-Module sind in Ordnung, **keine Anbindung von Claude oder ChatGPT**. | B-03 |
+| Q-INT-01-11 | Das Tool muss **ohne KI** auskommen. Apple-eigene KI-Funktionen sind in Ordnung, **keine Anbindung von Claude oder ChatGPT**. | B-03 |
 | Q-INT-01-12 | Nutzung **allein, in Eigenregie**; andere Leute nutzen es nicht, und das wird so bleiben. | B-03 |
 | Q-INT-01-13 | Es gibt **noch keine eigenen Vorlagen**. Das Vorgehen beim Start eines Vorhabens kann in einem Gespräch erklärt werden. | B-03 |
 
@@ -45,7 +45,7 @@ version: 0.2
 | Q-INT-01-15 | In **Etappen** mit vereinbarten Zielen; offene Fragen zu Beginn klären, danach arbeitet der Agent **komplett selbständig**, bis getestet werden kann. | B-01 |
 | Q-INT-01-16 | **Kein Zugriff auf den Mac.** Bauen möglichst in der Cloud bzw. im Container, mit dem eigenen Repository; bei Bedarf baut der Auftraggeber lokal und spielt die Logs zurück. | B-05 |
 | Q-INT-01-17 | Apps für iPhone und iPad **für den Eigengebrauch** installieren. | B-07 |
-| Q-INT-01-18 | Das Projekt ist ein **Vorzeigebeispiel für das Lehrbeispiel**: agentische Entwicklung mit verschiedenen Rollen, Spec-driven, KI-Modellierung, Prototyping. | B-11 |
+| Q-INT-01-18 | Das Projekt ist ein **Lehrbeispiel für agentische, spec-driven Entwicklung**: verschiedene Rollen, Spec-driven, KI-Modellierung, Prototyping. | B-11 |
 | Q-INT-01-19 | Vor dem Repository einen **guten Namen** finden (entschieden: Zielgerade). | B-11, B-19 |
 | Q-INT-01-20 | Vorerst **kein Code** ausser dem **Spike für den Durchstich** im Build-Container. | B-11 |
 
@@ -73,7 +73,7 @@ version: 0.2
 |---|---|---|
 | Q-INT-01-34 | Beim Erfassen eines Vorhabens stört am meisten, **jeden Wert einzeln** eingeben und mit «Weiter» bestätigen zu müssen. Die **relevanten, notwendigen Angaben direkt** eingeben; die **optionalen** entweder **später** oder **weiter unten** (in Teilen). Nicht x-mal «Weiter» drücken. | B-23 |
 | Q-INT-01-35 | Auf der **Übersicht der Vorhaben** fehlt eine Art **Zustand** oder **Fortschritt** je Vorhaben. Bei mehreren Vorhaben wäre eine **kleine Übersicht** sinnvoll. | B-23 |
-| Q-INT-01-36 | Die Vorhaben sollen **sortiert** aufgeführt werden, z. B. nach [Kritikalität] oder **Termin**; die **Sortierung soll sich anpassen lassen**, etwa nach [Name], nach den **nächsten Terminen** oder nach [Kritikalität]. | B-23 |
+| Q-INT-01-36 | Die Vorhaben sollen **sortiert** aufgeführt werden, z. B. nach Kritikalität oder **Termin**; die **Sortierung soll sich anpassen lassen**, etwa nach Name, nach den **nächsten Terminen** oder nach Kritikalität. | B-23 |
 | Q-INT-01-37 | **Weitere Verbesserungen** am Prototyp prüfen und vorschlagen. | B-23 |
 | Q-INT-01-38 | Daten aus anderen Apps, z. B. **Mails mit einer Erinnerung** oder **Aufgaben** (Tasks), sollen **in dieser App zusammengeführt** werden; eine **enge Kopplung** zu anderen Apps soll möglich sein. | B-25 |
 | Q-INT-01-39 | Die Referenzen im Prototyp sollen **anklickbar** sein (Sprung zur Anforderung bzw. zum Use Case) und am Desktop beim **Darüberfahren** zeigen, worauf sie verweisen. | B-25 |
@@ -136,3 +136,4 @@ version: 0.2
 | Q-INT-01-86 | Gewählt wird eine **Kombination** nach Empfehlung des Agenten (Variante D): Gerüst «Handbuch», Use-Case-Seiten als Geschichte, Spurdiagramm pro Detailseite. | B-67, B-69 |
 | Q-INT-01-87 | Die Website ist **öffentlich auf GitHub Pages**, aber **ohne Interview-Protokoll**. Die Einstellungen am Repository sind gemacht. | B-70 |
 | Q-INT-01-88 | **Variante D** wird die Website. Das **Interview** darf **nicht öffentlich** werden, **alle Interviewtexte** sind zu **anonymisieren** (keine Namen). Danach wird die Website **veröffentlicht**. | B-72 |
+| Q-INT-01-89 | Das Interview liegt nur **sinngemäss und stark anonymisiert** vor, ohne konkrete Projekte, Personen, Orte und Organisationen (nur allgemeine Kategorien wie Lehrtätigkeit oder Bauvorhaben). Das gilt auch für **alle künftigen Aussagen**. Die **Rückverfolgbarkeit** bis zum Test bleibt erhalten. Das Repository bleibt **öffentlich**. | B-74, B-76 |

@@ -18,7 +18,7 @@ final class DurchstichTests: XCTestCase {
         encoder.dateEncodingStrategy = .iso8601
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        let eintrag = Eintrag(titel: "Förderantrag einreichen", faellig: Date(timeIntervalSince1970: 1_800_000_000))
+        let eintrag = Eintrag(titel: "Gesuch einreichen", faellig: Date(timeIntervalSince1970: 1_800_000_000))
         XCTAssertEqual(try decoder.decode(Eintrag.self, from: encoder.encode(eintrag)), eintrag)
     }
 

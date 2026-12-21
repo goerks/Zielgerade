@@ -12,12 +12,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 88 | – |
+| Quellen (Interview) | 89 | – |
 | Anforderungen | 81 | 42 Entwurf, 39 Freigegeben |
-| Use Cases | 15 | 8 Entwurf, 7 Freigegeben |
+| Use Cases | 15 | 14 Entwurf, 1 Freigegeben |
 | Entitäten | 11 | – |
 | Annahmen | 48 | 21 bestätigt, 1 bestätigt,, 26 offen |
-| Offene Fragen | 29 | 7 beantwortet:, 21 offen, 1 teilweise |
+| Offene Fragen | 29 | 1 beantwortet, 7 beantwortet:, 19 offen, 2 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
@@ -199,6 +199,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-86 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -226,14 +227,14 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 |---|---|---|
 | A-01 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 30-datenmodell/datenmodell.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-02 | bestätigt (Q-INT-01-56, Q-INT-01-57) | 20-use-cases/index.md, 40-architektur/arc42.md |
-| A-03 | offen | 00-quellen/interview-protokoll.md, 10-anforderungen/anforderungen.md, 20-use-cases/index.md, 40-architektur/arc42.md, 90-vorgehen/backlog.md, 90-vorgehen/konventionen.md |
+| A-03 | offen | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/index.md, 40-architektur/arc42.md, 90-vorgehen/backlog.md, 90-vorgehen/konventionen.md |
 | A-04 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-05 | offen | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/arc42.md, 40-architektur/entscheidungen/0007-datenhaltung-inkrement-1.md, 70-umsetzung/inkrement-3.md, 90-vorgehen/backlog.md |
 | A-06 | offen | 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-07 | offen | 20-use-cases/index.md |
 | A-08 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
 | A-09 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
-| A-10 | bestätigt, geändert (B-44, Q-INT-01-66) | 00-quellen/interview-protokoll.md, 00-quellen/interview-verdichtet.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
+| A-10 | bestätigt, geändert (B-44, Q-INT-01-66) | 00-quellen/interview-anonymisiert.md, 00-quellen/interview-verdichtet.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
 | A-11 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
 | A-12 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
 | A-13 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
@@ -248,21 +249,21 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-22 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-23 | offen | 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-24 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
-| A-25 | offen | 00-quellen/interview-protokoll.md, 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
+| A-25 | offen | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
 | A-26 | bestätigt (B-29, Q-INT-01-43) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 50-prototyp/index.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-27 | offen | 10-anforderungen/anforderungen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 50-prototyp/index.md |
 | A-28 | offen | 10-anforderungen/anforderungen.md, 50-prototyp/index.md |
 | A-29 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/index.md |
 | A-30 | offen | 10-anforderungen/anforderungen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-31 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
-| A-32 | bestätigt (Freigabe UC-12, Q-INT-01-63) | 00-quellen/interview-protokoll.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 30-datenmodell/datenmodell.md |
+| A-32 | bestätigt (Freigabe UC-12, Q-INT-01-63) | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 30-datenmodell/datenmodell.md |
 | A-33 | bestätigt (Freigabe UC-12, Q-INT-01-63) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 30-datenmodell/datenmodell.md |
 | A-34 | bestätigt (Freigabe UC-12, Q-INT-01-63) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md |
-| A-35 | bestätigt (Freigabe UC-12, Q-INT-01-63) | 00-quellen/interview-protokoll.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md |
-| A-36 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 00-quellen/interview-protokoll.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md |
+| A-35 | bestätigt (Freigabe UC-12, Q-INT-01-63) | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md |
+| A-36 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md |
 | A-37 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md |
 | A-38 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
-| A-39 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 00-quellen/interview-protokoll.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md |
+| A-39 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md |
 | A-40 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
 | A-41 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md |
 | A-42 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 70-umsetzung/inkrement-3.md |
@@ -271,7 +272,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-45 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
 | A-46 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md, 70-umsetzung/uebergabe.md |
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
-| A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-protokoll.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 
 ## Befunde der Prüfung
 

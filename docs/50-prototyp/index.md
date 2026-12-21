@@ -64,7 +64,7 @@ Jeder Vorschlag wird erst nach Ihrer Auswahl zur Anforderung.
 | P-2 | Ansicht **«Diese Woche»** über alle Vorhaben (F-04) | Wochenplanung an einem Ort |
 | P-3 | **Wischgesten** in Listen: erledigt, verschieben, löschen | Weniger Tippen auf dem iPhone |
 | P-4 | **Widget** für Home- und Sperrbildschirm mit der nächsten Frist | Überblick ohne App zu öffnen |
-| P-5 | **Vorlagen** für wiederkehrende Arten (Modul, Reise) mit typischen Eckpunkten (F-11) | Schneller Start eines Vorhabens |
+| P-5 | **Vorlagen** für wiederkehrende Arten (Lehrveranstaltung, Reise) mit typischen Eckpunkten (F-11) | Schneller Start eines Vorhabens |
 | P-6 | **Kurzbefehle/Siri**: «Aufgabe zu Renovation hinzufügen» | Erfassen per Sprache |
 | P-7 | **Zeitleiste** im Vorhaben: Eckpunkte bis zum geplanten Ende | Sieht man, ob das Ende realistisch ist |
 | P-8 | Auf Mac und iPad **zweispaltig**: Liste links, Vorhaben rechts | Bessere Nutzung grosser Bildschirme |

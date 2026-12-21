@@ -1,7 +1,7 @@
 # Öffentliche Projekt-Website auf GitHub Pages (BL-01, Variante D; Q-INT-01-86 bis Q-INT-01-88).
 # Erzeugt die Seite mit tools/website.py aus der Spezifikation auf main und stellt sie bereit.
-# Das wortgetreue Interview-Protokoll ist NICHT Teil der Website; tools/website.py bricht ab, wenn ein Zitat
-# daraus, eine E-Mail-Adresse oder ein Begriff aus dem Secret WEBSITE_SPERRLISTE auftaucht.
+# Das Interview liegt nur sinngemäss und anonymisiert vor; tools/website.py bricht ab, wenn eine
+# E-Mail-Adresse oder ein Begriff aus dem Secret WEBSITE_SPERRLISTE auftaucht.
 # Bildschirmfotos: die neuesten aus dem Branch «ci-ergebnisse», sonst die Vorlage in website/bilder/.
 name: Website
 

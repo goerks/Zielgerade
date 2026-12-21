@@ -356,7 +356,7 @@ const SPEC = {
 },
 "FA-VOR-08": {
 "k": "Anforderung",
-"x": "Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Reise) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).",
+"x": "Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehrtätigkeit, Reiseplanung) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#11-vorhaben-vor"
 },
@@ -776,7 +776,7 @@ const SPEC = {
 },
 "RB-PRO-04": {
 "k": "Anforderung",
-"x": "Das Projekt ist ein Lehrbeispiel-Vorzeigebeispiel. Die Spezifikation muss nachvollziehbar und mit Lernenden teilbar sein.",
+"x": "Das Projekt ist ein Lehrbeispiel für agentische, spec-driven Entwicklung. Die Spezifikation muss nachvollziehbar und mit Lernenden teilbar sein.",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#34-entwicklungsprozess-pro"
 },
@@ -1082,7 +1082,7 @@ const SPEC = {
 },
 "A-48": {
 "k": "Annahme",
-"x": "Öffentliche Website ohne Interview-Protokoll: Nicht veröffentlicht wird das wortgetreue Protokoll (`interview-protokoll.md`, Beiträge B-nn). Die verdichteten Quellen (Q-INT, `interview-verdichtet.md`) sind Teil der Website, weil die Rückverfolgbarkeit bei ihnen beginnt. Kennungen B-nn erscheinen nur als Text, ohne Link.",
+"x": "Öffentliche Website ohne Interview-Beiträge: Nicht auf der Website stehen die Beiträge B-nn (`interview-anonymisiert.md`; das wortgetreue Protokoll ist seit Q-INT-01-89 entfernt). Die verdichteten Quellen (Q-INT, `interview-verdichtet.md`) sind Teil der Website, weil die Rückverfolgbarkeit bei ihnen beginnt. Kennungen B-nn erscheinen nur als Text, ohne Link.",
 "s": "bestätigt (Q-INT-01-88)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
@@ -1166,8 +1166,8 @@ const SPEC = {
 },
 "F-14": {
 "k": "Offene Frage",
-"x": "Dürfen Ihre realen Vorhaben (Renovation, Abschlussarbeit, Module) als Beispiele in Spezifikation und Prototyp stehen, wenn alle Daten darin erfunden sind? Sonst neutralisieren wir die Beispiele.",
-"s": "offen",
+"x": "Dürfen Ihre realen Vorhaben (Bauvorhaben, Weiterbildung, Lehrtätigkeit) als Beispiele in Spezifikation und Prototyp stehen, wenn alle Daten darin erfunden sind? Sonst neutralisieren wir die Beispiele.",
+"s": "beantwortet (Q-INT-01-89): keine realen Vorhaben; alle Beispiele sind neutralisiert",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "F-15": {
@@ -1257,7 +1257,7 @@ const SPEC = {
 "F-29": {
 "k": "Offene Frage",
 "x": "Das Repository ist öffentlich, damit auch das wortgetreue Interview-Protokoll samt Git-Geschichte (Q-INT-01-88: «nicht öffentlich»). Wie soll es aus der Öffentlichkeit? (a) Repository privat stellen; GitHub Pages aus einem privaten Repository braucht ein kostenpflichtiges GitHub-Konto. (b) Protokoll in ein privates Repository verschieben und aus der Geschichte dieses Repositorys entfernen; das schreibt die Geschichte um und braucht einen erzwungenen Push. Kopien in Forks, Caches und alten Pull-Requests bleiben ohne Hilfe von GitHub bestehen. (c) Code-Repository privat, Website in einem eigenen öffentlichen Repository.",
-"s": "offen",
+"s": "teilweise beantwortet (Q-INT-01-89): Repository bleibt öffentlich, Interview und konkrete Projekte werden entfernt; offen: Bereinigung der Git-Geschichte",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "Q-INT-01-01": {
@@ -1268,7 +1268,7 @@ const SPEC = {
 },
 "Q-INT-01-02": {
 "k": "Aussage aus dem Interview (B-01)",
-"x": "Beispiele: Renovation der Eigentümergemeinschaft (Dokumente, Mailverkehr, mehrere eingeholte [Offerten], Kriterien/Anforderungskatalog, Termine für Förderanträge, Sitzungen mit Links, Aufgaben wie Anforderungskatalog erfassen/prüfen/freigeben; abgeschlossen, wenn [Förderbeiträge] verteilt und die Anlage live ist). [Abschlussarbeit] (einreichen, Umsetzung zeitlich einplanen, Prüfung, Termin für die Bekanntgabe). Module an der Organisation (fünf anpassen, eines neu aufbauen: Requirements und KI; Zielsetzung; Termine z. B. zum Hochladen von Dokumenten). Reiseplanung (verlinkte Dokumente, Zeiten).",
+"x": "Beispiele: Bauvorhaben einer Eigentümergemeinschaft (Dokumente, Mailverkehr, mehrere eingeholte Angebote, Kriterien/Anforderungskatalog, Termine für das Fördergesuch, Sitzungen mit Links, Aufgaben wie Anforderungskatalog erfassen/prüfen/freigeben; abgeschlossen, wenn die Anlage in Betrieb ist bzw. das Vorhaben abgerechnet ist). Abschlussarbeit einer Weiterbildung (einreichen, Umsetzung zeitlich einplanen, Prüfung, Termin für die Bekanntgabe). Lehrtätigkeit (mehrere Lehrveranstaltungen überarbeiten, eine neu aufbauen; Zielsetzung; Termine z. B. zum Hochladen von Dokumenten). Private Reiseplanung (verlinkte Dokumente, Zeiten).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#problem-und-kontext"
 },
@@ -1292,7 +1292,7 @@ const SPEC = {
 },
 "Q-INT-01-06": {
 "k": "Aussage aus dem Interview (B-01)",
-"x": "Kontakte (z. B. Anbieter, andere Fachpersonen): teils schon im Adressbuch, teils Anbieter, die nicht ins Adressbuch sollen; manche will man vielleicht doch im Adressbuch haben. Kontakte mit Terminen und Aufgaben verlinken; eventuell nur im Tool führen.",
+"x": "Kontakte (z. B. Anbieter, Fachkolleginnen und -kollegen): teils schon im Adressbuch, teils Anbieter, die nicht ins Adressbuch sollen; manche will man vielleicht doch im Adressbuch haben. Kontakte mit Terminen und Aufgaben verlinken; eventuell nur im Tool führen.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#gewünschte-unterstützung"
 },
@@ -1322,7 +1322,7 @@ const SPEC = {
 },
 "Q-INT-01-11": {
 "k": "Aussage aus dem Interview (B-03)",
-"x": "Das Tool muss ohne KI auskommen. Apple-eigene KI-Module sind in Ordnung, keine Anbindung von Claude oder ChatGPT.",
+"x": "Das Tool muss ohne KI auskommen. Apple-eigene KI-Funktionen sind in Ordnung, keine Anbindung von Claude oder ChatGPT.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rahmenbedingungen"
 },
@@ -1364,7 +1364,7 @@ const SPEC = {
 },
 "Q-INT-01-18": {
 "k": "Aussage aus dem Interview (B-11)",
-"x": "Das Projekt ist ein Vorzeigebeispiel für das Lehrbeispiel: agentische Entwicklung mit verschiedenen Rollen, Spec-driven, KI-Modellierung, Prototyping.",
+"x": "Das Projekt ist ein Lehrbeispiel für agentische, spec-driven Entwicklung: verschiedene Rollen, Spec-driven, KI-Modellierung, Prototyping.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#zusammenarbeit-und-entwicklung"
 },
@@ -1472,7 +1472,7 @@ const SPEC = {
 },
 "Q-INT-01-36": {
 "k": "Aussage aus dem Interview (B-23)",
-"x": "Die Vorhaben sollen sortiert aufgeführt werden, z. B. nach [Kritikalität] oder Termin; die Sortierung soll sich anpassen lassen, etwa nach [Name], nach den nächsten Terminen oder nach [Kritikalität].",
+"x": "Die Vorhaben sollen sortiert aufgeführt werden, z. B. nach Kritikalität oder Termin; die Sortierung soll sich anpassen lassen, etwa nach Name, nach den nächsten Terminen oder nach Kritikalität.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#rückmeldung-zum-prototyp-19122026"
 },
@@ -1788,16 +1788,22 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
 },
+"Q-INT-01-89": {
+"k": "Aussage aus dem Interview (B-74, B-76)",
+"x": "Das Interview liegt nur sinngemäss und stark anonymisiert vor, ohne konkrete Projekte, Personen, Orte und Organisationen (nur allgemeine Kategorien wie Lehrtätigkeit oder Bauvorhaben). Das gilt auch für alle künftigen Aussagen. Die Rückverfolgbarkeit bis zum Test bleibt erhalten. Das Repository bleibt öffentlich.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
 "UC-01": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben aufsetzen",
-"s": "Freigegeben (v1.2)",
+"s": "Entwurf (v1.3, redaktionell; v1.2 freigegeben)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-01-vorhaben-aufsetzen.md"
 },
 "UC-02": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Eckpunkte eines Vorhabens erfassen",
-"s": "Freigegeben (v1.2)",
+"s": "Entwurf (v1.3, redaktionell; v1.2 freigegeben)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-02-eckpunkte-erfassen.md"
 },
 "UC-03": {
@@ -1809,7 +1815,7 @@ const SPEC = {
 "UC-04": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Aufgabe erledigen",
-"s": "Freigegeben (v1.0)",
+"s": "Entwurf (v1.1, redaktionell; v1.0 freigegeben)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md"
 },
 "UC-05": {
@@ -1833,7 +1839,7 @@ const SPEC = {
 "UC-08": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben einsehen, bearbeiten und starten",
-"s": "Freigegeben (v1.0)",
+"s": "Entwurf (v1.1, redaktionell; v1.0 freigegeben)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md"
 },
 "UC-09": {
@@ -1863,13 +1869,13 @@ const SPEC = {
 "UC-13": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Aufgabe bearbeiten",
-"s": "Freigegeben (v1.0)",
+"s": "Entwurf (v1.1, redaktionell; v1.0 freigegeben)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md"
 },
 "UC-14": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Aufgabe entfernen",
-"s": "Freigegeben (v1.0)",
+"s": "Entwurf (v1.1, redaktionell; v1.0 freigegeben)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md"
 },
 "UC-15": {
@@ -2597,22 +2603,22 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")
 const inDays = n => { const d = new Date(TODAY); d.setDate(d.getDate() + n); return iso(d); };
 function sample() {
   return [
-    { id: "pv", bezeichnung: "Renovation Eigentümergemeinschaft", krit: "hoch",
-      ziel: "Auf dem Dach unserer Liegenschaft eine Renovation realisieren, gemeinsam mit allen Eigentümern beschlossen und mit Förderbeiträgen finanziert.",
-      kriterien: [{ text: "Anlage ist am Netz", ok: false }, { text: "Förderbeiträge sind verteilt", ok: false }], ende: { modus: "keins" }, status: "laufend",
+    { id: "renovation", bezeichnung: "Renovation Gemeinschaftsraum", krit: "hoch",
+      ziel: "Den Gemeinschaftsraum unserer Liegenschaft erneuern, gemeinsam mit allen Eigentümern beschlossen und im Budget.",
+      kriterien: [{ text: "Raum ist nutzbar", ok: false }, { text: "Schlussabrechnung ist verteilt", ok: false }], ende: { modus: "keins" }, status: "laufend",
       eckpunkte: [
-        { id: uid(), art: "frist", bezeichnung: "Förderantrag einreichen", datum: inDays(5) },
-        { id: uid(), art: "termin", bezeichnung: "Eigentümerversammlung", datum: inDays(12), zeit: "19:00", ende: "21:00", ort: "Gemeinschaftsraum", link: "https://meet.example.ch/stwe-pv" },
+        { id: uid(), art: "frist", bezeichnung: "Fördergesuch einreichen", datum: inDays(5) },
+        { id: uid(), art: "termin", bezeichnung: "Eigentümerversammlung", datum: inDays(12), zeit: "19:00", ende: "21:00", ort: "Gemeinschaftsraum", link: "https://meet.example.ch/renovation" },
         { id: uid(), art: "aufgabe", bezeichnung: "Anforderungskatalog prüfen", datum: inDays(-2), erledigt: false },
         { id: uid(), art: "aufgabe", bezeichnung: "Anforderungskatalog erfassen", datum: inDays(-9), erledigt: true },
         { id: uid(), art: "aufgabe", bezeichnung: "Offerten einholen", datum: inDays(-20), erledigt: true },
         { id: uid(), art: "aufgabe", bezeichnung: "Offerten vergleichen", datum: "", erledigt: false },
       ],
       extern: [
-        { app: "Apple Mail", icon: "✉️", titel: "Offerte Schreinerei – Rückfragen", info: `Erinnerung ${rel(inDays(1))}, 09:00`, ids: ["FA-INT-02", "F-19"] },
-        { app: "Apple Erinnerungen", icon: "☑️", titel: "Dachvermessung bestätigen", info: `Liste «Renovation» · fällig ${rel(inDays(4))}`, ids: ["FA-INT-01", "F-20", "A-02"] },
+        { app: "Apple Mail", icon: "✉️", titel: "Angebot Schreinerei – Rückfragen", info: `Erinnerung ${rel(inDays(1))}, 09:00`, ids: ["FA-INT-02", "F-19"] },
+        { app: "Apple Erinnerungen", icon: "☑️", titel: "Raum ausmessen", info: `Liste «Renovation» · fällig ${rel(inDays(4))}`, ids: ["FA-INT-01", "F-20", "A-02"] },
       ] },
-    { id: "weiterbildung", bezeichnung: "Abschlussarbeit", krit: "mittel", ziel: "Die Arbeit fristgerecht abgeben und bestehen.",
+    { id: "weiterbildung", bezeichnung: "Abschlussarbeit Weiterbildung", krit: "mittel", ziel: "Die Arbeit fristgerecht abgeben und bestehen.",
       kriterien: [{ text: "Arbeit ist abgegeben", ok: false }, { text: "Arbeit ist bestanden", ok: false }],
       ende: { modus: "datum", datum: inDays(190) }, status: "laufend",
       eckpunkte: [
@@ -2621,11 +2627,11 @@ function sample() {
         { id: uid(), art: "frist", bezeichnung: "Abgabe der Arbeit", datum: inDays(140) },
         { id: uid(), art: "termin", bezeichnung: "Bekanntgabe des Resultats", datum: inDays(190), zeit: "10:00" },
       ] },
-    { id: "modul", bezeichnung: "Kurs überarbeiten", krit: "hoch", ziel: "", kriterien: [],
+    { id: "kurs", bezeichnung: "Kurs überarbeiten", krit: "hoch", ziel: "", kriterien: [],
       ende: { modus: "ungefaehr", text: "Semesterstart Herbst 2027" }, status: "laufend",
       eckpunkte: [{ id: uid(), art: "termin", bezeichnung: "Abstimmung mit der Kursleitung", datum: inDays(3), zeit: "14:00" }] },
-    { id: "reise", bezeichnung: "Reise im Gebirge", krit: "tief", ziel: "Eine Woche Wandern, ohne Arbeit.",
-      kriterien: [{ text: "Unterkunft gebucht", ok: true }, { text: "Reise bezogen", ok: false }],
+    { id: "reise", bezeichnung: "Reiseplanung Wanderwoche", krit: "tief", ziel: "Eine Woche Wandern, ohne Arbeit.",
+      kriterien: [{ text: "Unterkunft gebucht", ok: true }, { text: "Reise gemacht", ok: false }],
       ende: { modus: "datum", datum: inDays(230) }, status: "laufend",
       eckpunkte: [{ id: uid(), art: "aufgabe", bezeichnung: "Wanderrouten auswählen", datum: "", erledigt: false }] },
   ];
@@ -2741,7 +2747,7 @@ function viewForm() {
   return `<div class="nav"><button class="link" data-action="form-cancel">Abbrechen</button><span class="title">${neu ? "Neues Vorhaben" : "Vorhaben bearbeiten"}</span><button class="link strong" data-action="form-save">Sichern</button></div>
     <div class="hintline">${h("UC-01.2", "NFA-BEN-04", "A-28", "F-17")}</div>
     <div class="label">Bezeichnung <span class="req">*</span> ${h("UC-01.3", "FA-VOR-01")}</div>
-    <input class="field ${w.error ? "invalid" : ""}" data-bind="bezeichnung" value="${esc(w.bezeichnung)}" placeholder="z. B. Renovation Eigentümergemeinschaft" autofocus>
+    <input class="field ${w.error ? "invalid" : ""}" data-bind="bezeichnung" value="${esc(w.bezeichnung)}" placeholder="z. B. Renovation Gemeinschaftsraum" autofocus>
     ${w.error ? `<div class="fielderr">${esc(w.error)} ${h("UC-01.7a", "A-09")}</div>` : ""}
     <div class="label">Ziel ${h("UC-01.4", "FA-VOR-02")} <button class="mini" data-action="leit">${w.leit ? "Leitfragen ausblenden" : "Hilfe: Leitfragen"}</button> ${h("FA-VOR-03", "A-06")}</div>
     ${w.leit ? `<div class="leit"><ul><li>Was ist am Ende anders als heute?</li><li>Für wen ist das Ergebnis wichtig, und warum?</li><li>Was gehört ausdrücklich nicht dazu?</li></ul></div>` : ""}
@@ -2934,13 +2940,13 @@ const flows = {
   start() { S = fresh(); },
   uc01() { S = fresh(); actions.new(); },
   "uc01-4a"() { S = fresh(); actions.new(); Object.assign(S.form, { bezeichnung: "Kurs überarbeiten" }); },
-  "uc01-5a"() { S = fresh(); actions.new(); Object.assign(S.form, { modus: "keins", mehr: true, bezeichnung: "Renovation Nachbarhaus",
-      ziel: "Eine Renovation auf dem Nachbarhaus realisieren.", kriterien: ["Anlage ist am Netz", "Förderbeiträge sind verteilt"] }); },
-  "uc01-7a"() { S = fresh(); actions.new(); Object.assign(S.form, { ziel: "Ein neues Modul aufbauen." }); actions["form-save"](); },
+  "uc01-5a"() { S = fresh(); actions.new(); Object.assign(S.form, { modus: "keins", mehr: true, bezeichnung: "Renovation Treppenhaus",
+      ziel: "Das Treppenhaus erneuern.", kriterien: ["Treppenhaus ist fertig", "Schlussabrechnung ist verteilt"] }); },
+  "uc01-7a"() { S = fresh(); actions.new(); Object.assign(S.form, { ziel: "Einen neuen Kurs aufbauen." }); actions["form-save"](); },
   uc11() { S = fresh(); S.sheet = "sort"; },
-  uc02() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.sheet = "type"; },
-  "uc02-5a"() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.add = Object.assign(newAdd("aufgabe"), { bezeichnung: "Referenzen der Anbieter einholen" }); S.sheet = "form"; },
-  "uc02-5b"() { S = fresh(); S.current = "pv"; S.screen = "detail"; S.add = Object.assign(newAdd("termin"), { bezeichnung: "Infoabend Förderprogramm", datum: inDays(30), zeit: "18:30", focusLink: true }); S.sheet = "form"; },
+  uc02() { S = fresh(); S.current = "renovation"; S.screen = "detail"; S.sheet = "type"; },
+  "uc02-5a"() { S = fresh(); S.current = "renovation"; S.screen = "detail"; S.add = Object.assign(newAdd("aufgabe"), { bezeichnung: "Referenzen der Anbieter einholen" }); S.sheet = "form"; },
+  "uc02-5b"() { S = fresh(); S.current = "renovation"; S.screen = "detail"; S.add = Object.assign(newAdd("termin"), { bezeichnung: "Infoabend Fördergesuch", datum: inDays(30), zeit: "18:30", focusLink: true }); S.sheet = "form"; },
 };
 
 // ---------- Ereignisse ----------

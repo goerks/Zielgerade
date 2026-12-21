@@ -3,18 +3,18 @@
 - **Status:** Entwurf · vorgeschlagen (Variante D vom Auftraggeber gewählt, B-72)
 - **Datum:** 2026-12-21
 - **Rolle:** Architekt (Agent)
-- **Quellen:** Q-INT-01-79, Q-INT-01-85, Q-INT-01-86, Q-INT-01-87, Q-INT-01-88, ⚠️ A-48
+- **Quellen:** Q-INT-01-79, Q-INT-01-85, Q-INT-01-86, Q-INT-01-87, Q-INT-01-88, Q-INT-01-89, ⚠️ A-48
 
 ## Kontext
 
-Die Spezifikation und ihre Rückverfolgbarkeit sollen öffentlich sichtbar sein, als Vorzeigebeispiel für spec-driven Entwicklung (BL-01). Der Auftraggeber hat aus vier Prototypen die Variante D «Kombination» gewählt (B-72). Das wortgetreue Interview darf nicht auf die Website, und alle Interviewtexte müssen anonymisiert sein (Q-INT-01-87, Q-INT-01-88).
+Die Spezifikation und ihre Rückverfolgbarkeit sollen öffentlich sichtbar sein, als Lehrbeispiel für spec-driven Entwicklung (BL-01). Der Auftraggeber hat aus vier Prototypen die Variante D «Kombination» gewählt (B-72). Das wortgetreue Interview darf nicht auf die Website, und alle Interviewtexte müssen anonymisiert sein (Q-INT-01-87, Q-INT-01-88). Seit Q-INT-01-89 gibt es kein wortgetreues Interview mehr; es liegt nur noch sinngemäss und anonymisiert vor, ohne konkrete Projekte.
 
 ## Entscheid
 
 1. **Erzeugt, nicht gepflegt:** `tools/website.py` erzeugt die Website bei jedem Push auf main und nach jedem CI-Lauf auf main aus der Spezifikation. Vorlage ist `website/index.html` (aus Variante D), die Daten stammen aus denselben Dokumenten wie `tools/trace.py`.
 2. **Bereitstellung:** GitHub Actions (`.github/workflows/website.yml`) über `actions/deploy-pages`.
 3. **Datenschutz:**
-   - Das Protokoll `interview-protokoll.md` wird nicht gelesen.
+   - Das anonymisierte Interview `interview-anonymisiert.md` wird nicht gelesen.
    - Die verdichteten Aussagen (Q-INT) erscheinen anonymisiert, Beitragsnummern B-nn nur als Text (A-48).
    - Vor dem Bereitstellen prüft der Generator, ob ein Zitat aus dem Protokoll, eine E-Mail-Adresse oder ein Begriff der geheimen Sperrliste (`WEBSITE_SPERRLISTE`) enthalten ist. Wenn ja, bricht er ab, und es wird nichts bereitgestellt.
 4. **Bildschirmfotos:** die neuesten aus dem Branch `ci-ergebnisse`, sonst die Vorlage in `website/bilder/`.

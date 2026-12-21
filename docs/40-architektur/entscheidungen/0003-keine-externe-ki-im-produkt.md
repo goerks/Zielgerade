@@ -15,7 +15,7 @@ Die App bindet **keine externen KI-Dienste** an, weder Claude noch ChatGPT noch 
 
 ## Abgrenzung
 
-Die **Entwicklung** des Produkts geschieht bewusst KI-gestützt und agentisch (Vorzeigebeispiel Lehrbeispiel, Q-INT-01-18). Die Agenten arbeiten mit Spezifikationen, Code und Testdaten, **nie mit echten Projektdaten**.
+Die **Entwicklung** des Produkts geschieht bewusst KI-gestützt und agentisch (Lehrbeispiel, Q-INT-01-18). Die Agenten arbeiten mit Spezifikationen, Code und Testdaten, **nie mit echten Projektdaten**.
 
 ## Konsequenzen
 

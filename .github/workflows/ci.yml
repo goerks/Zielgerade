@@ -60,6 +60,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/trace.py --check
+        env:
+          SPERRLISTE: ${{ secrets.WEBSITE_SPERRLISTE }}
 
   kern-linux:
     name: Kern testen (Linux, Swift 6.4)

@@ -1,6 +1,6 @@
 # Zielgerade – Arbeitsregeln für Agenten
 
-Persönliche App für zeitlich begrenzte Vorhaben (iPhone, iPad, Mac) und zugleich ein Lehrbeispiel-Vorzeigebeispiel
+Persönliche App für zeitlich begrenzte Vorhaben (iPhone, iPad, Mac) und zugleich ein Lehrbeispiel
 für agentische, spec-driven Entwicklung. Sprache aller Artefakte: Deutsch (Schweiz, «ss»).
 
 ## Unverrückbare Regeln
@@ -14,6 +14,11 @@ für agentische, spec-driven Entwicklung. Sprache aller Artefakte: Deutsch (Schw
 4. **Rückverfolgbarkeit:** IDs gemäss `docs/90-vorgehen/konventionen.md`. Nach jeder Änderung an der Spezifikation
    `python3 tools/trace.py` ausführen. Die Prüfung muss fehlerfrei durchlaufen.
 5. **Keine echten Projektdaten** des Auftraggebers in Agenten-Arbeit, Tests oder Beispielen.
+6. **Aussagen nur anonymisiert ablegen** (Q-INT-01-89): Interviewbeiträge werden sinngemäss und stark anonymisiert
+   in `docs/00-quellen/interview-anonymisiert.md` geführt, nie wortgetreu. Konkrete Projekte, Personen, Orte,
+   Organisationen und der Beruf des Auftraggebers werden durch allgemeine Kategorien ersetzt
+   (z. B. «Bauvorhaben», «Lehrtätigkeit», «Weiterbildung», «Reiseplanung»). Die Sperrliste
+   (`tools/sperrliste.py`, Begriffe nur im Secret bzw. in der lokalen Datei `.sperrliste`) prüft das in `trace.py`.
 
 ## Rollen
 
