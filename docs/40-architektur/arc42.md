@@ -29,7 +29,7 @@ Zielgerade ist eine persönliche App für **zeitlich begrenzte Vorhaben** mit kl
 | Rolle | Erwartung |
 |---|---|
 | Auftraggeber und Nutzer | Funktionierendes Werkzeug für die eigenen Vorhaben; gibt die Spezifikation frei. |
-| Lernende (Lehrbeispiel) | Lesen die Spezifikation und den Entwicklungsweg als Vorzeigebeispiel (Q-INT-01-18, Q-INT-01-28). |
+| Lernende | Lesen die Spezifikation und den Entwicklungsweg als Vorzeigebeispiel (Q-INT-01-18, Q-INT-01-28). |
 | Agenten-Rollen | Arbeiten ausschliesslich auf Basis freigegebener Spezifikation (siehe [Vorgehen](../90-vorgehen/vorgehen.md)). |
 
 ## 2. Randbedingungen

@@ -6,7 +6,7 @@
 Ein persönliches Werkzeug für **zeitlich begrenzte Vorhaben** – Ziel, Abschlusskriterien, Meilensteine, Aufgaben,
 Termine, Kontakte, Dokumente – als native App für **iPhone, iPad und Mac**.
 
-Gleichzeitig ein **Vorzeigebeispiel für das Lehrbeispiel**: Das Produkt entsteht mit **agentischer Entwicklung in Rollen**,
+Gleichzeitig ein **Lehrbeispiel**: Das Produkt entsteht mit **agentischer Entwicklung in Rollen**,
 **Spec-driven Development**, **KI-gestützter Modellierung** und **Prototyping**. Der Weg wird im Repository mitdokumentiert.
 
 ## Stand

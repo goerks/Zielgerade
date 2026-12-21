@@ -12,7 +12,7 @@ version: 0.4
 
 ## Was der Name leisten muss
 
-Der Name trägt zwei Dinge: die **App auf dem iPhone** und das **Vorzeigeprojekt im Lehrbeispiel** (Repository, Präsentation).
+Der Name trägt zwei Dinge: die **App auf dem iPhone** und das **Lehrbeispiel** (Repository, Präsentation).
 
 | Nr. | Kriterium | Gewicht |
 |---|---|---|
@@ -20,7 +20,7 @@ Der Name trägt zwei Dinge: die **App auf dem iPhone** und das **Vorzeigeprojekt
 | K2 | **Kurz**, unter dem App-Symbol lesbar (≤ 12 Zeichen) | hoch |
 | K3 | **Unterscheidbar**: keine bekannte App mit gleichem oder sehr ähnlichem Namen | hoch |
 | K4 | Als Repository- und Bundle-Name tauglich (Kleinbuchstaben, ohne Umlaute) | Muss |
-| K5 | Auf Deutsch und Englisch aussprechbar (Lehrbeispiel-Präsentation, evtl. öffentliches Repository) | mittel |
+| K5 | Auf Deutsch und Englisch aussprechbar (Präsentation, evtl. öffentliches Repository) | mittel |
 | K6 | Erinnerungswert, gern mit Schweizer Bezug | mittel |
 | K7 | Trägt auch die **Entwicklungsgeschichte** (agentisch, in Etappen) | mittel |
 
@@ -75,7 +75,7 @@ Auftrag: bessere Namen finden, Englisch ist erlaubt. 50 Kandidaten wurden mit `t
 
 | Name | Idee | Länge | Bemerkung |
 |---|---|---|---|
-| **DoneWhen** | «Fertig, wenn …»: die Abschlusskriterien als Kern jedes Vorhabens | 8 | Spielt auf *Definition of Done* und Akzeptanzkriterien an, das passt zu Spec-driven und zum Lehrbeispiel. Websuche ohne Treffer. |
+| **DoneWhen** | «Fertig, wenn …»: die Abschlusskriterien als Kern jedes Vorhabens | 8 | Spielt auf *Definition of Done* und Akzeptanzkriterien an, das passt zu Spec-driven. Websuche ohne Treffer. |
 | **Zielgerade** | Das Ende ist in Sicht, die Vorhaben werden ins Ziel gebracht | 10 | Positiv und bildhaft, aber nur auf Deutsch verständlich. |
 | **Zielklar** | Klares Ziel; Anklang an «startklar» und «glasklar» | 8 | Websuche zeigt einen DPMA-Eintrag, dessen Inhalt noch zu prüfen ist. |
 | **Waymarker** | Wegzeichen, englische Entsprechung zu «Steinmandli» | 9 | International, aber blasser. |
@@ -99,7 +99,7 @@ Auftrag: bessere Namen finden, Englisch ist erlaubt. 50 Kandidaten wurden mit `t
   - Im Produkt wird ein Vorhaben in Etappen zum Ziel geführt.
   - In der Entwicklung entsteht die App selbst in Etappen, mit Gates und Rollen.
 - Kurz und international aussprechbar, mit leisem Schweizer Bezug über die vierte Landessprache.
-- Repository `etappa`, App «Etappa», Lehrbeispiel-Titel z. B. *«Etappa – eine App, agentisch und spec-driven entwickelt»*.
+- Repository `etappa`, App «Etappa», Titel z. B. *«Etappa – eine App, agentisch und spec-driven entwickelt»*.
 
 ### 2. Steinmandli
 

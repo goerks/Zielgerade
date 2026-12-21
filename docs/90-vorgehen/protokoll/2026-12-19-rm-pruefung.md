@@ -33,7 +33,7 @@ version: 0.1
 | 19 | Hinweis | Anfangswerte fehlen | In UC-01-Erfolgsgarantie und Datenmodell (A-23) |
 | 20 | Hinweis | «zuordnen», «verknüpfen», «verlinken» nicht abgegrenzt | Offen: beim Ausarbeiten von UC-05 bis UC-08 |
 | 21 | Hinweis | Typnamen in Konventionen und Datenmodell verschieden | Angeglichen |
-| 22 | Hinweis | «Abschlussarbeit» ist Deutung von «Abschlussarbeit» | Als [Abschlussarbeit] gekennzeichnet |
+| 22 | Hinweis | Deutung eines unklaren Begriffs aus der Spracheingabe | Als Deutung gekennzeichnet |
 | 23 | Hinweis | RB-ORG-02 ohne Mac, RB-PRO-03 ohne lokalen Build | Ergänzt |
 | 24 | Hinweis | trace.py zählt Beispiel-IDs aus den Konventionen | Offen: Werkzeug später verbessern |
 | 25 | Hinweis | ADR ohne einheitlichen Kopf mit Version | Offen: bei der nächsten ADR-Überarbeitung |

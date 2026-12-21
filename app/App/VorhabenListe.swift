@@ -82,7 +82,7 @@ struct VorhabenListe: View {
             ContentUnavailableView {
                 Label("Noch keine Vorhaben", systemImage: "flag.checkered")
             } description: {
-                Text("Ein Vorhaben hat ein Ziel und ein Ende – zum Beispiel ein Bauprojekt, eine Weiterbildung oder Reise.")
+                Text("Ein Vorhaben hat ein Ziel und ein Ende – zum Beispiel ein Bauprojekt, eine Weiterbildung oder eine Reise.")
             } actions: {
                 Button("Erstes Vorhaben anlegen") { neuesVorhaben = true }
                     .buttonStyle(.borderedProminent)

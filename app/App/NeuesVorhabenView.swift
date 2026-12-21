@@ -23,7 +23,7 @@ struct NeuesVorhabenView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Bezeichnung", text: $entwurf.bezeichnung, prompt: Text("z. B. Renovation auf dem Dach"))
+                    TextField("Bezeichnung", text: $entwurf.bezeichnung, prompt: Text("z. B. Renovation Gemeinschaftsraum"))
                         .labelsHidden()
                         .focused($bezeichnungFokus)
                         .accessibilityIdentifier("vorhaben.bezeichnung")
@@ -145,7 +145,7 @@ struct NeuesVorhabenView: View {
         .onAppear {
             bezeichnungFokus = true
             if Start.ansicht == "neu" {
-                entwurf.bezeichnung = "Renovation auf dem Dach"
+                entwurf.bezeichnung = "Renovation Gemeinschaftsraum"
                 leitfragen = true
             }
         }

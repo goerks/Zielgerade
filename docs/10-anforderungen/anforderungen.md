@@ -23,7 +23,7 @@ version: 0.5
 | FA-VOR-05 | Die App muss mir die Möglichkeit bieten, das **geplante Ende** eines Vorhabens festzuhalten. | Q-INT-01-01 | Freigegeben |
 | FA-VOR-06 | Die App muss mir die Möglichkeit bieten, mehrere Vorhaben nebeneinander zu führen. | Q-INT-01-01, Q-INT-01-02 | Freigegeben |
 | FA-VOR-07 | Die App muss mir die Möglichkeit bieten, ein Vorhaben als abgeschlossen zu kennzeichnen. | Q-INT-01-01, Q-INT-01-02 | Entwurf |
-| FA-VOR-08 | Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehre, Reise) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ *Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).* | Q-INT-01-02, A-20 | Entwurf |
+| FA-VOR-08 | Die App muss Vorhaben unterschiedlicher Art (z. B. Bauvorhaben, Weiterbildung, Lehrtätigkeit, Reiseplanung) mit denselben Mitteln abbilden können, ohne Felder, die nur für eine Art gelten. ⚠️ *Der Zusatz «ohne Felder, die nur für eine Art gelten» ist ein Vorschlag des Requirements Engineers; im Review bestätigen oder streichen (A-20).* | Q-INT-01-02, A-20 | Entwurf |
 | FA-VOR-09 | Die App muss mir die Möglichkeit bieten, alle Angaben zu einem Vorhaben an einem Ort einzusehen. ⚠️ A-21 | Q-INT-01-04, Q-INT-01-05, A-21 | Freigegeben |
 | FA-VOR-10 | Die App muss in der **Übersicht der Vorhaben** je Vorhaben den **Zustand** und den **Fortschritt** anzeigen. *Woran Zustand und Fortschritt gemessen werden, ist offen (F-16).* ⚠️ A-27 | Q-INT-01-35, A-27 | Entwurf |
 | FA-VOR-11 | Die App muss die Übersicht der Vorhaben **sortiert** anzeigen, mindestens nach **Kritikalität**, **Name** und **nächstem Termin**. ⚠️ A-25 | Q-INT-01-36, A-25 | Entwurf |
@@ -162,7 +162,7 @@ version: 0.5
 | RB-PRO-01 | Die Entwicklung ist **spec-driven**: Umgesetzt wird nur, was **freigegeben** ist. Alle Artefakte starten als Entwurf. | Q-INT-01-21, Q-INT-01-23 | Entwurf |
 | RB-PRO-02 | Umgesetzt wird **je Use Case** in Etappen; nach Klärung arbeitet der Agent selbständig. Änderungen an freigegebenen Use Cases werden spec-driven in Code und Tests nachgeführt. | Q-INT-01-15, Q-INT-01-26 | Entwurf |
 | RB-PRO-03 | Der Agent hat **keinen Zugriff auf den Mac** des Auftraggebers. Gebaut wird im Container und in der Cloud; bei Bedarf baut der Auftraggeber selbst und liefert die Protokolle. | Q-INT-01-16 | Entwurf |
-| RB-PRO-04 | Das Projekt ist ein **Lehrbeispiel-Vorzeigebeispiel**. Die Spezifikation muss nachvollziehbar und mit Lernenden teilbar sein. | Q-INT-01-18, Q-INT-01-28 | Entwurf |
+| RB-PRO-04 | Das Projekt ist ein **Lehrbeispiel** für agentische, spec-driven Entwicklung. Die Spezifikation muss nachvollziehbar und mit Lernenden teilbar sein. | Q-INT-01-18, Q-INT-01-28 | Entwurf |
 | RB-PRO-05 | Agentische **Rollen**: Requirements Engineer, Requirements Manager (Rückverfolgbarkeit), Modellierung mit **Mermaid**. | Q-INT-01-30 | Entwurf |
 | RB-PRO-06 | Use Cases folgen der Notation von **Cockburn** (*Writing Effective Use Cases*). | Q-INT-01-24 | Entwurf |
 | RB-PRO-07 | Die echte App wird bei jeder Änderung auf GitHub **automatisch gestartet und bedient** (UI-Tests), auf dem **Mac** und im **iPhone-Simulator**. | Q-INT-01-55 | Entwurf |

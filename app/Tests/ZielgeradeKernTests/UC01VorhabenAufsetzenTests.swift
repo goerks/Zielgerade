@@ -52,7 +52,7 @@ struct UC01VorhabenAufsetzenTests {
     @Test("UC-01.3a: ohne Angabe ist die Kritikalität hoch (Q-INT-01-43)")
     func kritikalitaetAnfangswert() throws {
         var entwurf = VorhabenEntwurf()
-        entwurf.bezeichnung = "Modul"
+        entwurf.bezeichnung = "Kurs"
         #expect(try entwurf.vorhaben().kritikalitaet == .hoch)
     }
 

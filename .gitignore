@@ -9,3 +9,4 @@ app/build-ui-mac/
 app/build-ui-ios/
 __pycache__/
 _site/
+.sperrliste

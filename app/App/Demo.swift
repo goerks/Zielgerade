@@ -16,7 +16,7 @@ enum Demo {
         }
 
         var reise = VorhabenEntwurf()
-        reise.bezeichnung = "Wanderwoche in den Bergen"
+        reise.bezeichnung = "Reiseplanung Wanderwoche"
         reise.ziel = "Eine Woche wandern, ohne Arbeit."
         reise.startdatum = tag(120)
         reise.geplantesEnde = tag(127)
@@ -35,30 +35,30 @@ enum Demo {
             _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Besprechung mit der Betreuung", beginn: zeit(9, 14)), zu: neu.id)
         }
 
-        var Renovation = VorhabenEntwurf()
-        Renovation.bezeichnung = "Renovation Liegenschaft"
-        Renovation.ziel = "Eine Renovation auf dem Dach realisieren, gemeinsam beschlossen und mit Förderbeiträgen finanziert."
-        Renovation.beschreibung = "Dach mit Südausrichtung, Batteriespeicher optional. Entscheid an der Versammlung."
-        Renovation.startdatum = tag(-10)
-        Renovation.abschlusskriterien = ["Anlage ist am Netz", "Förderbeiträge sind verteilt"]
-        if let neu = try? bestand.anlegen(Renovation) {
-            _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Offerten vergleichen", beschreibung: "Mindestens drei Anbieter", faelligkeitsdatum: tag(3), prioritaet: .hoch), zu: neu.id)
+        var renovation = VorhabenEntwurf()
+        renovation.bezeichnung = "Renovation Gemeinschaftsraum"
+        renovation.ziel = "Raum bis Ende Mai nutzbar, Kosten im Budget."
+        renovation.beschreibung = "Boden, Wände und Beleuchtung erneuern. Entscheid an der Versammlung der Eigentümergemeinschaft."
+        renovation.startdatum = tag(-10)
+        renovation.abschlusskriterien = ["Raum ist nutzbar", "Schlussabrechnung ist verteilt"]
+        if let neu = try? bestand.anlegen(renovation) {
+            _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Offerten vergleichen", beschreibung: "Mindestens drei Handwerksbetriebe", faelligkeitsdatum: tag(3), prioritaet: .hoch), zu: neu.id)
             // UC-12: zwei Aufgaben als Erinnerungen in der Liste des Vorhabens (nachgebildet, keine echten Daten).
-            let liste = erinnerungen.listeAnlegen("Renovation Liegenschaft")
+            let liste = erinnerungen.listeAnlegen("Renovation Gemeinschaftsraum")
             let gesuch = try? erinnerungen.neu(ErinnerungsDaten(titel: "Fördergesuch einreichen", faellig: tag(8), prioritaet: .mittel), liste: liste)
-            let netz = try? erinnerungen.neu(ErinnerungsDaten(titel: "Netzanschluss anmelden", notizen: "Formular beim Elektrizitätswerk"), liste: liste)
+            let netz = try? erinnerungen.neu(ErinnerungsDaten(titel: "Elektriker beauftragen", notizen: "Offerte liegt bei der Verwaltung"), liste: liste)
             try? bestand.verlinken([gesuch, netz].compactMap { $0 }, zu: neu.id)
             _ = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Anforderungen zusammenstellen", faelligkeitsdatum: tag(12)), zu: neu.id)
             if let referenzen = try? bestand.hinzufuegen(AufgabeEntwurf(bezeichnung: "Referenzen einholen"), zu: neu.id) {
                 try? bestand.erledigtUmschalten(referenzen.id)  // UC-04: erledigte am Ende
             }
-            _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Versammlung der Eigentümer", beginn: zeit(14, 19)), zu: neu.id)
-            _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Besichtigung mit Anbieter", beginn: zeit(6, 10)), zu: neu.id)
+            _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Versammlung der Eigentümergemeinschaft", beginn: zeit(14, 19)), zu: neu.id)
+            _ = try? bestand.hinzufuegen(TerminEntwurf(bezeichnung: "Besichtigung mit Handwerker", beginn: zeit(6, 10)), zu: neu.id)
         }
 
-        var modul = VorhabenEntwurf()
-        modul.bezeichnung = "Neues Kurs"
-        _ = try? bestand.anlegen(modul)
+        var kurs = VorhabenEntwurf()
+        kurs.bezeichnung = "Kurs überarbeiten"
+        _ = try? bestand.anlegen(kurs)
         return bestand
     }
 }

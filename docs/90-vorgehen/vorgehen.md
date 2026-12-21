@@ -10,7 +10,7 @@ version: 0.2
 Das Projekt hat zwei Ziele:
 
 1. **Produkt:** ein persönliches Werkzeug für zeitlich begrenzte Vorhaben.
-2. **Lehrbeispiel-Vorzeigebeispiel:** Es zeigt nachvollziehbar, wie ein Produkt mit **agentischer Entwicklung in Rollen**, **Spec-driven Development**, **KI-gestützter Modellierung** und **Prototyping** entsteht (Q-INT-01-18).
+2. **Lehrbeispiel:** Es zeigt nachvollziehbar, wie ein Produkt mit **agentischer Entwicklung in Rollen**, **Spec-driven Development**, **KI-gestützter Modellierung** und **Prototyping** entsteht (Q-INT-01-18).
 
 Darum gilt: **Der Weg ist genauso Ergebnis wie die App.**
 
@@ -18,7 +18,7 @@ Darum gilt: **Der Weg ist genauso Ergebnis wie die App.**
 
 | Artefakt (UP) | Hier | Verantwortliche Rolle |
 |---|---|---|
-| Stakeholder-Anfragen | [Interview-Protokoll](../00-quellen/interview-protokoll.md) (wortgetreu, Q-INT-01-29) und [Interview verdichtet](../00-quellen/interview-verdichtet.md) | Koordinator |
+| Stakeholder-Anfragen | [Interview (anonymisiert)](../00-quellen/interview-anonymisiert.md) (sinngemäss, Q-INT-01-29) und [Interview verdichtet](../00-quellen/interview-verdichtet.md) | Koordinator |
 | Ergänzende Spezifikation und Anforderungsliste | [Anforderungen](../10-anforderungen/anforderungen.md): funktional, nicht-funktional, Randbedingungen (Q-INT-01-22) | Requirements Engineer |
 | Use-Case-Modell | [Use Cases](../20-use-cases/index.md) nach Cockburn | Requirements Engineer |
 | Domänenmodell und Glossar | [Datenmodell](../30-datenmodell/datenmodell.md), [Glossar](../30-datenmodell/glossar.md) | Modellierer |

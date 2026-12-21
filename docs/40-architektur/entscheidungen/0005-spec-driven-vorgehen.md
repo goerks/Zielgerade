@@ -7,7 +7,7 @@
 
 ## Kontext
 
-Das Projekt soll im Lehrbeispiel zeigen, wie agentische Entwicklung mit klaren Artefakten und Freigaben funktioniert. Der Auftraggeber will vor der Umsetzung prüfen und freigeben.
+Das Projekt soll als Lehrbeispiel zeigen, wie agentische Entwicklung mit klaren Artefakten und Freigaben funktioniert. Der Auftraggeber will vor der Umsetzung prüfen und freigeben.
 
 ## Entscheid
 
