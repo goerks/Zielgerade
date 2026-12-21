@@ -1,18 +1,43 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
-# Übergabe: Stand am 20.12.2026
+# Übergabe: Stand am 21.12.2026
 
-> **Status: Entwurf** · Version 0.1 · Zusammenfassung für die nächste Sitzung (Mensch oder Agent). Vor dem Weiterarbeiten lesen, zusammen mit [CLAUDE.md](https://github.com/goerks/Zielgerade/blob/main/CLAUDE.md), dem [Backlog](../90-vorgehen/backlog.md) und [Inkrement 3](inkrement-3.md).
+> **Status: Entwurf** · Version 0.2 · Zusammenfassung für die nächste Sitzung (Mensch oder Agent). Vor dem Weiterarbeiten lesen, zusammen mit [CLAUDE.md](https://github.com/goerks/Zielgerade/blob/main/CLAUDE.md), dem [Backlog](../90-vorgehen/backlog.md) und [Inkrement 3](inkrement-3.md).
+
+## Zuerst lesen: Stand 21.12.2026 (Sitzungsende)
+
+- **main** enthält Inkrement 3 (PR #2, Fast-Forward 21.12.) und die Website BL-01 (PR #4, Fast-Forward 21.12.). Es gibt keine offenen Pull Requests dieser Sitzung.
+- **Website online:** https://goerks.github.io/Zielgerade/ (Variante D, ADR-0010).
+  - Erzeugt mit `tools/website.py` aus der Spezifikation.
+  - Bereitstellung über `.github/workflows/website.yml`, bei Push auf main und nach jeder CI auf main.
+  - Das wortgetreue Interview-Protokoll ist nicht enthalten; die verdichteten Aussagen (Q-INT) sind anonymisiert (A-48 bestätigt, Q-INT-01-88).
+  - Die Datenschutzprüfung bricht ab bei Protokoll-Zitaten, E-Mail-Adressen und Begriffen aus dem Secret `WEBSITE_SPERRLISTE`. Das Secret hat der Auftraggeber noch nicht angelegt: Namen kommagetrennt, unter Settings → Secrets → Actions.
+- **Seitenleiste Mac:** Die Auswahl ist gedämpft, Terrakotta #A86E5C als Mac-Variante von `AccentColor` im Asset-Katalog. `.tint` wirkt dort nicht.
+- **CI auf main:**
+  - Der Lauf auf 3fe0755 war auf dem iPhone rot, ein Fehler der Testumgebung: «bundle identifier … couldn't be read», kein Test lief an. Im PR war derselbe Stand grün.
+  - Der Lauf auf a3fe329 lief beim Sitzungsende noch. **Als Erstes prüfen:** `gh api "repos/goerks/Zielgerade/actions/runs?branch=main&per_page=5"`.
+- **Lücke im Änderungsfilter der CI:** Job `aenderungen` vergleicht mit `github.event.before`. Wird ein Lauf abgebrochen, prüft der nächste dessen Änderungen nicht. Vorschlag: mit dem letzten Commit vergleichen, dessen Lauf grün war, oder bei PRs mit der Basis.
+- **Offen beim Auftraggeber:**
+  - **F-29**: Das Repository ist öffentlich, damit auch das Interview-Protokoll samt Git-Geschichte. Wege: (1) privat stellen, braucht GitHub Pro für Pages; (2) Geschichte umschreiben; (3) Code privat, Website in eigenem öffentlichen Repository. Empfehlung: 1, sonst 3.
+  - Freigabe UC-15.
+  - F-22, F-23, F-28.
+  - Entscheid zu BL-03 (Abgleich zwischen Geräten, nächstes Paket).
+  - Baseline-Tags setzen.
+- **Nachzuarbeiten:**
+  - `tools/trace.py` soll einseitige Zuordnungen melden (Anforderung nennt Use Case, aber nicht umgekehrt; 31 Fälle). Die Website markiert sie mit ◐.
+  - UI-Test für UC-14.1a.
+  - Code-Kommentare UC-12.1b3 → 1b4.
+- **Prototypen** der Website: `docs/50-prototyp/website/` (A, B, C, D). Die Artifacts dazu sind erstellt (Links im Chat).
 
 ## Wo was liegt
 
 | Was | Wo |
 |---|---|
-| Hauptzweig | `main`: Inkrement 1 und 2, UC-01 v1.1, UC-02 v1.2, UC-12 v1.0 (Pull Request #1, zusammengeführt per Fast-Forward am 20.12.) |
-| Laufende Arbeit | Branch `inkrement/3-bearbeiten-bedienung`, Entwurfs-Pull-Request #2 |
+| Hauptzweig | `main`: Inkrement 1 bis 3 und Website (PR #1, #2, #4, alle per Fast-Forward) |
+| Website | https://goerks.github.io/Zielgerade/, Vorlage `website/index.html`, Generator `tools/website.py`, Workflow `.github/workflows/website.yml` |
 | CI-Ergebnisse (Bildschirmfotos, Protokolle) | Branch `ci-ergebnisse`, Ordner `laeufe/<Commit>/` und `neueste/` mit `mac-ui/`, `ios-ui/`, neu `ipad-ui/` |
 | Prototyp Inkrement 3 | `docs/50-prototyp/inkrement-3.html` (Variante C gewählt) |
 | CRUD-Matrix | `docs/30-datenmodell/crud-matrix.md`, geprüft von `tools/trace.py` |
@@ -26,7 +51,8 @@ version: 0.1
 | UC-04, UC-08, UC-13, UC-14 | v1.0 freigegeben (B-50) |
 | UC-12 | v1.1 freigegeben (B-50) |
 | UC-15 Termin bearbeiten oder entfernen | **Entwurf v0.1**: erst nach Freigabe bauen (F-25 mit Ja beantwortet) |
-| ADR-0008, ADR-0009 | Entwurf (vorgeschlagen) |
+| ADR-0008, ADR-0009, ADR-0010 | Entwurf (vorgeschlagen) |
+| Website Variante D | vom Auftraggeber gewählt und zur Veröffentlichung freigegeben (B-72, Q-INT-01-88) |
 
 **Baseline-Tags** setzt der Auftraggeber selbst (für Agenten gesperrt):
 
