@@ -2,7 +2,7 @@ import EventKit
 import SwiftUI
 import ZielgeradeKern
 
-/// Zielgerade – Inkrement 2: UC-01 v1.0, UC-02 v1.1 und UC-12 v1.0 (Aufgaben und Apple Erinnerungen, freigegeben 2026-12-20).
+/// Zielgerade – Inkrement 3: Bearbeiten und Bedienung (UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13, UC-14; ADR-0009).
 @main
 struct ZielgeradeApp: App {
     @State private var bestand = Start.bestand()

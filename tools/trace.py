@@ -25,6 +25,7 @@ F_ANN = DOCS / "10-anforderungen" / "annahmen-und-fragen.md"
 F_UC_INDEX = DOCS / "20-use-cases" / "index.md"
 D_UC = DOCS / "20-use-cases"
 F_DM = DOCS / "30-datenmodell" / "datenmodell.md"
+F_CRUD = DOCS / "30-datenmodell" / "crud-matrix.md"
 D_ADR = DOCS / "40-architektur" / "entscheidungen"
 
 ID_PATTERNS = {
@@ -74,6 +75,83 @@ class Befunde:
 
     def count(self, level: str) -> int:
         return sum(1 for item in self.items if item[0] == level)
+
+
+def abschnitt(text: str, titel: str) -> str:
+    """Text eines Abschnitts «## titel» bis zur nächsten Überschrift der Ebene 2."""
+    m = re.search(r"^## " + re.escape(titel) + r"\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1) if m else ""
+
+
+def pruefe_crud(befunde: Befunde, use_cases: dict, entitaeten: dict) -> None:
+    """CRUD-Matrix (Use Cases × Entitäten) gegen Übersicht, Datenmodell und Rückverfolgbarkeit prüfen."""
+    where = F_CRUD.name
+    if not F_CRUD.exists():
+        befunde.add("Fehler", where, "CRUD-Matrix fehlt")
+        return
+    text = F_CRUD.read_text(encoding="utf-8")
+    matrix = abschnitt(text, "Matrix")
+    kopf: list[str] = []
+    zeilen: dict[str, dict[str, str]] = {}
+    for line in matrix.splitlines():
+        if not line.startswith("|") or re.match(r"^\|\s*-", line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[0] == "UC":
+            kopf = cells[2:]
+        elif UC.fullmatch(cells[0]):
+            if len(cells) != len(kopf) + 2:
+                befunde.add("Fehler", where, f"{cells[0]}: {len(cells) - 2} Zellen, erwartet {len(kopf)}")
+                continue
+            zeilen[cells[0]] = dict(zip(kopf, cells[2:]))
+    if not kopf:
+        befunde.add("Fehler", where, "Matrix ohne Kopfzeile «| UC | Use Case | DM-… |»")
+        return
+
+    # (a) Vollständigkeit in beide Richtungen
+    for uc_id in use_cases:
+        if uc_id not in zeilen:
+            befunde.add("Fehler", where, f"Use Case {uc_id} fehlt in der Matrix")
+    for uc_id in zeilen:
+        if uc_id not in use_cases:
+            befunde.add("Fehler", where, f"Matrix enthält unbekannten Use Case {uc_id}")
+    for dm in entitaeten:
+        if dm not in kopf:
+            befunde.add("Fehler", where, f"Entität {dm} fehlt in der Matrix")
+    for dm in kopf:
+        if dm not in entitaeten:
+            befunde.add("Fehler", where, f"Matrix enthält unbekannte Entität {dm}")
+
+    # (c) gültige Zeichen: nur C, R, U, D (Reihenfolge CRUD), Anmerkungsziffern ignoriert
+    belegt: dict[str, set] = {}
+    for uc_id, zellen in zeilen.items():
+        belegt[uc_id] = set()
+        for dm, zelle in zellen.items():
+            wert = re.sub(r"[¹²³⁴⁵⁶⁷⁸⁹⁰]", "", zelle).strip()
+            if wert and (not re.fullmatch(r"C?R?U?D?", wert)):
+                befunde.add("Fehler", where, f"{uc_id} × {dm}: ungültiger Zelleninhalt «{zelle}» (erlaubt: C, R, U, D in dieser Reihenfolge)")
+            if wert:
+                belegt[uc_id].add(dm)
+
+    # Bekannte Abweichungen (freigegebene Use Cases): Warnung statt Fehler
+    bekannt: set[tuple[str, str]] = set()
+    for line in abschnitt(text, "Bekannte Abweichungen").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and UC.fullmatch(cells[0]) and len(cells) > 1:
+            bekannt.add((cells[0], cells[1]))
+
+    # (b) Übereinstimmung mit der Rückverfolgbarkeit der ausgearbeiteten Use Cases
+    for uc_id, uc in use_cases.items():
+        if not uc["datei"] or uc_id not in belegt:
+            continue
+        trace_dm = uc["trace"].get("Datenmodell", set())
+        for dm in sorted(belegt[uc_id] ^ trace_dm):
+            wo = "Matrix" if dm in belegt[uc_id] else "Rückverfolgbarkeit"
+            msg = f"{dm} steht nur in der {wo}, nicht in der {'Rückverfolgbarkeit' if wo == 'Matrix' else 'Matrix'} von {uc_id}"
+            if (uc_id, dm) in bekannt:
+                befunde.add("Warnung", where, f"bekannte Abweichung: {msg}")
+            else:
+                befunde.add("Fehler", where, msg)
 
 
 def main() -> int:
@@ -203,6 +281,8 @@ def main() -> int:
             if r not in anforderungen:
                 befunde.add("Fehler", dm, f"Herkunft {r} existiert nicht")
 
+    pruefe_crud(befunde, use_cases, entitaeten)
+
     # Annahmen und Fragen: verwendet?
     for a in annahmen:
         if verwendet.get(a, set()) <= {"10-anforderungen/annahmen-und-fragen.md"}:
@@ -257,6 +337,8 @@ def render(quellen, anforderungen, use_cases, entitaeten, annahmen, fragen, fa_z
         "---", "status: Entwurf", "---", "",
         "# Rückverfolgbarkeit", "",
         "> **Erzeugt** von `tools/trace.py`. Nicht von Hand bearbeiten. Prüft Kennungen und Verweise der gesamten Spezifikation.",
+        "",
+        "Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.md) (von Hand geführt, von `tools/trace.py` geprüft).",
         "",
         "## Stand", "",
         "| Artefakt | Anzahl | Status |", "|---|---|---|",

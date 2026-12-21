@@ -75,10 +75,18 @@ public protocol Erinnerungsquelle: AnyObject {
     /// Legt eine Erinnerung in der Liste an, mit Rückverweis im URL-Feld.
     func anlegen(_ daten: ErinnerungsDaten, liste: String, rueckverweis: URL) throws(Erinnerungsfehler) -> GeleseneErinnerung
     func loeschen(_ kennung: ErinnerungsKennung) throws(Erinnerungsfehler)
+    /// Schreibt die gemeinsamen Angaben in die Erinnerung (UC-13.5b1, UC-04.2a1). Angaben, die nur Erinnerungen kennt
+    /// (z. B. Uhrzeit, Ort, Unteraufgaben), bleiben unberührt (A-37).
+    func speichern(_ kennung: ErinnerungsKennung, daten: ErinnerungsDaten) throws(Erinnerungsfehler)
+    /// Entfernt den Rückverweis aus dem URL-Feld der Erinnerung (UC-14.1a2, A-41).
+    func rueckverweisEntfernen(_ kennung: ErinnerungsKennung) throws(Erinnerungsfehler)
+    /// Benennt eine Liste um (UC-08.7a, A-45).
+    func listeUmbenennen(kennung: String, name: String) throws(Erinnerungsfehler)
     /// Alle Erinnerungen der Listen und die mit diesen Kennungen; wo eine Kennung nichts findet, auch Erinnerungen mit
     /// Rückverweis (ADR-0008, Punkt 3). `nil`, wenn nicht gelesen werden konnte.
     func lesen(listen: [String], kennungen: [ErinnerungsKennung]) async -> [GeleseneErinnerung]?
-    /// Erinnerungen aus allen Listen mit dem Stichwort in Titel oder Notizen (UC-12.1b1, A-35).
+    /// Erinnerungen aus allen Listen mit dem Stichwort in Titel oder Notizen (UC-12.1b2, A-35);
+    /// ohne Stichwort alle (UC-12.1b1 v1.1, A-43).
     func suchen(_ stichwort: String, auchErledigte: Bool) async -> [GeleseneErinnerung]
 }
 
@@ -104,6 +112,7 @@ public final class NachgebildeteErinnerungen: Erinnerungsquelle {
     /// Zum Prüfen von UC-12.2b und NFA-DAT-04.
     public var anlegenScheitert = false
     public var loeschenScheitert = false
+    public var speichernScheitert = false
     public private(set) var listen: [String: String] = [:]
     public private(set) var erinnerungen: [GeleseneErinnerung] = []
     private var zaehler = 0
@@ -163,11 +172,31 @@ public final class NachgebildeteErinnerungen: Erinnerungsquelle {
 
     public func suchen(_ stichwort: String, auchErledigte: Bool) async -> [GeleseneErinnerung] {
         let wort = stichwort.trimmingCharacters(in: .whitespaces)
-        guard zugriff, !wort.isEmpty else { return [] }
+        guard zugriff else { return [] }
         return erinnerungen.filter { e in
             (auchErledigte || !e.daten.erledigt)
-                && (e.daten.titel.localizedCaseInsensitiveContains(wort) || (e.daten.notizen ?? "").localizedCaseInsensitiveContains(wort))
+                && (wort.isEmpty || e.daten.titel.localizedCaseInsensitiveContains(wort) || (e.daten.notizen ?? "").localizedCaseInsensitiveContains(wort))
         }
+    }
+
+    public func speichern(_ kennung: ErinnerungsKennung, daten: ErinnerungsDaten) throws(Erinnerungsfehler) {
+        guard zugriff else { throw .keinZugriff }
+        guard !speichernScheitert else { throw .erinnerungen("Nachbildung: Speichern scheitert") }
+        guard let index = erinnerungen.firstIndex(where: { $0.kennung.gleicheErinnerung(wie: kennung) }) else { throw .nichtGefunden }
+        erinnerungen[index].daten = daten
+    }
+
+    public func rueckverweisEntfernen(_ kennung: ErinnerungsKennung) throws(Erinnerungsfehler) {
+        guard zugriff else { throw .keinZugriff }
+        guard let index = erinnerungen.firstIndex(where: { $0.kennung.gleicheErinnerung(wie: kennung) }) else { throw .nichtGefunden }
+        erinnerungen[index].url = nil
+    }
+
+    public func listeUmbenennen(kennung: String, name: String) throws(Erinnerungsfehler) {
+        guard zugriff else { throw .keinZugriff }
+        guard listen[kennung] != nil else { throw .nichtGefunden }
+        listen[kennung] = name
+        for index in erinnerungen.indices where erinnerungen[index].listenKennung == kennung { erinnerungen[index].listenName = name }
     }
 
     /// Wie der Nutzer eine Erinnerung direkt in Erinnerungen ändert (UC-12*a).

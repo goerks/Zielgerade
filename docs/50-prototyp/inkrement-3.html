@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zielgerade – Prototyp Inkrement 3: Bearbeiten und Bedienung (Entwurf)</title>
+<meta name="claude:search" content="Klickbarer Wegwerf-Prototyp der App Zielgerade für Inkrement 3: Aufgaben und verknüpfte Apple-Erinnerungen bearbeiten in drei Varianten (Dialog, Inline, Kombination mit Inspektor), Aufgaben löschen mit Rückfrage bei verknüpften Erinnerungen, Vorhaben nachträglich bearbeiten mit Live-Validierung des eindeutigen Namens, Erinnerung verlinken mit Liste aller offenen Erinnerungen ohne Suchbegriff. Umschaltbare Geräteansichten iPhone, iPad und Mac mit vorhabenübergreifender Seitenleiste, Wischgesten, Kontextmenüs, Hover und Tastenkürzeln. UI-Prototyp, Mock-up, Variantenvergleich, Usability.">
+<style>
+:root{
+  --accent:#D9542B; --orange:#F39A4A; --violet:#8E3B8A;
+  --grad:linear-gradient(135deg,#F39A4A,#D9542B 50%,#8E3B8A);
+  --bg:#FBF5F0; --surface:#FFFFFF; --surface-2:#F6EBE3; --text:#2A1D24; --text-2:#76616A; --line:#EFE1D7;
+  --danger:#D12F2F; --ok:#2E9B57; --sel:#FBE6DB;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Arial,sans-serif;background:#E7E2DE;color:var(--text);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+button:disabled{cursor:default}
+svg{flex:none}
+
+/* ---------- Steuerleiste ---------- */
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px 14px;background:#fff;border-bottom:1px solid #d9d2cc;font-size:12.5px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.brand .logo{width:22px;height:22px;border-radius:6px;background:var(--grad)}
+.draft{font-size:11.5px;font-weight:600;color:#8a4b00;background:#FFF1D6;border:1px solid #F1CF8F;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.cg{display:flex;align-items:center;gap:6px;color:#5d4f56}
+.seg{display:inline-flex;background:#F1ECE8;border-radius:8px;padding:2px}
+.seg button{padding:4px 10px;border-radius:6px;color:#4a3b42;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);color:var(--text);font-weight:600}
+.rec{font-size:10px;background:var(--grad);color:#fff;border-radius:4px;padding:1px 5px;margin-left:5px;font-weight:700;vertical-align:1px}
+.cbtn{border:1px solid #d9d2cc;border-radius:7px;padding:4px 10px;background:#fff;white-space:nowrap}
+.cbtn[aria-pressed="true"]{background:#2A1D24;color:#fff;border-color:#2A1D24}
+.cbtn[hidden]{display:none}
+.vinfo{padding:6px 14px;font-size:12.5px;color:#5d4f56;background:#F7F3F0;border-bottom:1px solid #e4ddd8;line-height:1.4}
+.vinfo b{color:var(--text)}
+#stage{display:flex;align-items:center;justify-content:center;gap:18px;padding:18px;overflow:hidden}
+#devbox{position:relative;flex:none}
+#device{position:absolute;left:0;top:0;transform-origin:0 0}
+#legend{flex:none;width:290px;max-height:100%;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:14px 16px;font-size:12.5px;line-height:1.45}
+#legend[hidden]{display:none}
+#legend h3{margin:0 0 2px;font-size:14px}
+#legend .lsub{color:var(--text-2);margin:0 0 10px}
+#legend table{border-collapse:collapse;width:100%}
+#legend td{padding:4px 0;border-top:1px solid #f0e8e2;vertical-align:top}
+#legend td:first-child{white-space:nowrap;padding-right:10px;font-weight:600}
+#legend kbd{font:600 11.5px/1 -apple-system,system-ui,sans-serif;background:#F1ECE8;border:1px solid #ddd3cc;border-radius:4px;padding:2px 5px}
+#legend .lnote{margin-top:10px;color:var(--text-2);font-size:11.5px}
+
+/* ---------- UC-Marken ---------- */
+.uc{display:none;font:600 10px/1 ui-monospace,Menlo,monospace;color:#fff;background:#3B3A8F;border-radius:4px;padding:2px 4px;margin-left:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0;text-transform:none;text-decoration:none}
+.uc-on .uc{display:inline-block}
+
+/* ---------- Geräte ---------- */
+.dev-iphone{width:414px;height:868px;border:12px solid #1c1a1d;border-radius:58px;background:#1c1a1d;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.dev-ipad{width:1216px;height:856px;border:18px solid #1c1a1d;border-radius:40px;background:#1c1a1d;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.dev-mac{width:1280px;height:800px;border-radius:11px;box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.25)}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.dev-iphone .screen{border-radius:46px}
+.dev-ipad .screen{border-radius:22px}
+.dev-mac .screen{border-radius:11px;flex-direction:row}
+.d-iphone,.d-ipad{font-size:17px;--hit:44px;--cb:22px;--fs-s:13px}
+.d-mac{font-size:13px;--hit:22px;--cb:15px;--fs-s:11px}
+.touch ::-webkit-scrollbar{width:0;height:0}
+.d-mac ::-webkit-scrollbar{width:8px}
+.d-mac ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.18);border-radius:4px}
+.sp{flex:1}
+.muted{color:var(--text-2)}
+.ic{display:inline-block;vertical-align:-2px}
+
+/* Statusleisten */
+.ios-status{flex:none;height:50px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 40px;font-size:16px;font-weight:600}
+.ios-status .icons{display:flex;gap:6px;align-items:center}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:50}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#1c1a1d;z-index:60}
+.ipad-status{flex:none;height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:13px;font-weight:600}
+
+/* iPhone Navigation */
+.ios-nav{flex:none;height:48px;display:flex;align-items:center;gap:8px;padding:0 14px}
+.nav-back{display:flex;align-items:center;gap:2px;color:var(--accent);font-size:17px;min-height:44px;padding-right:8px}
+.nav-txt{color:var(--accent);font-size:17px;min-height:44px;padding:0 6px}
+.nav-circle{width:40px;height:40px;border-radius:20px;background:var(--surface);display:grid;place-items:center;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ios-scroll{flex:1;overflow:auto;padding:0 16px 40px}
+h1.large{font-size:32px;line-height:1.15;margin:4px 0 14px;font-weight:700;letter-spacing:-.4px}
+
+/* Seitenleiste / Vorhabenliste */
+.sb-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.tile{background:var(--surface);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;border:1px dashed #E2C9BA;position:relative}
+.tile .tt{display:flex;justify-content:space-between;align-items:center}
+.tile .ti{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.tile b{font-size:22px}
+.tile span.lbl{font-weight:600;color:var(--text-2);font-size:15px}
+.tile.act{border-style:solid;border-color:var(--accent)}
+.sb-note{font-size:12px;color:var(--text-2);margin:4px 2px 14px;font-style:italic}
+.grp-h{font-size:13px;font-weight:600;color:var(--text-2);margin:16px 4px 6px;display:flex;align-items:center;gap:6px}
+.grp-h .later{font-weight:500;font-size:11px;background:var(--surface-2);border-radius:4px;padding:1px 5px}
+.plist{background:var(--surface);border-radius:12px;overflow:hidden}
+.pitem{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.pitem:last-child{border-bottom:0}
+.pitem .pn{font-weight:500}
+.pitem .ps{font-size:13px;color:var(--text-2)}
+.pitem.dis{opacity:.45;cursor:default}
+.pitem .chev{color:#c2b2aa}
+.ring{flex:none}
+
+.mac-side{width:250px;flex:none;background:rgba(236,230,226,.86);backdrop-filter:blur(20px);border-right:1px solid #ddd3cc;display:flex;flex-direction:column}
+.lights{display:flex;gap:8px;padding:16px 16px 10px}
+.lights i{width:12px;height:12px;border-radius:6px;background:#FF5F57;border:.5px solid rgba(0,0,0,.15)}
+.lights i:nth-child(2){background:#FEBC2E}.lights i:nth-child(3){background:#28C840}
+.sb-scroll{flex:1;overflow:auto;padding:4px 10px 10px}
+.sb-foot{padding:8px 10px;border-top:1px solid #ddd3cc}
+.sb-sec{font-size:11px;font-weight:700;color:#8b7a82;margin:14px 8px 4px;display:flex;align-items:center;gap:6px}
+.sb-sec .later{font-weight:500;background:rgba(0,0,0,.06);border-radius:4px;padding:0 4px}
+.sb-item{display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;border-radius:6px;font-size:13px}
+.sb-item .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-item .c{font-size:11.5px;color:var(--text-2)}
+.hover .sb-item:not(.dis):not(.on):hover{background:rgba(0,0,0,.05)}
+.sb-item.on{background:var(--accent);color:#fff}
+.sb-item.on .c{color:rgba(255,255,255,.85)}
+.sb-item.dis{opacity:.45;cursor:default}
+.sb-coll{display:flex;flex-direction:column;gap:1px}
+.sb-coll .sb-item{border:1px dashed transparent}
+.sb-coll .sb-item .ti{width:20px;height:20px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.sb-hint{font-size:10.5px;color:#8b7a82;font-style:italic;margin:2px 8px 0}
+.add-proj{display:flex;align-items:center;gap:6px;color:var(--text-2);padding:4px 6px;border-radius:6px;font-size:13px}
+.hover .add-proj:hover{background:rgba(0,0,0,.05)}
+
+.ipad-body{flex:1;display:flex;min-height:0}
+.ipad-side{width:320px;flex:none;background:#F4ECE6;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.ipad-side .side-head{display:flex;align-items:center;padding:6px 14px 0}
+.ipad-side .sb-scroll{padding:0 14px 20px}
+.ipad-side h1.large{font-size:30px;margin:4px 4px 12px}
+.d-ipad .sb-item{font-size:17px;padding:11px 12px;border-radius:10px;min-height:44px}
+.d-ipad .sb-item .c{font-size:14px}
+.d-ipad .sb-sec{font-size:15px;color:var(--text-2);margin:18px 8px 4px;font-weight:700}
+.d-ipad .sb-coll .sb-item .ti{width:28px;height:28px;border-radius:14px}
+.d-ipad .sb-hint{font-size:12px}
+.d-ipad .add-proj{font-size:17px;color:var(--accent);padding:10px 8px;min-height:44px}
+.ipad-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.ipad-tb{flex:none;height:52px;display:flex;align-items:center;gap:6px;padding:0 12px}
+.tb-btn{min-width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--accent);padding:0 10px}
+.tb-btn.txt{font-size:17px}
+.tb-btn.on{background:var(--sel)}
+.hover .tb-btn:hover{background:rgba(0,0,0,.05)}
+.tb-title{font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.mac-main{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--bg)}
+.mac-tb{flex:none;height:52px;display:flex;align-items:center;gap:4px;padding:0 12px 0 18px;border-bottom:1px solid var(--line);background:rgba(251,245,240,.95)}
+.mac-tb .tb-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.mac-tb .tb-t b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mac-tb .tb-t small{font-size:11px;color:var(--text-2)}
+.mtb{height:28px;min-width:32px;padding:0 8px;border-radius:6px;display:flex;align-items:center;gap:4px;color:#5d4f56;font-size:12.5px}
+.mtb:hover{background:rgba(0,0,0,.06)}
+.mtb.on{background:rgba(217,84,43,.13);color:var(--accent)}
+.mac-body{flex:1;display:flex;min-height:0}
+
+/* ---------- Vorhaben-Detail ---------- */
+.detail-scroll{flex:1;overflow:auto;container-type:inline-size;min-width:0}
+.detail{padding:4px 16px 60px}
+.d-ipad .detail{padding:4px 28px 60px}
+.d-mac .detail{padding:16px 28px 60px}
+.dhead{margin:2px 0 12px}
+.ptitle{font-size:32px;font-weight:700;letter-spacing:-.4px;margin:0;line-height:1.15}
+.d-mac .ptitle,.d-mac .ptitle-in{font-size:24px}
+.ptitle-in{display:block;resize:none;overflow:hidden;font-family:inherit;color:inherit;font-size:32px;font-weight:700;letter-spacing:-.4px;border:0;outline:0;background:transparent;width:100%;padding:2px 6px;margin-left:-6px;border-radius:8px;line-height:1.15}
+.hover .ptitle-in:hover{background:rgba(0,0,0,.035)}
+.ptitle-in:focus{background:var(--surface);box-shadow:0 0 0 2px rgba(217,84,43,.35)}
+.ptitle-in.invalid{box-shadow:0 0 0 2px var(--danger)}
+.vhint{color:var(--danger);font-size:13px;margin-top:4px;display:flex;gap:5px;align-items:center}
+.vhint:empty{display:none}
+.vhint.ok{color:var(--ok)}
+.banner{background:var(--grad);border-radius:16px;color:#fff;padding:14px 16px;margin-bottom:16px}
+.d-mac .banner{border-radius:12px;padding:12px 16px}
+.banner .b1{font-weight:700;font-size:15px}
+.banner .b2{font-size:14px;opacity:.92;margin-top:2px}
+.d-mac .banner .b1{font-size:13px}.d-mac .banner .b2{font-size:12px}
+.pbar{height:6px;border-radius:3px;background:rgba(255,255,255,.3);margin-top:10px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#fff;border-radius:3px}
+.dgrid{display:grid;gap:4px 24px;grid-template-columns:minmax(0,1fr);grid-template-areas:"ziel" "aufg" "term"}
+@container (min-width: 780px){ .dgrid{grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);grid-template-areas:"aufg ziel" "aufg term";grid-template-rows:auto 1fr;align-items:start} }
+.ga-aufg{grid-area:aufg}.ga-ziel{grid-area:ziel}.ga-term{grid-area:term}
+.sec-h{font-size:15px;font-weight:600;color:var(--text-2);margin:14px 4px 6px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.d-mac .sec-h{font-size:12px;margin:12px 2px 5px}
+.card{background:var(--surface);border-radius:12px;overflow:hidden}
+.d-mac .card{border-radius:9px;border:1px solid var(--line)}
+.gtext{padding:12px 14px;line-height:1.4}
+.d-mac .gtext{padding:8px 12px}
+.inl-ta{display:block;width:100%;border:0;outline:0;resize:none;background:transparent;padding:12px 14px;line-height:1.4;overflow:hidden;min-height:46px}
+.d-mac .inl-ta{padding:8px 12px;min-height:34px}
+.inl-ta:focus{box-shadow:inset 0 0 0 2px rgba(217,84,43,.35);border-radius:12px}
+.hover .inl-ta:hover:not(:focus){background:#FDFAF8}
+.sub-l{font-size:12px;color:var(--text-2);padding:8px 14px 0;font-weight:600}
+.d-mac .sub-l{font-size:11px;padding:6px 12px 0}
+.sub-l+.gtext,.sub-l+.inl-ta{padding-top:3px}
+.divl{height:1px;background:var(--line);margin-left:14px}
+
+/* Zeilen */
+.row-wrap{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 4px;background:var(--surface);min-height:54px;transition:transform .2s}
+.touch .row{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.d-mac .row{min-height:36px;padding:4px 10px 4px 6px;gap:6px}
+.hover .row:hover{background:#FDF8F4}
+.row.sel,.hover .row.sel:hover{background:var(--sel)}
+.row.exp{align-items:flex-start;background:#FFFDFB;box-shadow:inset 3px 0 0 var(--accent)}
+.row.exp .cbx{margin-top:0}
+.cbx{flex:none;width:var(--hit);height:var(--hit);display:grid;place-items:center}
+.cbx .box{width:var(--cb);height:var(--cb);border:1.7px solid #B9A7AE;border-radius:5px;display:grid;place-items:center;color:transparent;background:var(--surface)}
+.d-mac .cbx .box{border-radius:3.5px;border-width:1.4px}
+.cbx.round .box{border-radius:50%;border-color:#B48AB2}
+.cbx.on .box{background:var(--accent);border-color:var(--accent);color:#fff}
+.cbx.round.on .box{background:var(--violet);border-color:var(--violet)}
+.hover .cbx:hover .box{border-color:var(--accent)}
+.row-main{flex:1;min-width:0;padding:4px 0}
+.t-title{line-height:1.3;word-break:break-word}
+.t-in{display:block;width:100%;border:0;outline:0;background:transparent;padding:0;line-height:1.3;border-radius:4px}
+.t-in.ren{background:var(--surface);box-shadow:0 0 0 2px rgba(217,84,43,.45);padding:1px 4px;margin-left:-4px}
+.row.exp .t-in{font-weight:600}
+.hover .t-in:not(:focus):hover{background:rgba(0,0,0,.03)}
+.row.done .t-title,.row.done .t-in{color:var(--text-2);text-decoration:line-through}
+.meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:var(--fs-s);color:var(--text-2);margin-top:2px}
+.meta:empty{display:none}
+.meta>span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.m-due.late{color:var(--danger)}
+.m-prio{color:var(--accent);font-weight:700}
+.m-link{color:var(--violet)}
+.m-desc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block!important}
+.row.done .meta{opacity:.6}
+.row-end{display:flex;align-items:center;gap:6px;flex:none;color:#c2b2aa}
+.pm{color:var(--accent);font-weight:800;letter-spacing:-.5px}
+.ibtn{width:var(--hit);height:var(--hit);display:grid;place-items:center;color:var(--accent);border-radius:50%}
+.d-mac .ibtn{opacity:0}
+.d-mac .row:hover .ibtn,.d-mac .row.sel .ibtn{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-s);border-radius:14px;padding:5px 10px;background:var(--surface-2);color:var(--text-2);white-space:nowrap;min-height:30px}
+.d-mac .chip{padding:1px 7px;min-height:18px;border-radius:9px}
+.chip.set{color:var(--text)}
+.chip.prio.set{color:var(--accent);font-weight:700}
+.chip.late{color:var(--danger)}
+.chip.lnk{background:transparent;color:var(--violet);padding-left:0;cursor:default}
+.d-mac .chip:not(.set):not(.lnk){opacity:0}
+.d-mac .row:hover .chip,.d-mac .row.sel .chip{opacity:1}
+.hover .chip:not(.lnk):hover{background:#EFDCCF}
+.bpanel{outline:0;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.b-desc{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;outline:0;resize:none;font-size:var(--fs-s);background:#fff;line-height:1.35}
+.b-desc:focus{border-color:var(--accent)}
+.b-ctrls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.b-date{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:0 8px;color:var(--text-2);background:#fff;min-height:36px}
+.d-mac .b-date{min-height:24px}
+.b-date input{border:0;outline:0;background:transparent;font-size:var(--fs-s);color:var(--text)}
+.mini{font-size:var(--fs-s);border-radius:8px;padding:6px 10px;background:var(--surface-2);min-height:36px;display:inline-flex;align-items:center;gap:4px}
+.d-mac .mini{min-height:24px;padding:2px 8px}
+.mini.red{color:var(--danger);background:#FBE8E6}
+.b-hint{font-size:12px;color:var(--text-2)}
+.d-mac .b-hint{font-size:11px}
+.fseg{display:inline-flex;background:var(--surface-2);border-radius:9px;padding:2px}
+.fseg button{min-width:40px;min-height:32px;padding:0 9px;border-radius:7px;font-size:var(--fs-s);color:var(--text-2);font-weight:600}
+.d-mac .fseg button{min-height:22px;min-width:30px}
+.fseg button[aria-pressed="true"]{background:#fff;color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.add-row{display:flex;align-items:center;gap:10px;width:100%;color:var(--accent);min-height:50px;padding:0 14px;border-bottom:1px solid var(--line)}
+.add-row:last-child{border-bottom:0}
+.d-mac .add-row{min-height:32px;padding:0 12px}
+.hover .add-row:hover{background:#FDF8F4}
+.term{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.d-mac .term{padding:7px 12px}
+.term .td{width:44px;text-align:center;line-height:1.1;flex:none}
+.term .td b{display:block;font-size:20px}
+.term .td small{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase}
+.d-mac .term .td b{font-size:16px}
+.term .ts{font-size:var(--fs-s);color:var(--text-2)}
+.empty-l{padding:12px 14px;color:var(--text-2);font-size:var(--fs-s)}
+
+/* Wischen */
+.swipe-bg{position:absolute;inset:0;display:flex;visibility:hidden}
+.row-wrap.swiping .swipe-bg,.row-wrap.sw-open .swipe-bg{visibility:visible}
+.sw-l{flex:1;background:var(--ok);color:#fff;display:flex;align-items:center;gap:6px;padding-left:20px;font-weight:600;font-size:15px}
+.sw-r{flex:1;background:var(--danger);color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding-right:20px;font-weight:600;font-size:15px}
+.row-wrap.sw-open .row{transform:translateX(-110px)}
+.row-wrap.dir-l .sw-l,.row-wrap.sw-open .sw-l{display:none}
+.row-wrap.dir-r .sw-r{display:none}
+.row-wrap.swiping .row{transition:none}
+
+/* Inspektor */
+.insp{width:300px;flex:none;border-left:1px solid var(--line);background:#FDF9F6;overflow:auto;padding:14px 14px 40px}
+.d-ipad .insp{width:340px;padding:12px 16px 40px}
+.insp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.insp-h b{font-size:13px}
+.d-ipad .insp-h b{font-size:17px}
+.insp-note{font-size:11.5px;color:var(--text-2);margin:8px 2px;line-height:1.4}
+.d-ipad .insp-note{font-size:13px}
+.lnk-btn{color:var(--accent);font-size:12px}
+.d-ipad .lnk-btn{font-size:15px;min-height:44px}
+
+/* Formulare (Blätter + Inspektor) */
+.fgroup{background:var(--surface);border-radius:10px;margin:0 0 6px;overflow:hidden}
+.d-mac .fgroup{border:1px solid var(--line);border-radius:8px}
+.flabel{font-size:12px;color:var(--text-2);margin:12px 4px 5px;font-weight:600;display:flex;align-items:center}
+.d-mac .flabel{font-size:11px;margin:10px 2px 4px}
+.frow{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-bottom:1px solid var(--line)}
+.frow:last-child{border-bottom:0}
+.d-mac .frow{min-height:32px;padding:0 10px}
+.frow .fl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-mac .insp .fin-date{width:112px;padding:4px 5px}
+.d-mac .insp .frow{gap:6px}
+.fin{display:block;width:100%;border:0;outline:0;background:transparent;padding:12px 14px;line-height:1.35}
+.d-mac .fin{padding:7px 10px}
+textarea.fin{resize:none;min-height:70px;border-top:1px solid var(--line)}
+.fin.invalid{box-shadow:inset 0 0 0 2px var(--danger);border-radius:10px}
+.fin-date{border:0;outline:0;background:var(--surface-2);border-radius:7px;padding:5px 8px;font-size:var(--fs-s)}
+.fnote{font-size:12px;color:var(--text-2);margin:2px 4px 10px;line-height:1.4}
+.d-mac .fnote{font-size:11px}
+.fnote.warn{color:#A2461F}
+.fgroup+.vhint{margin:2px 4px 4px}
+.sw{width:51px;height:31px;border-radius:16px;background:#E4D8D0;position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw.on{background:var(--accent)}
+.sw.on::after{left:22px}
+.d-mac .sw{width:32px;height:19px}
+.d-mac .sw::after{width:15px;height:15px}
+.d-mac .sw.on::after{left:15px}
+.del-btn{display:block;width:100%;margin-top:18px;background:var(--surface);border-radius:10px;color:var(--danger);min-height:46px;text-align:center}
+.d-mac .del-btn{min-height:28px;border:1px solid var(--line);border-radius:7px}
+.listref{display:inline-flex;align-items:center;gap:4px;color:var(--violet);font-size:var(--fs-s)}
+
+/* Overlays */
+.ov{position:absolute;inset:0;z-index:100}
+.ov-back{position:absolute;inset:0;background:rgba(42,29,36,.28)}
+.ov-back.clear{background:transparent}
+.sheet{position:absolute;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.sheet.s-iphone{left:0;right:0;bottom:0;top:58px;border-radius:14px 14px 0 0}
+.sheet.s-ipad{left:50%;top:60px;transform:translateX(-50%);width:560px;max-height:700px;border-radius:16px}
+.sheet.s-mac{left:50%;top:52px;transform:translateX(-50%);width:500px;max-height:690px;border-radius:12px;border:1px solid rgba(0,0,0,.15)}
+.sh-nav{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 8px}
+.sh-nav b{font-size:17px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-nav button{color:var(--accent);min-height:44px;padding:0 10px;font-size:17px}
+.sh-nav button:last-child{justify-self:end;font-weight:600}
+.sh-nav button:first-child{justify-self:start}
+.sh-nav button:disabled{color:#CDBDB4}
+.sh-title{flex:none;padding:16px 20px 4px;font-weight:700;font-size:15px;display:flex;align-items:center}
+.d-ipad .sh-title{font-size:18px;padding:18px 22px 6px}
+.sh-body{flex:1;overflow:auto;padding:0 16px 24px}
+.s-mac .sh-body{padding:0 20px 16px}
+.s-ipad .sh-body{padding:0 22px 18px}
+.sh-foot{flex:none;display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface)}
+.btn{border-radius:7px;padding:5px 14px;background:#fff;border:1px solid #DCCFC6;font-size:13px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.btn.primary:disabled{background:#E9B9A7;border-color:#E9B9A7}
+.btn.red{color:var(--danger)}
+.d-ipad .btn{font-size:17px;padding:10px 18px;border-radius:10px}
+.alert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:290px;background:rgba(250,246,243,.98);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.3);text-align:center;overflow:hidden}
+.alert .a-ic{width:44px;height:44px;border-radius:11px;background:var(--grad);margin:18px auto 8px;display:grid;place-items:center;color:#fff}
+.alert h4{margin:0 16px 6px;font-size:14px}
+.alert p{margin:0 16px 14px;font-size:12px;color:#5d4f56;line-height:1.4}
+.alert .a-btns{display:flex;flex-direction:column;gap:7px;padding:0 16px 16px}
+.alert .a-btns button{border-radius:7px;padding:6px 8px;background:#fff;border:1px solid #DCCFC6;font-size:13px;text-align:center}
+.alert .a-btns button small{display:block;font-size:10.5px;color:var(--text-2);font-weight:400}
+.alert .a-btns .primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.alert .a-btns .primary small{color:rgba(255,255,255,.85)}
+.alert .a-btns .red{color:var(--danger)}
+.alert.ios{width:300px;border-radius:16px}
+.alert.ios h4{font-size:17px;margin-top:18px}
+.alert.ios p{font-size:13px}
+.alert.ios .a-btns{padding:0;gap:0}
+.alert.ios .a-btns button{border:0;border-top:1px solid #E4D9D2;border-radius:0;background:transparent;font-size:17px;padding:11px 8px;color:var(--accent)}
+.alert.ios .a-btns .primary{background:transparent;color:var(--accent);font-weight:600}
+.alert.ios .a-btns .primary small{color:var(--text-2)}
+.alert.ios .a-btns .red{color:var(--danger)}
+.asheet{position:absolute;left:8px;right:8px;bottom:30px;display:flex;flex-direction:column;gap:8px}
+.as-g{background:rgba(250,246,243,.98);border-radius:14px;overflow:hidden}
+.as-head{padding:14px 18px;text-align:center;font-size:13px;color:var(--text-2);border-bottom:1px solid #E4D9D2;line-height:1.35}
+.as-head b{display:block;color:var(--text);margin-bottom:3px}
+.as-g button{display:block;width:100%;text-align:center;min-height:57px;font-size:19px;color:var(--accent);border-bottom:1px solid #E4D9D2;padding:6px 10px}
+.as-g button:last-child{border-bottom:0}
+.as-g button small{display:block;font-size:12px;color:var(--text-2)}
+.as-g button.red{color:var(--danger)}
+.as-g button.bold{font-weight:600}
+
+.menu{position:absolute;z-index:120;background:rgba(252,249,247,.98);box-shadow:0 8px 30px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.18);overflow:hidden}
+.menu.m-mac{border-radius:8px;padding:4px;min-width:220px;font-size:13px}
+.menu.m-ios{border-radius:14px;min-width:250px;font-size:17px}
+.mi{display:flex;align-items:center;gap:8px;width:100%;text-align:left;white-space:nowrap}
+.m-mac .mi{padding:4px 10px;border-radius:4px}
+.m-mac .mi:hover{background:var(--accent);color:#fff}
+.m-mac .mi:hover .k,.m-mac .mi:hover .mi-ic{color:#fff}
+.m-ios .mi{padding:0 16px;min-height:46px;border-bottom:1px solid #EAE0DA;justify-content:space-between}
+.m-ios .mi:last-child{border-bottom:0}
+.mi .k{margin-left:auto;color:var(--text-2);font-size:12px;padding-left:18px}
+.mi .mi-ic{color:var(--text-2);display:inline-flex}
+.m-ios .mi .mi-ic{order:2}
+.mi.red,.mi.red .mi-ic{color:var(--danger)}
+.mi.chk::after{content:"✓";margin-left:auto;color:var(--accent);padding-left:12px}
+.m-mac .mi.chk:hover::after{color:#fff}
+.m-sep{height:1px;background:#E4D9D2;margin:4px 6px}
+.m-ios .m-sep{height:7px;margin:0;background:rgba(0,0,0,.06)}
+.m-head{font-size:11px;color:var(--text-2);padding:4px 10px 2px;font-weight:600}
+.m-ios .m-head{font-size:13px;padding:10px 16px 6px}
+.prio-inline{display:flex;gap:4px;padding:2px 8px 4px}
+.prio-inline button{flex:1;border-radius:5px;background:var(--surface-2);padding:3px 0;font-weight:700;color:var(--accent);text-align:center}
+.m-ios .prio-inline{padding:4px 12px 10px}
+.m-ios .prio-inline button{padding:8px 0}
+.prio-inline button.on{background:var(--accent);color:#fff}
+
+.toast{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:#2A1D24;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:14px;align-items:center;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap;max-width:94%}
+.d-mac .toast{font-size:12.5px;padding:8px 12px;bottom:22px}
+.toast button{color:#FFB48A;font-weight:600}
+
+/* Verlinken */
+.srch{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:10px;padding:0 12px;color:var(--text-2)}
+.d-mac .srch{border:1px solid var(--line);border-radius:7px;padding:0 8px}
+.srch input{flex:1;border:0;outline:0;background:transparent;padding:10px 0;color:var(--text)}
+.d-mac .srch input{padding:6px 0}
+.lk-count{font-size:12px;color:var(--text-2);margin:14px 4px 4px;font-weight:600;display:flex;align-items:center}
+.lk-list{font-size:12px;font-weight:700;color:var(--violet);margin:12px 4px 5px;display:flex;align-items:center;gap:5px}
+.lk{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-bottom:1px solid var(--line);min-height:50px}
+.d-mac .lk{min-height:34px;padding:5px 10px}
+.lk:last-child{border-bottom:0}
+.lk .rad{width:22px;height:22px;border-radius:50%;border:1.7px solid #B48AB2;display:grid;place-items:center;color:transparent;flex:none}
+.d-mac .lk .rad{width:15px;height:15px;border-width:1.4px}
+.lk.on .rad{background:var(--accent);border-color:var(--accent);color:#fff}
+.lk .lt{flex:1;min-width:0}
+.lk .ls{font-size:var(--fs-s);color:var(--text-2)}
+.lk.dis{opacity:.5;cursor:default}
+.lk.isdone .lt>div:first-child{text-decoration:line-through;color:var(--text-2)}
+.hover .lk:not(.dis):hover{background:#FDF8F4}
+.sketch{background:repeating-linear-gradient(45deg,#FFF6E8,#FFF6E8 8px,#FFF1DC 8px,#FFF1DC 16px);border:1px dashed #E0B888;border-radius:10px;padding:10px 12px;font-size:13px;color:#7A4B1A;margin-bottom:12px}
+.proj-tag{font-size:var(--fs-s);color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="ctrl" id="ctrl">
+  <div class="brand"><span class="logo"></span>Zielgerade · Inkrement 3</div>
+  <span class="draft">Wegwerf-Prototyp, Entwurf – nicht die echte App</span>
+  <div class="cg">Gerät
+    <div class="seg" id="segDev"><button data-dev="iphone">iPhone</button><button data-dev="ipad">iPad</button><button data-dev="mac">Mac</button></div>
+  </div>
+  <div class="cg">Bearbeiten
+    <div class="seg" id="segVar"><button data-var="A">A Dialog</button><button data-var="B">B Inline</button><button data-var="C">C Kombination<span class="rec">empfohlen</span></button></div>
+  </div>
+  <button class="cbtn" id="btnKbd" hidden>Maus/Tastatur angeschlossen</button>
+  <button class="cbtn" id="btnLeg">Bedienung auf diesem Gerät</button>
+  <button class="cbtn" id="btnUc">UC-Bezug anzeigen</button>
+  <button class="cbtn" id="btnReset">Zurücksetzen</button>
+</header>
+<div class="vinfo" id="vinfo"></div>
+<main id="stage">
+  <div id="devbox"><div id="device"></div></div>
+  <aside id="legend" hidden></aside>
+</main>
+<script>
+(function(){
+"use strict";
+/* ================= Daten ================= */
+const TODAY='2026-12-20';
+const PRIO=['keine','tief','mittel','hoch'], PM=['','!','!!','!!!'], CRIT={1:'tief',2:'mittel',3:'hoch'};
+const STATE={laufend:'Laufend',geplant:'Geplant',abgeschlossen:'Abgeschlossen'};
+function seed(){
+  return {
+    nextId:100,
+    reminders:[
+      {id:'r1',title:'Gerüst bestellen',list:'Renovation auf dem Dach',due:'2027-01-12',prio:3,done:false},
+      {id:'r2',title:'Förderbeitrag beantragen',list:'Renovation auf dem Dach',due:null,prio:0,done:false},
+      {id:'r3',title:'Wechselrichter-Datenblatt anfordern',list:'Renovation auf dem Dach',due:'2027-01-08',prio:0,done:false},
+      {id:'r4',title:'Gebäudeversicherung informieren',list:'Renovation auf dem Dach',due:null,prio:0,done:false},
+      {id:'r5',title:'Dachfläche ausmessen',list:'Renovation auf dem Dach',due:'2026-11-14',prio:0,done:true},
+      {id:'r6',title:'Modularbeit 2 abgeben',list:'Lehrbeispiel Data Science',due:'2027-01-31',prio:2,done:false},
+      {id:'r7',title:'Prüfungsanmeldung bestätigen',list:'Lehrbeispiel Data Science',due:'2026-12-22',prio:2,done:false},
+      {id:'r8',title:'Unterkunft in Pontresina buchen',list:'Reise',due:'2027-01-15',prio:2,done:false},
+      {id:'r9',title:'Steuerbelege sammeln',list:'Haushalt',due:'2027-02-28',prio:0,done:false},
+      {id:'r10',title:'Zählerstand Heizung ablesen',list:'Haushalt',due:'2026-12-31',prio:0,done:false},
+      {id:'r11',title:'Batterien AA',list:'Einkauf',due:null,prio:0,done:false},
+      {id:'r12',title:'Kabelbinder',list:'Einkauf',due:null,prio:0,done:false},
+      {id:'r13',title:'Winterpneus montieren',list:'Haushalt',due:'2026-11-02',prio:0,done:true}
+    ],
+    projects:[
+      {id:'p1',name:'Renovation auf dem Dach',state:'laufend',crit:3,start:'2026-10-01',end:'2027-03-31',
+       goal:'Anlage produziert Strom und ist beim Netzbetreiber angemeldet.',
+       desc:'12 kWp auf dem Süddach, Batteriespeicher optional. Installateur gemäss Offerte B.',
+       tasks:[
+        {id:'t1',title:'Offerten vergleichen',desc:'Drei Offerten, Preis pro kWp und Garantie',due:'2026-11-20',prio:0,done:true,link:null},
+        {id:'t2',title:'Gerüst bestellen',desc:'',due:'2027-01-12',prio:3,done:false,link:'r1'},
+        {id:'t3',title:'Netzbetreiber anmelden',desc:'Anschlussgesuch mit Schema vom Installateur',due:'2027-01-20',prio:2,done:false,link:null},
+        {id:'t4',title:'Förderbeitrag beantragen',desc:'',due:null,prio:0,done:false,link:'r2'},
+        {id:'t5',title:'Dachstatik prüfen lassen',desc:'',due:'2026-12-18',prio:1,done:false,link:null}],
+       termine:[{t:'Besichtigung mit Installateur',d:'2027-01-08',h:'10:00'},{t:'Montagebeginn',d:'2027-02-15',h:'07:30'}]},
+      {id:'p2',name:'Weiterbildung Lehrbeispiel',state:'laufend',crit:2,start:'2026-09-01',end:'2027-06-30',
+       goal:'Lehrbeispiel-Zertifikat mit allen Modulen bestanden.',desc:'Berufsbegleitend, Kurstage jeweils freitags.',
+       tasks:[
+        {id:'t6',title:'Literatur bestellen',desc:'',due:null,prio:0,done:true,link:null},
+        {id:'t7',title:'Modularbeit 2 abgeben',desc:'',due:'2027-01-31',prio:2,done:false,link:'r6'},
+        {id:'t8',title:'Lernplan für Januar',desc:'',due:'2026-12-20',prio:1,done:false,link:null},
+        {id:'t9',title:'Lerngruppe organisieren',desc:'',due:null,prio:0,done:false,link:null}],
+       termine:[{t:'Präsenztag Modul 3',d:'2027-01-15',h:'08:30'}]},
+      {id:'p3',name:'Reise Gebirge',state:'geplant',crit:1,start:'2027-02-13',end:'2027-02-20',
+       goal:'Eine Woche Langlauf und Erholung ohne Stress.',desc:'',
+       tasks:[
+        {id:'t10',title:'Unterkunft in Pontresina buchen',desc:'',due:'2027-01-15',prio:2,done:false,link:'r8'},
+        {id:'t11',title:'Loipenpass prüfen',desc:'',due:null,prio:0,done:false,link:null},
+        {id:'t12',title:'Zugbillette kaufen',desc:'',due:'2027-02-01',prio:0,done:false,link:null}],
+       termine:[]},
+      {id:'p4',name:'Velo fit für den Frühling',state:'geplant',crit:1,start:'2027-03-01',end:'2027-04-15',
+       goal:'Velo gewartet und bereit für den Arbeitsweg.',desc:'',
+       tasks:[{id:'t13',title:'Service-Termin vereinbaren',desc:'',due:null,prio:0,done:false,link:null}],termine:[]},
+      {id:'p5',name:'Keller entrümpeln',state:'abgeschlossen',crit:1,start:'2026-05-01',end:'2026-06-30',goal:'Keller leer und sauber.',desc:'',tasks:[],termine:[]}
+    ]
+  };
+}
+let D=seed();
+const UI0=()=>({device:'mac',variant:'C',kbd:false,uc:false,legend:false,sel:'p1',view:'project',phone:'detail',
+  selTask:null,inspector:true,sidebar:true,sheet:null,menu:null,swipeOpen:null,expanded:null,draft:null,renaming:null,toast:null,focus:null,orig:null});
+let UI=UI0();
+
+/* ================= Hilfen ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'];
+const WD=['So.','Mo.','Di.','Mi.','Do.','Fr.','Sa.'];
+const pd=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d);};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+function fd(s,full){ if(!s) return ''; const n=diff(TODAY,s);
+  if(!full){ if(n===0) return 'Heute'; if(n===1) return 'Morgen'; if(n===-1) return 'Gestern'; }
+  const d=pd(s); return (full?WD[d.getDay()]+' ':'')+d.getDate()+'. '+MON[d.getMonth()]+(d.getFullYear()!==2026||full?' '+d.getFullYear():''); }
+const proj=id=>D.projects.find(p=>p.id===id);
+const rem=id=>D.reminders.find(r=>r.id===id);
+function findTask(id){ for(const p of D.projects){ const t=p.tasks.find(x=>x.id===id); if(t) return {t,p}; } return {}; }
+const uc=id=>`<span class="uc">${id}</span>`;
+const nid=pre=>pre+(D.nextId++);
+const IC={
+  bell:'<path d="M8 2.2c-2 0-3.4 1.5-3.4 3.5v2.4L3.3 10.4h9.4L11.4 8.1V5.7C11.4 3.7 10 2.2 8 2.2z" fill="currentColor"/><path d="M6.6 11.6a1.4 1.4 0 0 0 2.8 0" fill="currentColor"/>',
+  plus:'<path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  chevr:'<path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  chevl:'<path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  chevd:'<path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  info:'<circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="5.1" r=".95" fill="currentColor"/><path d="M8 7.3v4.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  side:'<rect x="1.8" y="3" width="12.4" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 3v10" stroke="currentColor" stroke-width="1.3"/>',
+  pencil:'<path d="M3 13l.6-2.6L10.8 3.2a1.2 1.2 0 0 1 1.7 0l.3.3a1.2 1.2 0 0 1 0 1.7L5.6 12.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+  link:'<path d="M6.8 9.2a2.6 2.6 0 0 0 3.7 0l2-2a2.6 2.6 0 0 0-3.7-3.7l-.8.8M9.2 6.8a2.6 2.6 0 0 0-3.7 0l-2 2a2.6 2.6 0 0 0 3.7 3.7l.8-.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+  cal:'<rect x="2.5" y="3.5" width="11" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  trash:'<path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>',
+  search:'<circle cx="7" cy="7" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 10.2 13.5 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+  check:'<path d="M3.5 8.3 6.5 11.2 12.5 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  list:'<path d="M6 4h7.5M6 8h7.5M6 12h7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3" cy="4" r="1.1" fill="currentColor"/><circle cx="3" cy="8" r="1.1" fill="currentColor"/><circle cx="3" cy="12" r="1.1" fill="currentColor"/>',
+  sun:'<circle cx="8" cy="8" r="3" fill="currentColor"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+  rename:'<path d="M2.5 4.5h7M2.5 8h5M2.5 11.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9 13l.4-1.8 3.8-3.8a.9.9 0 0 1 1.3 1.3l-3.8 3.8z" fill="currentColor"/>',
+  undo:'<path d="M5 4 2.5 6.5 5 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5h6a4 4 0 0 1 0 8H6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+  ext:'<path d="M9 2.5h4.5V7M13.3 2.7 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const ic=(n,s)=>`<svg class="ic" width="${s||14}" height="${s||14}" viewBox="0 0 16 16" aria-hidden="true">${IC[n]}</svg>`;
+function ring(p,size){ const tot=p.tasks.length, dn=p.tasks.filter(t=>t.done).length, f=tot?dn/tot:0, r=size/2-3, c=2*Math.PI*r;
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#EADCD2" stroke-width="3"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${p.state==='abgeschlossen'?'#9a8a90':'#D9542B'}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c*f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`; }
+const openCount=p=>p.tasks.filter(t=>!t.done).length;
+const isHover=()=>UI.device==='mac'||(UI.device==='ipad'&&UI.kbd);
+const isTouch=()=>UI.device!=='mac';
+const curP=()=>proj(UI.sel)||D.projects[0];
+function validateName(name,selfId){ const n=(name||'').trim();
+  if(!n) return 'Die Bezeichnung darf nicht leer sein.';
+  if(n.length<2) return 'Mindestens 2 Zeichen.';
+  const o=D.projects.find(p=>p.id!==selfId&&p.name.trim().toLowerCase()===n.toLowerCase());
+  if(o) return `Name bereits vergeben – «${o.name}» existiert schon.`;
+  return ''; }
+
+/* ================= Seitenleiste / Liste ================= */
+function collCounts(){ let today=0,all=0; D.projects.forEach(p=>{ if(p.state==='abgeschlossen') return; p.tasks.forEach(t=>{ if(!t.done){ all++; if(t.due&&t.due<=TODAY) today++; } }); }); return {today,all}; }
+function sidebarHTML(dev){
+  const cc=collCounts();
+  const item=p=>{ const dis=p.state==='abgeschlossen'; const on=UI.view==='project'&&UI.sel===p.id;
+    return `<button class="sb-item ${on?'on':''} ${dis?'dis':''}" ${dis?'disabled':`data-act="sel-proj" data-id="${p.id}"`}>${ring(p,dev==='ipad'?26:18)}<span class="n">${esc(p.name)}</span><span class="c">${dis?'':openCount(p)}</span></button>`; };
+  const grp=(st,lbl,later)=>{ const ps=D.projects.filter(p=>p.state===st); if(!ps.length) return '';
+    return `<div class="sb-sec">${lbl}${later?'<span class="later">später</span>':''}</div>${ps.map(item).join('')}`; };
+  const coll=(k,lbl,icn,col,n)=>`<button class="sb-item ${UI.view===k?'on':''}" data-act="view" data-v="${k}"><span class="ti" style="background:${col}">${ic(icn,dev==='ipad'?16:12)}</span><span class="n">${lbl}</span><span class="c">${n}</span></button>`;
+  return `${dev==='ipad'?`<h1 class="large">Vorhaben${uc('NFA-BEN-05')}</h1>`:`<div class="sb-sec">Sammelansichten${uc('NFA-BEN-05')}</div>`}
+    <div class="sb-coll">${coll('today','Heute fällig','sun','#F39A4A',cc.today)}${coll('all','Alle Aufgaben','list','#8E3B8A',cc.all)}</div>
+    <div class="sb-hint">Skizze – Vorschlag, späteres Paket</div>
+    ${grp('laufend','Laufend')}${grp('geplant','Geplant')}${grp('abgeschlossen','Abgeschlossen',true)}`;
+}
+function phoneListHTML(){
+  const cc=collCounts();
+  const item=p=>{ const dis=p.state==='abgeschlossen'; const tot=p.tasks.length, dn=p.tasks.filter(t=>t.done).length;
+    return `<button class="pitem ${dis?'dis':''}" ${dis?'disabled':`data-act="sel-proj" data-id="${p.id}"`}>${ring(p,30)}<span style="flex:1;min-width:0"><div class="pn">${esc(p.name)}</div><div class="ps">${dn} von ${tot} erledigt · bis ${fd(p.end,false)}</div></span><span class="chev">${ic('chevr',14)}</span></button>`; };
+  const grp=(st,lbl,later)=>{ const ps=D.projects.filter(p=>p.state===st); if(!ps.length) return '';
+    return `<div class="grp-h">${lbl}${later?'<span class="later">später</span>':''}</div><div class="plist">${ps.map(item).join('')}</div>`; };
+  const tile=(k,lbl,icn,col,n)=>`<button class="tile" data-act="view" data-v="${k}"><div class="tt"><span class="ti" style="background:${col}">${ic(icn,16)}</span><b>${n}</b></div><span class="lbl">${lbl}</span></button>`;
+  return `<div class="ios-nav"><span class="sp"></span><button class="nav-circle" data-act="new-proj" aria-label="Neues Vorhaben">${ic('plus',18)}</button></div>
+  <div class="ios-scroll" data-sk="plist"><h1 class="large">Vorhaben${uc('NFA-BEN-05')}</h1>
+   <div class="sb-tiles">${tile('today','Heute fällig','sun','#F39A4A',cc.today)}${tile('all','Alle Aufgaben','list','#8E3B8A',cc.all)}</div>
+   <div class="sb-note">Sammelansichten: Skizze – Vorschlag, späteres Paket</div>
+   ${grp('laufend','Laufend')}${grp('geplant','Geplant')}${grp('abgeschlossen','Abgeschlossen',true)}
+  </div>`;
+}
+
+/* ================= Aufgabenzeile ================= */
+function rowHTML(t,p,dev,opts){
+  opts=opts||{};
+  const v=UI.variant, L=!!t.link, r=L?rem(t.link):null, B=v==='B', C=v==='C';
+  const sel=UI.selTask===t.id&&dev!=='iphone', exp=B&&UI.expanded===t.id, d=exp?UI.draft:null, ren=C&&UI.renaming===t.id;
+  const overdue=t.due&&!t.done&&t.due<TODAY;
+  let title;
+  if(B) title=`<input class="t-in" data-role="b-title" data-fk="bt-${t.id}" data-id="${t.id}" value="${esc(exp?d.title:t.title)}" placeholder="Neue Aufgabe" spellcheck="false" aria-label="Bezeichnung">`;
+  else if(ren) title=`<input class="t-in ren" data-role="c-title" data-fk="ct-${t.id}" data-id="${t.id}" value="${esc(t.title)}" placeholder="Neue Aufgabe" spellcheck="false" aria-label="Bezeichnung">`;
+  else title=`<div class="t-title" ${C?`data-act="title" data-id="${t.id}"`:''} data-title-of="${t.id}">${t.title?esc(t.title):'<span class="muted">Ohne Bezeichnung</span>'}</div>`;
+  const linkMeta=L?`<span class="m-link">${ic('bell',12)}${esc(r?r.list:'')}</span>`:'';
+  let meta='', chips='', end='', panel='';
+  if(!C){
+    if(t.due) meta+=`<span class="m-due ${overdue?'late':''}">${ic('cal',12)}${fd(t.due)}</span>`;
+    meta+=linkMeta;
+    if(opts.proj) meta+=`<span class="proj-tag">${esc(p.name)}</span>`;
+    if(v==='A'&&t.desc) meta+=`<span class="m-desc">${esc(t.desc)}</span>`;
+    if(!exp&&t.prio) end+=`<span class="pm">${PM[t.prio]}</span>`;
+    if(v==='A') end+=ic('chevr',13);
+  } else {
+    chips=`<div class="chips">${uc('UC-13')}
+      ${L&&dev==='mac'?`<span class="chip lnk">${ic('bell',12)}${esc(r?r.list:'')}</span>`:''}
+      <button class="chip ${t.due?'set':''} ${overdue?'late':''}" data-act="chip-due" data-id="${t.id}">${ic('cal',12)}${t.due?fd(t.due):'Datum'}</button>
+      <button class="chip prio ${t.prio?'set':''}" data-act="chip-prio" data-id="${t.id}">${t.prio?PM[t.prio]+' '+PRIO[t.prio]:'! Priorität'}</button>
+      ${L&&dev!=='mac'?`<span class="chip lnk">${ic('bell',12)}${esc(r?r.list:'')}</span>`:''}${opts.proj?`<span class="chip lnk" style="color:var(--accent)">${esc(p.name)}</span>`:''}</div>`;
+    if(!opts.proj) end=`<button class="ibtn" data-act="info" data-id="${t.id}" aria-label="Informationen">${ic('info',dev==='mac'?15:22)}</button>`;
+  }
+  if(exp){
+    panel=`<div class="bpanel" tabindex="-1" data-role="b-panel" data-fk="bp-${t.id}">
+      <textarea class="b-desc" data-role="b-desc" data-fk="bd-${t.id}" rows="2" placeholder="Beschreibung hinzufügen">${esc(d.desc)}</textarea>
+      <div class="b-ctrls">
+        <label class="b-date">${ic('cal',13)}<input type="date" data-role="b-due" data-fk="bdu-${t.id}" value="${d.due||''}"></label>
+        ${d.due?`<button class="mini" data-act="b-nodue" data-fk="bnd-${t.id}">Kein Datum</button>`:''}
+        <div class="fseg">${[0,1,2,3].map(i=>`<button data-act="seg" data-scope="b" data-field="prio" data-val="${i}" data-fk="bpr${i}-${t.id}" aria-pressed="${d.prio===i}" title="Priorität ${PRIO[i]}">${i?PM[i]:'–'}</button>`).join('')}</div>
+        <span class="sp"></span>
+        <button class="mini red" data-act="req-del" data-id="${t.id}" data-fk="bdel-${t.id}">${ic('trash',13)} Löschen${uc('UC-14')}</button>
+      </div>
+      <div class="b-hint">${L?`${ic('bell',11)} Änderungen werden auch in Apple Erinnerungen («${esc(r.list)}») gesichert · `:''}Sichern beim Verlassen der Zeile${dev!=='iphone'?' · Esc verwirft':''}${uc('UC-13')}</div>
+    </div>`;
+  }
+  const touch=isTouch();
+  return `<div class="row-wrap ${UI.swipeOpen===t.id?'sw-open':''}" data-task="${t.id}">
+    ${touch?`<div class="swipe-bg"><div class="sw-l">${ic('check',16)} ${t.done?'Offen':'Erledigt'}</div><button class="sw-r" data-act="req-del" data-id="${t.id}">${ic('trash',16)} Löschen</button></div>`:''}
+    <div class="row ${sel?'sel':''} ${t.done?'done':''} ${exp?'exp':''}" data-act="row" data-id="${t.id}">
+      <button class="cbx ${L?'round':''} ${t.done?'on':''}" data-act="toggle" data-id="${t.id}" aria-label="${t.done?'Als offen markieren':'Als erledigt markieren'}"><span class="box">${ic('check',dev==='mac'?10:14)}</span></button>
+      <div class="row-main">${title}<div class="meta">${meta}</div>${chips}${panel}</div>
+      <div class="row-end">${end}</div>
+    </div></div>`;
+}
+
+/* ================= Vorhaben-Detail ================= */
+function detailHTML(p,dev){
+  const C=UI.variant==='C';
+  const tot=p.tasks.length, dn=p.tasks.filter(t=>t.done).length, rest=diff(TODAY,p.end), started=TODAY>=p.start;
+  const title=C?`<textarea class="ptitle-in" rows="1" data-role="ptitle" data-fk="ptitle" spellcheck="false" aria-label="Bezeichnung des Vorhabens">${esc(p.name)}</textarea><div class="vhint" id="ptitle-hint"></div>`
+               :`<h1 class="ptitle">${esc(p.name)}${uc('UC-08')}</h1>`;
+  const tasks=[...p.tasks.filter(t=>!t.done),...p.tasks.filter(t=>t.done)];
+  const goal=C?`<textarea class="inl-ta" data-role="pgoal" data-fk="pgoal" rows="1" placeholder="Ziel noch offen">${esc(p.goal)}</textarea>`
+              :`<div class="gtext">${p.goal?esc(p.goal):'<span class="muted">Ziel noch offen</span>'}</div>`;
+  const desc=C?`<textarea class="inl-ta" data-role="pdesc" data-fk="pdesc" rows="1" placeholder="Beschreibung hinzufügen">${esc(p.desc)}</textarea>`
+              :`<div class="gtext">${p.desc?esc(p.desc):'<span class="muted">Keine Beschreibung</span>'}</div>`;
+  const term=p.termine.length?p.termine.map(x=>{const d=pd(x.d);return `<div class="term"><div class="td"><small>${MON[d.getMonth()].replace('.','')}</small><b>${d.getDate()}</b></div><div><div>${esc(x.t)}</div><div class="ts">${WD[d.getDay()]} ${x.h} Uhr</div></div></div>`;}).join(''):'<div class="empty-l">Keine Termine</div>';
+  return `<div class="detail">
+    <div class="dhead">${title}${C?uc('UC-08'):''}</div>
+    <div class="banner"><div class="b1">${STATE[p.state]} · Kritikalität ${CRIT[p.crit]}</div>
+      <div class="b2">${fd(p.start,false)} – ${fd(p.end,false)} · ${started?`noch ${rest} Tage`:`Start in ${diff(TODAY,p.start)} Tagen`}</div>
+      <div class="pbar"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div><div class="b2" style="font-size:12px;margin-top:4px">${dn} von ${tot} Aufgaben erledigt</div></div>
+    <div class="dgrid">
+      <section class="ga-ziel"><div class="sec-h">Ziel und Beschreibung${uc('UC-08')}</div>
+        <div class="card"><div class="sub-l">Ziel</div>${goal}<div class="divl"></div><div class="sub-l">Beschreibung</div>${desc}</div></section>
+      <section class="ga-aufg"><div class="sec-h">Aufgaben · ${tot-dn} offen${uc('UC-04')}${uc('UC-13')}${uc('UC-14')}${uc('NFA-BEN-06')}</div>
+        <div class="card" data-list="${p.id}">${tasks.map(t=>rowHTML(t,p,dev)).join('')}
+          <button class="add-row" data-act="add-task">${ic('plus',dev==='mac'?13:18)} Aufgabe hinzufügen</button>
+          <button class="add-row" data-act="link-open">${ic('link',dev==='mac'?13:18)} Erinnerung verlinken${uc('UC-12.1b')}</button></div></section>
+      <section class="ga-term"><div class="sec-h">Termine</div><div class="card">${term}</div></section>
+    </div></div>`;
+}
+function collectHTML(kind,dev){
+  const groups=D.projects.filter(p=>p.state!=='abgeschlossen').map(p=>({p,ts:p.tasks.filter(t=>!t.done&&(kind==='all'||(t.due&&t.due<=TODAY)))})).filter(g=>g.ts.length);
+  const title=kind==='today'?'Heute fällig':'Alle Aufgaben';
+  return `<div class="detail"><div class="dhead"><h1 class="ptitle">${title}</h1></div>
+   <div class="sketch"><b>Skizze – Vorschlag für ein späteres Paket.</b> Vorhabenübergreifende Sammelansicht in der Seitenleiste, damit auf grossen Bildschirmen der Platz für die Navigation genutzt wird.${uc('NFA-BEN-05')}</div>
+   ${groups.length?groups.map(g=>`<div class="sec-h">${esc(g.p.name)}</div><div class="card">${g.ts.map(t=>rowHTML(t,g.p,dev,{proj:false})).join('')}</div>`).join(''):'<div class="empty-l">Nichts fällig.</div>'}</div>`;
+}
+
+/* ================= Formulare ================= */
+function sw(on,scope,field){ return `<button class="sw ${on?'on':''}" role="switch" aria-checked="${on}" data-act="tg" data-scope="${scope}" data-field="${field}" data-fk="${scope}-${field}"></button>`; }
+function segH(scope,field,val,opts){ return `<div class="fseg">${opts.map(o=>`<button data-act="seg" data-scope="${scope}" data-field="${field}" data-val="${o[0]}" data-fk="${scope}-${field}-${o[0]}" aria-pressed="${val===o[0]}">${o[1]}</button>`).join('')}</div>`; }
+function taskForm(v,scope,ctx){
+  const L=ctx.linkedOrig, r=L?rem(L):null;
+  const pOpts=[[0,'keine'],[1,'!'],[2,'!!'],[3,'!!!']];
+  let note;
+  if(v.rem&&L) note=`<div class="fnote">${ic('bell',12)} Verknüpft mit der Liste «${esc(r?r.list:'')}». Änderungen an Bezeichnung, Beschreibung, Fälligkeit und Priorität werden auch dort gesichert.</div>`;
+  else if(v.rem) note=`<div class="fnote">Wird ${scope==='it'?'':'beim Sichern '}in Apple Erinnerungen in der Liste «${esc(ctx.pname)}» angelegt.</div>`;
+  else if(L) note=`<div class="fnote warn">Die Erinnerung wird ${scope==='it'?'':'beim Sichern '}in Apple Erinnerungen gelöscht; die Aufgabe bleibt nur im Vorhaben (Rückfrage wie UC-12.1a).</div>`;
+  else note=`<div class="fnote">Die Aufgabe existiert nur in Zielgerade.</div>`;
+  return `<div class="flabel">Bezeichnung</div>
+    <div class="fgroup"><input class="fin" data-role="${scope}-title" data-fk="${scope}-title" value="${esc(v.title)}" placeholder="Bezeichnung (Pflicht)" spellcheck="false">
+    <textarea class="fin" data-role="${scope}-desc" data-fk="${scope}-desc" placeholder="Beschreibung (freiwillig)">${esc(v.desc)}</textarea></div>
+    <div class="vhint" id="${scope}-title-hint"></div>
+    <div class="flabel">Fälligkeit und Priorität</div>
+    <div class="fgroup"><div class="frow"><span class="fl">Fälligkeit</span>${v.due?`<input type="date" class="fin-date" data-role="${scope}-due" data-fk="${scope}-due" value="${v.due}">`:''}${sw(!!v.due,scope,'hasDue')}</div>
+      <div class="frow"><span class="fl">Priorität</span>${segH(scope,'prio',v.prio,pOpts)}</div></div>
+    <div class="flabel">Apple Erinnerungen</div>
+    <div class="fgroup"><div class="frow"><span class="fl">In Apple Erinnerungen führen</span>${sw(!!v.rem,scope,'rem')}</div></div>${note}`;
+}
+function projForm(v,scope,selfId){
+  const err=validateName(v.name,selfId);
+  return `<div class="flabel">Bezeichnung${uc('UC-08')}</div>
+    <div class="fgroup"><input class="fin ${err?'invalid':''}" data-role="${scope}-name" data-fk="${scope}-name" value="${esc(v.name)}" placeholder="Bezeichnung (Pflicht, mind. 2 Zeichen)" spellcheck="false"></div>
+    <div class="vhint" id="${scope}-name-hint">${err&&(v.name!==''||scope==='ps')?`⚠︎ ${esc(err)}`:''}</div>
+    <div class="flabel">Ziel</div><div class="fgroup"><textarea class="fin" style="border-top:0;min-height:56px" data-role="${scope}-goal" data-fk="${scope}-goal" placeholder="Was ist erreicht, wenn das Vorhaben fertig ist?">${esc(v.goal)}</textarea></div>
+    <div class="flabel">Beschreibung<span style="margin-left:6px;font-size:10px;background:var(--surface-2);border-radius:4px;padding:1px 5px">neu</span></div><div class="fgroup"><textarea class="fin" style="border-top:0;min-height:56px" data-role="${scope}-desc" data-fk="${scope}-desc" placeholder="Beschreibung (freiwillig)">${esc(v.desc)}</textarea></div>
+    <div class="flabel">Zeitraum und Kritikalität</div>
+    <div class="fgroup"><div class="frow"><span class="fl">Start</span><input type="date" class="fin-date" data-role="${scope}-start" data-fk="${scope}-start" value="${v.start||''}"></div>
+      <div class="frow"><span class="fl">Geplantes Ende</span><input type="date" class="fin-date" data-role="${scope}-end" data-fk="${scope}-end" value="${v.end||''}"></div>
+      <div class="frow"><span class="fl">Kritikalität</span>${segH(scope,'crit',v.crit,[[1,'tief'],[2,'mittel'],[3,'hoch']])}</div></div>
+    ${v.start&&v.end&&v.end<v.start?'<div class="vhint">⚠︎ Das Ende liegt vor dem Start.</div>':''}`;
+}
+function inspectorHTML(p,dev){
+  const f=UI.selTask?findTask(UI.selTask):{};
+  if(f.t&&f.p===p){ const t=f.t;
+    return `<aside class="insp" data-sk="insp"><div class="insp-h"><b>Informationen zur Aufgabe${uc('UC-13')}${uc('NFA-BEN-05')}</b><button class="lnk-btn" data-act="insp-proj">Vorhaben</button></div>
+      ${taskForm({title:t.title,desc:t.desc,due:t.due,prio:t.prio,rem:!!t.link},'it',{linkedOrig:t.link,pname:p.name})}
+      <div class="insp-note">Änderungen wirken sofort – kein Sichern nötig.</div>
+      <button class="del-btn" data-act="req-del" data-id="${t.id}">Aufgabe löschen${t.link?' …':''}${uc('UC-14')}</button></aside>`; }
+  return `<aside class="insp" data-sk="insp"><div class="insp-h"><b>Informationen zum Vorhaben${uc('NFA-BEN-05')}</b></div>
+    ${projForm({name:UI.ipName!=null?UI.ipName:p.name,goal:p.goal,desc:p.desc,start:p.start,end:p.end,crit:p.crit},'ip',p.id)}
+    <div class="insp-note">Aufgabe anklicken, um ihre Angaben hier zu sehen. Änderungen wirken sofort; eine ungültige Bezeichnung wird nicht übernommen.</div></aside>`;
+}
+
+/* ================= Overlays ================= */
+function sheetWrap(title,body,o){
+  const dev=UI.device;
+  if(dev==='iphone') return `<div class="ov"><div class="ov-back"></div><div class="sheet s-iphone">
+    <div class="sh-nav"><button data-act="sheet-cancel">Abbrechen</button><b>${title}</b><button data-act="sheet-save" id="sheet-save" ${o.dis?'disabled':''}>${o.save||'Sichern'}</button></div>
+    <div class="sh-body" data-sk="shb">${o.ucs||''}${body}${o.del?`<button class="del-btn" data-act="sheet-delete">${o.del}${uc('UC-14')}</button>`:''}</div></div></div>`;
+  return `<div class="ov"><div class="ov-back"></div><div class="sheet s-${dev}">
+    <div class="sh-title">${title}${o.ucs||''}</div><div class="sh-body" data-sk="shb">${body}</div>
+    <div class="sh-foot">${o.del?`<button class="btn red" data-act="sheet-delete">${o.del}${uc('UC-14')}</button>`:''}<span class="sp"></span>
+      <button class="btn" data-act="sheet-cancel">Abbrechen</button><button class="btn primary" data-act="sheet-save" id="sheet-save" ${o.dis?'disabled':''}>${o.save||'Sichern'}</button></div></div></div>`;
+}
+function linkBody(s){
+  const q=s.q.trim().toLowerCase();
+  const linkedBy={}; D.projects.forEach(p=>p.tasks.forEach(t=>{ if(t.link) linkedBy[t.link]=p.name; }));
+  const items=D.reminders.filter(r=>(s.showDone||!r.done)&&(!q||r.title.toLowerCase().includes(q)||r.list.toLowerCase().includes(q)));
+  const lists=[...new Set(items.map(r=>r.list))];
+  const avail=items.filter(r=>!linkedBy[r.id]).length;
+  const head=q?(items.length?`Treffer · ${items.length}`:`Keine Treffer für «${esc(s.q.trim())}»`)
+              :`Alle ${s.showDone?'':'offenen '}Erinnerungen · ${items.length} (${avail} verlinkbar)`;
+  return `<div class="srch">${ic('search',15)}<input data-role="lk-q" data-fk="lk-q" value="${esc(s.q)}" placeholder="Suchen in allen Listen" spellcheck="false"></div>
+   <div class="fgroup" style="margin-top:10px"><div class="frow"><span class="fl">Auch erledigte</span>${sw(s.showDone,'lk','showDone')}</div></div>
+   <div class="fnote">Ohne Suchbegriff werden alle Erinnerungen aufgelistet, gruppiert nach Liste. Die Erinnerungen bleiben in ihren Listen.</div>
+   <div class="lk-count">${head}${uc('UC-12.1b')}</div>
+   ${lists.map(l=>`<div class="lk-list">${ic('bell',12)}${esc(l)}</div><div class="fgroup">${items.filter(r=>r.list===l).map(r=>{
+      const by=linkedBy[r.id], on=s.picked.includes(r.id), late=r.due&&!r.done&&r.due<TODAY;
+      return `<button class="lk ${on?'on':''} ${by?'dis':''} ${r.done?'isdone':''}" ${by?'disabled':`data-act="lk-pick" data-id="${r.id}"`}><span class="rad">${ic('check',11)}</span><span class="lt"><div>${esc(r.title)}</div><div class="ls">${r.due?`<span style="${late?'color:var(--danger)':''}">${ic('cal',11)} ${fd(r.due)}</span>`:'ohne Fälligkeitsdatum'}${r.done?' · erledigt':''}${by?` · bereits verlinkt mit «${esc(by)}»`:''}</div></span>${r.prio?`<span class="pm">${PM[r.prio]}</span>`:''}</button>`; }).join('')}</div>`).join('')}`;
+}
+function sheetHTML(){
+  const s=UI.sheet; if(!s) return '';
+  if(s.type==='task'){
+    const f=s.id?findTask(s.id):{}; const p=f.p||curP();
+    const err=s.draft.title.trim()?'':'x';
+    return sheetWrap(s.id?(s.mode==='info'?'Informationen':'Aufgabe bearbeiten'):'Neue Aufgabe',taskForm(s.draft,'st',{linkedOrig:f.t?f.t.link:null,pname:p.name}),
+      {save:s.mode==='info'?'Fertig':'Sichern',dis:!!err,del:s.id?('Aufgabe löschen'+(f.t&&f.t.link?' …':'')):null,ucs:uc(s.id?'UC-13':'UC-02')});
+  }
+  if(s.type==='project'){
+    const err=validateName(s.draft.name,s.id)||(s.draft.end&&s.draft.start&&s.draft.end<s.draft.start?'x':'');
+    return sheetWrap(s.id?'Vorhaben bearbeiten':'Neues Vorhaben',projForm(s.draft,'ps',s.id),{dis:!!err,ucs:uc('UC-08')});
+  }
+  if(s.type==='link') return sheetWrap('Erinnerung verlinken',linkBody(s),{save:s.picked.length>1?`Verlinken (${s.picked.length})`:'Verlinken',dis:!s.picked.length,ucs:uc('UC-12.1b')});
+  if(s.type==='del'){
+    const f=findTask(s.id); if(!f.t) return ''; const r=rem(f.t.link);
+    const ttl=`«${esc(f.t.title)}» ist mit Apple Erinnerungen verknüpft`;
+    const msg=`Liste «${esc(r?r.list:'')}». Soll nur die Verknüpfung entfernt oder die Erinnerung auch in Apple Erinnerungen gelöscht werden?`;
+    if(UI.device==='iphone') return `<div class="ov"><div class="ov-back" data-act="del-cancel"></div><div class="asheet">
+      <div class="as-g"><div class="as-head"><b>${ttl}${uc('UC-14')}</b>${msg}</div>
+        <button data-act="del-unlink">Nur Verknüpfung entfernen<small>Erinnerung bleibt in Apple Erinnerungen</small></button>
+        <button class="red" data-act="del-both">Auch in Erinnerungen löschen</button></div>
+      <div class="as-g"><button class="bold" data-act="del-cancel">Abbrechen</button></div></div></div>`;
+    return `<div class="ov"><div class="ov-back"></div><div class="alert ${UI.device==='ipad'?'ios':''}">${UI.device==='mac'?`<div class="a-ic">${ic('bell',22)}</div>`:''}
+      <h4>${ttl}${uc('UC-14')}</h4><p>${msg}</p><div class="a-btns">
+      <button class="primary" data-act="del-unlink">Nur Verknüpfung entfernen<small>Erinnerung bleibt in Apple Erinnerungen</small></button>
+      <button class="red" data-act="del-both">Auch in Erinnerungen löschen</button>
+      <button data-act="del-cancel">Abbrechen</button></div></div></div>`;
+  }
+  return '';
+}
+function menuHTML(){
+  const m=UI.menu; if(!m) return '';
+  const mac=isHover()&&m.kind!=='plus-touch', cls=UI.device==='mac'||(UI.device==='ipad'&&UI.kbd&&m.viaMouse)?'m-mac':'m-ios';
+  const K=s=>cls==='m-mac'?`<span class="k">${s}</span>`:'';
+  const mi=(act,icn,lbl,k,extra)=>`<button class="mi ${extra||''}" data-act="${act}" ${m.id?`data-id="${m.id}"`:''}><span class="mi-ic">${icn?ic(icn,14):''}</span><span>${lbl}</span>${k?K(k):''}</button>`;
+  let h='';
+  if(m.kind==='plus'){
+    h=`<div class="m-head">Hinzufügen</div>${mi('m-task','check','Aufgabe','N')}${mi('m-termin','cal','Termin','')}${mi('link-open','link','Bestehende Erinnerung …'+uc('UC-12.1b'),'')}`;
+  } else if(m.kind==='ctx'){
+    const f=findTask(m.id); if(!f.t) return ''; const t=f.t, v=UI.variant;
+    h=`${mi('ctx-edit','info',v==='A'?'Bearbeiten …':v==='B'?'Bearbeiten':'Informationen','↩')}
+       ${v!=='A'?mi('ctx-rename','rename','Umbenennen',''):''}
+       ${mi('toggle','check',t.done?'Als offen markieren':'Als erledigt markieren','␣')}
+       <div class="m-head">Priorität</div><div class="prio-inline">${[0,1,2,3].map(i=>`<button class="${t.prio===i?'on':''}" data-act="pop-prio" data-id="${t.id}" data-val="${i}">${i?PM[i]:'–'}</button>`).join('')}</div>
+       ${t.link?mi('ctx-open','ext','In Erinnerungen zeigen',''):''}
+       <div class="m-sep"></div>${mi('req-del','trash',(t.link?'Löschen …':'Löschen')+uc('UC-14'),'⌫','red')}`;
+  } else if(m.kind==='due'){
+    const t=findTask(m.id).t; const opts=[['Heute',TODAY],['Morgen',addDays(TODAY,1)],['Nächsten Montag',addDays(TODAY,(8-pd(TODAY).getDay())%7||7)],['In einer Woche',addDays(TODAY,7)]];
+    h=`<div class="m-head">Fälligkeit${uc('UC-13')}</div>${opts.map(o=>`<button class="mi ${t.due===o[1]?'chk':''}" data-act="pop-due" data-id="${t.id}" data-val="${o[1]}"><span>${o[0]}</span><span class="k" style="${cls==='m-ios'?'margin-left:auto;color:var(--text-2);font-size:14px':''}">${fd(o[1],true)}</span></button>`).join('')}
+      <div class="mi" style="cursor:default"><span>Datum wählen</span><input type="date" class="fin-date" style="margin-left:auto" data-role="pop-date" data-id="${t.id}" value="${t.due||''}"></div>
+      <div class="m-sep"></div><button class="mi ${!t.due?'chk':''}" data-act="pop-due" data-id="${t.id}" data-val="">Kein Datum</button>`;
+  } else if(m.kind==='prio'){
+    const t=findTask(m.id).t;
+    h=`<div class="m-head">Priorität${uc('UC-13')}</div>${[0,1,2,3].map(i=>`<button class="mi ${t.prio===i?'chk':''}" data-act="pop-prio" data-id="${t.id}" data-val="${i}"><span class="pm" style="width:26px">${PM[i]}</span><span>${PRIO[i]}</span></button>`).join('')}`;
+  }
+  return `<div class="ov" style="z-index:110"><div class="ov-back ${cls==='m-ios'&&m.kind==='ctx'?'':'clear'}" data-act="close-menu"></div><div class="menu ${cls}" id="menu" style="left:${m.x}px;top:${m.y}px">${h}</div></div>`;
+}
+function toastHTML(){ const t=UI.toast; if(!t) return ''; return `<div class="toast">${t.msg}${t.undo?`<button data-act="toast-undo">${ic('undo',13)} Widerrufen</button>`:''}</div>`; }
+const overlays=()=>sheetHTML()+menuHTML()+toastHTML();
+
+/* ================= Geräteansichten ================= */
+const statusIcons=`<span class="icons"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="1.8" fill="currentColor"/><rect x="22.5" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span>`;
+function screenCls(dev){ return `screen d-${dev} ${isHover()?'hover':''} ${isTouch()?'touch':''}`; }
+function phoneView(){
+  const p=curP(), v=UI.variant;
+  let body;
+  if(UI.phone==='list') body=phoneListHTML();
+  else {
+    const right=UI.view!=='project'?'':(v==='C'?`<button class="nav-circle" data-act="proj-info" aria-label="Vorhaben-Informationen">${ic('info',20)}</button>`:`<button class="nav-txt" data-act="edit-proj">Bearbeiten${uc('UC-08')}</button>`);
+    body=`<div class="ios-nav"><button class="nav-back" data-act="back">${ic('chevl',20)} Vorhaben</button><span class="sp"></span>${right}<button class="nav-circle" data-act="plus" aria-label="Hinzufügen">${ic('plus',18)}</button></div>
+      <div class="ios-scroll" data-sk="det" style="padding:0">${UI.view==='project'?detailHTML(p,'iphone'):collectHTML(UI.view,'iphone')}</div>`;
+  }
+  return `<div id="screen" class="${screenCls('iphone')}"><div class="island"></div><div class="ios-status"><span>9:41</span>${statusIcons}</div>${body}<div class="home-ind"></div>${overlays()}</div>`;
+}
+function ipadView(){
+  const p=curP(), v=UI.variant, C=v==='C', isP=UI.view==='project';
+  const tb=`<div class="ipad-tb"><button class="tb-btn ${UI.sidebar?'on':''}" data-act="side-toggle" aria-label="Seitenleiste ein/aus">${ic('side',22)}</button>
+    ${!UI.sidebar?`<span class="tb-title">${isP?esc(p.name):''}</span>`:''}<span class="sp"></span>
+    ${isP&&!C?`<button class="tb-btn txt" data-act="edit-proj">Bearbeiten${uc('UC-08')}</button>`:''}
+    ${isP?`<button class="tb-btn" data-act="plus" aria-label="Hinzufügen">${ic('plus',22)}</button>`:''}
+    ${isP&&C?`<button class="tb-btn ${UI.inspector?'on':''}" data-act="insp-toggle" aria-label="Inspektor">${ic('info',22)}</button>`:''}</div>`;
+  return `<div id="screen" class="${screenCls('ipad')}"><div class="ipad-status"><span>9:41&nbsp;&nbsp;Sa. 20. Dez.</span><span style="display:flex;gap:6px;align-items:center">100 %${statusIcons}</span></div>
+    <div class="ipad-body">
+      ${UI.sidebar?`<aside class="ipad-side"><div class="side-head"><span class="sp"></span><button class="tb-btn" data-act="new-proj" aria-label="Neues Vorhaben">${ic('plus',22)}</button></div><div class="sb-scroll" data-sk="side">${sidebarHTML('ipad')}</div></aside>`:''}
+      <div class="ipad-main">${tb}<div class="detail-scroll" data-sk="det">${isP?detailHTML(p,'ipad'):collectHTML(UI.view,'ipad')}</div></div>
+      ${isP&&C&&UI.inspector?inspectorHTML(p,'ipad'):''}
+    </div><div class="home-ind" style="width:300px"></div>${overlays()}</div>`;
+}
+function macView(){
+  const p=curP(), C=UI.variant==='C', isP=UI.view==='project';
+  return `<div id="screen" class="${screenCls('mac')}">
+    <aside class="mac-side"><div class="lights"><i></i><i></i><i></i></div><div class="sb-scroll" data-sk="side">${sidebarHTML('mac')}</div>
+      <div class="sb-foot"><button class="add-proj" data-act="new-proj">${ic('plus',13)} Neues Vorhaben</button></div></aside>
+    <div class="mac-main">
+      <div class="mac-tb"><div class="tb-t"><b>${isP?esc(p.name):(UI.view==='today'?'Heute fällig':'Alle Aufgaben')}</b><small>${isP?`${STATE[p.state]} · ${openCount(p)} offen`:'Skizze'}</small></div><span class="sp"></span>
+        ${isP&&!C?`<button class="mtb" data-act="edit-proj" title="Vorhaben bearbeiten">${ic('pencil',14)} Vorhaben bearbeiten${uc('UC-08')}</button>`:''}
+        ${isP?`<button class="mtb" data-act="plus" title="Hinzufügen (⌘N)">${ic('plus',15)}${ic('chevd',10)}</button>`:''}
+        ${isP&&C?`<button class="mtb ${UI.inspector?'on':''}" data-act="insp-toggle" title="Inspektor (⌘I)">${ic('info',16)}</button>`:''}</div>
+      <div class="mac-body"><div class="detail-scroll" data-sk="det">${isP?detailHTML(p,'mac'):collectHTML(UI.view,'mac')}</div>${isP&&C&&UI.inspector?inspectorHTML(p,'mac'):''}</div>
+    </div>${overlays()}</div>`;
+}
+
+/* ================= Rendern ================= */
+let rendering=false, scale=1, ptrDown=false, pendingRender=false;
+function render(opt){
+  opt=opt||{}; pendingRender=false;
+  rendering=true;
+  const dev=UI.device, ae=document.activeElement;
+  const fk=opt.fk!==undefined?opt.fk:(ae&&ae.dataset?ae.dataset.fk:null);
+  let ss=null,se=null; try{ if(ae&&ae.dataset&&ae.dataset.fk===fk){ss=ae.selectionStart;se=ae.selectionEnd;} }catch(e){}
+  const sc={}; document.querySelectorAll('#device [data-sk]').forEach(el=>sc[el.dataset.sk]=el.scrollTop);
+  const dv=$('#device'); dv.className='dev-'+dev;
+  dv.innerHTML=dev==='mac'?macView():dev==='ipad'?ipadView():phoneView();
+  document.querySelectorAll('#device [data-sk]').forEach(el=>{ if(sc[el.dataset.sk]!=null) el.scrollTop=sc[el.dataset.sk]; });
+  document.querySelectorAll('#device .inl-ta, #device textarea.fin, #device textarea.ptitle-in').forEach(autosize);
+  const want=UI.focus||fk;
+  if(want){ const el=document.querySelector(`#device [data-fk="${want}"]`);
+    if(el){ el.focus({preventScroll:true}); if(UI.focus&&el.select) el.select(); else if(ss!=null&&el.setSelectionRange){ try{el.setSelectionRange(ss,se);}catch(e){} } } }
+  UI.focus=null;
+  const m=document.getElementById('menu');
+  if(m){ const scr=document.getElementById('screen'); const W=scr.clientWidth, H=scr.clientHeight;
+    let x=parseFloat(m.style.left), y=parseFloat(m.style.top);
+    if(x+m.offsetWidth>W-8) x=Math.max(8,W-8-m.offsetWidth); if(y+m.offsetHeight>H-10) y=Math.max(8,H-10-m.offsetHeight);
+    m.style.left=x+'px'; m.style.top=y+'px'; }
+  refreshValidation();
+  renderCtrl();
+  rendering=false;
+}
+function queueRender(){ if(ptrDown) pendingRender=true; else setTimeout(()=>render(),0); }
+function autosize(el){ el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+function refreshValidation(){
+  const pt=document.querySelector('#device [data-role="ptitle"]');
+  if(pt){ const err=validateName(pt.value,UI.sel); const h=document.getElementById('ptitle-hint');
+    pt.classList.toggle('invalid',!!err); h.innerHTML=err?`⚠︎ ${esc(err)}`:''; }
+}
+function renderCtrl(){
+  document.querySelectorAll('#segDev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dev===UI.device));
+  document.querySelectorAll('#segVar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.var===UI.variant));
+  const k=$('#btnKbd'); k.hidden=UI.device!=='ipad'; k.setAttribute('aria-pressed',UI.kbd);
+  $('#btnUc').setAttribute('aria-pressed',UI.uc); $('#btnLeg').setAttribute('aria-pressed',UI.legend);
+  document.body.classList.toggle('uc-on',UI.uc);
+  const V={A:'<b>Variante A «Dialog»:</b> Tippen/Klicken auf eine Aufgabe öffnet ein Bearbeitungsblatt (iPhone von unten, iPad/Mac zentriert). Klar und robust, aber ein Schritt mehr für Kleinigkeiten.',
+    B:'<b>Variante B «Inline»:</b> Bezeichnung direkt in der Zeile bearbeiten; die Zeile klappt mit Beschreibung, Datum und Priorität auf. Sichern automatisch beim Verlassen, Esc verwirft.',
+    C:'<b>Variante C «Kombination» (empfohlen):</b> Schnelles inline – umbenennen, abhaken, Fälligkeit/Priorität über Chips. Alle Angaben im Inspektor (Mac/iPad rechte Spalte, iPhone ⓘ als Blatt). Vorhabentitel, Ziel und Beschreibung direkt im Kopf editierbar.'};
+  const G={iphone:' · <b>iPhone:</b> Wischen links = Löschen, rechts = Erledigt, lange drücken = Kontextmenü.',
+    ipad:UI.kbd?' · <b>iPad mit Maus/Tastatur:</b> Touch-Gesten plus Hover, Rechtsklick und Tastenkürzel.':' · <b>iPad (Touch):</b> Wischen, lange drücken; Seitenleiste ein-/ausblendbar.',
+    mac:' · <b>Mac:</b> Hover, Rechtsklick, Doppelklick zum Umbenennen, Tastenkürzel (siehe «Bedienung»).'};
+  $('#vinfo').innerHTML=V[UI.variant]+G[UI.device];
+  const lg=$('#legend'); lg.hidden=!UI.legend; if(UI.legend) lg.innerHTML=legendHTML();
+}
+function legendHTML(){
+  const dev=UI.device, v=UI.variant;
+  const tap=v==='A'?'öffnet das Bearbeitungsblatt':v==='B'?'bearbeitet die Zeile inline':(dev==='mac'?'wählt aus (Inspektor zeigt Angaben)':dev==='ipad'?'wählt aus; nochmals auf Titel tippen = umbenennen':'auf Titel: umbenennen · ⓘ: alle Angaben');
+  const rows=[];
+  const touch=[['Tippen',`Aufgabe: ${tap}`],['← Wischen','Löschen (lokal sofort, verknüpft mit Rückfrage)'],['→ Wischen','Erledigt / wieder offen'],['Lange drücken','Kontextmenü'],['Trefferflächen','mind. 44 pt']];
+  const keys=[['⌘N','Neue Aufgabe'],['⌘⇧N','Neues Vorhaben'],['↩','Bearbeiten / Sichern'],['Esc','Abbrechen / verwerfen'],['⌫','Löschen'],['⌘I','Inspektor ein/aus'],['↑ ↓','Aufgabe wählen'],['Leertaste','Erledigt']];
+  const mouse=[['Klick',`Aufgabe: ${tap}`],['Doppelklick','Umbenennen'+(v==='A'?' (Variante A: Blatt)':'')],['Rechtsklick','Kontextmenü'],['Hover','Hervorhebung, ⓘ und leere Chips erscheinen']];
+  if(dev==='iphone') rows.push(...touch);
+  if(dev==='ipad'){ rows.push(...touch,['Seitenleiste','Symbol oben links ein/aus']); if(UI.kbd) rows.push(...mouse,...keys); }
+  if(dev==='mac') rows.push(...mouse,...keys);
+  return `<h3>Bedienung auf diesem Gerät${uc('NFA-BEN-06')}</h3><p class="lsub">${dev==='iphone'?'iPhone · Touch':dev==='ipad'?(UI.kbd?'iPad · Touch + Maus/Tastatur':'iPad · Touch'):'Mac · Maus und Tastatur'} · Variante ${v}</p>
+    <table>${rows.map(r=>`<tr><td>${/^[⌘↩⌫↑]|^Esc|^Leertaste/.test(r[0])?`<kbd>${r[0]}</kbd>`:r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+    ${dev==='mac'||(dev==='ipad'&&UI.kbd)?'<p class="lnote">Im Browser sind ⌘N/⌘⇧N teils vom Browser belegt: im Prototyp gehen auch <kbd>N</kbd>, <kbd>⇧N</kbd> und <kbd>I</kbd> ohne ⌘ (nur ausserhalb von Textfeldern).</p>':''}
+    <p class="lnote">«Abbrechen» schliesst Blätter immer ohne Rückfrage. Lokale Aufgaben werden ohne Rückfrage gelöscht – dafür gibt es «Widerrufen».</p>`;
+}
+
+/* ================= Skalierung ================= */
+const SIZES={iphone:[414,868],ipad:[1216,856],mac:[1280,800]};
+function fit(){
+  const st=$('#stage'); const top=$('#ctrl').offsetHeight+$('#vinfo').offsetHeight;
+  st.style.height=Math.max(300,window.innerHeight-top)+'px';
+  const [w,h]=SIZES[UI.device];
+  const aw=st.clientWidth-36-(UI.legend?308:0), ah=st.clientHeight-36;
+  scale=Math.max(.2,Math.min(1,aw/w,ah/h));
+  const db=$('#devbox'); db.style.width=w*scale+'px'; db.style.height=h*scale+'px';
+  const dv=$('#device'); dv.style.width=w+'px'; dv.style.height=h+'px'; dv.style.transform=`scale(${scale})`;
+}
+function localPos(cx,cy){ const r=document.getElementById('screen').getBoundingClientRect(); return {x:(cx-r.left)/scale,y:(cy-r.top)/scale}; }
+
+/* ================= Aktionen ================= */
+let toastTimer=null, undoBuf=null;
+function toast(msg,undo){ UI.toast={msg,undo:!!undo}; clearTimeout(toastTimer); toastTimer=setTimeout(()=>{UI.toast=null; undoBuf=null; render();},undo?6000:3200); }
+function mirror(t){ if(t.link){ const r=rem(t.link); if(r){ r.title=t.title; r.due=t.due; r.prio=t.prio; r.done=t.done; } } }
+function toggleDone(id){ const {t}=findTask(id); if(!t) return; t.done=!t.done; mirror(t);
+  if(t.link) toast(t.done?'Erledigt – auch in Apple Erinnerungen abgehakt.':'Wieder offen – auch in Apple Erinnerungen.'); }
+function requestDelete(id){ const {t}=findTask(id); if(!t) return; UI.menu=null; UI.swipeOpen=null;
+  if(t.link){ UI.sheet={type:'del',id}; } else deleteLocal(id); }
+function removeTask(id){ const {t,p}=findTask(id); const i=p.tasks.indexOf(t); p.tasks.splice(i,1);
+  if(UI.selTask===id) UI.selTask=null; if(UI.expanded===id){UI.expanded=null;UI.draft=null;} if(UI.renaming===id) UI.renaming=null; return {t,p,i}; }
+function deleteLocal(id){ const {t}=findTask(id); undoBuf=removeTask(id); toast(`«${esc(t.title||'Aufgabe')}» gelöscht.`,true); }
+function delUnlink(){ const id=UI.sheet.id; const {t}=findTask(id); UI.sheet=null; removeTask(id); toast(`Verknüpfung entfernt – «${esc(t.title)}» bleibt in Apple Erinnerungen.`); }
+function delBoth(){ const id=UI.sheet.id; const {t}=findTask(id); UI.sheet=null; D.reminders=D.reminders.filter(r=>r.id!==t.link); removeTask(id); toast(`«${esc(t.title)}» auch in Apple Erinnerungen gelöscht.`); }
+function newTask(){
+  if(UI.view!=='project'){ UI.view='project'; }
+  if(UI.device==='iphone') UI.phone='detail';
+  const p=curP(); UI.menu=null;
+  if(p.state==='abgeschlossen') return;
+  if(UI.variant==='A'){ UI.sheet={type:'task',id:null,draft:{title:'',desc:'',due:null,prio:0,rem:false}}; UI.focus='st-title'; render(); return; }
+  const t={id:nid('t'),title:'',desc:'',due:null,prio:0,done:false,link:null,isNew:true};
+  p.tasks.push(t);
+  if(UI.variant==='B'){ UI.expanded=t.id; UI.draft={title:'',desc:'',due:null,prio:0}; UI.focus='bt-'+t.id; }
+  else { UI.renaming=t.id; if(UI.device!=='iphone') UI.selTask=t.id; UI.focus='ct-'+t.id; }
+  render();
+  const el=document.querySelector(`#device [data-task="${t.id}"]`); if(el) el.scrollIntoView({block:'nearest'});
+}
+function openTaskSheet(id,mode){ const {t}=findTask(id); UI.sheet={type:'task',id,mode,draft:{title:t.title,desc:t.desc,due:t.due,prio:t.prio,rem:!!t.link}}; }
+function openProjSheet(newOne){ const p=curP();
+  UI.sheet=newOne?{type:'project',id:null,draft:{name:'',goal:'',desc:'',start:TODAY,end:addDays(TODAY,90),crit:2}}
+                 :{type:'project',id:p.id,draft:{name:p.name,goal:p.goal,desc:p.desc,start:p.start,end:p.end,crit:p.crit}};
+  UI.focus='ps-name'; UI.menu=null; }
+function openLink(){ if(UI.view!=='project') return; UI.menu=null; UI.sheet={type:'link',q:'',showDone:false,picked:[]}; }
+function makeReminder(t,list){ const r={id:nid('r'),title:t.title,list,due:t.due,prio:t.prio,done:t.done}; D.reminders.push(r); t.link=r.id; }
+function sheetSave(){
+  const s=UI.sheet; if(!s) return;
+  if(s.type==='del'){ delUnlink(); render(); return; }
+  if(s.type==='task'){ const d=s.draft; if(!d.title.trim()) return;
+    let t,p; if(s.id){ ({t,p}=findTask(s.id)); } else { p=curP(); t={id:nid('t'),done:false,link:null}; p.tasks.push(t); }
+    t.title=d.title.trim(); t.desc=d.desc; t.due=d.due; t.prio=d.prio;
+    let msg='';
+    if(d.rem&&!t.link){ makeReminder(t,p.name); msg=`Auch in Apple Erinnerungen («${esc(p.name)}») angelegt.`; }
+    else if(!d.rem&&t.link){ D.reminders=D.reminders.filter(r=>r.id!==t.link); t.link=null; msg='Erinnerung gelöscht – Aufgabe bleibt im Vorhaben.'; }
+    else if(t.link){ mirror(t); msg='Gesichert – auch in Apple Erinnerungen.'; }
+    UI.sheet=null; if(msg) toast(msg); render(); return; }
+  if(s.type==='project'){ const d=s.draft; if(validateName(d.name,s.id)) return; if(d.end&&d.start&&d.end<d.start) return;
+    if(s.id){ const p=proj(s.id); Object.assign(p,{name:d.name.trim(),goal:d.goal,desc:d.desc,start:d.start,end:d.end,crit:d.crit}); toast('Vorhaben gesichert.'); }
+    else { const p={id:nid('p'),name:d.name.trim(),goal:d.goal,desc:d.desc,start:d.start,end:d.end,crit:d.crit,state:d.start>TODAY?'geplant':'laufend',tasks:[],termine:[]}; D.projects.push(p); UI.sel=p.id; UI.view='project'; UI.phone='detail'; UI.selTask=null; toast(`Vorhaben «${esc(p.name)}» angelegt.`); }
+    UI.sheet=null; render(); return; }
+  if(s.type==='link'){ if(!s.picked.length) return; const p=curP();
+    s.picked.forEach(rid=>{ const r=rem(rid); const t={id:nid('t'),title:r.title,desc:'',due:r.due,prio:r.prio,done:r.done,link:r.id}; p.tasks.push(t); });
+    toast(s.picked.length>1?`${s.picked.length} Erinnerungen verlinkt.`:`«${esc(rem(s.picked[0]).title)}» verlinkt.`); UI.sheet=null; render(); }
+}
+function closeSheet(){ UI.sheet=null; render(); }
+function quietBlur(){ rendering=true; if(document.activeElement) document.activeElement.blur(); rendering=false; }
+function bOpen(id){ const {t}=findTask(id); if(!t) return; UI.expanded=id; UI.draft={title:t.title,desc:t.desc,due:t.due,prio:t.prio}; UI.selTask=id; }
+function bCommit(){ const id=UI.expanded; if(!id) return; const {t}=findTask(id); const d=UI.draft; UI.expanded=null; UI.draft=null; if(!t) return;
+  if(!d.title.trim()){ if(t.isNew){ removeTask(id); } return; }
+  const changed=t.title!==d.title.trim()||t.desc!==d.desc||t.due!==d.due||t.prio!==d.prio;
+  Object.assign(t,{title:d.title.trim(),desc:d.desc,due:d.due,prio:d.prio}); delete t.isNew; mirror(t);
+  if(changed&&t.link) toast('Gesichert – auch in Apple Erinnerungen.'); }
+function bCancel(){ const id=UI.expanded; quietBlur(); const {t}=findTask(id); UI.expanded=null; UI.draft=null; if(t&&t.isNew) removeTask(id); render(); }
+function startRename(id){ UI.renaming=id; if(UI.device!=='iphone') UI.selTask=id; UI.focus='ct-'+id; render(); }
+function cCommit(el){ const id=UI.renaming; UI.renaming=null; const {t}=findTask(id); if(!t) return; const v=el.value.trim();
+  if(!v){ if(t.isNew) removeTask(id); return; } const ch=t.title!==v; t.title=v; delete t.isNew; mirror(t); if(ch&&t.link) toast('Umbenannt – auch in Apple Erinnerungen.'); }
+function commitProjName(val,el){ const p=curP(); const err=validateName(val,p.id); UI.ipName=null;
+  if(err){ toast(`Bezeichnung nicht übernommen: ${esc(err)}`); return false; } if(p.name!==val.trim()){ p.name=val.trim(); } return true; }
+function editSelected(){ const id=UI.selTask; if(!id) return; const v=UI.variant;
+  if(v==='A'){ openTaskSheet(id); render(); }
+  else if(v==='B'){ const el=document.querySelector(`#device [data-fk="bt-${id}"]`); if(el) el.focus(); }
+  else startRename(id); }
+function toggleInspector(){ if(UI.variant==='C'&&UI.device!=='iphone'){ UI.inspector=!UI.inspector; render(); }
+  else if(UI.selTask){ openTaskSheet(UI.selTask,UI.variant==='C'?'info':undefined); render(); }
+  else { toast('Inspektor gibt es in Variante C.'); render(); } }
+function openMenuAt(kind,el,extra){ const r=el.getBoundingClientRect(); const a=localPos(r.left,r.bottom); const b=localPos(r.right,r.bottom);
+  UI.menu=Object.assign({kind,x:kind==='plus'?b.x-240:a.x,y:a.y+4},extra||{}); render(); }
+function openCtx(id,cx,cy,viaMouse){ const p=localPos(cx,cy); UI.menu={kind:'ctx',id,x:p.x,y:p.y,viaMouse}; if(UI.device!=='iphone') UI.selTask=id; UI.swipeOpen=null; render(); }
+
+/* ================= Ereignisse ================= */
+const stage=$('#stage');
+let suppressClick=false;
+document.addEventListener('pointerdown',()=>{ptrDown=true; suppressClick=false;},true);
+document.addEventListener('pointerup',()=>{ setTimeout(()=>{ ptrDown=false; if(pendingRender) render(); },0); },true);
+
+stage.addEventListener('click',e=>{
+  if(suppressClick){ suppressClick=false; e.preventDefault(); e.stopPropagation(); return; }
+  const el=e.target.closest('[data-act]');
+  if(!el){ // Klick ins Leere: Auswahl aufheben
+    if(e.target.closest('.detail')&&!e.target.closest('input,textarea')&&UI.selTask&&UI.device!=='iphone'){ UI.selTask=null; render(); }
+    return; }
+  const act=el.dataset.act, id=el.dataset.id;
+  if((act==='row'||act==='title')&&e.detail===2&&UI.variant==='C'&&isHover()&&!e.target.closest('input,textarea')){ startRename(id); return; } // Doppelklick (Element wurde nach dem 1. Klick neu gezeichnet)
+  switch(act){
+    case 'sel-proj': if(UI.expanded) bCommit(); UI.sel=id; UI.view='project'; UI.selTask=null; UI.ipName=null; UI.phone='detail'; UI.swipeOpen=null; render(); break;
+    case 'view': UI.view=el.dataset.v; UI.selTask=null; UI.phone='detail'; render(); break;
+    case 'back': UI.phone='list'; UI.selTask=null; render(); break;
+    case 'toggle': UI.menu=null; toggleDone(id); render(); break;
+    case 'row': onRow(id,e); break;
+    case 'title': onTitle(id,e); break;
+    case 'info': if(UI.device==='iphone'){ openTaskSheet(id,'info'); } else { UI.selTask=id; UI.inspector=true; UI.ipName=null; } render(); break;
+    case 'chip-due': openMenuAt('due',el,{id}); break;
+    case 'chip-prio': openMenuAt('prio',el,{id}); break;
+    case 'pop-due': { const {t}=findTask(id); t.due=el.dataset.val||null; mirror(t); UI.menu=null; render(); break; }
+    case 'pop-prio': { const {t}=findTask(id); t.prio=+el.dataset.val; mirror(t); UI.menu=null; render(); break; }
+    case 'close-menu': UI.menu=null; render(); break;
+    case 'plus': openMenuAt('plus',el); break;
+    case 'm-task': case 'add-task': newTask(); break;
+    case 'm-termin': UI.menu=null; toast('Termin erfassen ist nicht Teil dieses Prototyps.'); render(); break;
+    case 'link-open': openLink(); render(); break;
+    case 'edit-proj': openProjSheet(false); render(); break;
+    case 'proj-info': openProjSheet(false); render(); break;
+    case 'new-proj': openProjSheet(true); render(); break;
+    case 'insp-toggle': UI.inspector=!UI.inspector; render(); break;
+    case 'insp-proj': UI.selTask=null; render(); break;
+    case 'side-toggle': UI.sidebar=!UI.sidebar; render(); break;
+    case 'sheet-cancel': closeSheet(); break;
+    case 'sheet-save': sheetSave(); break;
+    case 'sheet-delete': { const sid=UI.sheet.id; UI.sheet=null; requestDelete(sid); render(); break; }
+    case 'req-del': requestDelete(id); render(); break;
+    case 'del-unlink': delUnlink(); render(); break;
+    case 'del-both': delBoth(); render(); break;
+    case 'del-cancel': UI.sheet=null; render(); break;
+    case 'ctx-edit': UI.menu=null; if(UI.variant==='A') openTaskSheet(id); else if(UI.variant==='B'){ bOpen(id); UI.focus='bt-'+id; } else if(UI.device==='iphone') openTaskSheet(id,'info'); else { UI.selTask=id; UI.inspector=true; } render(); break;
+    case 'ctx-rename': UI.menu=null; if(UI.variant==='B'){ bOpen(id); UI.focus='bt-'+id; render(); } else startRename(id); break;
+    case 'ctx-open': UI.menu=null; toast('Würde die Erinnerung in Apple Erinnerungen öffnen.'); render(); break;
+    case 'toast-undo': if(undoBuf){ undoBuf.p.tasks.splice(undoBuf.i,0,undoBuf.t); undoBuf=null; } UI.toast=null; render(); break;
+    case 'tg': onToggle(el.dataset.scope,el.dataset.field); break;
+    case 'seg': onSeg(el.dataset.scope,el.dataset.field,+el.dataset.val); break;
+    case 'b-nodue': UI.draft.due=null; render(); break;
+    case 'lk-pick': { const s=UI.sheet; const i=s.picked.indexOf(id); if(i<0) s.picked.push(id); else s.picked.splice(i,1); render(); break; }
+  }
+});
+function onRow(id,e){
+  if(UI.swipeOpen){ UI.swipeOpen=null; render(); return; }
+  if(e.target.closest('input,textarea,.bpanel')) return;
+  const v=UI.variant;
+  if(v==='A'){ if(UI.device!=='iphone') UI.selTask=id; openTaskSheet(id); render(); }
+  else if(v==='B'){ const el=document.querySelector(`#device [data-fk="bt-${id}"]`); if(el){ el.focus(); } }
+  else { if(UI.device==='iphone'){ startRename(id); } else { UI.selTask=id; UI.ipName=null; render(); } }
+}
+function onTitle(id,e){
+  const dev=UI.device;
+  if(dev==='iphone'){ startRename(id); return; }
+  if(dev==='ipad'&&UI.selTask===id&&!(UI.kbd&&e.pointerType==='mouse')){ startRename(id); return; }
+  UI.selTask=id; UI.ipName=null; render();
+}
+function onToggle(scope,field){
+  if(scope==='st'){ const d=UI.sheet.draft; if(field==='hasDue') d.due=d.due?null:addDays(TODAY,1); else d[field]=!d[field]; }
+  else if(scope==='it'){ const {t,p}=findTask(UI.selTask); if(field==='hasDue'){ t.due=t.due?null:addDays(TODAY,1); mirror(t); }
+    else if(field==='rem'){ if(t.link){ D.reminders=D.reminders.filter(r=>r.id!==t.link); t.link=null; toast('Erinnerung gelöscht – Aufgabe bleibt im Vorhaben.'); } else { makeReminder(t,p.name); toast(`In Apple Erinnerungen («${esc(p.name)}») angelegt.`); } } }
+  else if(scope==='lk'){ UI.sheet.showDone=!UI.sheet.showDone; }
+  render();
+}
+function onSeg(scope,field,val){
+  if(scope==='b') UI.draft.prio=val;
+  else if(scope==='st'||scope==='ps') UI.sheet.draft[field]=val;
+  else if(scope==='it'){ const {t}=findTask(UI.selTask); t.prio=val; mirror(t); }
+  else if(scope==='ip'){ curP()[field]=val; }
+  render();
+}
+stage.addEventListener('dblclick',e=>{
+  const row=e.target.closest('.row'); if(!row||UI.variant!=='C'||!isHover()) return;
+  if(e.target.closest('button:not([data-act="row"]),input')) return;
+  startRename(row.dataset.id);
+});
+stage.addEventListener('contextmenu',e=>{
+  const row=e.target.closest('.row'); e.preventDefault();
+  if(!row) return;
+  if(!isHover()){ toast('Auf Touch-Geräten: lange drücken für das Kontextmenü.'); render(); return; }
+  openCtx(row.dataset.id,e.clientX,e.clientY,true);
+});
+stage.addEventListener('input',e=>{
+  const el=e.target, r=el.dataset.role; if(!r) return;
+  if(el.tagName==='TEXTAREA'&&el.classList.contains('fin')) autosize(el);
+  if(r==='b-title') UI.draft.title=el.value;
+  else if(r==='b-desc') UI.draft.desc=el.value;
+  else if(r==='ptitle'){ if(/\n/.test(el.value)){ el.value=el.value.replace(/\n/g,''); } autosize(el); refreshValidation(); }
+  else if(r==='pgoal'||r==='pdesc') autosize(el);
+  else if(r==='st-title'||r==='st-desc'){ UI.sheet.draft[r.slice(3)]=el.value; if(r==='st-title'){ document.getElementById('sheet-save').disabled=!el.value.trim(); document.getElementById('st-title-hint').innerHTML=el.value.trim()?'':'⚠︎ Die Bezeichnung darf nicht leer sein.'; } }
+  else if(r.startsWith('ps-')){ const f=r.slice(3); if(f==='name'||f==='goal'||f==='desc'){ UI.sheet.draft[f]=el.value; }
+    if(f==='name'){ const err=validateName(el.value,UI.sheet.id); el.classList.toggle('invalid',!!err); document.getElementById('ps-name-hint').innerHTML=err?`⚠︎ ${esc(err)}`:''; document.getElementById('sheet-save').disabled=!!err; } }
+  else if(r==='ip-name'){ UI.ipName=el.value; const err=validateName(el.value,UI.sel); el.classList.toggle('invalid',!!err); document.getElementById('ip-name-hint').innerHTML=err?`⚠︎ ${esc(err)}`:''; }
+  else if(r==='it-title'){ const {t}=findTask(UI.selTask); if(el.value.trim()){ t.title=el.value; mirror(t); const s=document.querySelector(`#device [data-title-of="${t.id}"]`); if(s) s.textContent=el.value; } document.getElementById('it-title-hint').innerHTML=el.value.trim()?'':'⚠︎ Die Bezeichnung darf nicht leer sein (wird sonst nicht übernommen).'; }
+  else if(r==='it-desc'){ const {t}=findTask(UI.selTask); t.desc=el.value; }
+  else if(r==='lk-q'){ UI.sheet.q=el.value; render(); }
+});
+stage.addEventListener('change',e=>{
+  const el=e.target, r=el.dataset.role; if(!r) return;
+  if(r==='b-due'){ UI.draft.due=el.value||null; render(); }
+  else if(r==='st-due'||r==='ps-start'||r==='ps-end'){ const f=r==='st-due'?'due':r.slice(3); UI.sheet.draft[f]=el.value||null; render(); }
+  else if(r==='it-due'){ const {t}=findTask(UI.selTask); t.due=el.value||null; mirror(t); render(); }
+  else if(r==='ip-start'||r==='ip-end'){ const p=curP(); const f=r.slice(3); if(el.value) p[f]=el.value; render(); }
+  else if(r==='pop-date'){ const {t}=findTask(el.dataset.id); t.due=el.value||null; mirror(t); UI.menu=null; render(); }
+});
+stage.addEventListener('focusin',e=>{
+  if(rendering) return; const el=e.target, r=el.dataset.role; if(!r) return;
+  if(r==='b-title'||r==='b-desc'||r==='b-due'){ const id=el.closest('.row-wrap').dataset.task; if(UI.expanded!==id){ if(UI.expanded) bCommit(); bOpen(id); queueRender(); } }
+  if(r==='ptitle'||r==='ip-name') UI.orig=curP().name;
+});
+stage.addEventListener('focusout',e=>{
+  if(rendering) return; const el=e.target, rt=e.relatedTarget; let r=el.dataset.role;
+  if(UI.expanded&&el.closest&&el.closest(`.row-wrap[data-task="${UI.expanded}"]`)) r='b-x';
+  if(!r) return;
+  if(r.startsWith('b-')){ const wrap=el.closest('.row-wrap'); if(rt&&wrap&&wrap.contains(rt)) return; if(!UI.expanded) return; bCommit(); queueRender(); return; }
+  if(r==='c-title'){ if(UI.renaming){ cCommit(el); queueRender(); } return; }
+  if(r==='ptitle'||r==='ip-name'){ commitProjName(el.value,el); queueRender(); return; }
+  if(r==='pgoal'){ curP().goal=el.value; return; }
+  if(r==='pdesc'){ curP().desc=el.value; return; }
+  if(r==='ip-goal'){ curP().goal=el.value; queueRender(); return; }
+  if(r==='ip-desc'){ curP().desc=el.value; queueRender(); return; }
+  if(r==='it-title'){ queueRender(); return; }
+});
+
+/* Tastatur */
+document.addEventListener('keydown',e=>{
+  const tgt=e.target, inField=tgt.matches&&tgt.matches('input,textarea,select'), r=tgt.dataset&&tgt.dataset.role;
+  if(inField){
+    if(e.key==='Escape'){ e.preventDefault();
+      if(r&&r.startsWith('b-')){ bCancel(); return; }
+      if(r==='c-title'){ const id=UI.renaming; quietBlur(); UI.renaming=null; const {t}=findTask(id); if(t&&t.isNew) removeTask(id); render(); return; }
+      if(r==='ptitle'||r==='ip-name'){ tgt.value=UI.orig||curP().name; UI.ipName=null; quietBlur(); render(); return; }
+      if(UI.menu){ UI.menu=null; render(); return; }
+      if(UI.sheet){ closeSheet(); return; }
+      quietBlur(); return; }
+    if(e.key==='Enter'&&(tgt.tagName!=='TEXTAREA'||r==='ptitle')){
+      if(r==='b-title'){ e.preventDefault(); quietBlur(); bCommit(); render(); return; }
+      if(r==='c-title'){ e.preventDefault(); quietBlur(); cCommit(tgt); render(); return; }
+      if(r==='ptitle'||r==='ip-name'){ e.preventDefault(); if(!validateName(tgt.value,UI.sel)) tgt.blur(); return; }
+      if(r==='lk-q'){ e.preventDefault(); return; }
+      if(UI.sheet){ e.preventDefault(); sheetSave(); return; } }
+    return; }
+  if(tgt.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' ')) e.preventDefault();
+  if(e.key==='Escape'){ if(UI.menu){UI.menu=null;render();return;} if(UI.sheet){closeSheet();return;} if(UI.swipeOpen){UI.swipeOpen=null;render();return;} if(UI.selTask){UI.selTask=null;render();} return; }
+  if(UI.sheet){ if(e.key==='Enter'){ e.preventDefault(); sheetSave(); } return; }
+  if(UI.menu) return;
+  const kb=UI.device==='mac'||(UI.device==='ipad'&&UI.kbd); if(!kb) return;
+  const mod=e.metaKey||e.ctrlKey, k=e.key.toLowerCase();
+  if(e.altKey) return;
+  if(k==='n'&&e.shiftKey){ e.preventDefault(); openProjSheet(true); render(); return; }
+  if(k==='n'){ e.preventDefault(); newTask(); return; }
+  if(k==='i'){ e.preventDefault(); toggleInspector(); return; }
+  if(mod) return;
+  if(UI.view!=='project') return;
+  const p=curP(), list=[...p.tasks.filter(t=>!t.done),...p.tasks.filter(t=>t.done)];
+  if(e.key==='Enter'){ if(UI.selTask){ e.preventDefault(); editSelected(); } return; }
+  if(e.key==='Backspace'||e.key==='Delete'){ if(UI.selTask){ e.preventDefault(); requestDelete(UI.selTask); render(); } return; }
+  if(e.key===' '){ if(UI.selTask){ toggleDone(UI.selTask); render(); } return; }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!list.length) return; let i=list.findIndex(t=>t.id===UI.selTask);
+    i=i<0?0:Math.max(0,Math.min(list.length-1,i+(e.key==='ArrowDown'?1:-1))); UI.selTask=list[i].id; UI.ipName=null; render();
+    const el=document.querySelector(`#device [data-task="${UI.selTask}"]`); if(el) el.scrollIntoView({block:'nearest'}); }
+});
+
+/* Gesten: Wischen + langes Drücken (Touch-Geräte) */
+let g=null;
+stage.addEventListener('pointerdown',e=>{
+  if(!isTouch()||e.button!==0) return; const row=e.target.closest('.row'); if(!row) return;
+  if(e.target.closest('textarea,input[type=date],.bpanel,.chip,.ibtn')) return;
+  if(isHover()&&e.pointerType==='mouse'&&UI.device==='ipad'){ /* iPad mit Maus: Wischen trotzdem erlaubt */ }
+  const id=row.dataset.id;
+  g={row,id,x:e.clientX,y:e.clientY,mode:null,base:UI.swipeOpen===id?-110:0,pid:e.pointerId,
+     t:setTimeout(()=>{ if(g&&!g.mode){ g.mode='long'; suppressClick=true; openCtx(id,g.x,g.y,false); } },520)};
+});
+stage.addEventListener('pointermove',e=>{
+  if(!g||g.pid!==e.pointerId) return; const dx=(e.clientX-g.x)/scale, dy=(e.clientY-g.y)/scale;
+  if(!g.mode){ if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){ g.mode='swipe'; clearTimeout(g.t); try{g.row.setPointerCapture(e.pointerId);}catch(_){}
+      if(document.activeElement&&g.row.contains(document.activeElement)) quietBlur(); g.row.parentNode.classList.add('swiping'); }
+    else if(Math.abs(dy)>10){ clearTimeout(g.t); g.mode='scroll'; } }
+  if(g.mode==='swipe'){ g.dx=g.base+dx; g.row.style.transform=`translateX(${g.dx}px)`; const w=g.row.parentNode; w.classList.toggle('dir-l',g.dx<0); w.classList.toggle('dir-r',g.dx>0); }
+});
+function endGesture(e){
+  if(!g||g.pid!==e.pointerId) return; clearTimeout(g.t); const gg=g; g=null;
+  if(gg.mode==='swipe'){ suppressClick=true; setTimeout(()=>{suppressClick=false;},400);
+    const dx=gg.dx||0; gg.row.parentNode.classList.remove('swiping'); gg.row.style.transform='';
+    if(dx<-170){ UI.swipeOpen=null; requestDelete(gg.id); }
+    else if(dx<-50){ UI.swipeOpen=gg.id; }
+    else if(dx>80){ UI.swipeOpen=null; toggleDone(gg.id); }
+    else UI.swipeOpen=null;
+    render(); }
+  else if(gg.mode==='long'){ setTimeout(()=>{suppressClick=false;},400); }
+}
+stage.addEventListener('pointerup',endGesture);
+stage.addEventListener('pointercancel',endGesture);
+
+/* Steuerleiste */
+$('#segDev').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(UI.expanded) bCommit(); UI.device=b.dataset.dev; UI.menu=null; UI.swipeOpen=null; UI.renaming=null; fit(); render(); });
+$('#segVar').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(UI.expanded) bCommit(); UI.variant=b.dataset.var; UI.menu=null; UI.renaming=null; UI.sheet=UI.sheet&&UI.sheet.type==='link'?UI.sheet:null; fit(); render(); });
+$('#btnKbd').addEventListener('click',()=>{ UI.kbd=!UI.kbd; render(); fit(); });
+$('#btnUc').addEventListener('click',()=>{ UI.uc=!UI.uc; render(); });
+$('#btnLeg').addEventListener('click',()=>{ UI.legend=!UI.legend; render(); fit(); });
+$('#btnReset').addEventListener('click',()=>{ const keep={device:UI.device,variant:UI.variant,kbd:UI.kbd,uc:UI.uc,legend:UI.legend}; D=seed(); UI=Object.assign(UI0(),keep); undoBuf=null; render(); fit(); });
+window.addEventListener('resize',fit);
+
+/* Start: Parameter ?geraet=iphone&variante=A erlauben (für Bildschirmfotos) */
+try{ const q=new URLSearchParams(location.search); if(q.get('geraet')&&SIZES[q.get('geraet')]) UI.device=q.get('geraet'); if(/^[ABC]$/.test(q.get('variante')||'')) UI.variant=q.get('variante'); if(q.get('ansicht')==='liste') UI.phone='list'; }catch(_){}
+render(); fit();
+window.__proto={UI:()=>UI,D:()=>D,render,fit};
+})();
+</script>
+</body>
+</html>

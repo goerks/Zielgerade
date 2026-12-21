@@ -70,6 +70,61 @@ final class EventKitErinnerungen: Erinnerungsquelle {
         }
     }
 
+    /// UC-13.5b1, UC-04.2a1: nur die gemeinsamen Angaben; Uhrzeit, Ort, Unteraufgaben usw. bleiben (A-37).
+    func speichern(_ kennung: ErinnerungsKennung, daten: ErinnerungsDaten) throws(Erinnerungsfehler) {
+        guard hatZugriff else { throw .keinZugriff }
+        guard let erinnerung = finden(kennung) else { throw .nichtGefunden }
+        erinnerung.title = daten.titel
+        erinnerung.notes = daten.notizen
+        // Eine feinere Priorität (z. B. 3) nur ändern, wenn sich die Stufe ändert.
+        if Self.prioritaet(aus: erinnerung.priority) != daten.prioritaet { erinnerung.priority = Self.prioritaet(fuer: daten.prioritaet) }
+        if erinnerung.isCompleted != daten.erledigt { erinnerung.isCompleted = daten.erledigt }
+        let bisher = erinnerung.dueDateComponents
+        let bisherTag = bisher.flatMap { t in t.year.flatMap { j in t.month.flatMap { m in t.day.map { Kalendertag(jahr: j, monat: m, tag: $0) } } } }
+        if bisherTag != daten.faellig {
+            if let tag = daten.faellig {
+                var neu = DateComponents(year: tag.jahr, month: tag.monat, day: tag.tag)
+                neu.hour = bisher?.hour  // vorhandene Uhrzeit bleibt (UC-13, Datenvariationen)
+                neu.minute = bisher?.minute
+                erinnerung.dueDateComponents = neu
+            } else {
+                erinnerung.dueDateComponents = nil
+                erinnerung.alarms?.filter { $0.absoluteDate != nil }.forEach { erinnerung.removeAlarm($0) }
+            }
+        }
+        do {
+            try store.save(erinnerung, commit: true)
+        } catch {
+            throw .erinnerungen(error.localizedDescription)
+        }
+    }
+
+    /// UC-14.1a2 (A-41)
+    func rueckverweisEntfernen(_ kennung: ErinnerungsKennung) throws(Erinnerungsfehler) {
+        guard hatZugriff else { throw .keinZugriff }
+        guard let erinnerung = finden(kennung) else { throw .nichtGefunden }
+        guard Rueckverweis.aufgabe(aus: erinnerung.url) != nil else { return }
+        erinnerung.url = nil
+        do {
+            try store.save(erinnerung, commit: true)
+        } catch {
+            throw .erinnerungen(error.localizedDescription)
+        }
+    }
+
+    /// UC-08.7a (A-45)
+    func listeUmbenennen(kennung: String, name: String) throws(Erinnerungsfehler) {
+        guard hatZugriff else { throw .keinZugriff }
+        guard let liste = store.calendar(withIdentifier: kennung) else { throw .nichtGefunden }
+        guard liste.title != name else { return }
+        liste.title = name
+        do {
+            try store.saveCalendar(liste, commit: true)
+        } catch {
+            throw .erinnerungen(error.localizedDescription)
+        }
+    }
+
     func lesen(listen: [String], kennungen: [ErinnerungsKennung]) async -> [GeleseneErinnerung]? {
         guard hatZugriff else { return nil }
         var ergebnis: [GeleseneErinnerung] = []
@@ -95,10 +150,10 @@ final class EventKitErinnerungen: Erinnerungsquelle {
 
     func suchen(_ stichwort: String, auchErledigte: Bool) async -> [GeleseneErinnerung] {
         let wort = stichwort.trimmingCharacters(in: .whitespaces)
-        guard hatZugriff, !wort.isEmpty, let alle = await alle(in: nil) else { return [] }
+        guard hatZugriff, let alle = await alle(in: nil) else { return [] }
         return alle.filter { e in
             (auchErledigte || !e.daten.erledigt)
-                && (e.daten.titel.localizedCaseInsensitiveContains(wort) || (e.daten.notizen ?? "").localizedCaseInsensitiveContains(wort))
+                && (wort.isEmpty || e.daten.titel.localizedCaseInsensitiveContains(wort) || (e.daten.notizen ?? "").localizedCaseInsensitiveContains(wort))
         }
     }
 

@@ -1,0 +1,102 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# Übergabe: Stand am 20.12.2026
+
+> **Status: Entwurf** · Version 0.1 · Zusammenfassung für die nächste Sitzung (Mensch oder Agent). Vor dem Weiterarbeiten lesen, zusammen mit [CLAUDE.md](https://github.com/goerks/Zielgerade/blob/main/CLAUDE.md), dem [Backlog](../90-vorgehen/backlog.md) und [Inkrement 3](inkrement-3.md).
+
+## Wo was liegt
+
+| Was | Wo |
+|---|---|
+| Hauptzweig | `main`: Inkrement 1 und 2, UC-01 v1.1, UC-02 v1.2, UC-12 v1.0 (Pull Request #1, zusammengeführt per Fast-Forward am 20.12.) |
+| Laufende Arbeit | Branch `inkrement/3-bearbeiten-bedienung`, Entwurfs-Pull-Request #2 |
+| CI-Ergebnisse (Bildschirmfotos, Protokolle) | Branch `ci-ergebnisse`, Ordner `laeufe/<Commit>/` und `neueste/` mit `mac-ui/`, `ios-ui/`, neu `ipad-ui/` |
+| Prototyp Inkrement 3 | `docs/50-prototyp/inkrement-3.html` (Variante C gewählt) |
+| CRUD-Matrix | `docs/30-datenmodell/crud-matrix.md`, geprüft von `tools/trace.py` |
+
+## Freigaben
+
+| Artefakt | Stand |
+|---|---|
+| UC-01 | v1.2 freigegeben (B-50) |
+| UC-02 | v1.2 freigegeben (B-46) |
+| UC-04, UC-08, UC-13, UC-14 | v1.0 freigegeben (B-50) |
+| UC-12 | v1.1 freigegeben (B-50) |
+| UC-15 Termin bearbeiten oder entfernen | **Entwurf v0.1**: erst nach Freigabe bauen (F-25 mit Ja beantwortet) |
+| ADR-0008, ADR-0009 | Entwurf (vorgeschlagen) |
+
+**Baseline-Tags** setzt der Auftraggeber selbst (für Agenten gesperrt):
+
+```bash
+git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && git push origin --tags
+```
+
+## Inkrement 3: was gebaut ist
+
+- **Kern** (`app/Sources/ZielgeradeKern`, 62 Tests unter Linux grün):
+  - Speicherformat 3 mit Migration 2 → 3 (Beschreibung des Vorhabens, gelöste Verknüpfungen).
+  - Regel für die Bezeichnung (`Bezeichnungsregel`).
+  - `BestandBearbeiten.swift`: Vorhaben bearbeiten inkl. Liste umbenennen; Aufgabe bearbeiten, erledigen, entfernen, wiederherstellen; Verknüpfung lösen; mit Erinnerung löschen.
+  - Erinnerungsquelle erweitert um `speichern`, `rueckverweisEntfernen` und `listeUmbenennen`; ohne Stichwort liefert `suchen` alle Erinnerungen.
+- **App** (Variante C, ADR-0009):
+  - `NavigationSplitView` mit Seitenleiste (laufend, geplant, abgeschlossen).
+  - `.inspector` mit `AufgabeInspektor` und `VorhabenInspektor` (`app/App/Inspektor.swift`).
+  - In der Zeile: Kästchen zum Abhaken, Umbenennen, Menüs für Fälligkeit und Priorität.
+  - Wischen, Kontextmenü, ⌫ (Mac) und «Rückgängig» als Hinweis und mit ⌘Z.
+  - Rückfrage beim Entfernen einer Erinnerung.
+  - Kurzbefehle: ⌘N, ⇧⌘N, ⌘I, ⌘E, Leertaste, ↩.
+- **UI-Tests:** `app/UITests/Inkrement3UITests.swift` (UC-04, UC-08, UC-13, UC-14, ADR-0009). Die CI führt sie neu auch im **iPad-Simulator** aus.
+
+## Offen in Inkrement 3
+
+- ✅ **CI grün (Lauf d726d76, Merge-Commit bf1d852, 20.12. 17:55):**
+  - UI-Tests **Mac 16 von 16, iPhone 16 von 16, iPad 16 von 16**, keiner übersprungen, auch die mit echten Erinnerungen.
+  - Kern und Rückverfolgbarkeit grün.
+  - Dauer **22 Minuten** mit der parallelen CI, vorher 50 bis 60.
+  - Die Einträge unten dokumentieren den Weg dorthin.
+
+- **Letzter vollständig ausgewerteter Lauf** (`ci-ergebnisse/laeufe/9056793`, 20.12. 13:29): Die App baut für iOS und macOS. UI-Tests auf dem Mac 15 von 16, auf dem iPhone 14 von 16 bestanden. Danach brach der Lauf an der Zeitgrenze von 45 Minuten ab, bevor das iPad fertig war.
+  - Behoben im folgenden Commit: Auf dem iPhone übernahm `.inspector` die Werkzeugleiste der Vorhabenansicht (Plus und ⓘ fehlten). Er ist dort jetzt ein Blatt (`InspektorDarstellung`). Der Prioritätstest prüft jetzt die Bedienungshilfe-Beschriftung «Priorität hoch». Die Zeitgrenze liegt jetzt bei 80 Minuten.
+- **Lauf 7627458** (`ci-ergebnisse/laeufe/7627458`, 20.12. 14:19): **Mac 16 von 16, iPhone 16 von 16 bestanden.** Auf dem iPad bestanden 3 von 16. Die übrigen Tests scheiterten mit «Failed to not hittable» an Knöpfen der Vorhabenansicht. Ursache: Der Inspektor war auf dem iPad gleich offen. Im Hochformat fehlt der Platz für eine Spalte, deshalb legt iPadOS ihn über die Vorhabenansicht und blendet diese ab (siehe Bildschirmfoto `ipad-UC01-3-detail`).
+  - Behoben im folgenden Commit: Der Inspektor ist nur auf dem Mac anfangs offen. Auf dem iPad öffnet ihn ⓘ bzw. ⌘I. Das entspricht A-46 («lässt sich einblenden»).
+- **Lauf bbe9898:** iPad 15 von 16. Nur `test_UC12_1b_UeberPlus` scheiterte («Plus-Menü fehlt»). Die Elementliste zeigt: Der Detailspalte fehlt die ganze Navigationsleiste (Titel, Plus, ⓘ). Das ist dasselbe Muster wie zuvor auf dem iPhone: `.inspector` innerhalb des `NavigationStack` verdrängt unter iOS die Leiste.
+  - Behoben im folgenden Commit: Der Inspektor hängt jetzt in `VorhabenListe.swift` am `NavigationStack` der Detailspalte. Auswahl und Inspektor-Zustand liegen dort und werden als Binding an `VorhabenDetail` gereicht.
+- **Lauf 7d0f989:** **Mac 16 von 16, iPad 16 von 16**, iPhone 15 von 16. `test_ADR0009_Geruest`: Das Inspektor-Blatt öffnete sich nicht, seit es aussen am Stapel hing.
+  - Behoben im folgenden Commit: `InspektorDarstellung` hat jetzt die Arten `.spalte`, `.blatt` und `.keine`. Das Blatt hängt auf dem iPhone wieder in `VorhabenDetail` (wie in Lauf 7627458, dort grün). Die Spalte hängt auf iPad und Mac am Stapel in `VorhabenListe` (wie in Lauf 7d0f989, dort grün).
+- **Lauf 61f7672:** **Mac 16 von 16, iPhone 16 von 16**, iPad 15 von 16. `test_UC04_AbhakenUndWiederOeffnen` wartete 5 s vergeblich auf «Abhaken». Der Lauf war auf dem iPad insgesamt rund 20 % langsamer (Test 96 s statt 40 s). Im Lauf 7d0f989 bestand derselbe Test mit demselben Code für das iPad. Gewertet als Zeitproblem des Tests: Wartezeit auf 15 s erhöht.
+  - **Als Erstes prüfen:** Sind auf dem neuesten Commit alle drei Geräte grün? Scheitert UC-04 auf dem iPad erneut, dann ist es kein Zeitproblem: Die Elementliste unter `ci-ergebnisse/laeufe/<sha>/ipad-ui/` zeigt, ob das Kästchen nach dem zweiten Tippen noch existiert. Falls im Hochformat weiterhin etwas verdeckt ist, kommt als Ursache auch die Seitenleiste in Frage (`spalten = .all` in `VorhabenListe.swift`); dann im iPad-Hochformat nach dem Anlegen eines Vorhabens `.detailOnly` setzen. Danach die Bildschirmfotos in `ci-ergebnisse/neueste/{mac,ios,ipad}-ui/` auf Darstellungsfehler durchsehen.
+- UC-15 (Termine) wartet auf die Freigabe; danach wie UC-13 und UC-14 bauen.
+- Die Kommentare im Code zu UC-12.1b nennen teils noch die alte Schrittnummer (1b3 statt 1b4). Beim nächsten Anfassen nachführen.
+- Ein alter, überlasteter Lauf mit dem früheren Workflow (c5a43d8, 61 Min.) scheiterte auf dem iPhone an `test_UC14_EntfernenUndRueckgaengig`. «Rückgängig» war nach Prüfung und Foto schon wieder weg; der Hinweis bleibt 6 s. Der Test tippt jetzt sofort und prüft das Entfernen bei einem zweiten Durchgang. Dieser alte Lauf hat auch `ci-ergebnisse/neueste/` überschrieben; der nächste Lauf ersetzt das.
+- Tabelle «Tests» in `docs/70-umsetzung/inkrement-3.md` ist ergänzt. Es fehlt noch ein UI-Test für die Rückfrage beim Entfernen einer verknüpften Erinnerung (UC-14.1a); im Kern ist sie getestet.
+
+## Nächstes Paket
+
+**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84). Die Ausarbeitung steht im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten): bewertete Wege, Empfehlung «Gerätebücher im iCloud-Drive-Ordner, später CloudKit» und Vorgehen. **Der Auftraggeber entscheidet den Weg noch.** Vorher nichts spezifizieren oder bauen.
+
+## Offene Fragen an den Auftraggeber
+
+- F-22: Liste in Erinnerungen beim Abschliessen eines Vorhabens
+- F-23: In-App-Käufe
+- F-28: Was heisst «nur schreibend mit Link» bei verlinkten Kontakten?
+- Ältere offene Fragen: siehe [Annahmen und offene Fragen](../10-anforderungen/annahmen-und-fragen.md)
+
+## Arbeitsweise und Stolpersteine
+
+- **Werkzeuge im Container:** `source tools/env.sh` (Swift 6.4 und XcodeGen unter `/opt`). Prüfen mit `swift test` in `app/`, `python3 tools/trace.py` und `tools/docs-build.sh`. Neue Dateien in `app/App` oder `app/UITests` brauchen `xcodegen generate` in `app/`.
+- **SwiftUI** lässt sich im Container nur auf Syntax prüfen (`swiftc -parse`). Ob es kompiliert, zeigt erst die CI auf macOS. Bei Swift 6 laufen Abschlüsse von System-APIs auf Hintergrund-Threads und müssen `@Sendable` sein, sonst stürzt die App ab (`dispatch_assert_queue`).
+- **CI:** Ein neuer Push bricht den laufenden Lauf ab. Ergebnisse lassen sich ohne Actions-API über `gh api repos/goerks/Zielgerade/commits/<sha>/check-runs` und den Branch `ci-ergebnisse` lesen.
+- **CI beschleunigt (20.12.):**
+  - Mac, iPhone und iPad laufen **parallel** als Matrix-Job `app` («App bedienen (mac|iphone|ipad)»).
+  - Jedes Gerät baut einmal (`build-for-testing`) und testet dann mit `test-without-building`.
+  - Push-Läufe nur auf main; auf anderen Branches läuft nur der Pull Request. Ohne PR startet man den Lauf über `workflow_dispatch`.
+  - Haben die Commits **seit dem letzten Push** nur Doku oder Spezifikation geändert, laufen keine App-Jobs. Job `aenderungen` vergleicht mit `github.event.before`. Bei einem neuen PR und beim manuellen Start laufen sie immer.
+  - Jeder Job legt seine Ergebnisse selbst ab (`tools/ci-ergebnisse-ablegen.sh`), auch die `status-<gerät>.txt`.
+  - Die Fotos des iPhones liegen weiter in `ios-ui/`.
+  - Ideen für später: UI-Tests auf mehrere Simulator-Klone verteilen (`-parallel-testing-enabled`; offen ist, ob die Freigabe für Erinnerungen auf die Klone übergeht), DerivedData zwischenspeichern.
+- **Pull Requests** über die REST-API anlegen (`gh api repos/…/pulls`), weil `gh pr create` (GraphQL) über den Proxy scheitert.
+- **Hilfsagenten:** wo möglich mit Sonnet starten (Wunsch des Auftraggebers, Tokenverbrauch).
+- **Mit dem Auftraggeber:** Deutsch mit Schweizer Rechtschreibung, Anrede «Sie». Bei Artifacts «erstellt» bzw. «aktualisiert» sagen. Keine echten Projektdaten.

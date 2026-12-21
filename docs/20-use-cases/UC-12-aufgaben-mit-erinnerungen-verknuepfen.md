@@ -1,11 +1,11 @@
 ---
 status: Freigegeben
-version: 1.0
+version: 1.1
 ---
 
 # UC-12: Aufgaben mit Apple Erinnerungen verknüpfen
 
-> **Status: Freigegeben 2026-12-20, v1.0** (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · Notation nach Cockburn (Fully Dressed) · Grundlage: freigegebener Vorschlag B-39 (Q-INT-01-60) und B-38, B-40
+> **Status: Freigegeben 2026-12-20, v1.1** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77; Änderung von v1.0: ohne Suchbegriff alle Erinnerungen auflisten, B-48 / Q-INT-01-72, ⚠️ A-43; Entfernen siehe UC-14) · v1.0: Freigegeben 2026-12-20 (Freigabe durch den Auftraggeber, B-42 / Q-INT-01-63) · Notation nach Cockburn (Fully Dressed) · Grundlage: freigegebener Vorschlag B-39 (Q-INT-01-60) und B-38, B-40
 
 | | |
 |---|---|
@@ -54,9 +54,10 @@ Der Nutzer will bei einer Aufgabe erinnert werden, z. B. «Offerten vergleichen�
   - 1a2. Der Nutzer bestätigt. *(Lehnt er ab, bleibt alles unverändert.)*
   - 1a3. Das System übernimmt die Angaben als lokale Aufgabe am selben Platz und löscht erst danach die Erinnerung in Erinnerungen. Das Szenario endet.
 - **1b. Der Nutzer will eine bestehende Erinnerung mit dem Vorhaben verlinken** (FA-AUF-11, Q-INT-01-61):
-  - 1b1. Das System fordert ein Stichwort an und zeigt die passenden Erinnerungen aus allen Listen, jeweils mit Liste und Fälligkeit. ⚠️ **Annahme A-35:** Suche und Anzeige.
-  - 1b2. Der Nutzer wählt eine oder mehrere Erinnerungen.
-  - 1b3. Das System verknüpft sie mit dem Vorhaben und zeigt sie in seiner Aufgabenliste an. Die Erinnerungen bleiben in ihren bisherigen Listen. ⚠️ **Annahme A-34.** Das Szenario endet.
+  - 1b1. Das System zeigt **alle offenen Erinnerungen** aus allen Listen, nach Liste gruppiert, jeweils mit Fälligkeit (Q-INT-01-72). ⚠️ **Annahme A-43.**
+  - 1b2. Der Nutzer gibt ein Stichwort ein; das System zeigt nur noch die passenden Erinnerungen. ⚠️ **Annahme A-35:** Suche und Anzeige. *(Ohne Stichwort weiter bei 1b3.)*
+  - 1b3. Der Nutzer wählt eine oder mehrere Erinnerungen.
+  - 1b4. Das System verknüpft sie mit dem Vorhaben und zeigt sie in seiner Aufgabenliste an. Die Erinnerungen bleiben in ihren bisherigen Listen. ⚠️ **Annahme A-34.** Das Szenario endet.
 - **2a. Das System darf nicht auf Apple Erinnerungen zugreifen:**
   - 2a1. Das System erklärt, wofür es den Zugriff braucht, und bittet darum.
   - 2a2. Erlaubt der Nutzer den Zugriff nicht, bleibt die Aufgabe lokal; das System zeigt, wo sich der Zugriff später erlauben lässt. Das Szenario endet.
@@ -91,14 +92,14 @@ Der Nutzer will bei einer Aufgabe erinnert werden, z. B. «Offerten vergleichen�
 
 Umgesetzt werden das Hauptszenario und die Erweiterungen 1a, 2a, 2b, \*a, \*b, \*c und \*d. Die Erweiterung **1b** (bestehende Erinnerungen suchen und verlinken) folgt **im Anschluss** als zweiter Schritt desselben Inkrements (Q-INT-01-61).
 
-**Später:** Angaben einer Aufgabe in Zielgerade bearbeiten und abhaken (UC-04), Liste beim Umbenennen oder Abschliessen des Vorhabens (F-21, F-22), Kalender und Mail (UC-10).
+**Später:** Angaben einer Aufgabe in Zielgerade bearbeiten (UC-13), abhaken (UC-04) und entfernen (UC-14), Liste beim Umbenennen oder Abschliessen des Vorhabens (F-21, F-22), Kalender und Mail (UC-10).
 
 ## Rückverfolgbarkeit
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-38, Q-INT-01-56, Q-INT-01-57, Q-INT-01-58, Q-INT-01-59, Q-INT-01-60, Q-INT-01-61, Q-INT-01-63 |
+| Quellen | Q-INT-01-38, Q-INT-01-56, Q-INT-01-57, Q-INT-01-58, Q-INT-01-59, Q-INT-01-60, Q-INT-01-61, Q-INT-01-63, Q-INT-01-72, Q-INT-01-77 |
 | Anforderungen | FA-AUF-05, FA-AUF-08, FA-AUF-09, FA-AUF-10, FA-AUF-11, FA-INT-01, FA-INT-03, FA-INT-04, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-04 |
 | Datenmodell | DM-Vorhaben, DM-Aufgabe |
-| Annahmen | A-32, A-33, A-34, A-35 |
+| Annahmen | A-32, A-33, A-34, A-35, A-43 |
 | Architektur | ADR-0008 |

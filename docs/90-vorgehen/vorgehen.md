@@ -24,6 +24,7 @@ Darum gilt: **Der Weg ist genauso Ergebnis wie die App.**
 | Domänenmodell und Glossar | [Datenmodell](../30-datenmodell/datenmodell.md), [Glossar](../30-datenmodell/glossar.md) | Modellierer |
 | Software-Architekturdokument | [arc42](../40-architektur/arc42.md) mit [ADR](../40-architektur/entscheidungen/README.md) | Koordinator, später Architekt |
 | UI-Prototyp | [Prototyp](../50-prototyp/index.md) | Koordinator, später UX/Prototyper |
+| CRUD-Matrix (Use Cases × Datenobjekte) | [CRUD-Matrix](../30-datenmodell/crud-matrix.md), von Hand geführt, von `tools/trace.py` geprüft | Requirements Engineer |
 | Rückverfolgbarkeit | [Matrix](../60-traceability/index.md), erzeugt von `tools/trace.py` | Requirements Manager |
 | Iterationsplan und -bewertung | [Protokoll](protokoll/README.md) | Koordinator |
 

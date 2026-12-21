@@ -106,11 +106,11 @@ struct UC01VorhabenAufsetzenTests {
     @Test("FA-VOR-06: neueste Vorhaben zuerst")
     func reihenfolge() throws {
         let (bestand, _) = neuerBestand()
-        for name in ["A", "B", "C"] {
+        for name in ["Aa", "Bb", "Cc"] {
             var entwurf = VorhabenEntwurf()
             entwurf.bezeichnung = name
             try bestand.anlegen(entwurf)
         }
-        #expect(bestand.vorhaben.map(\.bezeichnung) == ["C", "B", "A"])
+        #expect(bestand.vorhaben.map(\.bezeichnung) == ["Cc", "Bb", "Aa"])
     }
 }
