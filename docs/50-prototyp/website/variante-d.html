@@ -502,7 +502,7 @@ const trunc=(s,n)=>s.length>n?s.slice(0,Math.max(1,n-1))+'…':s;
 const TCOLS=[['X',''],['Q','Quelle'],['A','Anforderung'],['U','Use Case'],['D','Datenobjekt'],['S','Screen']];
 const CHAIN={};
 function drawTrace(host){
-  const id=host.dataset.id,W=Math.floor(host.clientWidth);if(W<50)return;
+  const id=host.dataset.id,W=Math.floor(host.querySelector('.tbody').clientWidth);if(W<50)return;
   const ch=CHAIN[id]||(CHAIN[id]=chainFor(id));
   host._exp=host._exp||new Set();
   const xlabel=IDX[id].type==='adr'?'Entscheidung':IDX[id].type==='a'?'Annahme':'Frage';
@@ -815,7 +815,7 @@ function route(){
   /* Spurdiagramme zeichnen und der Breite folgen lassen */
   document.querySelectorAll('.trace').forEach(host=>{
     drawTrace(host);
-    const ro=new ResizeObserver(()=>{if(Math.floor(host.clientWidth)!==host._w)drawTrace(host)});
+    const ro=new ResizeObserver(()=>{if(Math.floor(host.querySelector('.tbody').clientWidth)!==host._w)drawTrace(host)});
     ro.observe(host);CLEAN.push(()=>ro.disconnect());
   });
 }
