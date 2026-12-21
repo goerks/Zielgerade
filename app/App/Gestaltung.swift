@@ -7,6 +7,8 @@ extension Color {
     static let alpenAkzent = Color(red: 0xD9 / 255, green: 0x54 / 255, blue: 0x2B / 255)
     static let alpenOrange = Color(red: 0xF3 / 255, green: 0x9A / 255, blue: 0x4A / 255)
     static let alpenViolett = Color(red: 0x8E / 255, green: 0x3B / 255, blue: 0x8A / 255)
+    // Auswahl in der Seitenleiste auf dem Mac (Wunsch Auftraggeber 21.12.: Rot «abschwächen»): gedämpftes Terrakotta #A86E5C
+    // als Mac-Variante von AccentColor im Asset-Katalog. `.tint` wirkt auf die Auswahl der Seitenleiste nicht (CI-Lauf 9dcb0a9).
 }
 
 enum Alpenglühen {
@@ -22,8 +24,12 @@ struct Chip: View {
     let text: String
     var symbol: String?
     var farbe: Color = .secondary
+    /// In einer gewählten Zeile (Mac: farbige Auswahl der Seitenleiste) wäre die eigene Farbe auf dem Akzent kaum lesbar;
+    /// dort zeigt die Markierung Weiss auf leicht aufgehelltem Grund, wie die Texte der Zeile.
+    @Environment(\.backgroundProminence) private var prominenz
 
     var body: some View {
+        let hervorgehoben = prominenz == .increased
         HStack(spacing: 4) {
             if let symbol { Image(systemName: symbol).imageScale(.small) }
             Text(text)
@@ -31,8 +37,8 @@ struct Chip: View {
         .font(.caption.weight(.semibold))
         .padding(.horizontal, 8)
         .padding(.vertical, 3)
-        .foregroundStyle(farbe)
-        .background(farbe.opacity(0.14), in: Capsule())
+        .foregroundStyle(hervorgehoben ? AnyShapeStyle(.white) : AnyShapeStyle(farbe))
+        .background(hervorgehoben ? Color.white.opacity(0.22) : farbe.opacity(0.14), in: Capsule())
     }
 }
 

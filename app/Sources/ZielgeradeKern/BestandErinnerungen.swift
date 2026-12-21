@@ -94,15 +94,7 @@ extension Bestand {
         try uebernehmen(neu)
     }
 
-    /// UC-12*b2: eine in Erinnerungen nicht mehr gefundene Erinnerung aus dem Vorhaben entfernen.
-    public func entfernen(_ aufgabe: Aufgabe.ID) throws {
-        guard case let (v, a)? = ort(aufgabe) else { return }
-        var neu = vorhaben
-        neu[v].aufgaben.remove(at: a)
-        try uebernehmen(neu)
-    }
-
-    /// UC-12.1b1: bestehende Erinnerungen suchen (A-35). Bereits verknüpfte erscheinen nicht.
+    /// UC-12.1b: bestehende Erinnerungen suchen (A-35), ohne Stichwort alle (A-43). Bereits verknüpfte erscheinen nicht.
     public func erinnerungenSuchen(_ stichwort: String, auchErledigte: Bool = false) async throws(Erinnerungsfehler) -> [GeleseneErinnerung] {
         let quelle = try await quelleMitZugriff()
         let verknuepft = vorhaben.flatMap(\.aufgaben).compactMap(\.verknuepfung?.kennung)
@@ -111,13 +103,14 @@ extension Bestand {
         }
     }
 
-    /// UC-12.1b3: Erinnerungen mit dem Vorhaben verlinken; sie bleiben in ihren Listen (A-34).
+    /// UC-12.1b4: Erinnerungen mit dem Vorhaben verlinken; sie bleiben in ihren Listen (A-34). Eine früher gelöste Verknüpfung gilt wieder.
     public func verlinken(_ treffer: [GeleseneErinnerung], zu id: Vorhaben.ID) throws {
         guard let v = vorhaben.firstIndex(where: { $0.id == id }) else { return }
         let verknuepft = vorhaben.flatMap(\.aufgaben).compactMap(\.verknuepfung?.kennung)
         var neu = vorhaben
         for erinnerung in treffer where !verknuepft.contains(where: { $0.gleicheErinnerung(wie: erinnerung.kennung) }) {
             neu[v].aufgaben.append(Self.aufgabe(aus: erinnerung))
+            neu[v].geloesteErinnerungen.removeAll { $0.gleicheErinnerung(wie: erinnerung.kennung) }
         }
         try uebernehmen(neu)
     }
@@ -165,7 +158,9 @@ extension Bestand {
         // UC-12*c: direkt in der Liste des Vorhabens erfasste Erinnerungen.
         for v in neu.indices {
             guard let liste = neu[v].erinnerungsliste else { continue }
-            for erinnerung in gelesen where erinnerung.listenKennung == liste && !vergeben.contains(erinnerung.kennung.lokal) {
+            let geloest = neu[v].geloesteErinnerungen
+            for erinnerung in gelesen where erinnerung.listenKennung == liste && !vergeben.contains(erinnerung.kennung.lokal)
+                && !geloest.contains(where: { $0.gleicheErinnerung(wie: erinnerung.kennung) }) {  // UC-14.1a2, A-41
                 neu[v].aufgaben.append(Self.aufgabe(aus: erinnerung))
                 vergeben.insert(erinnerung.kennung.lokal)
             }

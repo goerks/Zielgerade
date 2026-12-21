@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// Gemeinsame Grundlage der UI-Tests: startet die echte App mit `-uitest` (leerer Bestand, keine echten Daten)
 /// und bietet Hilfen, die auf dem Mac und im iPhone-Simulator gleich funktionieren.
@@ -56,12 +59,39 @@ class UITestBasis: XCTestCase {
         #if os(macOS)
         let plattform = "mac"
         #else
-        let plattform = "ios"
+        let plattform = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "ios"
         #endif
         let anhang = XCTAttachment(screenshot: (andere ?? app).screenshot())
         anhang.name = "\(plattform)-\(name)"
         anhang.lifetime = .keepAlways
         add(anhang)
+    }
+
+    // MARK: Abläufe
+
+    func vorhabenMitAufgabe(_ vorhaben: String, _ aufgabe: String) {
+        neuesVorhabenOeffnen()
+        eingeben("vorhaben.bezeichnung", vorhaben)
+        knopf("Sichern").druecken()
+        XCTAssertTrue(knopf("Aufgabe hinzufügen").waitForExistence(timeout: 5))
+        knopf("Aufgabe hinzufügen").druecken()
+        eingeben("aufgabe.bezeichnung", aufgabe)
+        knopf("Sichern").druecken()
+        XCTAssertTrue(text(aufgabe).waitForExistence(timeout: 5))
+    }
+
+    /// Öffnet das Aktionsmenü einer Aufgabe und wählt einen Eintrag.
+    func aktion(_ aufgabe: String, _ eintrag: String) {
+        let menue = app.descendants(matching: .any)["aktionen.\(aufgabe)"].firstMatch
+        XCTAssertTrue(menue.waitForExistence(timeout: 5), "Aktionsmenü für \(aufgabe) fehlt")
+        menue.druecken()
+        #if os(macOS)
+        let punkt = app.menuItems[eintrag].firstMatch
+        #else
+        let punkt = app.buttons[eintrag].firstMatch
+        #endif
+        XCTAssertTrue(punkt.waitForExistence(timeout: 5), "Menüeintrag «\(eintrag)» fehlt")
+        punkt.druecken()
     }
 }
 

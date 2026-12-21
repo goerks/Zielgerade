@@ -1,11 +1,11 @@
 ---
 status: Freigegeben
-version: 1.1
+version: 1.2
 ---
 
 # UC-01: Vorhaben aufsetzen
 
-> **Status: Freigegeben 2026-12-20, v1.1** (Freigabe durch den Auftraggeber, B-46 / Q-INT-01-67; Änderung von v1.0: Abbrechen ohne Rückfrage, B-44 / Q-INT-01-66) · v1.0: Freigegeben 2026-12-19 (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline: Commit `8ce6601` (Git-Tag `baseline/uc-01-v1.0` noch zu setzen, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
+> **Status: Freigegeben 2026-12-20, v1.2** (Freigabe durch den Auftraggeber, B-50 / Q-INT-01-77; Änderung von v1.1: Regel für die Bezeichnung und Beschreibung, B-48 / Q-INT-01-71, ⚠️ A-39, A-40) · v1.1: Freigegeben 2026-12-20 (Freigabe durch den Auftraggeber, B-46 / Q-INT-01-67; Änderung von v1.0: Abbrechen ohne Rückfrage, B-44 / Q-INT-01-66) · v1.0: Freigegeben 2026-12-19 (Freigabe des Ablaufs durch den Auftraggeber, B-29 / Q-INT-01-52; die in B-29 verlangten Korrekturen sind eingearbeitet) · Baseline: Commit `8ce6601` (Git-Tag `baseline/uc-01-v1.0` noch zu setzen, siehe [Inkrement 1](../70-umsetzung/inkrement-1.md)) · Notation nach Cockburn (Fully Dressed)
 >
 > Gegenüber v0.2: nur noch **Nutzer** und **System**, keine Oberflächenbegriffe (Q-INT-01-45); **Startdatum** und Stand *geplant* / *laufend* (Q-INT-01-44); Kritikalität mit Anfangswert **hoch** (Q-INT-01-43); Leitfragen nur als freiwillige Hilfe (Q-INT-01-46). Die Schritte sind neu nummeriert.
 
@@ -47,7 +47,7 @@ Der Nutzer beginnt ein neues Vorhaben, z. B. weil eine PV-Anlage gebaut oder ein
 ## Hauptszenario
 
 1. Der Nutzer wählt, ein neues Vorhaben anzulegen.
-2. Das System fordert die Angaben zum Vorhaben an: Bezeichnung (Pflicht), Ziel, Startdatum, geplantes Ende, Abschlusskriterien und Kritikalität.
+2. Das System fordert die Angaben zum Vorhaben an: Bezeichnung (Pflicht), Ziel, Beschreibung, Startdatum, geplantes Ende, Abschlusskriterien und Kritikalität.
 3. Der Nutzer gibt die Bezeichnung und die übrigen Angaben ein, soweit er sie schon kennt.
 4. Der Nutzer bestätigt die Angaben.
 5. Das System prüft die Pflichtangaben, speichert das Vorhaben und zeigt es mit seinem Stand (*geplant* oder *laufend*) an.
@@ -60,8 +60,8 @@ Der Nutzer beginnt ein neues Vorhaben, z. B. weil eine PV-Anlage gebaut oder ein
   - 3a1. Das System verwendet den Anfangswert *hoch* (Q-INT-01-43).
 - **3b. Der Nutzer will das Vorhaben sofort starten:**
   - 3b1. Der Nutzer gibt als Startdatum heute an. ⚠️ **Annahme A-31:** «manuell starten» heisst, das Startdatum auf heute zu setzen.
-- **5a. Die Bezeichnung fehlt:**
-  - 5a1. Das System weist darauf hin, dass ein Vorhaben eine Bezeichnung braucht, und speichert nicht. ⚠️ **Annahme A-09:** Die Bezeichnung ist die einzige Pflichtangabe. Das Szenario geht bei Schritt 3 weiter.
+- **5a. Die Bezeichnung fehlt, ist kürzer als 2 Zeichen oder gehört schon einem anderen Vorhaben** (FA-VOR-18):
+  - 5a1. Das System weist beim Feld darauf hin, schon während der Eingabe, und speichert nicht. ⚠️ **Annahme A-09:** Die Bezeichnung ist die einzige Pflichtangabe. ⚠️ **Annahmen A-38, A-39:** Regel und Vergleich. Das Szenario geht bei Schritt 3 weiter.
 - **\*a. Der Nutzer bricht das Aufsetzen jederzeit ab:**
   - \*a1. Das System verwirft die Eingaben ohne Rückfrage; es entsteht kein Vorhaben (A-10, geändert mit Q-INT-01-66). Der Use Case endet.
 
@@ -69,7 +69,8 @@ Der Nutzer beginnt ein neues Vorhaben, z. B. weil eine PV-Anlage gebaut oder ein
 
 | Angabe | Pflicht | Form | Quelle |
 |---|---|---|---|
-| Bezeichnung | ja | freier Text | FA-VOR-01, ⚠️ A-09 |
+| Bezeichnung | ja, eindeutig, mindestens 2 Zeichen | freier Text | FA-VOR-01, FA-VOR-18, ⚠️ A-09, A-38, A-39 |
+| Beschreibung | nein | freier Text, mehrzeilig, bei den weiteren Angaben | FA-VOR-17, ⚠️ A-40 |
 | Ziel | nein; ohne Ziel gilt das Vorhaben als «Ziel noch offen» (A-08) | freier Text | FA-VOR-02 |
 | Startdatum | nein | Datum | FA-VOR-15 |
 | Geplantes Ende | nein; fehlt es, ergibt sich das Ende aus den Abschlusskriterien (A-11) | Datum | FA-VOR-05 |
@@ -86,8 +87,8 @@ Umgesetzt wird das Hauptszenario mit den Erweiterungen 2a, 3a, 3b, 5a und \*a. G
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-01, Q-INT-01-02, Q-INT-01-03, Q-INT-01-34, Q-INT-01-36, Q-INT-01-42, Q-INT-01-43, Q-INT-01-44, Q-INT-01-45, Q-INT-01-46, Q-INT-01-52, Q-INT-01-66, Q-INT-01-67 |
-| Anforderungen | FA-VOR-01, FA-VOR-02, FA-VOR-03, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-08, FA-VOR-13, FA-VOR-15, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-BEN-04, NFA-DAT-01, NFA-DAT-03, RB-KI-01 |
+| Quellen | Q-INT-01-01, Q-INT-01-02, Q-INT-01-03, Q-INT-01-34, Q-INT-01-36, Q-INT-01-42, Q-INT-01-43, Q-INT-01-44, Q-INT-01-45, Q-INT-01-46, Q-INT-01-52, Q-INT-01-66, Q-INT-01-67, Q-INT-01-71, Q-INT-01-77 |
+| Anforderungen | FA-VOR-01, FA-VOR-02, FA-VOR-03, FA-VOR-04, FA-VOR-05, FA-VOR-06, FA-VOR-08, FA-VOR-13, FA-VOR-15, FA-VOR-17, FA-VOR-18, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-BEN-04, NFA-DAT-01, NFA-DAT-03, RB-KI-01 |
 | Datenmodell | DM-Vorhaben, DM-Abschlusskriterium |
-| Annahmen | A-08, A-09, A-10, A-11, A-20, A-23, A-26, A-31 |
+| Annahmen | A-08, A-09, A-10, A-11, A-20, A-23, A-26, A-31, A-38, A-39, A-40 |
 | Prototyp | [Prototyp, Ablauf «Neues Vorhaben»](../50-prototyp/index.md) (Stand vor v1.0) |

@@ -211,3 +211,84 @@ B-44 als Q-INT-01-64 bis Q-INT-01-66 aufgenommen. Suchen und Verlinken bestehend
 ## B-47 · Agent (gekürzt)
 
 B-46 als Q-INT-01-67 aufgenommen, gedeutet als Antwort auf die beiden Fragen in B-45: UC-01 v1.1 und UC-02 v1.2 sind freigegeben; der Stand wird in den Hauptzweig main übernommen («Emer» = mergen, F-24); Rückmeldungen aus der anschliessenden Prüfung werden in einem neuen Branch korrigiert. Abbrechen ohne Rückfrage umgesetzt.
+
+## B-48 · Auftraggeber · Nächste Iteration: weitere Use Cases, UI-Design und Bedienbarkeit
+
+> Hier ist bereits die Aufgabe für die nächste Iteration. Hierbei geht es um mehrere zusätzliche use cases und vor allem ui design/usability. Ich starte mit den neuen Use Cases (bitte als use cases erfassen und ausschmücken):
+>
+> * Erinnerung bearbeiten (beides lokal und in erinnerung)
+> * Erinnerung löschen (bei lokalen erinnerungen ist keine bestätigung nötig, bei verlinkten erinnerungen schon, dort muss abgefragt werden, ob nur der link oder auch die erinnerung gelöscht werden soll oder abbrechen erlauben)
+> * Ziel und beschreibung des vorhabens, sowie name nachträglich editierbar machen. der name muss eindeutig sein und darf nicht leer sein (mind. 2 zeichen)
+> * Bei Erinnerung verlinken soll es auch möglich sein alle erinnerungen aufzulisten, wenn kein suchbegriff vorliegt.
+>
+> Usabiltiy:
+>
+> * Entwerfe einen oder mehrere prototypen, um erinnerungen in einem dialog oder inline zu editieren (oder auch eine kombination von beidem)
+> * Desktop (mac), ipad und iphone variante bauen (vielleicht ein eigenes ticket). dabei ist es wichtig dass bei genügend platz dieser auch sinnvoll genutzt wird (z.B. eine bessere navibation vorgehensübergreifend). zudem soll die bedienung device-optimiert sein (also touch vs. maus, obwohl ich beim ipad auch z.T. die Maus verwende)
+>
+> Schnüre ein sinnvolles packet für die nächste Runde, welches du anschliessend basierend auf main (zuvor muss gemerged sein) bauen wirst. definiere mögliche andere packete.
+
+## B-49 · Agent (gekürzt)
+
+B-48 als Q-INT-01-68 bis Q-INT-01-76 aufgenommen. «Erinnerung» in B-48 gedeutet als **Aufgabe** beider Arten (lokale Aufgabe und verknüpfte Erinnerung, ⚠️ A-36). Als Entwurf: neue UC-13 «Aufgabe bearbeiten» und UC-14 «Aufgabe entfernen», UC-08 ausgearbeitet («Vorhaben bearbeiten»), UC-04 «Aufgabe erledigen» ausgearbeitet (gehört zum Bearbeiten), UC-12 v1.1 (alle Erinnerungen ohne Suchbegriff), UC-01 v1.2 (Regel für die Bezeichnung auch beim Aufsetzen, ⚠️ A-39), neue Anforderungen und ein Klick-Prototyp mit drei Bearbeitungsvarianten für iPhone, iPad und Mac. Paket «Inkrement 3: Bearbeiten und Bedienung» und mögliche weitere Pakete in [Inkrement 3](../70-umsetzung/inkrement-3.md). Zur Freigabe vorgelegt.
+
+## B-50 · Auftraggeber · Freigabe Inkrement 3
+
+> perfekt, setzte die empfehlung nun auf diesem pr um. ich freue mich auf die prüfung.
+
+## B-51 · Agent (gekürzt)
+
+B-50 als Q-INT-01-77 aufgenommen, gedeutet als Annahme aller Empfehlungen aus B-49: Variante **C** (Kombination) zum Bearbeiten (F-26), **UC-04** gehört ins Paket, **Termine** sollen sich ebenfalls bearbeiten und entfernen lassen (F-25), und UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 sind freigegeben; die darin markierten Annahmen sind damit bestätigt. Für Termine gibt es noch keinen ausgearbeiteten Use Case: UC-15 «Termin bearbeiten oder entfernen» folgt als Entwurf zur Freigabe. Umsetzung auf dem Pull Request des Inkrements 3 begonnen.
+
+## B-52 · Auftraggeber · CRUD-Matrix und Website für die Rückverfolgbarkeit
+
+> ich habe noch eine neue anfrage, der re soll eine tabelle führen, wo in. der einen achse die use cases und in der zweiten achse die datenobjekte gelistet sind. bitte führe nach CRUD nach, wo welche verwendung zwischen use case und datenobjekt stattfindet. aktuell sollst du dies führen und aktuell halten. später möchte ich noch eine eigene webseite (wird auf github pages veröffentlich), welche die anforderungen und die traceability (inkl. interaktiven prototypen wie zu vor präsentiert) darstellt und somit die idee mit dem tracing darstellt. dies kommt aber in einem späteren schritt. bitte ins backlog aufnehmen.
+
+## B-53 · Auftraggeber · Kontakte (später)
+
+> ein weiteres feature für die zukunft ist die verwendung von kontakten. es soll möglich sein kontakte zu führen. Halte dich dabei wenn möglich an die minimalen vorgaben des apple contacts formulars (nickname oder vorname im minimum), zuden sollen vorgehens-übergreifende und auch sonstige wichtige kontakte (auch bestehende) ins adresbuch überführt oder von dort verlinkt werden können. die grundidee ist dies analog zu den erinnerungen zu halten. also entweder einen lokalen kontakt, einen globelen verlinken (nur schreibend mit link) oder das umwandeln eines lokalen in einen globalen (nicht anders herum). es orientiert sich an den erinnerungen, ist aber nicht ganz das gleiche.
+
+## B-54 · Agent (gekürzt)
+
+B-52 und B-53 als Q-INT-01-78 bis Q-INT-01-80 aufgenommen. Die [CRUD-Matrix](../30-datenmodell/crud-matrix.md) (Use Cases × Datenobjekte) ist angelegt; der Requirements Engineer führt sie nach, `tools/trace.py` prüft sie. Website auf GitHub Pages und Kontakte stehen im [Backlog](../90-vorgehen/backlog.md). Zu den Kontakten offen: F-28 («nur schreibend mit Link»).
+
+## B-55 · Auftraggeber · Terminverwaltung (später)
+
+> ebenfalls ein feature für später ist die Terminverwaltung. hier können blocker für arbeiten oder termine (z.B. besuche oder Telefonate), eingeplant werden. hier soll es möglich sein dies mit dem kalender abzugleichen. die termine sollen lokal oder global möglich sein und sollen konvertiert werden können. dies ist analog zu den erinnerungen.
+
+## B-56 · Agent (gekürzt)
+
+B-55 als Q-INT-01-81 aufgenommen und im [Backlog](../90-vorgehen/backlog.md) als BL-06 «Terminverwaltung und Kalender» geführt (mit UC-03, UC-10, A-03).
+
+## B-57 · Auftraggeber · Abgleich zwischen Geräten
+
+> welche möglichkeiten stehen zur verfügung, um die daten zwische osx, ipad und iphone zu synchronisieren
+
+## B-58 · Agent (gekürzt)
+
+Zulässig nach NFA-DAT-01 sind nur iCloud und OneDrive. Fünf Wege: (1) CloudKit, private Datenbank mit `CKSyncEngine`; (2) JSON-Dokument im iCloud-Ordner der App; (3) SwiftData oder Core Data mit CloudKit; (4) Datei in OneDrive; (5) ohne Cloud (Export, AirDrop, lokales Netz). Empfehlung: Weg 1. Für die Wege 1 bis 3 braucht es das kostenpflichtige Apple-Developer-Konto.
+
+## B-59 · Auftraggeber · Bewertung ohne bezahltes Konto
+
+> gut und welche dieser  auch ohne  bezahl Abo für die also sprich dort wo ich die iPhone und iPad App nur sieben Tage verwenden kann. Ich hab gedacht das ist  mässig eingeschränkt. Nimm das als zusätzliche Bewertung Spalte mit auf
+
+## B-60 · Agent (gekürzt)
+
+Ohne bezahltes Konto fehlt die iCloud-Berechtigung der App; CloudKit und der iCloud-Ordner der App entfallen. Möglich bleiben: Datei in einem **selbst gewählten Ordner in iCloud Drive** (neu ergänzt), Datei in einem selbst gewählten OneDrive-Ordner, OneDrive über die Microsoft-Schnittstelle, ohne Cloud. Empfehlung ohne Abo: iCloud-Drive-Ordner; mit Abo später: CloudKit. Die Bewertung steht im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten) unter BL-03.
+
+## B-61 · Auftraggeber · Methode mit späterem Wechsel zu CloudKit
+
+> finde für mich die beste Methode um jetzt mit dem  Abo eine Synchronisation zwischen den  weisses Herz zu   aber anschliessend möglichst einfach überführen lässt in  der offiziellen Synchronisation  die das
+
+## B-62 · Agent (gekürzt)
+
+Verstanden als: jetzt **ohne** Abo abgleichen, später möglichst einfach auf die offizielle Synchronisation (CloudKit) wechseln. Empfehlung: gemeinsamer Ordner in iCloud Drive mit **einem Gerätebuch pro Gerät** (jedes Gerät schreibt nur seine eigene Datei, liest die anderen und führt zusammen); Änderungszeitpunkt und Löschvermerk je Eintrag; Regeln zum Zusammenführen im Kern; Schnittstelle «Abgleich» mit den Umsetzungen «Ordner» und später «CloudKit». Vorher ein Spike auf den echten Geräten.
+
+## B-63 · Auftraggeber · Abgleich als Nächstes, Entscheid später
+
+> merke dir, dass wir das als Nächstes umsetzen werde mit die Synchronisierung Adress gesagt nein lege dafür ihren Back Look ein Punkt an und beschreibe das ganz genau so wie es jetzt besprochen haben. Entscheiden werde ich mich später. Wo genau liegt der neue Bier mit den zusätzlichen U Cases, den ich vorhin angefordert haben, kannst du mir das angeben
+
+## B-64 · Agent (gekürzt)
+
+B-57 bis B-63 als Q-INT-01-82 bis Q-INT-01-84 aufgenommen. BL-03 im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten) ausführlich beschrieben und als **nächstes Paket** markiert; der Entscheid für einen Weg bleibt beim Auftraggeber.
+

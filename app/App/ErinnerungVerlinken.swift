@@ -1,7 +1,8 @@
 import SwiftUI
 import ZielgeradeKern
 
-/// UC-12.1b: bestehende Erinnerungen suchen und mit dem Vorhaben verlinken (FA-AUF-11, A-34, A-35).
+/// UC-12.1b v1.1: bestehende Erinnerungen suchen und mit dem Vorhaben verlinken (FA-AUF-11, A-34, A-35);
+/// ohne Stichwort alle offenen, nach Liste gruppiert und nach Fälligkeit geordnet (A-43).
 struct ErinnerungVerlinken: View {
     let vorhabenID: Vorhaben.ID
 
@@ -25,14 +26,17 @@ struct ErinnerungVerlinken: View {
                         .accessibilityIdentifier("suche.stichwort")
                     Toggle("Auch erledigte", isOn: $auchErledigte)
                 } footer: {
-                    Text("Gesucht wird in Titel und Notizen aller Listen. Die Erinnerungen bleiben in ihren Listen.")
+                    Text("Ohne Stichwort erscheinen alle Erinnerungen. Gesucht wird in Titel und Notizen aller Listen. Die Erinnerungen bleiben in ihren Listen.")
                 }
-                Section {
-                    if treffer.isEmpty {
-                        Text(gesucht ? "Keine passenden Erinnerungen." : "Stichwort eingeben.")
+                if treffer.isEmpty {
+                    Section {
+                        Text(gesucht ? "Keine passenden Erinnerungen." : "Erinnerungen werden gelesen …")
                             .foregroundStyle(.secondary)
                     }
-                    ForEach(treffer) { erinnerung in
+                }
+                ForEach(gruppen, id: \.name) { gruppe in
+                  Section {
+                    ForEach(gruppe.erinnerungen) { erinnerung in
                         Button {
                             if gewaehlt.contains(erinnerung.id) { gewaehlt.remove(erinnerung.id) } else { gewaehlt.insert(erinnerung.id) }
                         } label: {
@@ -59,8 +63,9 @@ struct ErinnerungVerlinken: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("treffer.\(erinnerung.daten.titel)")
                     }
-                } header: {
-                    Text("Treffer")
+                  } header: {
+                    Label(gruppe.name, systemImage: "list.bullet")
+                  }
                 }
             }
             .navigationTitle("Erinnerung verlinken")
@@ -86,12 +91,23 @@ struct ErinnerungVerlinken: View {
         }
     }
 
+    /// Nach Liste gruppiert, innerhalb nach Fälligkeit (ohne Fälligkeit zuletzt), dann Titel (A-43).
+    private var gruppen: [(name: String, erinnerungen: [GeleseneErinnerung])] {
+        Dictionary(grouping: treffer, by: \.listenName)
+            .map { name, liste in
+                (name, liste.sorted { a, b in
+                    switch (a.daten.faellig, b.daten.faellig) {
+                    case let (x?, y?) where x != y: return x < y
+                    case (.some, .none): return true
+                    case (.none, .some): return false
+                    default: return a.daten.titel.localizedStandardCompare(b.daten.titel) == .orderedAscending
+                    }
+                })
+            }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
+
     private func suchen() async {
-        guard !stichwort.trimmingCharacters(in: .whitespaces).isEmpty else {
-            treffer = []
-            gesucht = false
-            return
-        }
         do {
             treffer = try await bestand.erinnerungenSuchen(stichwort, auchErledigte: auchErledigte)
             gewaehlt.formIntersection(treffer.map(\.id))

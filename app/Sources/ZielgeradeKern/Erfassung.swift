@@ -6,23 +6,53 @@ public enum Erfassungsfehler: Error, Equatable, Sendable {
     case bezeichnungFehlt
     /// Ein Termin braucht Datum und Zeit (A-13).
     case beginnFehlt
+    /// Die Bezeichnung eines Vorhabens hat mindestens 2 Zeichen (FA-VOR-18, A-38).
+    case bezeichnungZuKurz
+    /// Ein anderes Vorhaben trägt diese Bezeichnung schon (FA-VOR-18, UC-08.5b); enthält dessen Bezeichnung.
+    case bezeichnungVergeben(String)
 
     public var meldung: String {
         switch self {
         case .bezeichnungFehlt: "Bitte eine Bezeichnung angeben."
         case .beginnFehlt: "Ein Termin braucht Datum und Zeit."
+        case .bezeichnungZuKurz: "Die Bezeichnung braucht mindestens 2 Zeichen."
+        case let .bezeichnungVergeben(andere): "Name bereits vergeben: «\(andere)» gibt es schon."
         }
     }
 }
 
-private func bereinigt(_ text: String) -> String {
+func bereinigt(_ text: String) -> String {
     text.trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
+/// Regel für die Bezeichnung eines Vorhabens (FA-VOR-18): nicht leer, mindestens 2 Zeichen, eindeutig.
+/// Verglichen wird ohne Gross-/Kleinschreibung und ohne Leerzeichen am Rand, auch mit abgeschlossenen Vorhaben (A-38, A-39).
+public enum Bezeichnungsregel {
+    public static let mindestlaenge = 2
+
+    /// Der erste Verstoss, sonst `nil`. `ausser` ist das Vorhaben, das gerade bearbeitet wird (UC-08).
+    public static func pruefen(_ bezeichnung: String, in vorhaben: [Vorhaben], ausser: Vorhaben.ID? = nil) -> Erfassungsfehler? {
+        let text = bereinigt(bezeichnung)
+        if text.isEmpty { return .bezeichnungFehlt }
+        if text.count < mindestlaenge { return .bezeichnungZuKurz }
+        let schluessel = vergleichswert(text)
+        if let andere = vorhaben.first(where: { $0.id != ausser && vergleichswert($0.bezeichnung) == schluessel }) {
+            return .bezeichnungVergeben(andere.bezeichnung)
+        }
+        return nil
+    }
+
+    static func vergleichswert(_ text: String) -> String {
+        bereinigt(text).folding(options: [.caseInsensitive], locale: Locale(identifier: "de_CH"))
+    }
 }
 
 /// Angaben, die der Nutzer beim Aufsetzen eines Vorhabens macht (UC-01.2, UC-01.3).
 public struct VorhabenEntwurf: Equatable, Sendable {
     public var bezeichnung = ""
     public var ziel = ""
+    /// Freiwillig (FA-VOR-17, A-40).
+    public var beschreibung = ""
     public var startdatum: Kalendertag?
     public var geplantesEnde: Kalendertag?
     public var abschlusskriterien: [String] = []
@@ -33,22 +63,25 @@ public struct VorhabenEntwurf: Equatable, Sendable {
 
     /// Hat der Nutzer schon etwas eingegeben? Dann fragt das System beim Abbrechen nach (UC-01.*a1).
     public var hatEingaben: Bool {
-        !bereinigt(bezeichnung).isEmpty || !bereinigt(ziel).isEmpty || startdatum != nil || geplantesEnde != nil
+        !bereinigt(bezeichnung).isEmpty || !bereinigt(ziel).isEmpty || !bereinigt(beschreibung).isEmpty || startdatum != nil || geplantesEnde != nil
             || abschlusskriterien.contains { !bereinigt($0).isEmpty } || kritikalitaet != .anfangswert
     }
 
-    /// Pflichtangaben prüfen (UC-01.5, UC-01.5a). Einzige Pflichtangabe ist die Bezeichnung (A-09).
-    public func pruefen() -> [Erfassungsfehler] {
-        bereinigt(bezeichnung).isEmpty ? [.bezeichnungFehlt] : []
+    /// Pflichtangaben prüfen (UC-01.5, UC-01.5a v1.2). Einzige Pflichtangabe ist die Bezeichnung (A-09);
+    /// sie folgt der Bezeichnungsregel, auch gegenüber den `vorhandenen` Vorhaben (FA-VOR-18, A-39).
+    public func pruefen(vorhandene: [Vorhaben] = []) -> [Erfassungsfehler] {
+        Bezeichnungsregel.pruefen(bezeichnung, in: vorhandene).map { [$0] } ?? []
     }
 
     /// Erzeugt das Vorhaben, sofern alle Pflichtangaben vorhanden sind; sonst entsteht keines (Q-INT-01-42).
-    public func vorhaben(jetzt: Date = .now) throws(Erfassungsfehler) -> Vorhaben {
-        if let fehler = pruefen().first { throw fehler }
+    public func vorhaben(jetzt: Date = .now, vorhandene: [Vorhaben] = []) throws(Erfassungsfehler) -> Vorhaben {
+        if let fehler = pruefen(vorhandene: vorhandene).first { throw fehler }
         let ziel = bereinigt(self.ziel)
+        let beschreibung = bereinigt(self.beschreibung)
         return Vorhaben(
             bezeichnung: bereinigt(bezeichnung),
             ziel: ziel.isEmpty ? nil : ziel,
+            beschreibung: beschreibung.isEmpty ? nil : beschreibung,
             startdatum: startdatum,
             geplantesEnde: geplantesEnde,
             kritikalitaet: kritikalitaet,

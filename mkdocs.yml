@@ -60,11 +60,17 @@ nav:
       - Übersicht: 20-use-cases/index.md
       - UC-01 Vorhaben aufsetzen: 20-use-cases/UC-01-vorhaben-aufsetzen.md
       - UC-02 Eckpunkte erfassen: 20-use-cases/UC-02-eckpunkte-erfassen.md
+      - UC-04 Aufgabe erledigen: 20-use-cases/UC-04-aufgabe-erledigen.md
+      - UC-08 Vorhaben bearbeiten: 20-use-cases/UC-08-vorhaben-bearbeiten.md
       - UC-12 Aufgaben mit Erinnerungen verknüpfen: 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md
+      - UC-13 Aufgabe bearbeiten: 20-use-cases/UC-13-aufgabe-bearbeiten.md
+      - UC-14 Aufgabe entfernen: 20-use-cases/UC-14-aufgabe-entfernen.md
+      - UC-15 Termin bearbeiten oder entfernen: 20-use-cases/UC-15-termin-bearbeiten-entfernen.md
       - Vorlage: 20-use-cases/vorlage.md
   - Datenmodell:
       - Datenmodell: 30-datenmodell/datenmodell.md
       - Glossar: 30-datenmodell/glossar.md
+      - CRUD-Matrix: 30-datenmodell/crud-matrix.md
   - Architektur:
       - arc42: 40-architektur/arc42.md
       - Entscheidungen: 40-architektur/entscheidungen/README.md
@@ -76,14 +82,18 @@ nav:
       - ADR-0006 Doku-Website: 40-architektur/entscheidungen/0006-doku-website.md
       - ADR-0007 Datenhaltung: 40-architektur/entscheidungen/0007-datenhaltung-inkrement-1.md
       - ADR-0008 Erinnerungen: 40-architektur/entscheidungen/0008-verknuepfung-mit-erinnerungen.md
+      - ADR-0009 Navigation je Gerät: 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md
       - ADR-Vorlage: 40-architektur/entscheidungen/vorlage.md
   - Prototyp: 50-prototyp/index.md
   - Umsetzung:
       - Inkrement 1: 70-umsetzung/inkrement-1.md
       - Inkrement 2 (Entwurf): 70-umsetzung/inkrement-2.md
+      - Inkrement 3 (Entwurf): 70-umsetzung/inkrement-3.md
+      - Übergabe 20.12.: 70-umsetzung/uebergabe.md
   - Rückverfolgbarkeit: 60-traceability/index.md
   - Vorgehen:
       - Vorgehen: 90-vorgehen/vorgehen.md
+      - Backlog: 90-vorgehen/backlog.md
       - Konventionen: 90-vorgehen/konventionen.md
       - Namensfindung: 90-vorgehen/namensfindung.md
       - Protokoll: 90-vorgehen/protokoll/README.md
