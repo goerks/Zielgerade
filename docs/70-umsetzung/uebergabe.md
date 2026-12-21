@@ -1,13 +1,32 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Übergabe: Stand am 21.12.2026
 
-> **Status: Entwurf** · Version 0.2 · Zusammenfassung für die nächste Sitzung (Mensch oder Agent). Vor dem Weiterarbeiten lesen, zusammen mit [CLAUDE.md](https://github.com/goerks/Zielgerade/blob/main/CLAUDE.md), dem [Backlog](../90-vorgehen/backlog.md) und [Inkrement 3](inkrement-3.md).
+> **Status: Entwurf** · Version 0.3 · Zusammenfassung für die nächste Sitzung (Mensch oder Agent). Vor dem Weiterarbeiten lesen, zusammen mit [CLAUDE.md](https://github.com/goerks/Zielgerade/blob/main/CLAUDE.md), dem [Backlog](../90-vorgehen/backlog.md) und [Inkrement 3](inkrement-3.md).
 
-## Zuerst lesen: Stand 21.12.2026 (Sitzungsende)
+## Zuerst lesen: Anonymisierung und neue Geschichte (21.12.2026, abends)
+
+- **Interview anonymisiert (Q-INT-01-89, B-74 bis B-76):** Das wortgetreue Protokoll ist entfernt. Quelle ist neu
+  `docs/00-quellen/interview-anonymisiert.md` (sinngemäss, gleiche Kennungen B-nn). Konkrete Projekte des Auftraggebers
+  sind überall durch allgemeine Kategorien ersetzt (Bauvorhaben, Weiterbildung, Lehrtätigkeit, Reiseplanung).
+  Neue Regel 6 in CLAUDE.md; `tools/sperrliste.py` prüft in `trace.py` und `website.py`. Die Begriffe stehen nur
+  im Secret `WEBSITE_SPERRLISTE` bzw. in der lokalen, ignorierten Datei `.sperrliste`.
+- **Git-Geschichte umgeschrieben (Variante A, vom Auftraggeber gewählt):** Mit `git filter-repo` sind Interview,
+  alte Bildschirmfotos (`shots/`, altes iPhone-Foto) und alle Projektbegriffe aus allen Commits und Commit-Nachrichten
+  entfernt; alle Branches erzwungen gepusht. **Alle Commit-Kennungen haben sich geändert.** Ältere Kennungen in
+  Texten (z. B. 3fe0755, a3fe329) gelten nur noch für die alte Geschichte. Baseline UC-01/UC-02 v1.0 ist neu `a966dab`.
+  Der Branch `ci-ergebnisse` wurde neu angelegt (Löschen war gesperrt, deshalb leerer Neuanfang per erzwungenem Push).
+  Lokale Klone müssen neu geklont werden (`git fetch` und `git reset --hard origin/main` genügt für main).
+- **Was GitHub noch hält:** Die schreibgeschützten Referenzen der Pull Requests #1 bis #6 zeigen auf die alte
+  Geschichte. Ganz entfernen kann sie nur der **GitHub-Support** (Anfrage «Remove sensitive data», mit Liste der PRs).
+- **UC-01 v1.3 und UC-08 v1.1** sind wegen der redaktionellen Änderung wieder Entwurf; Sammelfreigabe ausstehend.
+- **Website-Fotos:** Das iPhone-Foto fehlt, bis die CI auf main neue Fotos in `ci-ergebnisse/neueste` ablegt.
+  Beim Lauf zu PR #6 legte der iPhone-Job seine Ergebnisse nicht ab (Schritt ohne Ausgabe) – prüfen.
+
+## Stand 21.12.2026 (vor der Anonymisierung)
 
 - **main** enthält Inkrement 3 (PR #2, Fast-Forward 21.12.) und die Website BL-01 (PR #4, Fast-Forward 21.12.). Es gibt keine offenen Pull Requests dieser Sitzung.
 - **Website online:** https://goerks.github.io/Zielgerade/ (Variante D, ADR-0010).
@@ -57,7 +76,7 @@ version: 0.2
 **Baseline-Tags** setzt der Auftraggeber selbst (für Agenten gesperrt):
 
 ```bash
-git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && git push origin --tags
+git tag baseline/uc-01-v1.0 a966dab && git tag baseline/uc-02-v1.0 a966dab && git push origin --tags
 ```
 
 ## Inkrement 3: was gebaut ist

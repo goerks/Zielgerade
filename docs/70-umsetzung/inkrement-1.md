@@ -57,8 +57,8 @@ Die UI-Tests starten die App – auf dem Mac und im iPhone-Simulator mit denselb
 
 ## Baseline
 
-Freigegebener Stand von UC-01 v1.0 und UC-02 v1.0: Commit `8ce6601` auf dem Branch `spec/uc01-uc02`. Die Git-Tags `baseline/uc-01-v1.0` und `baseline/uc-02-v1.0` liegen lokal vor; der Agent darf aus seiner Umgebung keine Tags auf GitHub setzen. Sie lassen sich auf GitHub unter *Releases → Draft a new release → Choose a tag* oder lokal setzen:
+Freigegebener Stand von UC-01 v1.0 und UC-02 v1.0: Commit `a966dab` auf main (vor dem Umschreiben der Geschichte am 21.12.2026, Q-INT-01-89: `8ce6601` auf dem Branch `spec/uc01-uc02`). Die Git-Tags `baseline/uc-01-v1.0` und `baseline/uc-02-v1.0` liegen lokal vor; der Agent darf aus seiner Umgebung keine Tags auf GitHub setzen. Sie lassen sich auf GitHub unter *Releases → Draft a new release → Choose a tag* oder lokal setzen:
 
 ```bash
-git tag baseline/uc-01-v1.0 8ce6601 && git tag baseline/uc-02-v1.0 8ce6601 && git push origin --tags
+git tag baseline/uc-01-v1.0 a966dab && git tag baseline/uc-02-v1.0 a966dab && git push origin --tags
 ```
