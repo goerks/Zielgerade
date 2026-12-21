@@ -1,5 +1,8 @@
 # Zielgerade
 
+> 🌐 **Website mit Spezifikation und Rückverfolgbarkeit:** https://goerks.github.io/Zielgerade/  
+> Anforderungen, Use Cases, Screens und die Spur vom Interview bis zum Bildschirm, automatisch erzeugt aus diesem Repository (ADR-0010).
+
 Ein persönliches Werkzeug für **zeitlich begrenzte Vorhaben** – Ziel, Abschlusskriterien, Meilensteine, Aufgaben,
 Termine, Kontakte, Dokumente – als native App für **iPhone, iPad und Mac**.
 
