@@ -8,6 +8,8 @@ version: 0.1
 > **Status: Entwurf** · Quelle für alle Anforderungen. Die Beiträge des Auftraggebers stehen **wortgetreu** so, wie sie per Spracheingabe im Chat ankamen, mit allen Erkennungsfehlern und Lücken (`[…]`, wo der Text abbricht). Die Beiträge des Agenten sind **gekürzt** auf die gestellten Fragen und die vorgeschlagenen Inhalte.
 >
 > Verdichtete, nummerierte Aussagen: [Interview verdichtet](interview-verdichtet.md).
+>
+> **Anonymisiert** (Q-INT-01-88): Namen von Personen, Konten und Adressen, die eine Person erkennbar machen, sind durch ‹…, anonymisiert› ersetzt. Dieses Protokoll gehört **nicht** auf die öffentliche Website (A-48).
 
 | | |
 |---|---|
@@ -98,7 +100,7 @@ App-Store-Abfrage: Planbar, Etappa, Wegmarke belegt; Zielbar, Steinmandli frei.
 
 ## B-19 · Auftraggeber · Entscheid Name
 
-> repo steht: https://github.com/goerks/Zielgerade wo kann ich dir zugriff geben, benötige link
+> repo steht: ‹Repository-Adresse, anonymisiert› wo kann ich dir zugriff geben, benötige link
 
 ## B-20 · Agent (gekürzt)
 
@@ -320,3 +322,10 @@ Empfehlung: Gerüst aus A (Navigation, Suche, Seite pro Kennung mit Verweisen in
 
 B-65 bis B-70 als Q-INT-01-85 bis Q-INT-01-87 aufgenommen. Annahme A-48: «ohne Interview-Protokoll» heisst ohne das wortgetreue Protokoll (B-nn); die verdichteten Quellen (Q-INT) bleiben als Grundlage der Rückverfolgbarkeit sichtbar.
 
+## B-72 · Auftraggeber · Variante D, Anonymisierung, Veröffentlichung
+
+> variante D ist super. bitte stelle sicher, dass das interview nicht öffentlich wird. zudem müssen alles interviews anonymisert werden, damit keine namen enthalten sind. danach die webseite veröffentlichen.
+
+## B-73 · Agent (gekürzt)
+
+B-72 als Q-INT-01-88 aufgenommen, A-48 bestätigt. Die Website wird mit `tools/website.py` aus der Spezifikation erzeugt und über GitHub Pages bereitgestellt (ADR-0010). Sie liest das Protokoll nicht und bricht ab, wenn ein Zitat daraus, eine E-Mail-Adresse oder ein Begriff der Sperrliste auftaucht. Im Protokoll ist die einzige erkennbare Stelle (Kontoname in einer Adresse) anonymisiert. Hinweis: Das Repository ist öffentlich; das Protokoll ist dort einsehbar (F-29).

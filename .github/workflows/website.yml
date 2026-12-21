@@ -1,0 +1,56 @@
+# Öffentliche Projekt-Website auf GitHub Pages (BL-01, Variante D; Q-INT-01-86 bis Q-INT-01-88).
+# Erzeugt die Seite mit tools/website.py aus der Spezifikation auf main und stellt sie bereit.
+# Das wortgetreue Interview-Protokoll ist NICHT Teil der Website; tools/website.py bricht ab, wenn ein Zitat
+# daraus, eine E-Mail-Adresse oder ein Begriff aus dem Secret WEBSITE_SPERRLISTE auftaucht.
+# Bildschirmfotos: die neuesten aus dem Branch «ci-ergebnisse», sonst die Vorlage in website/bilder/.
+name: Website
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: website
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    name: Website erzeugen und prüfen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bildschirmfotos der letzten CI holen
+        run: |
+          git fetch --depth 1 origin ci-ergebnisse && git worktree add ../ci-ergebnisse FETCH_HEAD \
+            || echo "Kein Branch ci-ergebnisse: Bilder aus der Vorlage"
+      - name: Website erzeugen (mit Datenschutzprüfung)
+        env:
+          WEBSITE_SPERRLISTE: ${{ secrets.WEBSITE_SPERRLISTE }}
+        run: |
+          pip install --quiet pillow
+          python3 tools/trace.py --check
+          python3 tools/website.py _site --bilder ../ci-ergebnisse/neueste
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  bereitstellen:
+    name: Auf GitHub Pages bereitstellen
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
