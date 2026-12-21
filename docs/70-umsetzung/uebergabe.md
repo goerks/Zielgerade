@@ -23,8 +23,11 @@ version: 0.3
 - **Was GitHub noch hält:** Die schreibgeschützten Referenzen der Pull Requests #1 bis #6 zeigen auf die alte
   Geschichte. Ganz entfernen kann sie nur der **GitHub-Support** (Anfrage «Remove sensitive data», mit Liste der PRs).
 - **UC-01 v1.3 und UC-08 v1.1** sind wegen der redaktionellen Änderung wieder Entwurf; Sammelfreigabe ausstehend.
-- **Website-Fotos:** Das iPhone-Foto fehlt, bis die CI auf main neue Fotos in `ci-ergebnisse/neueste` ablegt.
-  Beim Lauf zu PR #6 legte der iPhone-Job seine Ergebnisse nicht ab (Schritt ohne Ausgabe) – prüfen.
+- **Website-Fotos:** Alle acht Vorlagen in `website/bilder/` stammen aus der CI nach der Anonymisierung.
+  `ci-ergebnisse/neueste` schreiben neu nur noch Läufe auf main; vorher überschrieben sich PR- und main-Läufe gegenseitig.
+- **macOS-Runner:** Laufen zwei CI-Läufe gleichzeitig (z. B. main und ein PR), bekommt ein App-Job oft keinen Runner und
+  wird nach 15 Minuten ohne Schritt abgebrochen. Das ist eine Grenze der Runner, kein Fehler im Code. Abhilfe: Läufe
+  nacheinander oder iPhone und iPad in einen Job zusammenlegen.
 
 ## Stand 21.12.2026 (vor der Anonymisierung)
 

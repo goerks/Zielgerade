@@ -16,7 +16,9 @@ for versuch in 1 2 3 4 5; do
   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
   git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
   if git fetch -q --depth 1 origin ci-ergebnisse; then git checkout -q -b ci-ergebnisse FETCH_HEAD; else git checkout -q --orphan ci-ergebnisse; fi
-  for ZIEL in "laeufe/$SHA7" neueste; do
+  # «neueste» gehört nur Läufen auf main: Sonst überschreiben sich PR- und main-Läufe gegenseitig (die Website liest «neueste»).
+  ZIELE="laeufe/$SHA7"; [ "${GITHUB_EVENT_NAME:-}" = pull_request ] || ZIELE="$ZIELE neueste"
+  for ZIEL in $ZIELE; do
     # «neueste» gehört dem jüngsten Lauf: Stammt es von einem anderen Commit, zuerst leeren.
     if [ "$ZIEL" = neueste ] && [ -f neueste/commit.txt ] && [ "$(cat neueste/commit.txt)" != "$SHA7" ]; then rm -rf neueste; fi
     mkdir -p "$ZIEL"
