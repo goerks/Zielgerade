@@ -2,6 +2,7 @@
 
 Branch: main · Lauf: https://github.com/goerks/Zielgerade/actions/runs/50905521082
 
+- ipad: success
 - iphone: success
 - mac: success
 
@@ -38,6 +39,32 @@ Branch: main · Lauf: https://github.com/goerks/Zielgerade/actions/runs/50905521
 ![ios-ui/ios-UC13-prioritaet_0_88E6B79D-454E-4F16-AFBC-C15AB09136EB.png](ios-ui/ios-UC13-prioritaet_0_88E6B79D-454E-4F16-AFBC-C15AB09136EB.png)
 ![ios-ui/ios-UC13-umbenannt_0_5680898E-656F-4316-B194-81D261010D95.png](ios-ui/ios-UC13-umbenannt_0_5680898E-656F-4316-B194-81D261010D95.png)
 ![ios-ui/ios-UC14-entfernt_0_9F323065-4715-4401-9283-619B6737DECD.png](ios-ui/ios-UC14-entfernt_0_9F323065-4715-4401-9283-619B6737DECD.png)
+![ipad-ui/ipad-ADR0009-geruest_0_31813322-0FE8-47DB-BF9E-63343B53142C.png](ipad-ui/ipad-ADR0009-geruest_0_31813322-0FE8-47DB-BF9E-63343B53142C.png)
+![ipad-ui/ipad-UC01-1-leer_0_34F01887-7284-474E-B74E-7D082954D520.png](ipad-ui/ipad-UC01-1-leer_0_34F01887-7284-474E-B74E-7D082954D520.png)
+![ipad-ui/ipad-UC01-2-eingabe_0_06E1B905-BC14-4A29-8515-06EEA4A723F0.png](ipad-ui/ipad-UC01-2-eingabe_0_06E1B905-BC14-4A29-8515-06EEA4A723F0.png)
+![ipad-ui/ipad-UC01-3-detail_0_21E99023-A587-49FD-9792-E234677FD277.png](ipad-ui/ipad-UC01-3-detail_0_21E99023-A587-49FD-9792-E234677FD277.png)
+![ipad-ui/ipad-UC01-5a-meldung_0_FBBD072B-750E-49F3-B15B-4CCC1E390161.png](ipad-ui/ipad-UC01-5a-meldung_0_FBBD072B-750E-49F3-B15B-4CCC1E390161.png)
+![ipad-ui/ipad-UC01-a-abgebrochen_0_925A2AA4-9F73-43A8-AD49-94052AD0E890.png](ipad-ui/ipad-UC01-a-abgebrochen_0_925A2AA4-9F73-43A8-AD49-94052AD0E890.png)
+![ipad-ui/ipad-UC02-1-aufgabe_0_C9FCD51C-51FD-439F-BB51-E42C70FE491E.png](ipad-ui/ipad-UC02-1-aufgabe_0_C9FCD51C-51FD-439F-BB51-E42C70FE491E.png)
+![ipad-ui/ipad-UC02-2-termin_0_F910655C-14F6-410C-BB82-615741CF27E3.png](ipad-ui/ipad-UC02-2-termin_0_F910655C-14F6-410C-BB82-615741CF27E3.png)
+![ipad-ui/ipad-UC02-3-detail_0_88CE85C5-9E78-4188-88E2-BF50E2ED695A.png](ipad-ui/ipad-UC02-3-detail_0_88CE85C5-9E78-4188-88E2-BF50E2ED695A.png)
+![ipad-ui/ipad-UC02-5a-erfassen_0_F2858947-4C1C-49F4-BDCD-688A9781C190.png](ipad-ui/ipad-UC02-5a-erfassen_0_F2858947-4C1C-49F4-BDCD-688A9781C190.png)
+![ipad-ui/ipad-UC02-5a-ergebnis_0_06076CC7-B620-4894-95FB-B409A5264B4E.png](ipad-ui/ipad-UC02-5a-ergebnis_0_06076CC7-B620-4894-95FB-B409A5264B4E.png)
+![ipad-ui/ipad-UC02-6a-meldung_0_AFE9B0CF-AD16-48F0-9CA1-621CCF2BDB46.png](ipad-ui/ipad-UC02-6a-meldung_0_AFE9B0CF-AD16-48F0-9CA1-621CCF2BDB46.png)
+![ipad-ui/ipad-UC04-erledigt_0_8908A79D-C3A1-4D48-AFBC-404E6CDE3770.png](ipad-ui/ipad-UC04-erledigt_0_8908A79D-C3A1-4D48-AFBC-404E6CDE3770.png)
+![ipad-ui/ipad-UC08-5a-zu-kurz_0_25AA4679-C395-417A-AC9F-FED63280D1C5.png](ipad-ui/ipad-UC08-5a-zu-kurz_0_25AA4679-C395-417A-AC9F-FED63280D1C5.png)
+![ipad-ui/ipad-UC08-inspektor_0_479D8620-2BC0-4C03-93EA-9073482F53BF.png](ipad-ui/ipad-UC08-inspektor_0_479D8620-2BC0-4C03-93EA-9073482F53BF.png)
+![ipad-ui/ipad-UC12-1-erinnerung_0_D528AB47-42A0-4BF1-8F5C-19D2FEA60020.png](ipad-ui/ipad-UC12-1-erinnerung_0_D528AB47-42A0-4BF1-8F5C-19D2FEA60020.png)
+![ipad-ui/ipad-UC12-1a-lokal_0_46DB4256-53F4-4000-AA87-C68606A529A2.png](ipad-ui/ipad-UC12-1a-lokal_0_46DB4256-53F4-4000-AA87-C68606A529A2.png)
+![ipad-ui/ipad-UC12-1a-rueckfrage_0_8E4052A0-2D52-4CF0-84DF-D712500F89DC.png](ipad-ui/ipad-UC12-1a-rueckfrage_0_8E4052A0-2D52-4CF0-84DF-D712500F89DC.png)
+![ipad-ui/ipad-UC12-1b-plus_0_498CC2C5-4FCF-4E74-9BF5-286A9E032036.png](ipad-ui/ipad-UC12-1b-plus_0_498CC2C5-4FCF-4E74-9BF5-286A9E032036.png)
+![ipad-ui/ipad-UC12-1b-suche_0_D36A789F-207E-425C-BE59-3020B6A22B84.png](ipad-ui/ipad-UC12-1b-suche_0_D36A789F-207E-425C-BE59-3020B6A22B84.png)
+![ipad-ui/ipad-UC12-1b-verlinkt_0_666681D5-30D7-419E-9E4E-BD613294302A.png](ipad-ui/ipad-UC12-1b-verlinkt_0_666681D5-30D7-419E-9E4E-BD613294302A.png)
+![ipad-ui/ipad-UC12-d-erinnerungen-app_0_3B283BC7-F935-45E9-82A8-E8C34E5349F3.png](ipad-ui/ipad-UC12-d-erinnerungen-app_0_3B283BC7-F935-45E9-82A8-E8C34E5349F3.png)
+![ipad-ui/ipad-UC12-d-erinnerungen-app-1_0_5A69953F-64C3-4972-902A-F481BCE0DAC7.png](ipad-ui/ipad-UC12-d-erinnerungen-app-1_0_5A69953F-64C3-4972-902A-F481BCE0DAC7.png)
+![ipad-ui/ipad-UC13-prioritaet_0_0B4BDEDB-2A3C-4D0F-BC79-5E3160A5308D.png](ipad-ui/ipad-UC13-prioritaet_0_0B4BDEDB-2A3C-4D0F-BC79-5E3160A5308D.png)
+![ipad-ui/ipad-UC13-umbenannt_0_8A9124DC-AB87-45CE-85DC-9ABEB94796F2.png](ipad-ui/ipad-UC13-umbenannt_0_8A9124DC-AB87-45CE-85DC-9ABEB94796F2.png)
+![ipad-ui/ipad-UC14-entfernt_0_0DA24A4A-1AC9-4D62-B2DD-6A68A7803197.png](ipad-ui/ipad-UC14-entfernt_0_0DA24A4A-1AC9-4D62-B2DD-6A68A7803197.png)
 ![mac-ui/mac-ADR0009-geruest_0_6A9B3175-D96C-424A-AF32-10B47548B72B.png](mac-ui/mac-ADR0009-geruest_0_6A9B3175-D96C-424A-AF32-10B47548B72B.png)
 ![mac-ui/mac-ADR0009-seitenleiste-gewaehlt_0_5F2E2F41-E88F-463E-A1AB-BF64F1ABB1FC.png](mac-ui/mac-ADR0009-seitenleiste-gewaehlt_0_5F2E2F41-E88F-463E-A1AB-BF64F1ABB1FC.png)
 ![mac-ui/mac-UC01-1-leer_0_6EFEBBFC-F548-43AB-8642-42235C8B2549.png](mac-ui/mac-UC01-1-leer_0_6EFEBBFC-F548-43AB-8642-42235C8B2549.png)
