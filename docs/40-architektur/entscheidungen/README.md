@@ -16,5 +16,6 @@ Nummern werden nie wiederverwendet. Wird eine Entscheidung abgelöst, erhält si
 | [0007](0007-datenhaltung-inkrement-1.md) | Datenhaltung ab Inkrement 1: versioniertes JSON-Dokument mit Migration im Kern | Entwurf (vorgeschlagen) |
 | [0008](0008-verknuepfung-mit-erinnerungen.md) | Verknüpfung von Aufgaben mit Apple Erinnerungen | Entwurf (vorgeschlagen) |
 | [0009](0009-navigation-und-bearbeiten-je-geraet.md) | Navigation und Bearbeiten je Gerät | Entwurf (vorgeschlagen) |
+| [0010](0010-oeffentliche-website.md) | Öffentliche Projekt-Website aus der Spezifikation | Entwurf (vorgeschlagen) |
 
 Vorlage: [vorlage.md](vorlage.md)

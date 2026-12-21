@@ -12,12 +12,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 87 | – |
+| Quellen (Interview) | 88 | – |
 | Anforderungen | 81 | 42 Entwurf, 39 Freigegeben |
 | Use Cases | 15 | 8 Entwurf, 7 Freigegeben |
 | Entitäten | 11 | – |
-| Annahmen | 48 | 20 bestätigt, 1 bestätigt,, 27 offen |
-| Offene Fragen | 28 | 7 beantwortet:, 20 offen, 1 teilweise |
+| Annahmen | 48 | 21 bestätigt, 1 bestätigt,, 26 offen |
+| Offene Fragen | 29 | 7 beantwortet:, 21 offen, 1 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
@@ -189,15 +189,16 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-76 | – | 70-umsetzung/inkrement-3.md |
 | Q-INT-01-77 | FA-TER-06, NFA-BEN-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
 | Q-INT-01-78 | – | 30-datenmodell/crud-matrix.md |
-| Q-INT-01-79 | – | 90-vorgehen/backlog.md |
+| Q-INT-01-79 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-80 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-81 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-82 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-83 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-84 | – | 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
-| Q-INT-01-85 | – | 90-vorgehen/backlog.md |
-| Q-INT-01-86 | – | 90-vorgehen/backlog.md |
-| Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 90-vorgehen/backlog.md |
+| Q-INT-01-85 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| Q-INT-01-86 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -270,7 +271,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-45 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
 | A-46 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md, 70-umsetzung/uebergabe.md |
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
-| A-48 | offen | 00-quellen/interview-protokoll.md, 90-vorgehen/backlog.md |
+| A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-protokoll.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 
 ## Befunde der Prüfung
 

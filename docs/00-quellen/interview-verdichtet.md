@@ -135,3 +135,4 @@ version: 0.2
 | Q-INT-01-85 | Als Nächstes braucht es die **Projekt-Website** mit Anforderungen, Spezifikation, Screens und Rückverfolgbarkeit. Zuerst **2–3 interaktive Prototypen**, aus denen der Auftraggeber auswählt. | B-65 |
 | Q-INT-01-86 | Gewählt wird eine **Kombination** nach Empfehlung des Agenten (Variante D): Gerüst «Handbuch», Use-Case-Seiten als Geschichte, Spurdiagramm pro Detailseite. | B-67, B-69 |
 | Q-INT-01-87 | Die Website ist **öffentlich auf GitHub Pages**, aber **ohne Interview-Protokoll**. Die Einstellungen am Repository sind gemacht. | B-70 |
+| Q-INT-01-88 | **Variante D** wird die Website. Das **Interview** darf **nicht öffentlich** werden, **alle Interviewtexte** sind zu **anonymisieren** (keine Namen). Danach wird die Website **veröffentlicht**. | B-72 |

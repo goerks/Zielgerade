@@ -52,7 +52,7 @@ jobs:
           fi
           GEAENDERT=$(git diff --name-only "$VORHER" "$NACHHER")
           echo "$GEAENDERT"
-          if echo "$GEAENDERT" | grep -qE '^(app/|\.github/workflows/|tools/ci-)'; then echo "app=true"; else echo "app=false"; fi | tee -a "$GITHUB_OUTPUT"
+          if echo "$GEAENDERT" | grep -qE '^(app/|\.github/workflows/ci\.yml|tools/ci-)'; then echo "app=true"; else echo "app=false"; fi | tee -a "$GITHUB_OUTPUT"
 
   spezifikation:
     name: Rückverfolgbarkeit (trace.py)
