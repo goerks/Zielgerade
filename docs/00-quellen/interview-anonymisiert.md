@@ -362,3 +362,7 @@ Nach dem Merge sollen Kontakte für ein Vorhaben umgesetzt werden: direkt ein lo
 ## B-78 · Agent (gekürzt)
 
 B-77 als Q-INT-01-90 aufgenommen. Drei klickbare Mockups (Artifact «Zielgerade – Kontakte: Varianten»): A Plus-Menü wie bei Erinnerungen, B eine Suche für alles, C Personen über alle Vorhaben. Offene Fragen F-30 bis F-32.
+
+## B-79 · Auftraggeber · Wahl Kontakte
+
+Variante B (eine Suche für alles) soll umgesetzt werden, ergänzt um den Schalter «Gleich ins Adressbuch» beim Neu-Erfassen aus Variante A.
