@@ -19,7 +19,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Annahmen | 48 | 20 bestätigt, 1 bestätigt,, 27 offen |
 | Offene Fragen | 28 | 7 beantwortet:, 20 offen, 1 teilweise |
 
-**Prüfung:** 0 Fehler · 1 Warnungen · 0 Hinweise
+**Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
 ## Anforderung → Quelle → Use Case → Datenmodell
 
@@ -196,7 +196,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-83 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-84 | – | 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 | Q-INT-01-85 | – | 90-vorgehen/backlog.md |
-| Q-INT-01-86 | – | – |
+| Q-INT-01-86 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
@@ -274,6 +274,4 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 ## Befunde der Prüfung
 
-| Stufe | Ort | Befund |
-|---|---|---|
-| Warnung | Q-INT-01-86 | Aussage ist in keinem Artefakt aufgenommen |
+Keine Befunde.
