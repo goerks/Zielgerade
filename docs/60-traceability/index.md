@@ -12,14 +12,14 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 84 | – |
+| Quellen (Interview) | 87 | – |
 | Anforderungen | 81 | 42 Entwurf, 39 Freigegeben |
 | Use Cases | 15 | 8 Entwurf, 7 Freigegeben |
 | Entitäten | 11 | – |
-| Annahmen | 47 | 20 bestätigt, 1 bestätigt,, 26 offen |
+| Annahmen | 48 | 20 bestätigt, 1 bestätigt,, 27 offen |
 | Offene Fragen | 28 | 7 beantwortet:, 20 offen, 1 teilweise |
 
-**Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
+**Prüfung:** 0 Fehler · 1 Warnungen · 0 Hinweise
 
 ## Anforderung → Quelle → Use Case → Datenmodell
 
@@ -195,6 +195,9 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-82 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-83 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-84 | – | 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-85 | – | 90-vorgehen/backlog.md |
+| Q-INT-01-86 | – | – |
+| Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -267,7 +270,10 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-45 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
 | A-46 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md, 70-umsetzung/uebergabe.md |
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
+| A-48 | offen | 00-quellen/interview-protokoll.md, 90-vorgehen/backlog.md |
 
 ## Befunde der Prüfung
 
-Keine Befunde.
+| Stufe | Ort | Befund |
+|---|---|---|
+| Warnung | Q-INT-01-86 | Aussage ist in keinem Artefakt aufgenommen |

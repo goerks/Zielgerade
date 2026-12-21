@@ -132,3 +132,6 @@ version: 0.2
 | Q-INT-01-82 | Gesucht sind die **Möglichkeiten**, die Daten zwischen **Mac, iPad und iPhone abzugleichen**, bewertet auch danach, ob sie **ohne bezahltes Apple-Developer-Konto** funktionieren (App auf iPhone und iPad dann 7 Tage lauffähig; der Auftraggeber hält das für «mässig eingeschränkt»). | B-57, B-59 |
 | Q-INT-01-83 | Gesucht ist die beste Methode, die **jetzt ohne Abo** abgleicht und sich **später möglichst einfach** auf die offizielle Synchronisation von Apple überführen lässt. | B-61 |
 | Q-INT-01-84 | Der **Abgleich zwischen Geräten** ist das **nächste Paket**. Er wird im **Backlog** genau so beschrieben, wie besprochen. **Für welchen Weg, entscheidet der Auftraggeber später.** | B-63 |
+| Q-INT-01-85 | Als Nächstes braucht es die **Projekt-Website** mit Anforderungen, Spezifikation, Screens und Rückverfolgbarkeit. Zuerst **2–3 interaktive Prototypen**, aus denen der Auftraggeber auswählt. | B-65 |
+| Q-INT-01-86 | Gewählt wird eine **Kombination** nach Empfehlung des Agenten (Variante D): Gerüst «Handbuch», Use-Case-Seiten als Geschichte, Spurdiagramm pro Detailseite. | B-67, B-69 |
+| Q-INT-01-87 | Die Website ist **öffentlich auf GitHub Pages**, aber **ohne Interview-Protokoll**. Die Einstellungen am Repository sind gemacht. | B-70 |

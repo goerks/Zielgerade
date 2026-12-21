@@ -292,3 +292,31 @@ Verstanden als: jetzt **ohne** Abo abgleichen, später möglichst einfach auf di
 
 B-57 bis B-63 als Q-INT-01-82 bis Q-INT-01-84 aufgenommen. BL-03 im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten) ausführlich beschrieben und als **nächstes Paket** markiert; der Entscheid für einen Weg bleibt beim Auftraggeber.
 
+## B-65 · Auftraggeber · Projekt-Website, Prototypen
+
+> Als nächstes benötige ich die Webseite mit den anforderungen/specs/Screens und traceability. kannst du mir 2-3 interaktive prototypen basteln, woraus ich danach auswählen kann.
+
+## B-66 · Agent (gekürzt)
+
+Drei Prototypen (Wegwerf-Code, `docs/50-prototyp/website/`) mit denselben Daten aus der Spezifikation: A «Handbuch», B «Spurennetz», C «Vom Satz zum Screen».
+
+## B-67 · Auftraggeber · Favorit
+
+> Welche Variante ist dein Favorit? Es dürfen auch Kombinationen sein.
+
+## B-68 · Agent (gekürzt)
+
+Empfehlung: Gerüst aus A (Navigation, Suche, Seite pro Kennung mit Verweisen in beide Richtungen), Use-Case-Seiten als Geschichte aus C, aus B nur die Kette als kleines Spurdiagramm pro Detailseite und die Kennzahlen. Die Website wird aus der Spezifikation erzeugt (`tools/trace.py`). Frage: öffentlich, mit oder ohne Interview-Protokoll?
+
+## B-69 · Auftraggeber · Variante D
+
+> Erstelle eine Variante D, welche deiner Empfehlung entspricht
+
+## B-70 · Auftraggeber · Sichtbarkeit
+
+> öffentlich auf GitHub Pages, aber ohne Interview-Protokoll. die einstellung am repo sind umsetzt.
+
+## B-71 · Agent (gekürzt)
+
+B-65 bis B-70 als Q-INT-01-85 bis Q-INT-01-87 aufgenommen. Annahme A-48: «ohne Interview-Protokoll» heisst ohne das wortgetreue Protokoll (B-nn); die verdichteten Quellen (Q-INT) bleiben als Grundlage der Rückverfolgbarkeit sichtbar.
+
