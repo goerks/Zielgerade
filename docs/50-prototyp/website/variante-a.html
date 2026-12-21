@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zielgerade – Handbuch (Prototyp Variante A)</title>
+<meta name="claude:search" content="Klickbarer Prototyp einer Projekt-Website im Stil eines Handbuchs: Navigation links, Suche, Anforderungen, Use Cases, Datenmodell, Entscheidungen, Screens und eine Matrix der Rückverfolgbarkeit. Jede Kennung ist ein anklickbarer Verweis mit Vorschau. Variante A von drei Entwürfen.">
+<style>
+:root{
+  --bg:#fbf8f5; --card:#ffffff; --ink:#2b2230; --muted:#6c6272; --line:#e9e0d9; --soft:#f4ede7;
+  --acc:#D9542B; --org:#F39A4A; --vio:#8E3B8A;
+  --ok:#2c7a4b; --ok-bg:#e2f3e8; --dr:#9a5700; --dr-bg:#fff2de;
+  --shadow:0 1px 2px rgba(60,30,40,.06),0 4px 14px rgba(60,30,40,.05);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#171219; --card:#211a27; --ink:#f0e8ee; --muted:#a99cb0; --line:#3a2f42; --soft:#2a2131;
+  --acc:#F0704A; --org:#F6A95C; --vio:#C070BC;
+  --ok:#6ed39a; --ok-bg:#183626; --dr:#f5b45f; --dr-bg:#3a2a12;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+h1,h2,h3,h4{line-height:1.25;margin:1.2em 0 .5em}
+h1{font-size:1.7rem;margin-top:.2em} h2{font-size:1.3rem} h3{font-size:1.1rem} h4{font-size:1rem}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);padding:.1em .35em;border-radius:4px}
+.proto{background:linear-gradient(90deg,var(--acc),var(--vio));color:#fff;text-align:center;font-size:.82rem;font-weight:600;padding:.35rem .8rem;letter-spacing:.01em}
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;padding:.6rem 1.2rem}
+.brand{display:flex;align-items:baseline;gap:.6rem}
+.brand b{font-size:1.25rem;color:var(--acc)} .brand span{color:var(--muted);font-size:.85rem}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:.35rem .6rem;font-size:1rem;cursor:pointer}
+.kpis{display:flex;gap:.5rem;flex-wrap:wrap;margin-left:auto}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:.15rem .6rem;font-size:.78rem;color:var(--muted);background:var(--bg);white-space:nowrap}
+.kpi b{color:var(--ink);font-size:.95rem}
+.kpi.good b{color:var(--ok)}
+.searchbox{position:relative;flex:1 1 260px;max-width:420px}
+.searchbox input{width:100%;padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.searchbox input:focus,.filters input:focus,.filters select:focus{outline:2px solid var(--org);outline-offset:1px}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);max-height:60vh;overflow:auto;display:none;z-index:30}
+.dd.open{display:block}
+.dd a{display:flex;gap:.6rem;padding:.45rem .7rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);align-items:baseline}
+.dd a:hover{background:var(--soft)} .dd small{color:var(--muted)}
+.dd .none{padding:.7rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1500px;margin:0 auto}
+nav.side{position:sticky;top:var(--hh,96px);align-self:start;height:calc(100vh - var(--hh,96px));overflow:auto;padding:1rem .8rem;border-right:1px solid var(--line)}
+nav.side a{display:flex;justify-content:space-between;gap:.5rem;padding:.5rem .75rem;border-radius:8px;color:var(--ink);text-decoration:none;margin-bottom:2px}
+nav.side a:hover{background:var(--soft)}
+nav.side a.act{background:linear-gradient(90deg,rgba(217,84,43,.14),rgba(142,59,138,.10));font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+nav.side a em{font-style:normal;color:var(--muted);font-size:.78rem}
+main{padding:1.4rem 1.8rem 3rem;min-width:0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;padding:1rem 1.4rem;text-align:center}
+.crumbs{font-size:.82rem;color:var(--muted);margin-bottom:.4rem}
+.lead{color:var(--muted);max-width:75ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;box-shadow:var(--shadow)}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.tile{display:block;text-decoration:none;color:var(--ink);border-top:4px solid var(--acc)}
+.tile:nth-child(3n+2){border-top-color:var(--org)} .tile:nth-child(3n){border-top-color:var(--vio)}
+.tile b{display:block;font-size:1.05rem;margin-bottom:.2rem} .tile span{color:var(--muted);font-size:.88rem}
+.big{font-size:2rem;font-weight:700;color:var(--acc);line-height:1}
+.chip{display:inline-block;font-family:var(--mono);font-size:.78rem;padding:.02em .42em;border-radius:6px;text-decoration:none;border:1px solid transparent;white-space:nowrap;vertical-align:baseline;cursor:pointer}
+.chip.t-fa{background:rgba(217,84,43,.12);color:var(--acc);border-color:rgba(217,84,43,.35)}
+.chip.t-uc{background:rgba(142,59,138,.12);color:var(--vio);border-color:rgba(142,59,138,.35)}
+.chip.t-q{background:rgba(243,154,74,.18);color:#a65a14;border-color:rgba(243,154,74,.5)}
+.chip.t-a,.chip.t-f{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.chip.t-adr{background:rgba(80,110,160,.14);color:#3f5f94;border-color:rgba(80,110,160,.4)}
+.chip.t-dm{background:rgba(44,122,75,.12);color:var(--ok);border-color:rgba(44,122,75,.35)}
+.chip.t-miss{background:transparent;color:var(--muted);border:1px dashed var(--muted);cursor:help}
+@media (prefers-color-scheme:dark){.chip.t-q{color:var(--org)}.chip.t-adr{color:#9db8ea}}
+.chip:hover{filter:brightness(.95);box-shadow:0 0 0 2px rgba(243,154,74,.45)}
+.badge{display:inline-block;font-size:.74rem;font-weight:600;padding:.1em .55em;border-radius:999px;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+.badge.ok::before{content:"✔ "}
+.badge.dr{background:var(--dr-bg);color:var(--dr);border:1px dashed var(--dr)}
+.badge.dr::before{content:"✎ "}
+.badge.neu{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+tr.draft td:first-child{box-shadow:inset 3px 0 0 var(--org)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.filters input,.filters select{padding:.45rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.filters input{flex:1 1 220px}
+.count{color:var(--muted);font-size:.85rem;align-self:center}
+.rel{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:1rem}
+.rel h3{margin:0 0 .5rem;font-size:.95rem}
+.rel .row{margin:.35rem 0;display:flex;gap:.4rem;flex-wrap:wrap;align-items:baseline}
+.rel .row>small{color:var(--muted);min-width:5.5rem}
+.muted{color:var(--muted)}
+.missing{color:var(--muted);font-style:italic}
+.warn{background:var(--dr-bg);color:var(--dr);border:1px dashed var(--dr);border-radius:8px;padding:.4rem .7rem;margin:.6rem 0}
+.md h3{margin-top:1.4em;border-bottom:1px solid var(--line);padding-bottom:.2rem}
+.md blockquote{margin:.8rem 0;padding:.5rem .9rem;border-left:4px solid var(--org);background:var(--soft);border-radius:0 8px 8px 0;font-size:.9rem;color:var(--muted)}
+.md blockquote p{margin:.3rem 0}
+.md table{margin:.8rem 0;font-size:.92rem} .md ul,.md ol{padding-left:1.4rem} .md li{margin:.2rem 0}
+.md pre{background:var(--soft);padding:.7rem;border-radius:8px;overflow:auto}
+.md .mdlink{border-bottom:1px dotted var(--muted);cursor:help}
+.md table.kv th{display:none}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+.tabs a{padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-size:.9rem}
+.tabs a.act{background:var(--acc);color:#fff;border-color:var(--acc)}
+.dmgrid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ent h3{margin:0 0 .4rem;display:flex;gap:.5rem;align-items:baseline}
+.ent ul{list-style:none;padding:0;margin:.3rem 0;font-size:.88rem}
+.ent li{display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px dotted var(--line);padding:.15rem 0}
+.ent li i{font-style:normal;color:var(--muted);font-family:var(--mono);font-size:.8rem}
+.ent .rl{font-size:.85rem;color:var(--muted)}
+.crud td,.crud th{text-align:center;padding:.3rem .4rem;font-size:.82rem;white-space:nowrap}
+.crud td:first-child,.crud th:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+.crud td.has{background:rgba(142,59,138,.12);font-weight:600;color:var(--vio)}
+.mx{font-size:.8rem}
+.mx td,.mx th{text-align:center;padding:.2rem .3rem;white-space:nowrap}
+.mx td:first-child,.mx th:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1;min-width:104px}
+.mx thead th{position:sticky;top:0;z-index:2}
+.mx td.c{font-size:1rem;color:var(--vio)}
+.mx td.c a{text-decoration:none;color:inherit;display:block}
+.mx td.c.half{color:var(--org)}
+.mx tr.gap td{background:var(--dr-bg)}
+.mx tr.gap td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+.mx .gaptxt{color:var(--acc);font-weight:700;font-size:.75rem}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin:.5rem 0}
+.gallery{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.shot{padding:.6rem}
+.shot .im{background:var(--soft);border-radius:8px;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in}
+.shot img{max-width:100%;max-height:100%;display:block}
+.shot .cap{margin-top:.5rem;font-size:.88rem}
+.shot .dev{font-size:.72rem;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.05em}
+.lb{position:fixed;inset:0;background:rgba(15,8,20,.88);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+.lb.open{display:flex}
+.lb img{max-width:96vw;max-height:78vh;border-radius:8px;background:#fff}
+.lb .lc{color:#fff;margin-top:.8rem;text-align:center} .lb .lc a{color:var(--org)}
+.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:1.4rem;cursor:pointer}
+.lb .x{top:14px;right:14px} .lb .pv{left:14px;top:50%} .lb .nx{right:14px;top:50%}
+.thumbs{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
+.thumbs img{height:130px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+#tip{position:fixed;z-index:60;max-width:340px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:.5rem .7rem;font-size:.82rem;display:none;pointer-events:none}
+#tip b{font-family:var(--mono)} #tip p{margin:.25rem 0 0;color:var(--muted)}
+mark{background:rgba(243,154,74,.4);color:inherit;border-radius:3px}
+.flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.6rem 0}
+.flow .st{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.4rem .8rem;text-align:center}
+.flow .st b{display:block;font-size:1.3rem;color:var(--acc)}
+.flow .ar{color:var(--muted)}
+.bar{height:8px;background:var(--soft);border-radius:6px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--org))}
+@media (max-width:820px){
+  .layout{display:block}
+  .menu-btn{display:inline-block}
+  nav.side{display:none;position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);background:var(--card)}
+  nav.side.open{display:block}
+  main{padding:1rem .9rem 2.5rem}
+  .kpis{margin-left:0}
+  .top-in{padding:.5rem .8rem}
+  header.top{position:static}
+  .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div class="proto">Prototyp – Variante A «Handbuch» · Entwurf, Wegwerf-Code</div>
+<header class="top" id="hdr"><div class="top-in">
+  <button class="menu-btn" id="menuBtn" aria-label="Navigation öffnen">☰</button>
+  <div class="brand"><b id="pname">Zielgerade</b><span id="pstand"></span></div>
+  <div class="searchbox"><input id="q" type="search" placeholder="Suche: Kennung oder Text (z. B. UC-04, Erinnerung)" autocomplete="off" aria-label="Globale Suche"><div class="dd" id="dd"></div></div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main id="main"></main>
+</div>
+<footer>Zielgerade · Prototyp Variante A «Handbuch» · Entwurf, Wegwerf-Code · Alle Inhalte stammen aus daten.js</footer>
+<div id="tip"></div>
+<div class="lb" id="lb"><button class="x" aria-label="Schliessen">✕</button><button class="pv" aria-label="Zurück">‹</button><button class="nx" aria-label="Weiter">›</button><img id="lbimg" alt=""><div class="lc" id="lbcap"></div></div>
+<script src="daten.js"></script>
+<script>
+(function(){
+'use strict';
+const D=window.ZIELGERADE;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MISSING='<span class="missing">noch nicht vorhanden</span>';
+
+/* ---------- Kennungen ---------- */
+const ID_SRC='(?<![A-Za-z0-9-])(?:NFA-[A-Z]+-\\d+|FA-[A-Z]+-\\d+|RB-[A-Z]+-\\d+|UC-\\d+|Q-INT-\\d+-\\d+|ADR-\\d{4}|DM-[A-Za-z]+|A-\\d+|F-\\d+)(?![A-Za-z0-9])(?!-[A-Za-z0-9])';
+const typeOf=id=>/^(NFA|FA|RB)-/.test(id)?'fa':id.startsWith('UC-')?'uc':id.startsWith('Q-')?'q':id.startsWith('ADR-')?'adr':id.startsWith('DM-')?'dm':id.startsWith('A-')?'a':'f';
+const TYPE_LABEL={fa:'Anforderung',uc:'Use Case',q:'Quelle',a:'Annahme',f:'Frage',adr:'Entscheidung',dm:'Datenobjekt'};
+const stripMd=s=>String(s==null?'':s).replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|`|\\(?=[*_])/g,'').replace(/(^|[^\w*])\*([^*\n]+)\*/g,'$1$2').replace(/\s+/g,' ').trim();
+const isFree=s=>/^Freigegeben/i.test(s||'');
+const badge=s=>{const t=String(s||'');return '<span class="badge '+(isFree(t)?'ok':/^Entwurf/i.test(t)?'dr':'neu')+'">'+esc(t.split(' · ')[0])+'</span>'};
+
+const IDX={};
+function add(o){IDX[o.id]=o}
+D.anforderungen.forEach(a=>add({id:a.id,type:'fa',title:stripMd(a.text),text:stripMd(a.text),status:a.status,o:a}));
+D.usecases.forEach(u=>add({id:u.id,type:'uc',title:stripMd(u.titel),text:stripMd(u.titel),status:u.status,o:u}));
+D.quellen.forEach(q=>add({id:q.id,type:'q',title:stripMd(q.text),text:stripMd(q.text),o:q}));
+D.annahmen.forEach(a=>add({id:a.id,type:'a',title:stripMd(a.text),text:stripMd(a.text),status:a.status,o:a}));
+D.fragen.forEach(f=>add({id:f.id,type:'f',title:stripMd(f.text),text:stripMd(f.text),status:(f.rest||[])[1],o:f}));
+D.adr.forEach(a=>add({id:a.id,type:'adr',title:stripMd(a.titel.replace(/^ADR-\d+:\s*/,'')),text:stripMd(a.titel),status:a.status,o:a}));
+
+/* Datenmodell aus Mermaid */
+const DM={classes:[],rels:[]};
+(function(){
+  let cur=null;
+  D.datenmodell_mermaid.split('\n').forEach(raw=>{
+    const l=raw.trim(); let m;
+    if((m=l.match(/^class\s+(\w+)\s*\{$/))){cur={name:m[1],attrs:[]};DM.classes.push(cur);return}
+    if(l==='}'){cur=null;return}
+    if(cur&&l){const p=l.split(/\s+/);const opt=p[p.length-1]==='?';if(opt)p.pop();cur.attrs.push({typ:p[0],name:p.slice(1).join(' '),opt});return}
+    if((m=l.match(/^(\w+)\s+"([^"]+)"\s+(\*--|-->)\s+"([^"]+)"\s+(\w+)(?:\s*:\s*(.+))?$/))){DM.rels.push({von:m[1],kv:m[2],art:m[3],kn:m[4],nach:m[5],txt:m[6]||''})}
+  });
+  DM.classes.forEach(c=>add({id:'DM-'+c.name,type:'dm',title:c.name,text:'Datenobjekt '+c.name+' – '+c.attrs.map(a=>a.name).join(', '),o:c}));
+})();
+
+/* CRUD */
+const CRUD={main:[],head:[],legend:[]};
+(function(){
+  const rows=D.crud;const w=rows[0].length;
+  CRUD.head=rows[0];
+  rows.slice(1).forEach(r=>{if(r.length===w)CRUD.main.push(r);else if(r.length===3&&/^\*\*/.test(r[0]))CRUD.legend.push(r)});
+})();
+const crudCell=(uc,dm)=>{const ci=CRUD.head.indexOf(dm);const r=CRUD.main.find(x=>x[0]===uc);return r&&ci>0?r[ci]:''};
+
+/* Beziehungen vorwärts / rückwärts */
+const OUT={},INC={};
+Object.keys(IDX).forEach(k=>{OUT[k]=new Set();INC[k]=new Set()});
+function ids(str){return (String(str||'').match(new RegExp(ID_SRC,'g'))||[])}
+function link(a,b){if(a!==b&&IDX[a]&&IDX[b]){OUT[a].add(b);INC[b].add(a)}}
+Object.values(IDX).forEach(it=>{
+  const o=it.o;let src='';
+  if(it.type==='fa')src=[o.text,o.quelle,(o.usecases||[]).join(' '),(o.entitaeten||[]).join(' ')].join(' ');
+  else if(it.type==='uc')src=[o.titel,o.status,(o.deckt||[]).join(' '),o.markdown||''].join(' ');
+  else if(it.type==='q')src=o.text;
+  else if(it.type==='a')src=[o.text,o.begruendung,o.betrifft,o.status].join(' ');
+  else if(it.type==='f')src=[o.text].concat(o.rest||[]).join(' ');
+  else if(it.type==='adr')src=[o.titel,o.status].join(' ');
+  ids(src).forEach(t=>link(it.id,t));
+});
+CRUD.main.forEach(r=>CRUD.head.slice(2).forEach((dm,i)=>{if(r[i+2])link(r[0],dm)}));
+
+/* ---------- Inline-Darstellung ---------- */
+function chip(id){
+  const it=IDX[id];
+  if(!it)return '<span class="chip t-miss" title="Noch nicht vorhanden: '+esc(id)+' ist in den Daten nicht enthalten">'+esc(id)+'</span>';
+  return '<a class="chip t-'+it.type+'" href="#/'+it.type+'/'+encodeURIComponent(id)+'" data-id="'+esc(id)+'">'+esc(id)+'</a>';
+}
+function inl(s){
+  s=String(s==null?'':s);const hold=[];const H=h=>{hold.push(h);return '\u0000'+(hold.length-1)+'\u0000'};
+  s=s.replace(/`([^`]+)`/g,(m,c)=>H('<code>'+esc(c)+'</code>'));
+  s=s.replace(/\\([*_\\`|])/g,(m,c)=>H(esc(c)));
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>H(/^https?:/.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+inl(t)+'</a>':'<span class="mdlink" title="Verweis auf eine Datei ausserhalb dieser Seite: '+esc(u)+'">'+inl(t)+'</span>'));
+  s=esc(s);
+  s=s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/(^|[^\w*])\*([^*\n]+?)\*(?![\w*])/g,'$1<em>$2</em>');
+  s=s.replace(new RegExp(ID_SRC,'g'),m=>chip(m));
+  return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>hold[+i]);
+}
+
+/* ---------- Markdown ---------- */
+function mdTable(rows){
+  const cells=l=>l.trim().replace(/^\||\|$/g,'').split(/(?<!\\)\|/).map(c=>c.trim());
+  const hdr=cells(rows[0]);const body=rows.slice(2).map(cells);
+  const kv=hdr.every(h=>!h);
+  let h='<table'+(kv?' class="kv"':'')+'>';
+  if(!kv)h+='<thead><tr>'+hdr.map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr></thead>';
+  h+='<tbody>'+body.map(r=>'<tr>'+r.map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  return '<div class="tw" style="margin:.8rem 0">'+h+'</div>';
+}
+function mdList(lines){
+  const items=[];const re=/^(\s*)([-*]|\d+\.)\s+(.*)$/;
+  lines.forEach(l=>{const m=l.match(re);if(m)items.push({ind:m[1].length,ord:/\d/.test(m[2]),t:m[3],ch:[]});else if(items.length&&l.trim())items[items.length-1].t+=' '+l.trim()});
+  const root={ind:-1,ch:[]};const st=[root];
+  items.forEach(it=>{while(st[st.length-1].ind>=it.ind)st.pop();st[st.length-1].ch.push(it);st.push(it)});
+  const rd=ch=>{if(!ch.length)return '';const tag=ch[0].ord?'ol':'ul';return '<'+tag+'>'+ch.map(c=>'<li>'+inl(c.t)+rd(c.ch)+'</li>').join('')+'</'+tag+'>'};
+  return rd(root.ch);
+}
+function md(src){
+  const L=String(src).replace(/\r/g,'').split('\n');let i=0,out=[],first=true;
+  const isList=l=>/^\s*([-*]|\d+\.)\s+/.test(l);
+  while(i<L.length){
+    const l=L[i];let m;
+    if(!l.trim()){i++;continue}
+    if((m=l.match(/^(#{1,6})\s+(.*)$/))){
+      if(!(first&&m[1]==='#'))out.push('<h'+Math.min(m[1].length+1,6)+'>'+inl(m[2])+'</h'+Math.min(m[1].length+1,6)+'>');
+      first=false;i++;continue}
+    first=false;
+    if(/^```/.test(l)){const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;out.push('<pre><code>'+esc(b.join('\n'))+'</code></pre>');continue}
+    if(/^>/.test(l)){const b=[];while(i<L.length&&/^>/.test(L[i]))b.push(L[i++].replace(/^>\s?/,''));
+      const paras=b.join('\n').split(/\n\s*\n/).map(p=>'<p>'+inl(p.replace(/\n/g,' '))+'</p>').join('');out.push('<blockquote>'+paras+'</blockquote>');continue}
+    if(/^\s*\|/.test(l)){const b=[];while(i<L.length&&/^\s*\|/.test(L[i]))b.push(L[i++]);out.push(mdTable(b));continue}
+    if(isList(l)){const b=[];while(i<L.length&&(isList(L[i])||(/^\s+\S/.test(L[i]))||(!L[i].trim()&&i+1<L.length&&(isList(L[i+1])||/^\s+\S/.test(L[i+1])))))b.push(L[i++]);out.push(mdList(b.filter(x=>x.trim())));continue}
+    if(/^---+\s*$/.test(l)){out.push('<hr>');i++;continue}
+    const b=[];while(i<L.length&&L[i].trim()&&!/^(#{1,6}\s|>|```|\s*\||\s*([-*]|\d+\.)\s)/.test(L[i]))b.push(L[i++]);
+    if(!b.length){b.push(L[i++])}
+    out.push('<p>'+inl(b.join(' '))+'</p>');
+  }
+  return '<div class="md">'+out.join('')+'</div>';
+}
+
+/* ---------- Bausteine ---------- */
+const groupOf=id=>id.replace(/-\d+$/,'');
+const SCREENS=[
+  {f:'mac-ADR0009-geruest.jpg',dev:'Mac',ref:'ADR-0009',cap:'Navigationsgerüst'},
+  {f:'mac-UC08-inspektor.jpg',dev:'Mac',ref:'UC-08',cap:'Inspektor'},
+  {f:'mac-UC14-entfernt.jpg',dev:'Mac',ref:'UC-14',cap:'Aufgabe entfernt'},
+  {f:'ipad-ADR0009-geruest.jpg',dev:'iPad',ref:'ADR-0009',cap:'Navigationsgerüst'},
+  {f:'ipad-UC12-1b-suche.jpg',dev:'iPad',ref:'UC-12',cap:'Suche (Erinnerungen verknüpfen)'},
+  {f:'ios-ADR0009-geruest.jpg',dev:'iPhone',ref:'ADR-0009',cap:'Navigationsgerüst'},
+  {f:'ios-UC04-erledigt.jpg',dev:'iPhone',ref:'UC-04',cap:'Aufgabe erledigt'},
+  {f:'iphone-2-detail.jpg',dev:'iPhone',ref:'UC-02',cap:'Vorhabenansicht'}
+];
+SCREENS.forEach(s=>{link(s.ref,s.ref)});
+const screensOf=id=>SCREENS.filter(s=>s.ref===id);
+
+function relBlock(id){
+  const grp=set=>{const g={};[...set].forEach(x=>(g[IDX[x].type]=g[IDX[x].type]||[]).push(x));
+    const order=['fa','uc','dm','adr','a','f','q'];
+    return order.filter(t=>g[t]).map(t=>'<div class="row"><small>'+TYPE_LABEL[t]+' ('+g[t].length+')</small>'+g[t].sort(natural).map(chip).join(' ')+'</div>').join('')||'<div class="muted">–</div>'};
+  const scr=screensOf(id);
+  return '<div class="rel"><div class="card"><h3>→ verweist auf</h3>'+grp(OUT[id])+'</div><div class="card"><h3>← wird verwendet von</h3>'+grp(INC[id])+
+    (scr.length?'<div class="row"><small>Screens ('+scr.length+')</small>'+scr.map(s=>'<a class="chip t-adr" href="#/screens">'+esc(s.dev)+'</a>').join(' ')+'</div>':'')+'</div></div>';
+}
+const natural=(a,b)=>a.localeCompare(b,'de',{numeric:true});
+const thumbs=id=>{const s=screensOf(id);return s.length?'<h3>Screens</h3><div class="thumbs">'+s.map(x=>'<img src="bilder/'+x.f+'" alt="'+esc(x.dev+': '+x.cap)+'" data-lb="'+SCREENS.indexOf(x)+'">').join('')+'</div>':''};
+const head=(it,extra)=>'<div class="crumbs">'+TYPE_LABEL[it.type]+'</div><h1><span class="chip t-'+it.type+'" style="font-size:1rem">'+esc(it.id)+'</span> '+extra+'</h1>';
+
+/* ---------- Seiten ---------- */
+const P={};
+const stats=()=>{
+  const fa=D.anforderungen,uc=D.usecases;
+  const fr=fa.filter(a=>isFree(a.status)).length,ufr=uc.filter(u=>isFree(u.status)).length;
+  const cov=new Set();matrixPairs().forEach(p=>cov.add(p.fa));
+  return {fa:fa.length,fr,uc:uc.length,ufr,cov:cov.size};
+};
+function matrixPairs(){
+  const pairs=[],seen={};
+  D.anforderungen.forEach(a=>(a.usecases||[]).forEach(u=>{if(IDX[u]){seen[a.id+'|'+u]={fa:a.id,uc:u,both:false}}}));
+  D.usecases.forEach(u=>(u.deckt||[]).forEach(a=>{if(IDX[a]){const k=a+'|'+u.id;if(seen[k])seen[k].both=true;else seen[k]={fa:a,uc:u.id,both:false}}}));
+  Object.values(seen).forEach(p=>pairs.push(p));return pairs;
+}
+
+P.home=()=>{
+  const s=stats();
+  const groups={};D.anforderungen.forEach(a=>{const g=groupOf(a.id);(groups[g]=groups[g]||[]).push(a)});
+  return '<h1>Übersicht</h1><p class="lead">Dieses Handbuch zeigt, wie «Zielgerade» spezifiziert ist: Anforderungen, Use Cases, Datenmodell, Entscheidungen, Annahmen, Bildschirmfotos der App – und wie alles miteinander verbunden ist.</p>'+
+  '<div class="flow"><div class="st"><b>'+D.quellen.length+'</b>Quellen</div><span class="ar">→</span><div class="st"><b>'+s.fa+'</b>Anforderungen</div><span class="ar">→</span><div class="st"><b>'+s.uc+'</b>Use Cases</div><span class="ar">→</span><div class="st"><b>'+DM.classes.length+'</b>Datenobjekte</div><span class="ar">→</span><div class="st"><b>'+SCREENS.length+'</b>Screens</div></div>'+
+  '<div class="grid" style="margin:1rem 0">'+
+   [['#/fa','Anforderungen',s.fa+' Anforderungen, '+s.fr+' freigegeben'],['#/uc','Use Cases',s.uc+' Use Cases, '+s.ufr+' freigegeben'],['#/dm','Datenmodell / CRUD',DM.classes.length+' Datenobjekte'],['#/adr','Entscheidungen (ADR)',D.adr.length+' Entscheidungen'],['#/af','Annahmen & Fragen',D.annahmen.length+' Annahmen, '+D.fragen.length+' Fragen, '+D.quellen.length+' Quellen'],['#/screens','Screens',SCREENS.length+' Bildschirmfotos'],['#/trace','Rückverfolgbarkeit',s.cov+' von '+s.fa+' Anforderungen einem Use Case zugeordnet']].map(t=>'<a class="card tile" href="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></a>').join('')+'</div>'+
+  '<h2>Anforderungen nach Gruppe</h2><div class="tw"><table><thead><tr><th>Gruppe</th><th>Anzahl</th><th>Freigegeben</th><th class="hide-m">Anteil</th></tr></thead><tbody>'+
+  Object.keys(groups).map(g=>{const n=groups[g].length,f=groups[g].filter(a=>isFree(a.status)).length;return '<tr><td><a href="#/fa?g='+g+'">'+g+'</a></td><td>'+n+'</td><td>'+f+'</td><td class="hide-m"><div class="bar"><i style="width:'+Math.round(100*f/n)+'%"></i></div></td></tr>'}).join('')+'</tbody></table></div>'+
+  '<h2>Use Cases</h2><div class="tw"><table><thead><tr><th>Kennung</th><th>Titel</th><th>Stand</th></tr></thead><tbody>'+D.usecases.map(u=>'<tr class="'+(isFree(u.status)?'':'draft')+'"><td>'+chip(u.id)+'</td><td>'+inl(u.titel)+'</td><td>'+badge(u.status)+'</td></tr>').join('')+'</tbody></table></div>';
+};
+
+const faState={g:'',s:'',q:''};
+function faRows(){
+  const q=faState.q.toLowerCase();
+  const list=D.anforderungen.filter(a=>(!faState.g||groupOf(a.id)===faState.g)&&(!faState.s||a.status===faState.s)&&(!q||(a.id+' '+stripMd(a.text)+' '+a.quelle).toLowerCase().includes(q)));
+  $('#facount').textContent=list.length+' von '+D.anforderungen.length;
+  $('#farows').innerHTML=list.map(a=>'<tr class="'+(isFree(a.status)?'':'draft')+'"><td>'+chip(a.id)+'</td><td>'+inl(a.text)+'</td><td>'+badge(a.status)+'</td><td class="hide-m">'+((a.usecases||[]).map(chip).join(' ')||'<span class="missing">kein Use Case</span>')+'</td></tr>').join('')||'<tr><td colspan="4" class="muted">Keine Anforderung passt zu diesem Filter.</td></tr>';
+}
+P.fa=(a,params)=>{
+  if(params.g!==undefined)faState.g=params.g;
+  if(a)return detail(a);
+  const groups=[...new Set(D.anforderungen.map(x=>groupOf(x.id)))];
+  setTimeout(()=>{
+    $('#fag').onchange=e=>{faState.g=e.target.value;faRows()};
+    $('#fas').onchange=e=>{faState.s=e.target.value;faRows()};
+    $('#faq').oninput=e=>{faState.q=e.target.value;faRows()};
+    faRows();
+  });
+  return '<h1>Anforderungen</h1><p class="lead">Jede Anforderung nennt ihre Quelle, die Use Cases, die sie umsetzen, und die betroffenen Datenobjekte.</p><div class="filters"><select id="fag"><option value="">Alle Gruppen</option>'+groups.map(g=>'<option'+(g===faState.g?' selected':'')+'>'+g+'</option>').join('')+'</select><select id="fas"><option value="">Alle Stände</option><option'+(faState.s==='Entwurf'?' selected':'')+'>Entwurf</option><option'+(faState.s==='Freigegeben'?' selected':'')+'>Freigegeben</option></select><input id="faq" type="search" placeholder="Text filtern" value="'+esc(faState.q)+'"><span class="count" id="facount"></span></div>'+
+  '<div class="tw"><table><thead><tr><th>Kennung</th><th>Anforderung</th><th>Stand</th><th class="hide-m">Use Cases</th></tr></thead><tbody id="farows"></tbody></table></div>';
+};
+
+P.uc=(id)=>{
+  if(id)return detail(id);
+  return '<h1>Use Cases</h1><p class="lead">Use Cases nach Cockburn. «Ausgearbeitet» heisst: der vollständige Text liegt vor; «identifiziert» heisst: nur Titel und Abdeckung sind bekannt.</p><div class="tw"><table><thead><tr><th>Kennung</th><th>Titel</th><th class="hide-m">Ebene</th><th>Ausarbeitung</th><th>Stand</th><th>Deckt</th></tr></thead><tbody>'+
+  D.usecases.map(u=>'<tr class="'+(isFree(u.status)?'':'draft')+'"><td>'+chip(u.id)+'</td><td>'+inl(u.titel)+'</td><td class="hide-m">'+esc(u.ebene)+'</td><td>'+esc(u.ausarbeitung)+'</td><td>'+badge(u.status)+'</td><td>'+(u.deckt||[]).length+'</td></tr>').join('')+'</tbody></table></div>';
+};
+
+function entCard(c){
+  const id='DM-'+c.name;
+  const rel=DM.rels.filter(r=>r.von===c.name||r.nach===c.name).map(r=>{
+    const out=r.von===c.name,o=out?r.nach:r.von;
+    const verb=r.art==='*--'?(out?'enthält':'ist enthalten in'):(out?'verweist auf':'wird referenziert von');
+    return '<div>'+verb+' '+chip('DM-'+o)+' <span class="muted">('+esc(out?r.kv:r.kn)+' → '+esc(out?r.kn:r.kv)+')</span>'+(r.txt?' <span class="muted">«'+esc(r.txt)+'»</span>':'')+'</div>'});
+  return '<div class="card ent"><h3>'+chip(id)+'</h3><ul>'+c.attrs.map(a=>'<li><span>'+esc(a.name)+(a.opt?' <span class="muted" title="optional">?</span>':'')+'</span><i>'+esc(a.typ)+'</i></li>').join('')+'</ul><div class="rl">'+(rel.join('')||'keine Beziehungen')+'</div></div>';
+}
+P.dm=(id)=>{
+  if(id)return detail(id);
+  const mx='<div class="tw crud"><table><thead><tr><th>Use Case</th>'+CRUD.head.slice(2).map(h=>'<th title="'+esc(h)+'">'+esc(h.replace('DM-',''))+'</th>').join('')+'</tr></thead><tbody>'+
+   CRUD.main.map(r=>'<tr><td>'+chip(r[0])+' <span class="hide-m muted">'+esc(stripMd(r[1]))+'</span></td>'+r.slice(2).map(c=>'<td class="'+(c?'has':'')+'">'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  return '<h1>Datenmodell und CRUD</h1><p class="lead">Datenobjekte mit ihren Attributen und Beziehungen (aus dem Mermaid-Modell gelesen) und die Matrix, welcher Use Case welches Objekt anlegt (C), liest (R), ändert (U) oder löscht (D).</p>'+
+  '<h2>Datenobjekte</h2><div class="dmgrid">'+DM.classes.map(entCard).join('')+'</div>'+
+  '<h2>CRUD-Matrix</h2>'+mx+
+  (CRUD.legend.length?'<div class="legend" style="margin-top:.8rem">'+CRUD.legend.map(l=>'<span>'+inl(l[0])+': '+inl(l[1])+'</span>').join('')+'</div>':'')+
+  '<details style="margin-top:1.2rem"><summary>Mermaid-Quelltext anzeigen</summary><pre class="card" style="overflow:auto"><code>'+esc(D.datenmodell_mermaid)+'</code></pre></details>';
+};
+
+P.adr=(id)=>{
+  if(id)return detail(id);
+  return '<h1>Entscheidungen (ADR)</h1><p class="lead">Architekturentscheidungen. Der Volltext der Entscheidungen liegt in den Daten noch nicht vor; hier stehen Titel und Stand.</p><div class="tw"><table><thead><tr><th>Kennung</th><th>Titel</th><th>Stand</th><th class="hide-m">Bemerkung</th></tr></thead><tbody>'+
+  D.adr.map(a=>'<tr class="'+(isFree(a.status)?'':'draft')+'"><td>'+chip(a.id)+'</td><td>'+inl(a.titel.replace(/^ADR-\d+:\s*/,''))+'</td><td>'+badge(a.status)+'</td><td class="hide-m muted">'+inl((a.status.split(' · ')[1])||'')+'</td></tr>').join('')+'</tbody></table></div>';
+};
+
+P.af=(sub)=>{
+  sub=sub||'annahmen';
+  const tabs='<div class="tabs">'+[['annahmen','Annahmen ('+D.annahmen.length+')'],['fragen','Fragen ('+D.fragen.length+')'],['quellen','Quellen ('+D.quellen.length+')']].map(t=>'<a href="#/af/'+t[0]+'" class="'+(sub===t[0]?'act':'')+'">'+t[1]+'</a>').join('')+'</div>';
+  let body='';
+  if(sub==='annahmen')body='<div class="tw"><table><thead><tr><th>Kennung</th><th>Annahme</th><th class="hide-m">Begründung</th><th class="hide-m">Betrifft</th><th>Stand</th></tr></thead><tbody>'+D.annahmen.map(a=>'<tr><td>'+chip(a.id)+'</td><td>'+inl(a.text)+'</td><td class="hide-m">'+inl(a.begruendung)+'</td><td class="hide-m">'+inl(a.betrifft)+'</td><td>'+inl(a.status)+'</td></tr>').join('')+'</tbody></table></div>';
+  else if(sub==='fragen')body='<div class="tw"><table><thead><tr><th>Kennung</th><th>Frage</th><th class="hide-m">Betrifft</th><th>Stand</th></tr></thead><tbody>'+D.fragen.map(f=>'<tr><td>'+chip(f.id)+'</td><td>'+inl(f.text)+'</td><td class="hide-m">'+inl((f.rest||[])[0])+'</td><td>'+inl((f.rest||[])[1])+'</td></tr>').join('')+'</tbody></table></div>';
+  else body='<div class="tw"><table><thead><tr><th>Kennung</th><th>Aussage aus dem Interview</th><th>Beitrag</th></tr></thead><tbody>'+D.quellen.map(q=>'<tr><td>'+chip(q.id)+'</td><td>'+inl(q.text)+'</td><td>'+esc(q.beitrag)+'</td></tr>').join('')+'</tbody></table></div>';
+  return '<h1>Annahmen & Fragen</h1><p class="lead">Was nicht aus dem Interview folgt, ist als Annahme oder offene Frage geführt; Quellen belegen die Aussagen.</p>'+tabs+body;
+};
+
+P.screens=(dev)=>{
+  const f=dev||'alle';
+  const list=SCREENS.map((s,i)=>({s,i})).filter(x=>f==='alle'||x.s.dev===f);
+  return '<h1>Screens</h1><p class="lead">Bildschirmfotos des Prototyps der App, je einem Use Case oder einer Entscheidung zugeordnet. Klicken Sie ein Bild für die Grossansicht.</p><div class="tabs">'+['alle','Mac','iPad','iPhone'].map(d=>'<a href="#/screens/'+d+'" class="'+(f===d?'act':'')+'">'+(d==='alle'?'Alle':d)+'</a>').join('')+'</div><div class="gallery">'+
+  list.map(x=>'<div class="card shot"><div class="im"><img loading="lazy" src="bilder/'+x.s.f+'" alt="'+esc(x.s.dev+': '+x.s.cap)+'" data-lb="'+x.i+'"></div><div class="cap"><span class="dev">'+x.s.dev+'</span><br>'+esc(x.s.cap)+'<br>'+chip(x.s.ref)+' <span class="muted">'+esc(IDX[x.s.ref]?IDX[x.s.ref].title.slice(0,50):'')+'</span></div></div>').join('')+'</div>';
+};
+
+const trState={g:'',gaps:false};
+P.trace=(a,params)=>{
+  if(params.g!==undefined)trState.g=params.g;
+  const pairs=matrixPairs();const map={};pairs.forEach(p=>map[p.fa+'|'+p.uc]=p);
+  const groups=[...new Set(D.anforderungen.map(x=>groupOf(x.id)))];
+  const rows=D.anforderungen.filter(x=>!trState.g||groupOf(x.id)===trState.g);
+  const covered=x=>D.usecases.some(u=>map[x.id+'|'+u.id]);
+  const gaps=D.anforderungen.filter(x=>!covered(x));
+  const oneSided=pairs.filter(p=>!p.both).length;
+  const shown=trState.gaps?rows.filter(x=>!covered(x)):rows;
+  const ucGaps=D.usecases.filter(u=>!pairs.some(p=>p.uc===u.id));
+  setTimeout(()=>{$('#trg').onchange=e=>{trState.g=e.target.value;route()};$('#trgap').onchange=e=>{trState.gaps=e.target.checked;route()}});
+  return '<h1>Rückverfolgbarkeit</h1><p class="lead">Matrix Anforderung × Use Case. Zeilen ohne jede Zuordnung sind als Lücke hervorgehoben.</p>'+
+  '<div class="legend"><span><b style="color:var(--vio)">●</b> beidseitig belegt, Use Case freigegeben</span><span><b style="color:var(--vio)">○</b> beidseitig belegt, Use Case Entwurf</span><span><b style="color:var(--org)">◐</b> nur einseitig belegt</span><span><b style="color:var(--acc)">Lücke</b> kein Use Case</span></div>'+
+  '<div class="grid" style="margin-bottom:1rem"><div class="card"><div class="big">'+(D.anforderungen.length-gaps.length)+' / '+D.anforderungen.length+'</div>Anforderungen mit mindestens einem Use Case</div><div class="card"><div class="big" style="color:'+(gaps.length?'var(--acc)':'var(--ok)')+'">'+gaps.length+'</div>Lücken: Anforderungen ohne Use Case'+(gaps.length?'<br><small>'+gaps.map(x=>chip(x.id)).join(' ')+'</small>':'')+'</div><div class="card"><div class="big" style="color:var(--org)">'+oneSided+'</div>Zuordnungen, die nur auf einer Seite vermerkt sind'+(ucGaps.length?'<br><small>Use Cases ohne Abdeckung: '+ucGaps.map(u=>chip(u.id)).join(' ')+'</small>':'')+'</div></div>'+
+  '<div class="filters"><select id="trg"><option value="">Alle Gruppen</option>'+groups.map(g=>'<option'+(g===trState.g?' selected':'')+'>'+g+'</option>').join('')+'</select><label class="count"><input type="checkbox" id="trgap" '+(trState.gaps?'checked':'')+'> nur Lücken</label><span class="count">'+shown.length+' Zeilen</span></div>'+
+  '<div class="tw" style="max-height:70vh;overflow:auto"><table class="mx"><thead><tr><th>Anforderung</th>'+D.usecases.map(u=>'<th><a href="#/uc/'+u.id+'" data-id="'+u.id+'" class="chip t-uc">'+u.id.replace('UC-','UC ')+'</a></th>').join('')+'<th>Σ</th></tr></thead><tbody>'+
+  shown.map(x=>{const n=D.usecases.filter(u=>map[x.id+'|'+u.id]).length;
+   return '<tr class="'+(n?'':'gap')+'"><td>'+chip(x.id)+' '+(isFree(x.status)?'':'<span title="Entwurf" style="color:var(--dr)">✎</span>')+'</td>'+D.usecases.map(u=>{const p=map[x.id+'|'+u.id];
+    if(!p)return '<td></td>';
+    const sym=!p.both?'◐':isFree(u.status)?'●':'○';
+    return '<td class="c'+(p.both?'':' half')+'"><a href="#/fa/'+x.id+'" title="'+x.id+' × '+u.id+(p.both?'':' (nur einseitig vermerkt)')+'">'+sym+'</a></td>'}).join('')+'<td>'+(n||'<span class="gaptxt">Lücke</span>')+'</td></tr>'}).join('')+'</tbody></table></div>';
+};
+
+P.search=(q)=>{
+  q=decodeURIComponent(q||'');
+  const res=search(q,500);
+  return '<h1>Suche</h1><div class="filters"><input id="sq2" type="search" value="'+esc(q)+'" placeholder="Kennung oder Text"><span class="count">'+res.length+' Treffer</span></div>'+
+  (res.length?'<div class="tw"><table><thead><tr><th>Kennung</th><th>Art</th><th>Treffer</th></tr></thead><tbody>'+res.map(r=>'<tr><td>'+chip(r.it.id)+'</td><td>'+TYPE_LABEL[r.it.type]+'</td><td>'+hl(r.snip,q)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">Kein Treffer.</p>');
+};
+
+/* Detailseiten */
+function detail(id){
+  const it=IDX[id];
+  if(!it)return '<h1>Nicht gefunden</h1><p>'+MISSING+': '+esc(id)+'</p>';
+  const o=it.o;let h='';
+  if(it.type==='fa'){
+    h=head(it,badge(o.status))+'<div class="card"><p style="font-size:1.1rem;margin:.2rem 0">'+inl(o.text)+'</p></div>'+
+    '<div class="tw" style="margin-top:1rem"><table class="kv"><tbody><tr><th>Quelle</th><td>'+(inl(o.quelle)||MISSING)+'</td></tr><tr><th>Use Cases</th><td>'+((o.usecases||[]).length?o.usecases.map(u=>chip(u)+' '+esc(IDX[u]?IDX[u].title:'')).join('<br>'):'<span class="warn">Lücke: kein Use Case zugeordnet</span>')+'</td></tr><tr><th>Datenobjekte</th><td>'+((o.entitaeten||[]).map(chip).join(' ')||MISSING)+'</td></tr></tbody></table></div>';
+    h=h.replace(/<th>(Quelle|Use Cases|Datenobjekte)<\/th>/g,'<th style="display:table-cell;width:9rem;background:none;text-transform:none;font-size:.9rem;color:var(--ink)">$1</th>');
+  }else if(it.type==='uc'){
+    h=head(it,esc(it.title).replace(/&lt;/g,'<')+' '+badge(o.status))+
+    '<p class="muted">'+esc(o.ebene)+' · '+esc(o.ausarbeitung)+'</p>'+
+    '<div class="card"><b>Deckt '+(o.deckt||[]).length+' Anforderungen:</b><div style="margin-top:.4rem;display:flex;gap:.3rem;flex-wrap:wrap">'+((o.deckt||[]).map(chip).join(' ')||MISSING)+'</div></div>'+thumbs(id)+
+    '<div class="card" style="margin-top:1rem">'+(o.markdown?md(o.markdown):'<p class="missing">Der ausgearbeitete Use-Case-Text ist noch nicht vorhanden (Stand: '+esc(o.ausarbeitung)+').</p>')+'</div>';
+  }else if(it.type==='adr'){
+    h=head(it,inl(o.titel.replace(/^ADR-\d+:\s*/,''))+' '+badge(o.status))+'<div class="card"><b>Stand:</b> '+inl(o.status)+'</div>'+thumbs(id)+'<p>Der Volltext dieser Entscheidung ist '+MISSING+'.</p>';
+  }else if(it.type==='dm'){
+    const rows=CRUD.main.map(r=>[r[0],crudCell(r[0],id)]).filter(x=>x[1]);
+    h=head(it,esc(o.name))+'<div class="dmgrid" style="grid-template-columns:minmax(260px,420px)">'+entCard(o)+'</div>'+
+    '<h3>Zugriff durch Use Cases (CRUD)</h3>'+(rows.length?'<div class="tw"><table><tbody>'+rows.map(r=>'<tr><td>'+chip(r[0])+' '+esc(IDX[r[0]]?IDX[r[0]].title:'')+'</td><td><b>'+esc(r[1])+'</b></td></tr>').join('')+'</tbody></table></div>':'<p>'+MISSING+'</p>');
+  }else if(it.type==='q'){
+    h=head(it,'Beitrag '+esc(o.beitrag))+'<div class="card"><p style="font-size:1.05rem;margin:0">«'+inl(o.text)+'»</p></div>';
+  }else if(it.type==='a'){
+    h=head(it,'')+'<div class="card"><p style="font-size:1.1rem;margin:.2rem 0">'+inl(o.text)+'</p><p><b>Begründung:</b> '+(inl(o.begruendung)||MISSING)+'</p><p><b>Betrifft:</b> '+(inl(o.betrifft)||MISSING)+'</p><p><b>Stand:</b> '+inl(o.status)+'</p></div>';
+  }else{
+    h=head(it,'')+'<div class="card"><p style="font-size:1.1rem;margin:.2rem 0">'+inl(o.text)+'</p><p><b>Betrifft:</b> '+inl((o.rest||[])[0])+'</p><p><b>Stand:</b> '+inl((o.rest||[])[1])+'</p></div>';
+  }
+  return h+relBlock(id);
+}
+
+/* ---------- Suche ---------- */
+const HAY={};Object.values(IDX).forEach(it=>{HAY[it.id]=(it.id+' '+it.title+' '+it.text+' '+(it.type==='uc'?stripMd(it.o.markdown||''):'')+' '+(it.type==='a'?stripMd(it.o.begruendung||''):'')+(it.type==='fa'?' '+stripMd(it.o.quelle||''):'')).toLowerCase()});
+function search(q,limit){
+  const toks=q.toLowerCase().split(/\s+/).filter(Boolean);if(!toks.length)return [];
+  const res=[];
+  Object.values(IDX).forEach(it=>{
+    const h=HAY[it.id];if(!toks.every(t=>h.includes(t)))return;
+    const idl=it.id.toLowerCase();let sc=1;
+    if(toks.some(t=>idl===t))sc=100;else if(toks.some(t=>idl.startsWith(t)))sc=50;else if(toks.every(t=>(it.id+' '+it.title).toLowerCase().includes(t)))sc=20;
+    let snip=it.title;
+    if(!toks.every(t=>snip.toLowerCase().includes(t))){const src=(it.type==='uc'?stripMd(it.o.markdown||''):it.text);const p=src.toLowerCase().indexOf(toks[0]);if(p>=0)snip='…'+src.slice(Math.max(0,p-50),p+90)+'…'}
+    res.push({it,sc,snip:snip.length>180?snip.slice(0,180)+'…':snip});
+  });
+  return res.sort((a,b)=>b.sc-a.sc).slice(0,limit);
+}
+function hl(t,q){let h=esc(t);q.toLowerCase().split(/\s+/).filter(Boolean).forEach(w=>{const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,'<mark>$1</mark>')});return h}
+
+/* ---------- Routing ---------- */
+const NAV=[['home','Übersicht','#/'],['fa','Anforderungen','#/fa'],['uc','Use Cases','#/uc'],['dm','Datenmodell / CRUD','#/dm'],['adr','Entscheidungen (ADR)','#/adr'],['af','Annahmen & Fragen','#/af'],['screens','Screens','#/screens'],['trace','Rückverfolgbarkeit','#/trace']];
+const SEC={fa:'fa',uc:'uc',dm:'dm',adr:'adr',a:'af',f:'af',q:'af',af:'af',screens:'screens',trace:'trace',home:'home',search:'home'};
+const COUNT={fa:D.anforderungen.length,uc:D.usecases.length,dm:DM.classes.length,adr:D.adr.length,af:D.annahmen.length+D.fragen.length,screens:SCREENS.length};
+function parse(){
+  const raw=location.hash.replace(/^#\/?/,'');const [path,qs]=raw.split('?');
+  const seg=path.split('/').filter(Boolean).map(decodeURIComponent);
+  const params={};(qs||'').split('&').filter(Boolean).forEach(p=>{const [k,v]=p.split('=');params[k]=decodeURIComponent(v||'')});
+  return {seg,params};
+}
+function route(){
+  const {seg,params}=parse();const sec=seg[0]||'home';
+  let html;
+  try{
+    if(sec==='home')html=P.home();
+    else if(sec==='fa')html=P.fa(seg[1],params);
+    else if(sec==='uc')html=P.uc(seg[1]);
+    else if(sec==='dm')html=P.dm(seg[1]);
+    else if(sec==='adr')html=P.adr(seg[1]);
+    else if(sec==='af')html=P.af(seg[1]);
+    else if(sec==='q'||sec==='a'||sec==='f')html=detail(seg[1]);
+    else if(sec==='screens')html=P.screens(seg[1]);
+    else if(sec==='trace')html=P.trace(seg[1],params);
+    else if(sec==='suche')html=P.search(seg[1]);
+    else html='<h1>Seite nicht gefunden</h1>';
+  }catch(e){console.error(e);html='<h1>Fehler</h1><pre>'+esc(e.stack)+'</pre>'}
+  $('#main').innerHTML=html;
+  const act=SEC[sec==='suche'?'search':sec]||'home';
+  $('#nav').innerHTML=NAV.map(n=>'<a href="'+n[2]+'" class="'+(n[0]===act?'act':'')+'">'+n[1]+(COUNT[n[0]]!=null?'<em>'+COUNT[n[0]]+'</em>':'')+'</a>').join('');
+  $('#nav').classList.remove('open');
+  if(sec==='suche'){const i=$('#sq2');if(i)i.oninput=e=>{history.replaceState(null,'','#/suche/'+encodeURIComponent(e.target.value));$('#main').innerHTML=P.search(e.target.value);const j=$('#sq2');j.oninput=i.oninput;j.focus();j.setSelectionRange(j.value.length,j.value.length)}}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- Kopf, Suche, Hover, Lightbox ---------- */
+(function(){
+  const s=stats();
+  $('#pname').textContent=D.projekt||'Zielgerade';
+  $('#pstand').textContent='Handbuch · Stand '+(D.stand||'');
+  $('#kpis').innerHTML='<span class="kpi"><b>'+s.fa+'</b> Anforderungen ('+s.fr+' freigegeben)</span><span class="kpi"><b>'+s.uc+'</b> Use Cases ('+s.ufr+' freigegeben)</span><span class="kpi good">Prüfung: <b>0 Fehler</b></span>';
+  const setHH=()=>document.documentElement.style.setProperty('--hh',($('.proto').offsetHeight+$('#hdr').offsetHeight)+'px');
+  setHH();window.addEventListener('resize',setHH);
+  $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
+  const q=$('#q'),dd=$('#dd');
+  q.addEventListener('input',()=>{
+    const v=q.value.trim();if(!v){dd.classList.remove('open');return}
+    const r=search(v,10);
+    dd.innerHTML=r.length?r.map(x=>'<a href="#/'+x.it.type+'/'+encodeURIComponent(x.it.id)+'"><span class="chip t-'+x.it.type+'">'+esc(x.it.id)+'</span><span>'+hl(x.snip.slice(0,90),v)+'<br><small>'+TYPE_LABEL[x.it.type]+'</small></span></a>').join('')+'<a href="#/suche/'+encodeURIComponent(v)+'"><b>Alle Treffer anzeigen →</b></a>':'<div class="none">Kein Treffer.</div>';
+    dd.classList.add('open');
+  });
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){location.hash='#/suche/'+encodeURIComponent(q.value.trim());dd.classList.remove('open')}if(e.key==='Escape'){dd.classList.remove('open')}});
+  document.addEventListener('click',e=>{if(!e.target.closest('.searchbox'))dd.classList.remove('open');else if(e.target.closest('.dd a')){dd.classList.remove('open');q.value=''}});
+
+  const tip=$('#tip');
+  document.addEventListener('mouseover',e=>{
+    const c=e.target.closest('.chip[data-id]');if(!c){tip.style.display='none';return}
+    const it=IDX[c.dataset.id];if(!it)return;
+    tip.innerHTML='<b>'+esc(it.id)+'</b> · '+TYPE_LABEL[it.type]+(it.status?' · '+esc(String(it.status).split(' · ')[0]):'')+'<p>'+esc(it.title.length>200?it.title.slice(0,200)+'…':it.title)+'</p>';
+    tip.style.display='block';
+    const r=c.getBoundingClientRect();let x=Math.min(r.left,innerWidth-tip.offsetWidth-8);let y=r.bottom+6;if(y+tip.offsetHeight>innerHeight)y=r.top-tip.offsetHeight-6;
+    tip.style.left=Math.max(4,x)+'px';tip.style.top=Math.max(4,y)+'px';
+  });
+  document.addEventListener('scroll',()=>tip.style.display='none',true);
+
+  let cur=0;const lb=$('#lb');
+  const show=i=>{cur=(i+SCREENS.length)%SCREENS.length;const s=SCREENS[cur];$('#lbimg').src='bilder/'+s.f;$('#lbimg').alt=s.dev+': '+s.cap;$('#lbcap').innerHTML='<b>'+s.dev+'</b> · '+esc(s.cap)+' · '+chip(s.ref)+'<br><small>'+esc(IDX[s.ref]?IDX[s.ref].title:'')+'</small>';lb.classList.add('open')};
+  document.addEventListener('click',e=>{
+    const im=e.target.closest('[data-lb]');if(im){show(+im.dataset.lb);return}
+    if(lb.classList.contains('open')){
+      if(e.target.closest('.x')||e.target===lb||e.target.closest('.lc a'))lb.classList.remove('open');
+      else if(e.target.closest('.pv'))show(cur-1);else if(e.target.closest('.nx'))show(cur+1);
+    }
+  });
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  route();
+})();
+})();
+</script>
+</body>
+</html>

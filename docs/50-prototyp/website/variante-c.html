@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zielgerade – Vom Satz zum Screen (Prototyp Variante C)</title>
+<meta name="claude:search" content="Klickbarer Prototyp einer Projekt-Website, die je Use Case eine scrollende Geschichte erzählt: vom Satz im Interview über Anforderungen und Use-Case-Text bis zu den Screens auf Mac, iPad und iPhone. Warm und editorial, mit Abdeckungsmatrix. Variante C von drei Entwürfen.">
+<style>
+:root{--ak:#D9542B;--or:#F39A4A;--vi:#8E3B8A;--ink:#2a1f1c;--mut:#6f625d;--bg:#fbf6f0;--card:#fff;--line:#eadfd3;--ok:#2f7a4f;--okbg:#e3f2e8;--ent:#9a5b00;--entbg:#fff0d6;--grad:linear-gradient(90deg,#F39A4A,#D9542B,#8E3B8A)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Times New Roman",serif}
+a{color:var(--ak)}
+.sans,button,nav,.badge,.tag,table,.kpi,.hint{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.proto{background:#2a1f1c;color:#ffe9d6;font:13px/1.4 -apple-system,"Segoe UI",sans-serif;padding:8px 16px;text-align:center;border-bottom:3px solid transparent;border-image:var(--grad) 1}
+.proto b{color:var(--or)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,246,240,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:10px 24px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header nav{display:flex;gap:4px;font-size:15px}
+header nav a{padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--mut)}
+header nav a.on,header nav a:hover{background:#f6e3d3;color:var(--ak)}
+main{max-width:1080px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;letter-spacing:-.02em;margin:.2em 0 .3em;font-weight:700}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin:1.6em 0 .4em;letter-spacing:-.01em}
+.lead{font-size:20px;color:var(--mut);max-width:44em}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}
+.b-ent{background:var(--entbg);color:var(--ent);border:1px dashed #d9a441}
+.tag{display:inline-block;font-size:12px;color:var(--mut);background:#f3ebe2;border-radius:6px;padding:1px 7px}
+/* Prozessstrahl */
+.strahl{display:flex;gap:0;margin:28px 0;overflow-x:auto;padding-bottom:6px}
+.stufe{flex:1 0 150px;position:relative;padding:14px 16px 14px 18px;background:var(--card);border:1px solid var(--line);border-left:none}
+.stufe:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
+.stufe:last-child{border-radius:0 12px 12px 0}
+.stufe::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--grad);opacity:.85}
+.stufe .n{font:700 30px/1 -apple-system,sans-serif;color:var(--ak)}
+.stufe .t{font:600 14px/1.3 -apple-system,sans-serif;margin-top:4px}
+.stufe .s{font:12px/1.3 -apple-system,sans-serif;color:var(--mut);margin-top:2px}
+.stufe.leer .n{color:#bbb;font-size:18px;padding:7px 0}
+/* Kacheln */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.kachel{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.kachel:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(142,59,138,.15)}
+.kachel .th{height:140px;background:#f3ebe2;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#b9a99b;font:13px sans-serif}
+.kachel .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.kachel .th.leer{background:repeating-linear-gradient(45deg,#f6efe6,#f6efe6 10px,#f1e8dd 10px,#f1e8dd 20px)}
+.kachel .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kachel .id{font:600 12px sans-serif;color:var(--ak)}
+.kachel h3{margin:0;font-size:18px;line-height:1.25}
+.kachel.ent{border-style:dashed}
+.kachel.ent h3{color:#5b4d47}
+.bar{height:6px;background:#efe4d8;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad)}
+.meta{font:12px sans-serif;color:var(--mut)}
+/* Geschichte */
+.story{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px;align-items:start}
+.spur{position:sticky;top:84px;font-family:-apple-system,"Segoe UI",sans-serif;font-size:14px}
+.spur ol{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.spur li{position:relative;margin:0}
+.spur a{display:block;padding:7px 0 7px 10px;color:var(--mut);text-decoration:none}
+.spur li::before{content:"";position:absolute;left:-21px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid #cdbfb2}
+.spur li.on::before{background:var(--ak);border-color:var(--ak);box-shadow:0 0 0 4px rgba(217,84,43,.2)}
+.spur li.on a{color:var(--ak);font-weight:700}
+.spur li.past::before{background:var(--or);border-color:var(--or)}
+.spur .h{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:8px}
+.story section{margin-bottom:56px}
+.story section>h2{margin-top:0;display:flex;align-items:baseline;gap:12px}
+.story section>h2 .st{font:700 13px sans-serif;color:#fff;background:var(--grad);border-radius:99px;padding:2px 10px}
+.zitat{margin:14px 0;padding:6px 0 6px 22px;border-left:4px solid var(--or);font-size:19px;font-style:italic;position:relative}
+.zitat .q{display:block;font:normal 12px sans-serif;color:var(--mut);margin-top:4px}
+.areq{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:baseline}
+.areq .id{font:600 13px sans-serif;color:var(--vi);white-space:nowrap}
+.md h1{font-size:30px;margin:0 0 .4em}
+.md h2{font-size:21px;margin:1.4em 0 .4em;font-family:-apple-system,sans-serif}
+.md blockquote{margin:12px 0;padding:10px 16px;background:#f6ece1;border-left:4px solid var(--vi);font-size:14.5px;border-radius:0 8px 8px 0}
+.md table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+.md td,.md th{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.md th{background:#f6ece1}
+.md ul,.md ol{padding-left:1.3em}
+.md code{background:#f3ebe2;padding:0 4px;border-radius:4px;font-size:.88em}
+.haupt{counter-reset:s;list-style:none;padding:0!important;margin:14px 0}
+.haupt>li{counter-increment:s;position:relative;padding:12px 16px 12px 58px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.haupt>li::before{content:counter(s);position:absolute;left:14px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font:700 15px/30px sans-serif;text-align:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:12px 0}
+details summary{cursor:pointer;padding:12px 0;font:600 15px sans-serif;color:var(--vi)}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.geraete{display:grid;grid-template-columns:1.6fr 1fr .7fr;gap:20px;align-items:end}
+.dev{text-align:center;font:12px sans-serif;color:var(--mut)}
+.dev .fr{background:#1f1815;border-radius:14px;padding:8px;margin-bottom:8px;aspect-ratio:var(--ar);display:flex}
+.dev.iphone .fr{border-radius:26px;padding:7px}
+.dev.mac .fr{border-radius:10px 10px 2px 2px;padding:6px 6px 14px}
+.dev img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px;background:#fff;cursor:zoom-in}
+.dev.leer .fr{background:repeating-linear-gradient(45deg,#f6efe6,#f6efe6 10px,#f1e8dd 10px,#f1e8dd 20px);border:1px dashed #cdbfb2;align-items:center;justify-content:center;color:#a39384}
+.crudg{display:grid;gap:8px}
+.crow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-family:sans-serif;font-size:15px}
+.crow .e{flex:1;font-weight:600}
+.cb{display:inline-flex;width:28px;height:28px;border-radius:7px;align-items:center;justify-content:center;font:700 13px sans-serif;color:#fff}
+.cb.C{background:#2f7a4f}.cb.R{background:#3a6fb0}.cb.U{background:#F39A4A}.cb.D{background:#b32d2d}.cb.x{background:#eee;color:#ccc}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font-family:sans-serif}
+.nav2 a{padding:10px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none;max-width:48%}
+.zurueck{font:14px sans-serif;display:inline-block;margin-bottom:14px}
+.titelzeile{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 20px}
+.leerhinweis{padding:14px 18px;border:1px dashed #cdbfb2;border-radius:10px;color:var(--mut);font:italic 15px sans-serif}
+/* Matrix */
+.mwrap{overflow:auto;max-height:75vh;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.mx{border-collapse:separate;border-spacing:0;font-size:12px}
+.mx th,.mx td{padding:0;text-align:center;border-bottom:1px solid #f1e8dd;border-right:1px solid #f6efe6}
+.mx thead th{position:sticky;top:0;background:#f6ece1;z-index:2;height:34px;min-width:44px}
+.mx thead th a,.mx td.r a{color:var(--vi);text-decoration:none;font-weight:600}
+.mx td.r,.mx th.r{position:sticky;left:0;background:#fff;text-align:left;padding:3px 10px;white-space:nowrap;z-index:1;min-width:92px}
+.mx thead th.r{z-index:3;background:#f6ece1}
+.mx td.c{height:22px}
+.mx td.c.y{background:rgba(217,84,43,.18)}
+.mx td.c.y::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ak)}
+.mx tr.luecke td.r{background:#fde8e1;color:var(--ak);font-weight:700}
+.mx tr.luecke td.c{background:#fde8e1}
+.mx tr:hover td.r{background:#fff4e8}
+.mx td.r .s{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:13px sans-serif;color:var(--mut);margin:10px 0}
+.lightbox{position:fixed;inset:0;background:rgba(20,10,8,.85);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.on{display:flex}.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+.opl{border-left:4px solid var(--or);background:var(--card);padding:10px 16px;margin:10px 0;border-radius:0 10px 10px 0}
+.opl .id{font:700 13px sans-serif;color:var(--vi)}
+@media(max-width:820px){
+ main{padding:20px 16px 60px}
+ header.top{padding:6px 12px;gap:6px;flex-wrap:nowrap}
+ .brand{font-size:17px}header nav{font-size:13px;overflow-x:auto}header nav a{padding:5px 8px;white-space:nowrap}
+ .story{display:block}
+ .spur{top:44px;position:sticky;z-index:15;background:var(--bg);margin:0 -16px 18px;padding:6px 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+ .spur .h{display:none}.spur ol{display:flex;border:none;padding:0;gap:4px}
+ .spur li::before{display:none}.spur a{padding:6px 12px;border-radius:99px;white-space:nowrap}
+ .spur li.on a{background:#f6e3d3}
+ .geraete{grid-template-columns:1fr;max-width:420px;margin:auto}
+ .dev.mac .fr{aspect-ratio:var(--ar)}
+ .areq{grid-template-columns:auto 1fr}.areq .badge{grid-column:2;justify-self:start}
+ .haupt>li{padding-left:52px}
+ .nav2 a{max-width:100%}.nav2{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="proto"><b>Prototyp – Variante C «Vom Satz zum Screen»</b> · Entwurf, Wegwerf-Code</div>
+<header class="top">
+  <a class="brand" href="#/">Ziel<span>gerade</span></a>
+  <nav id="nav"><a href="#/" data-k="start">Vom Satz zum Screen</a><a href="#/abdeckung" data-k="abdeckung">Abdeckung</a><a href="#/offen" data-k="offen">Offenes</a></nav>
+</header>
+<main id="app"></main>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script src="daten.js"></script>
+<script>
+(function(){
+"use strict";
+var Z=window.ZIELGERADE, app=document.getElementById('app');
+if(!Z){app.innerHTML='<p>daten.js nicht geladen.</p>';return;}
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var inl=function(s){ // Mini-Inline-Markdown
+  s=esc(s);
+  s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1');
+  s=s.replace(/\\\*/g,'\u0001');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  s=s.replace(/\u0001/g,'*');
+  s=s.replace(/(^|[\s(«])\*([^*\s][^*]*?)\*(?=[\s).,;:»]|$)/g,'$1<em>$2</em>');
+  return s;
+};
+var IMG={ 'UC-04':{iphone:'ios-UC04-erledigt.jpg'},'UC-08':{mac:'mac-UC08-inspektor.jpg'},'UC-14':{mac:'mac-UC14-entfernt.jpg'},'UC-12':{ipad:'ipad-UC12-1b-suche.jpg'},'UC-02':{iphone:'iphone-2-detail.jpg'}};
+var ADR9={mac:'mac-ADR0009-geruest.jpg',ipad:'ipad-ADR0009-geruest.jpg',iphone:'ios-ADR0009-geruest.jpg'};
+var AR={mac:'16/10',ipad:'4/3',iphone:'9/19.5'};
+var UC=Z.usecases, ANF=Z.anforderungen, QU={};
+Z.quellen.forEach(function(q){QU[q.id]=q});
+var ucById={};UC.forEach(function(u){ucById[u.id]=u});
+var frei=function(s){return /^Freigegeben/.test(s)};
+var badge=function(s){return '<span class="badge '+(frei(s)?'b-ok':'b-ent')+'">'+(frei(s)?'✓ ':'✎ ')+esc(s)+'</span>'};
+function reqsOf(uc){return ANF.filter(function(a){return uc.deckt.indexOf(a.id)>=0||a.usecases.indexOf(uc.id)>=0})}
+function qidsOf(uc,reqs){
+  var set=[],add=function(x){if(QU[x]&&set.indexOf(x)<0)set.push(x)};
+  reqs.forEach(function(r){(r.quelle||'').split(/[,\s]+/).forEach(add)});
+  if(uc.markdown){var m=uc.markdown.match(/\|\s*Quellen\s*\|([^|]*)\|/);if(m)m[1].split(/[,\s]+/).forEach(add)}
+  return set.sort();
+}
+function crudOf(id){
+  var h=Z.crud[0],out=[];
+  var row=Z.crud.filter(function(r,i){return i>0&&r[0]===id})[0];
+  if(!row)return null;
+  for(var i=2;i<h.length;i++){var v=(row[i]||'').replace(/[^CRUD]/g,'');if(v)out.push({e:h[i],v:v})}
+  return out;
+}
+// Markdown-Renderer
+function md(src,ucid){
+  var lines=src.replace(/\r/g,'').split('\n'),out=[],i=0,sec='';
+  function listBlock(start,ordered){
+    // verschachtelte Liste anhand Einrückung
+    var items=[],j=start;
+    var re=/^(\s*)([-*]|\d+\.)\s+(.*)$/;
+    var stack=[{ind:-1,html:'',tag:ordered?'ol':'ul'}];
+    var res='',cur=[];
+    function render(list){return '<'+list.tag+(list.cls?' class="'+list.cls+'"':'')+'>'+list.items.map(function(it){return '<li>'+it.t+(it.kids?render(it.kids):'')+'</li>'}).join('')+'</'+list.tag+'>'}
+    var root={tag:ordered?'ol':'ul',items:[],cls:(sec==='Hauptszenario'&&ordered)?'haupt':''},st=[{ind:-1,list:root}];
+    while(j<lines.length){
+      var m=lines[j].match(re);
+      if(!m){if(lines[j].trim()===''&&lines[j+1]&&re.test(lines[j+1])){j++;continue}break}
+      var ind=m[1].length,ord=/\d/.test(m[2]);
+      while(st.length>1&&ind<=st[st.length-1].ind&&st[st.length-1].ind>=ind&&st[st.length-2].ind>=0&&ind<=st[st.length-2].ind+0&&false){st.pop()}
+      while(st.length>1&&ind<st[st.length-1].ind)st.pop();
+      var top=st[st.length-1];
+      if(ind>top.ind&&top.list.items.length&&st.length>=1&&top.ind>=0===false&&ind>0&&top===st[0]&&false){}
+      if(ind>top.ind&&top.ind>=0){ // tiefer als aktuelle Liste: neue Unterliste
+        var last=top.list.items[top.list.items.length-1];
+        var nl={tag:ord?'ol':'ul',items:[]};last.kids=nl;st.push({ind:ind,list:nl});top=st[st.length-1];
+      }else if(top.ind<0){top.ind=ind}
+      else if(ind>top.ind){}
+      top.list.items.push({t:inl(m[3])});
+      j++;
+    }
+    return {html:render(root),next:j};
+  }
+  while(i<lines.length){
+    var l=lines[i];
+    if(/^\s*$/.test(l)){i++;continue}
+    var h=l.match(/^(#{1,3})\s+(.*)$/);
+    if(h){var lv=h[1].length;if(lv===2)sec=h[2].trim();
+      if(lv===2&&/^(Erweiterungen|Technologie|Stakeholder|Vorbedingungen|Minimalgarantie|Erfolgsgarantie|Rückverfolgbarkeit|Offene)/.test(h[2])){
+        // einklappbar bis zum nächsten H2
+        var j=i+1,buf=[];while(j<lines.length&&!/^##\s/.test(lines[j])&&!/^#\s/.test(lines[j])){buf.push(lines[j]);j++}
+        var open=/^Erweiterungen/.test(h[2])?'':'';
+        out.push('<details><summary>'+inl(h[2])+'</summary>'+md(buf.join('\n'),ucid)+'</details>');i=j;continue}
+      out.push('<h'+lv+'>'+inl(h[2])+'</h'+lv+'>');i++;continue}
+    if(/^>/.test(l)){var b=[];while(i<lines.length&&/^>/.test(lines[i])){b.push(lines[i].replace(/^>\s?/,''));i++}
+      out.push('<blockquote>'+b.filter(Boolean).map(function(x){return '<p style="margin:.3em 0">'+inl(x)+'</p>'}).join('')+'</blockquote>');continue}
+    if(/^\|/.test(l)){var rows=[];while(i<lines.length&&/^\|/.test(lines[i])){rows.push(lines[i]);i++}
+      var cells=function(r){return r.replace(/^\||\|\s*$/g,'').split('|').map(function(c){return c.trim()})};
+      var head=cells(rows[0]),body=rows.slice(2).map(cells),hasHead=head.some(Boolean);
+      out.push('<table>'+(hasHead?'<thead><tr>'+head.map(function(c){return '<th>'+inl(c)+'</th>'}).join('')+'</tr></thead>':'')+'<tbody>'+body.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inl(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>');continue}
+    if(/^\s*([-*]|\d+\.)\s+/.test(l)){var r=listBlock(i,/^\s*\d+\./.test(l));out.push(r.html);i=r.next;continue}
+    var p=[];while(i<lines.length&&!/^\s*$/.test(lines[i])&&!/^(#|>|\||\s*([-*]|\d+\.)\s)/.test(lines[i])){p.push(lines[i]);i++}
+    if(p.length)out.push('<p>'+inl(p.join(' '))+'</p>');else i++;
+  }
+  return out.join('\n');
+}
+var shot=function(dev,label,file){
+  if(!file)return '<div class="dev leer '+dev+'"><div class="fr" style="--ar:'+AR[dev]+'">noch nicht vorhanden</div>'+label+'</div>';
+  return '<div class="dev '+dev+'"><div class="fr" style="--ar:'+AR[dev]+'"><img src="bilder/'+file+'" alt="Bildschirmfoto '+label+'" data-zoom></div>'+label+'</div>';
+};
+function thumbOf(id){var o=IMG[id];if(!o)return null;return o.iphone||o.ipad||o.mac}
+// Seiten
+function start(){
+  var ge=UC.filter(function(u){return frei(u.status)}).length,aus=UC.filter(function(u){return u.markdown}).length;
+  var af=ANF.filter(function(a){return a.status==='Freigegeben'}).length;
+  var nImg=Object.keys(IMG).reduce(function(n,k){return n+Object.keys(IMG[k]).length},0)+3;
+  var st=[
+   ['Interview',Z.quellen.length,'Aussagen aus dem Gespräch','Quellen Q-INT'],
+   ['Anforderungen',ANF.length,af+' freigegeben','aus den Aussagen abgeleitet'],
+   ['Use Cases',UC.length,aus+' ausgearbeitet','nach Cockburn'],
+   ['Freigabe',ge,'von '+UC.length+' Use Cases','durch den Auftraggeber'],
+   ['Umsetzung',nImg,'Bildschirmfotos','davon '+(Object.keys(IMG).length)+' Use Cases belegt'],
+   ['Test',null,'noch nicht vorhanden','']
+  ];
+  var h='<div class="hint" style="font:14px sans-serif;color:var(--mut)">Stand '+esc(Z.stand)+' · '+esc(Z.projekt)+'</div>';
+  h+='<h1>Vom <em>Satz</em> zum Screen.</h1>';
+  h+='<p class="lead">Zielgerade ist eine persönliche App für zeitlich begrenzte Vorhaben auf iPhone, iPad und Mac. Hier sehen Sie, wie aus einem gesprochenen Satz im Interview eine Anforderung, ein Use Case, eine Freigabe und schliesslich ein Bildschirm wird – und wie jeder Schritt auf den vorigen zurückführt.</p>';
+  h+='<div class="strahl">'+st.map(function(s,i){return '<div class="stufe'+(s[1]==null?' leer':'')+'"><div class="n">'+(s[1]==null?'–':s[1])+'</div><div class="t">'+(i+1)+'. '+s[0]+'</div><div class="s">'+esc(s[2])+(s[3]?'<br>'+esc(s[3]):'')+'</div></div>'}).join('')+'</div>';
+  h+='<h2>Die Use Cases</h2><p class="lead" style="font-size:17px">Wählen Sie einen Use Case und lesen Sie seine Geschichte: vom Zitat bis zum Bildschirm. Gestrichelte Kacheln sind noch Entwurf.</p><div class="grid">';
+  UC.forEach(function(u){
+    var rs=reqsOf(u),fr=rs.filter(function(r){return r.status==='Freigegeben'}).length,th=thumbOf(u.id);
+    h+='<a class="kachel'+(frei(u.status)?'':' ent')+'" href="#/uc/'+u.id+'"><div class="th'+(th?'':' leer')+'">'+(th?'<img src="bilder/'+th+'" alt="" loading="lazy">':'noch kein Bildschirmfoto')+'</div><div class="bd"><span class="id">'+u.id+'</span><h3>'+esc(u.titel)+'</h3><div>'+badge(u.status)+'</div><div class="bar"><i style="width:'+(rs.length?Math.round(fr/rs.length*100):0)+'%"></i></div><div class="meta">'+rs.length+' Anforderungen, davon '+fr+' freigegeben · '+(u.markdown?'ausgearbeitet':'noch nicht ausgearbeitet')+'</div></div></a>';
+  });
+  h+='</div>';
+  h+='<h2>Das Gerüst (ADR-0009)</h2><p class="lead" style="font-size:17px">Die gemeinsame Navigation auf allen drei Geräten.</p><div class="geraete">'+shot('mac','Mac',ADR9.mac)+shot('ipad','iPad',ADR9.ipad)+shot('iphone','iPhone',ADR9.iphone)+'</div>';
+  return h;
+}
+function uc(id){
+  var u=ucById[id];if(!u)return '<p>Use Case «'+esc(id)+'» nicht gefunden. <a href="#/">Zur Übersicht</a></p>';
+  var rs=reqsOf(u),qs=qidsOf(u,rs),cr=crudOf(id),im=IMG[id]||{},idx=UC.indexOf(u);
+  var h='<a class="zurueck" href="#/">← Alle Use Cases</a><div class="hint" style="color:var(--ak);font:700 14px sans-serif">'+u.id+'</div><h1 style="font-size:clamp(30px,5vw,48px)">'+esc(u.titel)+'</h1>';
+  h+='<div class="titelzeile">'+badge(u.status)+'<span class="tag">'+esc(u.ebene)+'</span><span class="tag">'+esc(u.ausarbeitung)+'</span></div><div class="story"><aside class="spur"><div class="h">Spur</div><ol id="spur">'+
+   ['Gesagt','Gefordert','Beschrieben','Gezeigt','Gespeichert'].map(function(t,i){return '<li data-s="s'+(i+1)+'"><a href="#" data-go="s'+(i+1)+'">'+(i+1)+'. '+t+'</a></li>'}).join('')+'</ol></aside><div>';
+  // 1
+  h+='<section id="s1"><h2><span class="st">1</span>Gesagt</h2>';
+  if(!qs.length)h+='<div class="leerhinweis">Keine Interview-Zitate verknüpft (noch nicht vorhanden).</div>';
+  else{var show=qs.slice(0,6);h+=show.map(zit).join('');
+    if(qs.length>6)h+='<details><summary>Weitere '+(qs.length-6)+' Zitate</summary>'+qs.slice(6).map(zit).join('')+'</details>'}
+  h+='</section>';
+  // 2
+  h+='<section id="s2"><h2><span class="st">2</span>Gefordert</h2>';
+  if(!rs.length)h+='<div class="leerhinweis">Dieser Use Case deckt noch keine Anforderungen ab (noch nicht vorhanden).</div>';
+  else h+=rs.map(function(r){return '<div class="areq"><span class="id">'+r.id+'</span><span>'+inl(r.text)+'</span>'+badge(r.status)+'</div>'}).join('');
+  h+='</section>';
+  // 3
+  h+='<section id="s3"><h2><span class="st">3</span>Beschrieben</h2>';
+  h+=u.markdown?'<div class="md">'+md(u.markdown,id)+'</div>':'<div class="leerhinweis">Der Use-Case-Text ist noch nicht ausgearbeitet (Entwurf, noch nicht vorhanden).</div>';
+  h+='</section>';
+  // 4
+  h+='<section id="s4"><h2><span class="st">4</span>Gezeigt</h2>';
+  if(!(im.mac||im.ipad||im.iphone))h+='<div class="leerhinweis">Bildschirmfotos: noch nicht vorhanden.</div>';
+  else h+='<div class="geraete">'+shot('mac','Mac',im.mac)+shot('ipad','iPad',im.ipad)+shot('iphone','iPhone',im.iphone)+'</div>';
+  h+='</section>';
+  // 5
+  h+='<section id="s5"><h2><span class="st">5</span>Gespeichert</h2>';
+  if(!cr||!cr.length)h+='<div class="leerhinweis">Keine Einträge in der CRUD-Matrix (noch nicht vorhanden).</div>';
+  else h+='<div class="crudg">'+cr.map(function(c){return '<div class="crow"><span class="e">'+esc(c.e)+'</span>'+['C','R','U','D'].map(function(k){return '<span class="cb '+(c.v.indexOf(k)>=0?k:'x')+'" title="'+{C:'Create',R:'Read',U:'Update',D:'Delete'}[k]+'">'+k+'</span>'}).join('')+'</div>'}).join('')+'</div>';
+  h+='</section>';
+  var pv=UC[idx-1],nx=UC[idx+1];
+  h+='<div class="nav2">'+(pv?'<a href="#/uc/'+pv.id+'">← '+pv.id+' '+esc(pv.titel)+'</a>':'<span></span>')+(nx?'<a href="#/uc/'+nx.id+'">'+nx.id+' '+esc(nx.titel)+' →</a>':'<span></span>')+'</div></div></div>';
+  return h;
+}
+function zit(id){var q=QU[id];return '<blockquote class="zitat">«'+inl(q.text)+'»<span class="q">'+q.id+' · Beitrag '+esc(q.beitrag)+'</span></blockquote>'}
+function abdeckung(){
+  var luecken=ANF.filter(function(a){return !UC.some(function(u){return u.deckt.indexOf(a.id)>=0||a.usecases.indexOf(u.id)>=0})});
+  var h='<h1 style="font-size:clamp(30px,5vw,48px)">Abdeckung</h1><p class="lead" style="font-size:18px">Welche Anforderung wird von welchem Use Case abgedeckt? <b style="color:var(--ak)">'+luecken.length+' von '+ANF.length+'</b> Anforderungen haben noch keinen Use Case (rot hinterlegt).</p>';
+  h+='<div class="legend"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ak)"></span> abgedeckt</span><span style="background:#fde8e1;padding:0 8px;border-radius:4px">Lücke</span><span><span style="color:var(--ok)">●</span> Anforderung freigegeben &nbsp; <span style="color:#d9a441">●</span> Entwurf</span></div>';
+  h+='<div class="mwrap"><table class="mx"><thead><tr><th class="r">Anforderung</th>'+UC.map(function(u){return '<th title="'+esc(u.titel)+'"><a href="#/uc/'+u.id+'">'+u.id.replace('UC-','UC')+'</a></th>'}).join('')+'</tr></thead><tbody>';
+  ANF.forEach(function(a){
+    var gap=luecken.indexOf(a)>=0;
+    h+='<tr class="'+(gap?'luecke':'')+'"><td class="r" title="'+esc(a.text.replace(/\*\*/g,''))+'"><span class="s" style="background:'+(a.status==='Freigegeben'?'#2f7a4f':'#d9a441')+'"></span>'+a.id+'</td>'+UC.map(function(u){var y=u.deckt.indexOf(a.id)>=0||a.usecases.indexOf(u.id)>=0;return '<td class="c'+(y?' y':'')+'"></td>'}).join('')+'</tr>';
+  });
+  h+='</tbody></table></div><p class="meta" style="margin-top:10px">Fahren Sie mit der Maus über eine Anforderung, um ihren Text zu lesen; Klick auf einen Use Case oben öffnet seine Geschichte.</p>';
+  return h;
+}
+function offen(){
+  var oa=Z.annahmen.filter(function(a){return a.status==='offen'}),ba=Z.annahmen.filter(function(a){return a.status!=='offen'});
+  var isO=function(f){return /^(offen|teilweise)/.test(f.rest[f.rest.length-1])};
+  var of=Z.fragen.filter(isO),bf=Z.fragen.filter(function(f){return !isO(f)});
+  var A=function(a){return '<div class="opl"><span class="id">'+a.id+'</span> '+inl(a.text)+'<div class="meta">'+esc(a.begruendung)+' · betrifft '+esc(a.betrifft)+' · '+esc(a.status)+'</div></div>'};
+  var F=function(f){return '<div class="opl"><span class="id">'+f.id+'</span> '+inl(f.text)+'<div class="meta">'+f.rest.map(esc).join(' · ')+'</div></div>'};
+  var h='<h1 style="font-size:clamp(30px,5vw,48px)">Offenes</h1><p class="lead" style="font-size:18px">Was noch nicht entschieden ist: '+oa.length+' offene Annahmen und '+of.length+' offene Fragen.</p>';
+  h+='<h2>Offene Annahmen ('+oa.length+')</h2>'+(oa.map(A).join('')||'<div class="leerhinweis">Keine.</div>');
+  h+='<h2>Offene Fragen ('+of.length+')</h2>'+(of.map(F).join('')||'<div class="leerhinweis">Keine.</div>');
+  h+='<details><summary>Bereits bestätigte Annahmen ('+ba.length+')</summary>'+ba.map(A).join('')+'</details>';
+  h+='<details><summary>Beantwortete Fragen ('+bf.length+')</summary>'+bf.map(F).join('')+'</details>';
+  return h;
+}
+var obs=null;
+function route(){
+  var hs=location.hash.replace(/^#\/?/,''),p=hs.split('/'),k='start',h;
+  if(obs){obs.disconnect();obs=null}
+  if(p[0]==='uc'&&p[1]){h=uc(decodeURIComponent(p[1]));k='uc'}
+  else if(p[0]==='abdeckung'){h=abdeckung();k='abdeckung'}
+  else if(p[0]==='offen'){h=offen();k='offen'}
+  else h=start();
+  app.innerHTML=h;window.scrollTo(0,0);
+  document.title='Zielgerade – '+(k==='uc'?p[1]:k==='start'?'Vom Satz zum Screen':k)+' (Prototyp C)';
+  Array.prototype.forEach.call(document.querySelectorAll('#nav a'),function(a){a.classList.toggle('on',a.dataset.k===k||(k==='uc'&&a.dataset.k==='start'))});
+  if(k==='uc')spur();
+}
+function spur(){
+  var ids=['s1','s2','s3','s4','s5'],lis={};
+  Array.prototype.forEach.call(document.querySelectorAll('#spur li'),function(li){lis[li.dataset.s]=li});
+  function upd(){
+    var cur=ids[0],y=window.scrollY+130;
+    ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.offsetTop<=y)cur=i});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)cur=ids[4];
+    var seen=false;
+    for(var j=ids.length-1;j>=0;j--){}
+    ids.forEach(function(i){var past=ids.indexOf(i)<ids.indexOf(cur);lis[i].className=i===cur?'on':past?'past':''});
+  }
+  var onS=function(){upd()};window.addEventListener('scroll',onS,{passive:true});
+  obs={disconnect:function(){window.removeEventListener('scroll',onS)}};
+  upd();
+}
+document.addEventListener('click',function(e){
+  var g=e.target.closest&&e.target.closest('[data-go]');
+  if(g){e.preventDefault();var t=document.getElementById(g.dataset.go);if(t)t.scrollIntoView();return}
+  var z=e.target.closest&&e.target.closest('[data-zoom]');
+  if(z){var lb=document.getElementById('lb');lb.querySelector('img').src=z.src;lb.classList.add('on')}
+  else if(e.target.closest&&e.target.closest('#lb'))document.getElementById('lb').classList.remove('on');
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')document.getElementById('lb').classList.remove('on');
+  var m=location.hash.match(/^#\/uc\/(UC-\d+)/);
+  if(m&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){var i=UC.indexOf(ucById[m[1]]);
+    if(e.key==='ArrowLeft'&&UC[i-1])location.hash='#/uc/'+UC[i-1].id;
+    if(e.key==='ArrowRight'&&UC[i+1])location.hash='#/uc/'+UC[i+1].id}
+});
+window.addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body>
+</html>
