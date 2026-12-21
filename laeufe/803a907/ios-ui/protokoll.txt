@@ -1,0 +1,1675 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project Zielgerade.xcodeproj -configuration Debug -derivedDataPath build-ui-ios -resultBundlePath /Users/runner/work/Zielgerade/Zielgerade/ci/ios-ui.xcresult -scheme ZielgeradeIOS -destination id=8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F CODE_SIGNING_ALLOWED=NO test-without-building
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ZielgeradeKern: /Users/runner/work/Zielgerade/Zielgerade/app
+
+Writing result bundle at path:
+	/Users/runner/work/Zielgerade/Zielgerade/ci/ios-ui.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, OS:26.5, name:iPhone 17 Pro }
+2026-12-21 21:49:51.343006+0000 ZielgeradeIOSUITests-Runner[14737:46805] [Default] Running tests...
+2026-12-21 21:49:51.432906+0000 ZielgeradeIOSUITests-Runner[14737:47232] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-21 21:49:51.478788+0000 ZielgeradeIOSUITests-Runner[14737:47232] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[14737]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1077d4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106ae0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-21 21:50:00.973.
+Test Suite 'ZielgeradeIOSUITests.xctest' started at 2026-12-21 21:50:00.974.
+Test Suite 'AppUITests' started at 2026-12-21 21:50:00.975.
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' started.
+    t =     0.00s Start Test at 2026-12-21 21:50:00.976
+    t =     5.69s Set Up
+    t =     5.70s     Open ch.zielgerade.app
+    t =     5.70s         Launch ch.zielgerade.app
+2026-12-21 21:50:07.144 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:50:07.151 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.12s             Setting up automation session
+    t =    36.46s             Wait for ch.zielgerade.app to idle
+    t =    45.48s     Wait for ch.zielgerade.app to become Running Foreground
+    t =    45.49s Waiting 10.0s for "Erstes Vorhaben anlegen" Button to exist
+    t =    46.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Erstes Vorhaben anlegen" Button`
+    t =    46.53s         Checking existence of `"Erstes Vorhaben anlegen" Button`
+    t =    46.62s Tap "Erstes Vorhaben anlegen" Button
+    t =    46.62s     Wait for ch.zielgerade.app to idle
+    t =    46.63s     Find the "Erstes Vorhaben anlegen" Button
+    t =    46.67s     Check for interrupting elements affecting "Erstes Vorhaben anlegen" Button
+    t =    46.76s     Synthesize event
+    t =    47.20s     Wait for ch.zielgerade.app to idle
+    t =    47.64s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    48.74s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    48.74s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    49.82s Tap "Sichern" Button
+    t =    49.82s     Wait for ch.zielgerade.app to idle
+    t =    49.82s     Find the "Sichern" Button
+    t =    50.11s     Check for interrupting elements affecting "Sichern" Button
+    t =    50.23s     Synthesize event
+    t =    50.61s     Wait for ch.zielgerade.app to idle
+    t =    51.45s Waiting 5.0s for "fehlermeldung" Any to exist
+    t =    52.48s     Checking `Expect predicate `existsNoRetry == 1` for object "fehlermeldung" Any`
+    t =    52.48s         Checking existence of `"fehlermeldung" Any`
+    t =    52.60s Find the Target Application 'ch.zielgerade.app'
+    t =    53.20s Added attachment named 'ios-UC01-5a-meldung'
+    t =    53.20s Tap "Abbrechen" Button
+    t =    53.20s     Wait for ch.zielgerade.app to idle
+    t =    53.21s     Find the "Abbrechen" Button
+    t =    53.38s     Check for interrupting elements affecting "Abbrechen" Button
+    t =    53.50s     Synthesize event
+    t =    53.94s     Wait for ch.zielgerade.app to idle
+    t =    54.48s Waiting 5.0s for Any (First Match) to exist
+    t =    55.52s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    55.52s         Checking existence of `Any (First Match)`
+    t =    55.61s Tear Down
+    t =    55.61s     Terminate ch.zielgerade.app:15347
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (57.871 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' started.
+    t =     0.00s Start Test at 2026-12-21 21:50:58.849
+    t =     0.07s Set Up
+    t =     0.07s     Open ch.zielgerade.app
+    t =     0.08s         Launch ch.zielgerade.app
+2026-12-21 21:50:59.133 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:50:59.133 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.49s             Setting up automation session
+    t =     3.65s             Wait for ch.zielgerade.app to idle
+    t =     5.78s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     5.78s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.83s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.83s         Checking existence of `"neuesVorhaben" Button`
+    t =     7.39s Tap "neuesVorhaben" Button
+    t =     7.39s     Wait for ch.zielgerade.app to idle
+    t =     7.40s     Find the "neuesVorhaben" Button
+    t =     7.46s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     7.52s     Synthesize event
+    t =     7.86s     Wait for ch.zielgerade.app to idle
+    t =     8.80s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.84s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.84s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    10.96s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    12.00s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    12.01s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    12.94s Tap "vorhaben.bezeichnung" TextField
+    t =    12.94s     Wait for ch.zielgerade.app to idle
+    t =    12.95s     Find the "vorhaben.bezeichnung" TextField
+    t =    13.46s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.66s     Synthesize event
+    t =    14.01s     Wait for ch.zielgerade.app to idle
+    t =    14.32s Type 'Wird verworfen' into "vorhaben.bezeichnung" TextField
+    t =    14.33s     Wait for ch.zielgerade.app to idle
+    t =    14.73s     Find the "vorhaben.bezeichnung" TextField
+    t =    15.53s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    15.69s     Synthesize event
+    t =    16.14s     Wait for ch.zielgerade.app to idle
+    t =    16.54s Tap "Abbrechen" Button
+    t =    16.54s     Wait for ch.zielgerade.app to idle
+    t =    16.54s     Find the "Abbrechen" Button
+    t =    17.11s     Check for interrupting elements affecting "Abbrechen" Button
+    t =    17.35s     Synthesize event
+    t =    17.74s     Wait for ch.zielgerade.app to idle
+    t =    18.37s Waiting 5.0s for Any (First Match) to exist
+    t =    19.42s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    19.42s         Checking existence of `Any (First Match)`
+    t =    19.49s Checking existence of `"Verwerfen" Button`
+    t =    19.58s Checking existence of `Any (First Match)`
+    t =    19.68s Find the Target Application 'ch.zielgerade.app'
+    t =    19.92s Added attachment named 'ios-UC01-a-abgebrochen'
+    t =    19.92s Tear Down
+    t =    19.92s     Terminate ch.zielgerade.app:17718
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (21.004 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' started.
+    t =     0.00s Start Test at 2026-12-21 21:51:19.856
+    t =     0.04s Set Up
+    t =     0.04s     Open ch.zielgerade.app
+    t =     0.04s         Launch ch.zielgerade.app
+2026-12-21 21:51:19.935 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:51:19.935 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.03s             Setting up automation session
+    t =     9.12s             Wait for ch.zielgerade.app to idle
+    t =    11.55s     Wait for ch.zielgerade.app to become Running Foreground
+    t =    11.55s Find the Target Application 'ch.zielgerade.app'
+    t =    11.85s Added attachment named 'ios-UC01-1-leer'
+    t =    11.85s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =    12.89s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =    12.89s         Checking existence of `"neuesVorhaben" Button`
+    t =    12.94s Tap "neuesVorhaben" Button
+    t =    12.94s     Wait for ch.zielgerade.app to idle
+    t =    12.94s     Find the "neuesVorhaben" Button
+    t =    13.00s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =    13.06s     Synthesize event
+    t =    13.38s     Wait for ch.zielgerade.app to idle
+    t =    16.29s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    17.33s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    17.33s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    21.55s         Capturing element debug description
+    t =    21.57s     Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    38.21s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    39.22s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    39.23s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    39.61s Tap "vorhaben.bezeichnung" TextField
+    t =    39.61s     Wait for ch.zielgerade.app to idle
+    t =    39.62s     Find the "vorhaben.bezeichnung" TextField
+    t =    39.97s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    40.22s     Synthesize event
+    t =    40.54s     Wait for ch.zielgerade.app to idle
+    t =    42.20s Type 'Testvorhaben Alpha' into "vorhaben.bezeichnung" TextField
+    t =    42.20s     Wait for ch.zielgerade.app to idle
+    t =    42.49s     Find the "vorhaben.bezeichnung" TextField
+    t =    43.40s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    43.76s     Synthesize event
+    t =    44.29s     Wait for ch.zielgerade.app to idle
+    t =    44.50s Find the Target Application 'ch.zielgerade.app'
+    t =    44.90s Added attachment named 'ios-UC01-2-eingabe'
+    t =    44.90s Tap "Sichern" Button
+    t =    44.90s     Wait for ch.zielgerade.app to idle
+    t =    44.91s     Find the "Sichern" Button
+    t =    45.27s     Check for interrupting elements affecting "Sichern" Button
+    t =    45.38s     Synthesize event
+    t =    45.71s     Wait for ch.zielgerade.app to idle
+    t =    47.69s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    48.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    48.73s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    49.02s Checking existence of `Any (First Match)`
+    t =    49.26s Find the Target Application 'ch.zielgerade.app'
+    t =    49.49s Added attachment named 'ios-UC01-3-detail'
+    t =    49.50s Tear Down
+    t =    49.50s     Terminate ch.zielgerade.app:18306
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (50.562 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' started.
+    t =     0.00s Start Test at 2026-12-21 21:52:10.418
+2026-12-21 21:52:10.513 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:52:10.513 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.05s Set Up
+    t =     0.05s     Open ch.zielgerade.app
+    t =     0.05s         Launch ch.zielgerade.app
+    t =     0.98s             Setting up automation session
+    t =     3.47s             Wait for ch.zielgerade.app to idle
+    t =     5.49s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     5.49s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.50s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.50s         Checking existence of `"neuesVorhaben" Button`
+    t =     7.50s Tap "neuesVorhaben" Button
+    t =     7.50s     Wait for ch.zielgerade.app to idle
+    t =     7.51s     Find the "neuesVorhaben" Button
+    t =     7.55s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     7.63s     Synthesize event
+    t =     7.98s     Wait for ch.zielgerade.app to idle
+    t =     9.52s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    10.57s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    10.57s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.43s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    12.46s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    12.46s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    12.92s Tap "vorhaben.bezeichnung" TextField
+    t =    12.92s     Wait for ch.zielgerade.app to idle
+    t =    12.92s     Find the "vorhaben.bezeichnung" TextField
+    t =    13.24s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.42s     Synthesize event
+    t =    13.77s     Wait for ch.zielgerade.app to idle
+    t =    13.77s Type 'Testvorhaben Gamma' into "vorhaben.bezeichnung" TextField
+    t =    13.77s     Wait for ch.zielgerade.app to idle
+    t =    13.89s     Find the "vorhaben.bezeichnung" TextField
+    t =    15.62s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    15.77s     Synthesize event
+    t =    16.29s     Wait for ch.zielgerade.app to idle
+    t =    16.63s Tap "Sichern" Button
+    t =    16.63s     Wait for ch.zielgerade.app to idle
+    t =    16.64s     Find the "Sichern" Button
+    t =    17.26s     Check for interrupting elements affecting "Sichern" Button
+    t =    17.42s     Synthesize event
+    t =    17.74s     Wait for ch.zielgerade.app to idle
+    t =    19.86s Waiting 5.0s for "Termin hinzufügen" Button to exist
+    t =    20.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Termin hinzufügen" Button`
+    t =    20.93s         Checking existence of `"Termin hinzufügen" Button`
+    t =    21.42s Tap "Termin hinzufügen" Button
+    t =    21.42s     Wait for ch.zielgerade.app to idle
+    t =    21.44s     Find the "Termin hinzufügen" Button
+    t =    21.73s     Check for interrupting elements affecting "Termin hinzufügen" Button
+    t =    21.87s     Synthesize event
+    t =    22.21s     Wait for ch.zielgerade.app to idle
+    t =    22.33s Waiting 5.0s for "termin.bezeichnung" TextField to exist
+    t =    23.38s     Checking `Expect predicate `existsNoRetry == 1` for object "termin.bezeichnung" TextField`
+    t =    23.38s         Checking existence of `"termin.bezeichnung" TextField`
+    t =    24.08s Tap "termin.bezeichnung" TextField
+    t =    24.08s     Wait for ch.zielgerade.app to idle
+    t =    24.09s     Find the "termin.bezeichnung" TextField
+    t =    24.60s     Check for interrupting elements affecting "termin.bezeichnung" TextField
+    t =    24.75s     Synthesize event
+    t =    25.06s     Wait for ch.zielgerade.app to idle
+    t =    25.06s Type 'Ohne Beginn' into "termin.bezeichnung" TextField
+    t =    25.06s     Wait for ch.zielgerade.app to idle
+    t =    25.12s     Find the "termin.bezeichnung" TextField
+    t =    25.96s     Check for interrupting elements affecting "termin.bezeichnung" TextField
+    t =    26.09s     Synthesize event
+    t =    26.49s     Wait for ch.zielgerade.app to idle
+    t =    26.65s Tap "Sichern" Button
+    t =    26.65s     Wait for ch.zielgerade.app to idle
+    t =    26.67s     Find the "Sichern" Button
+    t =    27.18s     Check for interrupting elements affecting "Sichern" Button
+    t =    27.37s     Synthesize event
+    t =    27.73s     Wait for ch.zielgerade.app to idle
+    t =    28.46s Waiting 5.0s for Any (First Match) to exist
+    t =    29.47s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.48s         Checking existence of `Any (First Match)`
+    t =    30.17s Find the Target Application 'ch.zielgerade.app'
+    t =    30.57s Added attachment named 'ios-UC02-6a-meldung'
+    t =    30.58s Tear Down
+    t =    30.58s     Terminate ch.zielgerade.app:20509
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (31.684 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' started.
+    t =     0.00s Start Test at 2026-12-21 21:52:42.105
+    t =     0.08s Set Up
+    t =     0.08s     Open ch.zielgerade.app
+    t =     0.08s         Launch ch.zielgerade.app
+2026-12-21 21:52:42.186 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:52:42.186 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.48s             Setting up automation session
+    t =     5.03s             Wait for ch.zielgerade.app to idle
+    t =     7.17s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     7.17s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     8.22s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     8.22s         Checking existence of `"neuesVorhaben" Button`
+    t =     8.30s Tap "neuesVorhaben" Button
+    t =     8.30s     Wait for ch.zielgerade.app to idle
+    t =     8.30s     Find the "neuesVorhaben" Button
+    t =     8.36s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     8.41s     Synthesize event
+    t =     8.75s     Wait for ch.zielgerade.app to idle
+    t =    10.24s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    11.28s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    11.28s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.57s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    12.58s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    12.58s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    12.92s Tap "vorhaben.bezeichnung" TextField
+    t =    12.92s     Wait for ch.zielgerade.app to idle
+    t =    12.92s     Find the "vorhaben.bezeichnung" TextField
+    t =    13.34s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.47s     Synthesize event
+    t =    13.80s     Wait for ch.zielgerade.app to idle
+    t =    13.82s Type 'Testvorhaben Beta' into "vorhaben.bezeichnung" TextField
+    t =    13.82s     Wait for ch.zielgerade.app to idle
+    t =    13.88s     Find the "vorhaben.bezeichnung" TextField
+    t =    14.60s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    14.77s     Synthesize event
+    t =    15.26s     Wait for ch.zielgerade.app to idle
+    t =    15.43s Tap "Sichern" Button
+    t =    15.43s     Wait for ch.zielgerade.app to idle
+    t =    15.43s     Find the "Sichern" Button
+    t =    15.71s     Check for interrupting elements affecting "Sichern" Button
+    t =    15.84s     Synthesize event
+    t =    16.18s     Wait for ch.zielgerade.app to idle
+    t =    18.01s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    19.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    19.05s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    19.36s Tap "Aufgabe hinzufügen" Button
+    t =    19.36s     Wait for ch.zielgerade.app to idle
+    t =    19.36s     Find the "Aufgabe hinzufügen" Button
+    t =    19.49s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    19.56s     Synthesize event
+    t =    19.87s     Wait for ch.zielgerade.app to idle
+    t =    20.19s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    21.21s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    21.21s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    22.25s Tap "aufgabe.bezeichnung" TextField
+    t =    22.25s     Wait for ch.zielgerade.app to idle
+    t =    22.25s     Find the "aufgabe.bezeichnung" TextField
+    t =    22.61s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    22.79s     Synthesize event
+    t =    23.10s     Wait for ch.zielgerade.app to idle
+    t =    23.15s Type 'Testaufgabe Eins' into "aufgabe.bezeichnung" TextField
+    t =    23.15s     Wait for ch.zielgerade.app to idle
+    t =    23.55s     Find the "aufgabe.bezeichnung" TextField
+    t =    24.21s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    24.42s     Synthesize event
+    t =    24.91s     Wait for ch.zielgerade.app to idle
+    t =    25.02s Find the Target Application 'ch.zielgerade.app'
+    t =    25.45s Added attachment named 'ios-UC02-1-aufgabe'
+    t =    25.46s Tap "Sichern" Button
+    t =    25.46s     Wait for ch.zielgerade.app to idle
+    t =    25.46s     Find the "Sichern" Button
+    t =    25.76s     Check for interrupting elements affecting "Sichern" Button
+    t =    25.92s     Synthesize event
+    t =    26.35s     Wait for ch.zielgerade.app to idle
+    t =    27.13s Waiting 5.0s for Any (First Match) to exist
+    t =    28.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    28.19s         Checking existence of `Any (First Match)`
+    t =    28.62s Tap "Termin hinzufügen" Button
+    t =    28.62s     Wait for ch.zielgerade.app to idle
+    t =    28.62s     Find the "Termin hinzufügen" Button
+    t =    28.81s     Check for interrupting elements affecting "Termin hinzufügen" Button
+    t =    28.89s     Synthesize event
+    t =    29.31s     Wait for ch.zielgerade.app to idle
+    t =    30.46s Waiting 5.0s for "termin.bezeichnung" TextField to exist
+    t =    31.50s     Checking `Expect predicate `existsNoRetry == 1` for object "termin.bezeichnung" TextField`
+    t =    31.50s         Checking existence of `"termin.bezeichnung" TextField`
+    t =    32.14s Tap "termin.bezeichnung" TextField
+    t =    32.14s     Wait for ch.zielgerade.app to idle
+    t =    32.15s     Find the "termin.bezeichnung" TextField
+    t =    32.65s     Check for interrupting elements affecting "termin.bezeichnung" TextField
+    t =    32.80s     Synthesize event
+    t =    33.11s     Wait for ch.zielgerade.app to idle
+    t =    33.11s Type 'Testtermin Eins' into "termin.bezeichnung" TextField
+    t =    33.11s     Wait for ch.zielgerade.app to idle
+    t =    33.13s     Find the "termin.bezeichnung" TextField
+    t =    33.73s     Check for interrupting elements affecting "termin.bezeichnung" TextField
+    t =    33.95s     Synthesize event
+    t =    34.44s     Wait for ch.zielgerade.app to idle
+    t =    34.54s Tap "Datum und Zeit wählen" Button
+    t =    34.54s     Wait for ch.zielgerade.app to idle
+    t =    34.55s     Find the "Datum und Zeit wählen" Button
+    t =    35.39s     Check for interrupting elements affecting "Datum und Zeit wählen" Button
+    t =    35.55s     Synthesize event
+    t =    35.87s     Wait for ch.zielgerade.app to idle
+    t =    36.22s Find the Target Application 'ch.zielgerade.app'
+    t =    36.53s Added attachment named 'ios-UC02-2-termin'
+    t =    36.53s Tap "Sichern" Button
+    t =    36.53s     Wait for ch.zielgerade.app to idle
+    t =    36.54s     Find the "Sichern" Button
+    t =    36.87s     Check for interrupting elements affecting "Sichern" Button
+    t =    37.00s     Synthesize event
+    t =    37.34s     Wait for ch.zielgerade.app to idle
+    t =    38.13s Waiting 5.0s for Any (First Match) to exist
+    t =    39.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    39.16s         Checking existence of `Any (First Match)`
+    t =    39.40s Find the Target Application 'ch.zielgerade.app'
+    t =    39.73s Added attachment named 'ios-UC02-3-detail'
+    t =    39.73s Tear Down
+    t =    39.73s     Terminate ch.zielgerade.app:21449
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (41.054 seconds).
+Test Suite 'AppUITests' passed at 2026-12-21 21:53:23.160.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 202.176 (202.186) seconds
+Test Suite 'ErinnerungenUITests' started at 2026-12-21 21:53:23.163.
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' started.
+    t =     0.00s Start Test at 2026-12-21 21:53:23.165
+    t =     0.03s Set Up
+    t =     0.04s     Open ch.zielgerade.app
+    t =     0.04s         Launch ch.zielgerade.app
+2026-12-21 21:53:23.264 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:53:23.265 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.92s             Setting up automation session
+    t =     2.76s             Wait for ch.zielgerade.app to idle
+    t =     5.35s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     5.36s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.39s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.39s         Checking existence of `"neuesVorhaben" Button`
+    t =     6.76s Tap "neuesVorhaben" Button
+    t =     6.76s     Wait for ch.zielgerade.app to idle
+    t =     6.77s     Find the "neuesVorhaben" Button
+    t =     6.79s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     6.87s     Synthesize event
+    t =     7.18s     Wait for ch.zielgerade.app to idle
+    t =     8.63s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.64s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.64s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     9.88s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    10.92s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    10.92s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.19s Tap "vorhaben.bezeichnung" TextField
+    t =    11.19s     Wait for ch.zielgerade.app to idle
+    t =    11.19s     Find the "vorhaben.bezeichnung" TextField
+    t =    11.60s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    11.75s     Synthesize event
+    t =    12.08s     Wait for ch.zielgerade.app to idle
+    t =    12.15s Type 'Integration Gamma' into "vorhaben.bezeichnung" TextField
+    t =    12.15s     Wait for ch.zielgerade.app to idle
+    t =    12.54s     Find the "vorhaben.bezeichnung" TextField
+    t =    12.92s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.05s     Synthesize event
+    t =    13.54s     Wait for ch.zielgerade.app to idle
+    t =    13.71s Tap "Sichern" Button
+    t =    13.71s     Wait for ch.zielgerade.app to idle
+    t =    13.72s     Find the "Sichern" Button
+    t =    14.44s     Check for interrupting elements affecting "Sichern" Button
+    t =    14.56s     Synthesize event
+    t =    14.87s     Wait for ch.zielgerade.app to idle
+    t =    16.63s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    17.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    17.64s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    17.78s Tap "Aufgabe hinzufügen" Button
+    t =    17.78s     Wait for ch.zielgerade.app to idle
+    t =    17.79s     Find the "Aufgabe hinzufügen" Button
+    t =    17.96s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    18.04s     Synthesize event
+    t =    18.35s     Wait for ch.zielgerade.app to idle
+    t =    18.67s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    19.76s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    19.76s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    20.17s Tap "aufgabe.bezeichnung" TextField
+    t =    20.17s     Wait for ch.zielgerade.app to idle
+    t =    20.17s     Find the "aufgabe.bezeichnung" TextField
+    t =    20.44s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    20.54s     Synthesize event
+    t =    20.83s     Wait for ch.zielgerade.app to idle
+    t =    20.84s Type 'Gleich erinnern' into "aufgabe.bezeichnung" TextField
+    t =    20.84s     Wait for ch.zielgerade.app to idle
+    t =    20.84s     Find the "aufgabe.bezeichnung" TextField
+    t =    21.06s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    21.27s     Synthesize event
+    t =    21.73s     Wait for ch.zielgerade.app to idle
+    t =    21.82s Waiting 5.0s for "aufgabe.alsErinnerung" Any to exist
+    t =    22.85s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.alsErinnerung" Any`
+    t =    22.85s         Checking existence of `"aufgabe.alsErinnerung" Any`
+    t =    23.32s Tap "aufgabe.alsErinnerung" Any[0.92, 0.50]
+    t =    23.32s     Wait for ch.zielgerade.app to idle
+    t =    23.33s     Find the "aufgabe.alsErinnerung" Any
+    t =    23.82s     Check for interrupting elements affecting "aufgabe.alsErinnerung" Switch
+    t =    23.97s     Synthesize event
+    t =    23.97s         Find the "aufgabe.alsErinnerung" Switch
+    t =    24.55s         Find the "aufgabe.alsErinnerung" Switch
+    t =    25.08s         Find the "aufgabe.alsErinnerung" Switch
+    t =    25.87s     Wait for ch.zielgerade.app to idle
+    t =    27.18s Find the Target Application 'ch.zielgerade.app'
+    t =    27.58s Added attachment named 'ios-UC02-5a-erfassen'
+    t =    27.58s Tap "Sichern" Button
+    t =    27.58s     Wait for ch.zielgerade.app to idle
+    t =    27.58s     Find the "Sichern" Button
+    t =    27.84s     Check for interrupting elements affecting "Sichern" Button
+    t =    27.99s     Synthesize event
+    t =    28.33s     Wait for ch.zielgerade.app to idle
+    t =    29.35s Waiting 10.0s for Any (First Match) to exist
+    t =    30.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    30.36s         Checking existence of `Any (First Match)`
+    t =    31.10s Waiting 5.0s for "art.erinnerung" Any to exist
+    t =    32.12s     Checking `Expect predicate `existsNoRetry == 1` for object "art.erinnerung" Any`
+    t =    32.12s         Checking existence of `"art.erinnerung" Any`
+    t =    32.20s Find the Target Application 'ch.zielgerade.app'
+    t =    32.38s Added attachment named 'ios-UC02-5a-ergebnis'
+    t =    32.38s Tear Down
+    t =    32.38s     Terminate ch.zielgerade.app:23252
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (33.577 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' started.
+    t =     0.00s Start Test at 2026-12-21 21:53:56.743
+2026-12-21 21:53:56.799 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:53:56.800 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.04s Set Up
+    t =     0.04s     Open ch.zielgerade.app
+    t =     0.04s         Launch ch.zielgerade.app
+    t =     0.59s             Setting up automation session
+    t =     2.68s             Wait for ch.zielgerade.app to idle
+    t =     4.99s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     4.99s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.06s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.06s         Checking existence of `"neuesVorhaben" Button`
+    t =     6.31s Tap "neuesVorhaben" Button
+    t =     6.31s     Wait for ch.zielgerade.app to idle
+    t =     6.33s     Find the "neuesVorhaben" Button
+    t =     6.38s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     6.47s     Synthesize event
+    t =     6.85s     Wait for ch.zielgerade.app to idle
+    t =     7.76s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     8.80s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     8.80s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     9.69s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    10.71s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    10.71s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.42s Tap "vorhaben.bezeichnung" TextField
+    t =    11.42s     Wait for ch.zielgerade.app to idle
+    t =    11.43s     Find the "vorhaben.bezeichnung" TextField
+    t =    11.97s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    12.14s     Synthesize event
+    t =    12.46s     Wait for ch.zielgerade.app to idle
+    t =    12.47s Type 'Integration Beta' into "vorhaben.bezeichnung" TextField
+    t =    12.47s     Wait for ch.zielgerade.app to idle
+    t =    12.51s     Find the "vorhaben.bezeichnung" TextField
+    t =    13.72s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.99s     Synthesize event
+    t =    14.48s     Wait for ch.zielgerade.app to idle
+    t =    14.74s Tap "Sichern" Button
+    t =    14.74s     Wait for ch.zielgerade.app to idle
+    t =    14.75s     Find the "Sichern" Button
+    t =    15.19s     Check for interrupting elements affecting "Sichern" Button
+    t =    15.40s     Synthesize event
+    t =    15.74s     Wait for ch.zielgerade.app to idle
+    t =    17.86s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    18.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    18.86s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    19.19s Tap "Aufgabe hinzufügen" Button
+    t =    19.19s     Wait for ch.zielgerade.app to idle
+    t =    19.20s     Find the "Aufgabe hinzufügen" Button
+    t =    19.48s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    19.59s     Synthesize event
+    t =    19.92s     Wait for ch.zielgerade.app to idle
+    t =    20.23s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    21.29s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    21.29s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    22.52s Tap "aufgabe.bezeichnung" TextField
+    t =    22.52s     Wait for ch.zielgerade.app to idle
+    t =    22.53s     Find the "aufgabe.bezeichnung" TextField
+    t =    23.44s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    23.68s     Synthesize event
+    t =    24.00s     Wait for ch.zielgerade.app to idle
+    t =    24.01s Type 'Erinnerung Zwei' into "aufgabe.bezeichnung" TextField
+    t =    24.01s     Wait for ch.zielgerade.app to idle
+    t =    24.01s     Find the "aufgabe.bezeichnung" TextField
+    t =    25.01s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    25.46s     Synthesize event
+    t =    25.94s     Wait for ch.zielgerade.app to idle
+    t =    26.07s Tap "Sichern" Button
+    t =    26.07s     Wait for ch.zielgerade.app to idle
+    t =    26.07s     Find the "Sichern" Button
+    t =    26.54s     Check for interrupting elements affecting "Sichern" Button
+    t =    26.72s     Synthesize event
+    t =    27.12s     Wait for ch.zielgerade.app to idle
+    t =    27.99s Waiting 5.0s for Any (First Match) to exist
+    t =    28.99s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.00s         Checking existence of `Any (First Match)`
+    t =    29.52s Waiting 5.0s for "aktionen.Erinnerung Zwei" Any to exist
+    t =    30.55s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Erinnerung Zwei" Any`
+    t =    30.55s         Checking existence of `"aktionen.Erinnerung Zwei" Any`
+    t =    31.45s Tap "aktionen.Erinnerung Zwei" Any
+    t =    31.45s     Wait for ch.zielgerade.app to idle
+    t =    31.46s     Find the "aktionen.Erinnerung Zwei" Any
+    t =    32.64s     Check for interrupting elements affecting "aktionen.Erinnerung Zwei" Button
+    t =    32.92s     Synthesize event
+    t =    33.26s     Wait for ch.zielgerade.app to idle
+    t =    33.76s Waiting 5.0s for "In Erinnerungen führen" Button to exist
+    t =    34.83s     Checking `Expect predicate `existsNoRetry == 1` for object "In Erinnerungen führen" Button`
+    t =    34.83s         Checking existence of `"In Erinnerungen führen" Button`
+    t =    35.18s Tap "In Erinnerungen führen" Button
+    t =    35.18s     Wait for ch.zielgerade.app to idle
+    t =    35.23s     Find the "In Erinnerungen führen" Button
+    t =    35.41s     Check for interrupting elements affecting "bell" Button
+    t =    35.60s     Synthesize event
+    t =    35.93s     Wait for ch.zielgerade.app to idle
+    t =    37.57s Waiting 10.0s for "art.erinnerung" Any to exist
+    t =    38.61s     Checking `Expect predicate `existsNoRetry == 1` for object "art.erinnerung" Any`
+    t =    38.61s         Checking existence of `"art.erinnerung" Any`
+    t =    38.74s Waiting 5.0s for "aktionen.Erinnerung Zwei" Any to exist
+    t =    39.80s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Erinnerung Zwei" Any`
+    t =    39.80s         Checking existence of `"aktionen.Erinnerung Zwei" Any`
+    t =    40.25s Tap "aktionen.Erinnerung Zwei" Any
+    t =    40.25s     Wait for ch.zielgerade.app to idle
+    t =    40.25s     Find the "aktionen.Erinnerung Zwei" Any
+    t =    40.70s     Check for interrupting elements affecting "aktionen.Erinnerung Zwei" Button
+    t =    40.89s     Synthesize event
+    t =    41.23s     Wait for ch.zielgerade.app to idle
+    t =    42.58s Waiting 5.0s for "Nur im Vorhaben führen" Button to exist
+    t =    43.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Nur im Vorhaben führen" Button`
+    t =    43.59s         Checking existence of `"Nur im Vorhaben führen" Button`
+    t =    43.70s Tap "Nur im Vorhaben führen" Button
+    t =    43.70s     Wait for ch.zielgerade.app to idle
+    t =    43.70s     Find the "Nur im Vorhaben führen" Button
+    t =    43.81s     Check for interrupting elements affecting "checkmark.square" Button
+    t =    43.96s     Synthesize event
+    t =    44.28s     Wait for ch.zielgerade.app to idle
+    t =    47.49s Waiting 5.0s for "Umwandeln und Erinnerung löschen" Button to exist
+    t =    48.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Umwandeln und Erinnerung löschen" Button`
+    t =    48.53s         Checking existence of `"Umwandeln und Erinnerung löschen" Button`
+    t =    48.64s Find the Target Application 'ch.zielgerade.app'
+    t =    48.92s Added attachment named 'ios-UC12-1a-rueckfrage'
+    t =    48.92s Tap "Umwandeln und Erinnerung löschen" Button
+    t =    48.92s     Wait for ch.zielgerade.app to idle
+    t =    48.93s     Find the "Umwandeln und Erinnerung löschen" Button
+    t =    49.04s     Check for interrupting elements affecting "Umwandeln und Erinnerung löschen" Button
+    t =    49.11s     Synthesize event
+    t =    49.42s     Wait for ch.zielgerade.app to idle
+    t =    49.92s Waiting 10.0s for "art.lokal" Any to exist
+    t =    50.94s     Checking `Expect predicate `existsNoRetry == 1` for object "art.lokal" Any`
+    t =    50.94s         Checking existence of `"art.lokal" Any`
+    t =    51.13s Checking existence of `"art.erinnerung" Any`
+    t =    51.22s Find the Target Application 'ch.zielgerade.app'
+    t =    51.45s Added attachment named 'ios-UC12-1a-lokal'
+    t =    51.45s Tear Down
+    t =    51.45s     Terminate ch.zielgerade.app:24338
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (52.602 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' started.
+    t =     0.00s Start Test at 2026-12-21 21:54:49.347
+    t =     0.04s Set Up
+    t =     0.04s     Open ch.zielgerade.app
+    t =     0.05s         Launch ch.zielgerade.app
+2026-12-21 21:54:49.434 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:54:49.434 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.92s             Setting up automation session
+    t =     2.71s             Wait for ch.zielgerade.app to idle
+    t =     4.89s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     4.89s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     5.94s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     5.94s         Checking existence of `"neuesVorhaben" Button`
+    t =     6.02s Tap "neuesVorhaben" Button
+    t =     6.02s     Wait for ch.zielgerade.app to idle
+    t =     6.03s     Find the "neuesVorhaben" Button
+    t =     6.05s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     6.09s     Synthesize event
+    t =     6.40s     Wait for ch.zielgerade.app to idle
+    t =     7.72s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     8.73s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     8.73s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     9.10s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    10.15s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    10.15s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    10.49s Tap "vorhaben.bezeichnung" TextField
+    t =    10.49s     Wait for ch.zielgerade.app to idle
+    t =    10.49s     Find the "vorhaben.bezeichnung" TextField
+    t =    10.83s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    10.92s     Synthesize event
+    t =    11.25s     Wait for ch.zielgerade.app to idle
+    t =    11.34s Type 'Integration Delta' into "vorhaben.bezeichnung" TextField
+    t =    11.34s     Wait for ch.zielgerade.app to idle
+    t =    11.78s     Find the "vorhaben.bezeichnung" TextField
+    t =    12.25s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    12.40s     Synthesize event
+    t =    12.89s     Wait for ch.zielgerade.app to idle
+    t =    13.23s Tap "Sichern" Button
+    t =    13.23s     Wait for ch.zielgerade.app to idle
+    t =    13.23s     Find the "Sichern" Button
+    t =    13.47s     Check for interrupting elements affecting "Sichern" Button
+    t =    13.63s     Synthesize event
+    t =    13.96s     Wait for ch.zielgerade.app to idle
+    t =    15.65s Waiting 5.0s for "Erinnerung verlinken" Button to exist
+    t =    16.67s     Checking `Expect predicate `existsNoRetry == 1` for object "Erinnerung verlinken" Button`
+    t =    16.67s         Checking existence of `"Erinnerung verlinken" Button`
+    t =    16.94s Tap "Erinnerung verlinken" Button
+    t =    16.94s     Wait for ch.zielgerade.app to idle
+    t =    16.95s     Find the "Erinnerung verlinken" Button
+    t =    17.22s     Check for interrupting elements affecting "Erinnerung verlinken" Button
+    t =    17.31s     Synthesize event
+    t =    17.62s     Wait for ch.zielgerade.app to idle
+    t =    17.81s Waiting 5.0s for "suche.stichwort" TextField to exist
+    t =    18.87s     Checking `Expect predicate `existsNoRetry == 1` for object "suche.stichwort" TextField`
+    t =    18.87s         Checking existence of `"suche.stichwort" TextField`
+    t =    19.69s Tap "suche.stichwort" TextField
+    t =    19.69s     Wait for ch.zielgerade.app to idle
+    t =    19.70s     Find the "suche.stichwort" TextField
+    t =    20.05s     Check for interrupting elements affecting "suche.stichwort" TextField
+    t =    20.19s     Synthesize event
+    t =    20.51s     Wait for ch.zielgerade.app to idle
+    t =    20.55s Type 'Suchziel' into "suche.stichwort" TextField
+    t =    20.55s     Wait for ch.zielgerade.app to idle
+    t =    20.94s     Find the "suche.stichwort" TextField
+    t =    21.49s     Check for interrupting elements affecting "suche.stichwort" TextField
+    t =    21.65s     Synthesize event
+    t =    22.00s     Wait for ch.zielgerade.app to idle
+    t =    22.21s Waiting 10.0s for "treffer.Suchziel Gamma" Any to exist
+    t =    23.24s     Checking `Expect predicate `existsNoRetry == 1` for object "treffer.Suchziel Gamma" Any`
+    t =    23.24s         Checking existence of `"treffer.Suchziel Gamma" Any`
+    t =    23.92s Tap "treffer.Suchziel Gamma" Any
+    t =    23.92s     Wait for ch.zielgerade.app to idle
+    t =    23.93s     Find the "treffer.Suchziel Gamma" Any
+    t =    24.53s     Check for interrupting elements affecting "treffer.Suchziel Gamma" Button
+    t =    24.71s     Synthesize event
+    t =    25.01s     Wait for ch.zielgerade.app to idle
+    t =    25.60s Find the Target Application 'ch.zielgerade.app'
+    t =    26.30s Added attachment named 'ios-UC12-1b-suche'
+    t =    26.31s Tap "Verlinken" Button
+    t =    26.31s     Wait for ch.zielgerade.app to idle
+    t =    26.31s     Find the "Verlinken" Button
+    t =    26.70s     Check for interrupting elements affecting "Verlinken" Button
+    t =    26.95s     Synthesize event
+    t =    27.51s     Wait for ch.zielgerade.app to idle
+    t =    28.14s Waiting 10.0s for Any (First Match) to exist
+    t =    29.18s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.18s         Checking existence of `Any (First Match)`
+    t =    29.52s Checking existence of `"liste.UI-Test" Any`
+    t =    29.66s Find the Target Application 'ch.zielgerade.app'
+    t =    29.88s Added attachment named 'ios-UC12-1b-verlinkt'
+    t =    29.88s Tear Down
+    t =    29.88s     Terminate ch.zielgerade.app:26498
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (31.112 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' started.
+    t =     0.00s Start Test at 2026-12-21 21:55:20.459
+    t =     0.03s Set Up
+    t =     0.04s     Open ch.zielgerade.app
+    t =     0.04s         Launch ch.zielgerade.app
+2026-12-21 21:55:20.737 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:55:20.737 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.57s             Setting up automation session
+    t =     3.32s             Wait for ch.zielgerade.app to idle
+    t =     5.55s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     5.55s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.58s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.58s         Checking existence of `"neuesVorhaben" Button`
+    t =     6.72s Tap "neuesVorhaben" Button
+    t =     6.72s     Wait for ch.zielgerade.app to idle
+    t =     6.72s     Find the "neuesVorhaben" Button
+    t =     6.75s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     6.79s     Synthesize event
+    t =     7.10s     Wait for ch.zielgerade.app to idle
+    t =     8.58s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.66s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.66s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    10.02s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    11.08s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    11.08s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.44s Tap "vorhaben.bezeichnung" TextField
+    t =    11.44s     Wait for ch.zielgerade.app to idle
+    t =    11.44s     Find the "vorhaben.bezeichnung" TextField
+    t =    11.77s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    11.93s     Synthesize event
+    t =    12.25s     Wait for ch.zielgerade.app to idle
+    t =    12.37s Type 'Integration Epsilon' into "vorhaben.bezeichnung" TextField
+    t =    12.37s     Wait for ch.zielgerade.app to idle
+    t =    12.75s     Find the "vorhaben.bezeichnung" TextField
+    t =    13.22s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.34s     Synthesize event
+    t =    13.87s     Wait for ch.zielgerade.app to idle
+    t =    14.05s Tap "Sichern" Button
+    t =    14.05s     Wait for ch.zielgerade.app to idle
+    t =    14.06s     Find the "Sichern" Button
+    t =    14.40s     Check for interrupting elements affecting "Sichern" Button
+    t =    14.63s     Synthesize event
+    t =    14.95s     Wait for ch.zielgerade.app to idle
+    t =    16.81s Waiting 5.0s for "eckpunkt.plus" Any to exist
+    t =    17.83s     Checking `Expect predicate `existsNoRetry == 1` for object "eckpunkt.plus" Any`
+    t =    17.90s         Checking existence of `"eckpunkt.plus" Any`
+    t =    18.06s Tap "eckpunkt.plus" Any
+    t =    18.06s     Wait for ch.zielgerade.app to idle
+    t =    18.07s     Find the "eckpunkt.plus" Any
+    t =    18.14s     Check for interrupting elements affecting "eckpunkt.plus" Button
+    t =    18.32s     Synthesize event
+    t =    18.65s     Wait for ch.zielgerade.app to idle
+    t =    19.94s Waiting 5.0s for "Bestehende Erinnerung …" Button to exist
+    t =    20.96s     Checking `Expect predicate `existsNoRetry == 1` for object "Bestehende Erinnerung …" Button`
+    t =    20.96s         Checking existence of `"Bestehende Erinnerung …" Button`
+    t =    21.19s Find the Target Application 'ch.zielgerade.app'
+    t =    21.50s Added attachment named 'ios-UC12-1b-plus'
+    t =    21.50s Tap "Bestehende Erinnerung …" Button
+    t =    21.50s     Wait for ch.zielgerade.app to idle
+    t =    21.51s     Find the "Bestehende Erinnerung …" Button
+    t =    21.64s     Check for interrupting elements affecting "magnifyingglass" Button
+    t =    21.79s     Synthesize event
+    t =    22.31s     Wait for ch.zielgerade.app to idle
+    t =    23.90s Waiting 5.0s for "suche.stichwort" TextField to exist
+    t =    24.94s     Checking `Expect predicate `existsNoRetry == 1` for object "suche.stichwort" TextField`
+    t =    24.94s         Checking existence of `"suche.stichwort" TextField`
+    t =    26.64s Tap "suche.stichwort" TextField
+    t =    26.64s     Wait for ch.zielgerade.app to idle
+    t =    26.64s     Find the "suche.stichwort" TextField
+    t =    27.29s     Check for interrupting elements affecting "suche.stichwort" TextField
+    t =    27.48s     Synthesize event
+    t =    27.78s     Wait for ch.zielgerade.app to idle
+    t =    27.79s Type 'Suchziel' into "suche.stichwort" TextField
+    t =    27.79s     Wait for ch.zielgerade.app to idle
+    t =    27.79s     Find the "suche.stichwort" TextField
+    t =    28.78s     Check for interrupting elements affecting "suche.stichwort" TextField
+    t =    29.17s     Synthesize event
+    t =    29.52s     Wait for ch.zielgerade.app to idle
+    t =    29.74s Waiting 10.0s for "treffer.Suchziel Gamma" Any to exist
+    t =    30.89s     Checking `Expect predicate `existsNoRetry == 1` for object "treffer.Suchziel Gamma" Any`
+    t =    30.92s         Checking existence of `"treffer.Suchziel Gamma" Any`
+    t =    33.24s Tear Down
+    t =    33.24s     Terminate ch.zielgerade.app:27222
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (34.407 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' started.
+    t =     0.00s Start Test at 2026-12-21 21:55:54.871
+    t =     0.05s Set Up
+    t =     0.05s     Open ch.zielgerade.app
+    t =     0.05s         Launch ch.zielgerade.app
+2026-12-21 21:55:54.991 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:55:54.991 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.24s             Setting up automation session
+    t =     3.69s             Wait for ch.zielgerade.app to idle
+    t =     6.31s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     6.32s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     7.34s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     7.34s         Checking existence of `"neuesVorhaben" Button`
+    t =     9.76s Tap "neuesVorhaben" Button
+    t =     9.76s     Wait for ch.zielgerade.app to idle
+    t =     9.77s     Find the "neuesVorhaben" Button
+    t =     9.80s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     9.85s     Synthesize event
+    t =    10.19s     Wait for ch.zielgerade.app to idle
+    t =    12.73s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    13.79s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    13.79s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    14.14s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    15.15s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    15.15s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    15.56s Tap "vorhaben.bezeichnung" TextField
+    t =    15.56s     Wait for ch.zielgerade.app to idle
+    t =    15.56s     Find the "vorhaben.bezeichnung" TextField
+    t =    15.83s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    15.95s     Synthesize event
+    t =    16.29s     Wait for ch.zielgerade.app to idle
+    t =    16.30s Type 'Integration Alpha' into "vorhaben.bezeichnung" TextField
+    t =    16.30s     Wait for ch.zielgerade.app to idle
+    t =    16.30s     Find the "vorhaben.bezeichnung" TextField
+    t =    16.73s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    17.03s     Synthesize event
+    t =    17.51s     Wait for ch.zielgerade.app to idle
+    t =    17.71s Tap "Sichern" Button
+    t =    17.71s     Wait for ch.zielgerade.app to idle
+    t =    17.72s     Find the "Sichern" Button
+    t =    18.01s     Check for interrupting elements affecting "Sichern" Button
+    t =    18.19s     Synthesize event
+    t =    18.53s     Wait for ch.zielgerade.app to idle
+    t =    20.46s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    21.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    21.47s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    21.68s Tap "Aufgabe hinzufügen" Button
+    t =    21.68s     Wait for ch.zielgerade.app to idle
+    t =    21.69s     Find the "Aufgabe hinzufügen" Button
+    t =    21.85s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    21.93s     Synthesize event
+    t =    22.25s     Wait for ch.zielgerade.app to idle
+    t =    22.57s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    23.60s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    23.60s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    24.26s Tap "aufgabe.bezeichnung" TextField
+    t =    24.26s     Wait for ch.zielgerade.app to idle
+    t =    24.27s     Find the "aufgabe.bezeichnung" TextField
+    t =    24.69s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    24.85s     Synthesize event
+    t =    25.15s     Wait for ch.zielgerade.app to idle
+    t =    25.16s Type 'Erinnerung Eins' into "aufgabe.bezeichnung" TextField
+    t =    25.16s     Wait for ch.zielgerade.app to idle
+    t =    25.16s     Find the "aufgabe.bezeichnung" TextField
+    t =    25.54s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    25.81s     Synthesize event
+    t =    26.31s     Wait for ch.zielgerade.app to idle
+    t =    26.48s Tap "Sichern" Button
+    t =    26.49s     Wait for ch.zielgerade.app to idle
+    t =    26.51s     Find the "Sichern" Button
+    t =    27.32s     Check for interrupting elements affecting "Sichern" Button
+    t =    27.47s     Synthesize event
+    t =    27.94s     Wait for ch.zielgerade.app to idle
+    t =    28.78s Waiting 5.0s for Any (First Match) to exist
+    t =    29.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.81s         Checking existence of `Any (First Match)`
+    t =    30.29s Waiting 5.0s for "art.lokal" Any to exist
+    t =    31.34s     Checking `Expect predicate `existsNoRetry == 1` for object "art.lokal" Any`
+    t =    31.34s         Checking existence of `"art.lokal" Any`
+    t =    31.45s Waiting 5.0s for "aktionen.Erinnerung Eins" Any to exist
+    t =    32.47s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Erinnerung Eins" Any`
+    t =    32.47s         Checking existence of `"aktionen.Erinnerung Eins" Any`
+    t =    32.91s Tap "aktionen.Erinnerung Eins" Any
+    t =    32.91s     Wait for ch.zielgerade.app to idle
+    t =    32.92s     Find the "aktionen.Erinnerung Eins" Any
+    t =    33.19s     Check for interrupting elements affecting "aktionen.Erinnerung Eins" Button
+    t =    33.35s     Synthesize event
+    t =    33.66s     Wait for ch.zielgerade.app to idle
+    t =    34.04s Waiting 5.0s for "In Erinnerungen führen" Button to exist
+    t =    35.10s     Checking `Expect predicate `existsNoRetry == 1` for object "In Erinnerungen führen" Button`
+    t =    35.11s         Checking existence of `"In Erinnerungen führen" Button`
+    t =    35.41s Tap "In Erinnerungen führen" Button
+    t =    35.41s     Wait for ch.zielgerade.app to idle
+    t =    35.42s     Find the "In Erinnerungen führen" Button
+    t =    35.54s     Check for interrupting elements affecting "bell" Button
+    t =    35.64s     Synthesize event
+    t =    35.96s     Wait for ch.zielgerade.app to idle
+    t =    37.73s Waiting 10.0s for "art.erinnerung" Any to exist
+    t =    38.78s     Checking `Expect predicate `existsNoRetry == 1` for object "art.erinnerung" Any`
+    t =    38.78s         Checking existence of `"art.erinnerung" Any`
+    t =    38.91s Checking existence of `"liste.Integration Alpha" Any`
+    t =    39.02s Find the Target Application 'ch.zielgerade.app'
+    t =    39.29s Added attachment named 'ios-UC12-1-erinnerung'
+    t =    39.29s Waiting 5.0s for "aktionen.Erinnerung Eins" Any to exist
+    t =    40.33s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Erinnerung Eins" Any`
+    t =    40.33s         Checking existence of `"aktionen.Erinnerung Eins" Any`
+    t =    40.63s Tap "aktionen.Erinnerung Eins" Any
+    t =    40.63s     Wait for ch.zielgerade.app to idle
+    t =    40.66s     Find the "aktionen.Erinnerung Eins" Any
+    t =    41.01s     Check for interrupting elements affecting "aktionen.Erinnerung Eins" Button
+    t =    41.14s     Synthesize event
+    t =    41.70s     Wait for ch.zielgerade.app to idle
+    t =    42.74s Waiting 5.0s for "In Erinnerungen öffnen" Button to exist
+    t =    43.78s     Checking `Expect predicate `existsNoRetry == 1` for object "In Erinnerungen öffnen" Button`
+    t =    43.78s         Checking existence of `"In Erinnerungen öffnen" Button`
+    t =    43.87s Tap "In Erinnerungen öffnen" Button
+    t =    43.87s     Wait for ch.zielgerade.app to idle
+    t =    43.87s     Find the "In Erinnerungen öffnen" Button
+    t =    43.93s     Check for interrupting elements affecting "arrow.up.forward.app" Button
+    t =    44.02s     Synthesize event
+    t =    44.38s     Wait for ch.zielgerade.app to idle
+    t =    46.05s Wait for com.apple.reminders to become Running Foreground
+    t =    49.07s Find the Application 'com.apple.reminders'
+    t =    50.88s Added attachment named 'ios-UC12-d-erinnerungen-app-1'
+    t =    50.89s Checking existence of `"Continue" Button`
+    t =    50.98s Find the "Continue" Button
+    t =    51.08s Tap "Continue" Button
+    t =    51.08s     Wait for com.apple.reminders to idle
+    t =    51.41s     Find the "Continue" Button
+    t =    51.47s     Check for interrupting elements affecting "Continue" Button
+    t =    51.60s     Synthesize event
+    t =    51.96s     Wait for com.apple.reminders to idle
+    t =    54.49s Checking existence of `"Continue" Button`
+    t =    54.62s Checking existence of `"Fortfahren" Button`
+    t =    54.75s Checking existence of `"Weiter" Button`
+    t =    54.86s Checking existence of `"Not Now" Button`
+    t =    54.92s Find the "Not Now" Button
+    t =    54.96s Tap "Not Now" Button
+    t =    54.96s     Wait for com.apple.reminders to idle
+    t =    54.96s     Find the "Not Now" Button
+    t =    55.01s     Check for interrupting elements affecting "Not Now" Button
+    t =    55.21s     Synthesize event
+    t =    55.50s     Wait for com.apple.reminders to idle
+    t =    57.79s Checking existence of `"Continue" Button`
+    t =    57.96s Checking existence of `"Fortfahren" Button`
+    t =    58.02s Checking existence of `"Weiter" Button`
+    t =    58.10s Checking existence of `"Not Now" Button`
+    t =    58.16s Checking existence of `"Später" Button`
+    t =    58.22s Checking existence of `"Get Started" Button`
+    t =    58.28s Checking existence of `"OK" Button`
+    t =    58.34s Open ch.zielgerade.app
+    t =    58.34s     Activate ch.zielgerade.app
+    t =    58.80s         Wait for ch.zielgerade.app to idle
+    t =    58.81s Waiting 5.0s for "aktionen.Erinnerung Eins" Any to exist
+    t =    59.88s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Erinnerung Eins" Any`
+    t =    59.88s         Checking existence of `"aktionen.Erinnerung Eins" Any`
+    t =    60.81s Tap "aktionen.Erinnerung Eins" Any
+    t =    60.81s     Wait for ch.zielgerade.app to idle
+    t =    60.81s     Find the "aktionen.Erinnerung Eins" Any
+    t =    61.31s     Check for interrupting elements affecting "aktionen.Erinnerung Eins" Button
+    t =    61.53s     Synthesize event
+    t =    61.87s     Wait for ch.zielgerade.app to idle
+    t =    63.10s Waiting 5.0s for "In Erinnerungen öffnen" Button to exist
+    t =    64.14s     Checking `Expect predicate `existsNoRetry == 1` for object "In Erinnerungen öffnen" Button`
+    t =    64.14s         Checking existence of `"In Erinnerungen öffnen" Button`
+    t =    64.23s Tap "In Erinnerungen öffnen" Button
+    t =    64.23s     Wait for ch.zielgerade.app to idle
+    t =    64.23s     Find the "In Erinnerungen öffnen" Button
+    t =    64.31s     Check for interrupting elements affecting "arrow.up.forward.app" Button
+    t =    64.45s     Synthesize event
+    t =    64.85s     Wait for ch.zielgerade.app to idle
+    t =    66.09s Wait for com.apple.reminders to become Running Foreground
+    t =    69.09s Find the Application 'com.apple.reminders'
+    t =    69.27s Added attachment named 'ios-UC12-d-erinnerungen-app'
+    t =    69.27s Checking existence of `Any (First Match)`
+    t =    69.31s Added attachment named 'UC12-d-befund'
+    t =    69.31s Open ch.zielgerade.app
+    t =    69.31s     Activate ch.zielgerade.app
+    t =    69.58s         Wait for ch.zielgerade.app to idle
+    t =    69.59s Tear Down
+    t =    69.59s     Terminate ch.zielgerade.app:28747
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (71.143 seconds).
+Test Suite 'ErinnerungenUITests' passed at 2026-12-21 21:57:06.017.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 222.841 (222.854) seconds
+Test Suite 'Inkrement3UITests' started at 2026-12-21 21:57:06.019.
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_ADR0009_Geruest]' started.
+    t =     0.00s Start Test at 2026-12-21 21:57:06.020
+    t =     0.14s Set Up
+    t =     0.14s     Open ch.zielgerade.app
+    t =     0.14s         Launch ch.zielgerade.app
+2026-12-21 21:57:06.861 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:57:06.861 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.82s             Setting up automation session
+    t =     3.63s             Wait for ch.zielgerade.app to idle
+    t =     5.86s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     5.86s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.90s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.90s         Checking existence of `"neuesVorhaben" Button`
+    t =     6.96s Tap "neuesVorhaben" Button
+    t =     6.96s     Wait for ch.zielgerade.app to idle
+    t =     6.96s     Find the "neuesVorhaben" Button
+    t =     7.00s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     7.04s     Synthesize event
+    t =     7.35s     Wait for ch.zielgerade.app to idle
+    t =     8.87s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.92s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.92s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    10.21s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    11.23s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    11.23s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.48s Tap "vorhaben.bezeichnung" TextField
+    t =    11.48s     Wait for ch.zielgerade.app to idle
+    t =    11.49s     Find the "vorhaben.bezeichnung" TextField
+    t =    11.75s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    11.89s     Synthesize event
+    t =    12.20s     Wait for ch.zielgerade.app to idle
+    t =    12.20s Type 'Bedienung Gerüst' into "vorhaben.bezeichnung" TextField
+    t =    12.20s     Wait for ch.zielgerade.app to idle
+    t =    12.34s     Find the "vorhaben.bezeichnung" TextField
+    t =    13.06s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.26s     Synthesize event
+    t =    13.75s     Wait for ch.zielgerade.app to idle
+    t =    13.95s Tap "Sichern" Button
+    t =    13.95s     Wait for ch.zielgerade.app to idle
+    t =    13.96s     Find the "Sichern" Button
+    t =    14.38s     Check for interrupting elements affecting "Sichern" Button
+    t =    14.51s     Synthesize event
+    t =    14.82s     Wait for ch.zielgerade.app to idle
+    t =    16.54s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    17.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    17.57s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    17.78s Tap "Aufgabe hinzufügen" Button
+    t =    17.78s     Wait for ch.zielgerade.app to idle
+    t =    17.79s     Find the "Aufgabe hinzufügen" Button
+    t =    17.97s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    18.06s     Synthesize event
+    t =    18.37s     Wait for ch.zielgerade.app to idle
+    t =    18.82s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    19.91s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    19.91s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    20.41s Tap "aufgabe.bezeichnung" TextField
+    t =    20.41s     Wait for ch.zielgerade.app to idle
+    t =    20.41s     Find the "aufgabe.bezeichnung" TextField
+    t =    20.85s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    20.99s     Synthesize event
+    t =    21.30s     Wait for ch.zielgerade.app to idle
+    t =    21.30s Type 'Erste Aufgabe' into "aufgabe.bezeichnung" TextField
+    t =    21.30s     Wait for ch.zielgerade.app to idle
+    t =    21.33s     Find the "aufgabe.bezeichnung" TextField
+    t =    21.91s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    22.04s     Synthesize event
+    t =    22.46s     Wait for ch.zielgerade.app to idle
+    t =    22.60s Tap "Sichern" Button
+    t =    22.60s     Wait for ch.zielgerade.app to idle
+    t =    22.60s     Find the "Sichern" Button
+    t =    22.93s     Check for interrupting elements affecting "Sichern" Button
+    t =    23.07s     Synthesize event
+    t =    23.42s     Wait for ch.zielgerade.app to idle
+    t =    24.21s Waiting 5.0s for Any (First Match) to exist
+    t =    25.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.25s         Checking existence of `Any (First Match)`
+    t =    25.54s Tap "Aufgabe hinzufügen" Button
+    t =    25.54s     Wait for ch.zielgerade.app to idle
+    t =    25.55s     Find the "Aufgabe hinzufügen" Button
+    t =    25.77s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    25.91s     Synthesize event
+    t =    26.21s     Wait for ch.zielgerade.app to idle
+    t =    26.38s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    27.47s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    27.47s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    27.95s Tap "aufgabe.bezeichnung" TextField
+    t =    27.95s     Wait for ch.zielgerade.app to idle
+    t =    27.96s     Find the "aufgabe.bezeichnung" TextField
+    t =    28.31s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    28.45s     Synthesize event
+    t =    28.79s     Wait for ch.zielgerade.app to idle
+    t =    28.81s Type 'Zweite Aufgabe' into "aufgabe.bezeichnung" TextField
+    t =    28.81s     Wait for ch.zielgerade.app to idle
+    t =    29.21s     Find the "aufgabe.bezeichnung" TextField
+    t =    29.53s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    29.70s     Synthesize event
+    t =    30.17s     Wait for ch.zielgerade.app to idle
+    t =    30.33s Tap "Sichern" Button
+    t =    30.33s     Wait for ch.zielgerade.app to idle
+    t =    30.34s     Find the "Sichern" Button
+    t =    30.61s     Check for interrupting elements affecting "Sichern" Button
+    t =    30.78s     Synthesize event
+    t =    31.13s     Wait for ch.zielgerade.app to idle
+    t =    31.92s Waiting 5.0s for Any (First Match) to exist
+    t =    32.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    32.97s         Checking existence of `Any (First Match)`
+    t =    33.18s Waiting 5.0s for "info.Erste Aufgabe" Any to exist
+    t =    34.23s     Checking `Expect predicate `existsNoRetry == 1` for object "info.Erste Aufgabe" Any`
+    t =    34.23s         Checking existence of `"info.Erste Aufgabe" Any`
+    t =    34.50s Tap "info.Erste Aufgabe" Any
+    t =    34.50s     Wait for ch.zielgerade.app to idle
+    t =    34.50s     Find the "info.Erste Aufgabe" Any
+    t =    34.85s     Check for interrupting elements affecting "info.Erste Aufgabe" Button
+    t =    35.03s     Synthesize event
+    t =    35.35s     Wait for ch.zielgerade.app to idle
+    t =    35.51s Waiting 5.0s for "inspektor.aufgabe.bezeichnung" TextField to exist
+    t =    36.54s     Checking `Expect predicate `existsNoRetry == 1` for object "inspektor.aufgabe.bezeichnung" TextField`
+    t =    36.54s         Checking existence of `"inspektor.aufgabe.bezeichnung" TextField`
+    t =    36.71s Find the Target Application 'ch.zielgerade.app'
+    t =    36.96s Added attachment named 'ios-ADR0009-geruest'
+    t =    36.96s Tear Down
+    t =    36.96s     Terminate ch.zielgerade.app:31297
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (38.297 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' started.
+    t =     0.00s Start Test at 2026-12-21 21:57:44.318
+2026-12-21 21:57:44.394 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:57:44.394 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.05s Set Up
+    t =     0.05s     Open ch.zielgerade.app
+    t =     0.05s         Launch ch.zielgerade.app
+    t =     0.98s             Setting up automation session
+    t =     2.79s             Wait for ch.zielgerade.app to idle
+    t =     4.67s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     4.67s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     5.71s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     5.71s         Checking existence of `"neuesVorhaben" Button`
+    t =     5.78s Tap "neuesVorhaben" Button
+    t =     5.78s     Wait for ch.zielgerade.app to idle
+    t =     5.78s     Find the "neuesVorhaben" Button
+    t =     5.82s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     5.86s     Synthesize event
+    t =     6.17s     Wait for ch.zielgerade.app to idle
+    t =     7.30s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     8.35s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     8.35s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     8.59s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.63s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.63s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     9.92s Tap "vorhaben.bezeichnung" TextField
+    t =     9.92s     Wait for ch.zielgerade.app to idle
+    t =     9.92s     Find the "vorhaben.bezeichnung" TextField
+    t =    10.15s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    10.27s     Synthesize event
+    t =    10.58s     Wait for ch.zielgerade.app to idle
+    t =    10.58s Type 'Bedienung Abhaken' into "vorhaben.bezeichnung" TextField
+    t =    10.58s     Wait for ch.zielgerade.app to idle
+    t =    10.58s     Find the "vorhaben.bezeichnung" TextField
+    t =    10.97s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    11.33s     Synthesize event
+    t =    11.83s     Wait for ch.zielgerade.app to idle
+    t =    12.06s Tap "Sichern" Button
+    t =    12.06s     Wait for ch.zielgerade.app to idle
+    t =    12.07s     Find the "Sichern" Button
+    t =    12.33s     Check for interrupting elements affecting "Sichern" Button
+    t =    12.50s     Synthesize event
+    t =    12.83s     Wait for ch.zielgerade.app to idle
+    t =    14.43s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    15.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    15.47s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    15.67s Tap "Aufgabe hinzufügen" Button
+    t =    15.67s     Wait for ch.zielgerade.app to idle
+    t =    15.67s     Find the "Aufgabe hinzufügen" Button
+    t =    15.88s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    15.95s     Synthesize event
+    t =    16.25s     Wait for ch.zielgerade.app to idle
+    t =    16.41s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    17.47s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    17.47s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    17.77s Tap "aufgabe.bezeichnung" TextField
+    t =    17.77s     Wait for ch.zielgerade.app to idle
+    t =    17.77s     Find the "aufgabe.bezeichnung" TextField
+    t =    18.01s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    18.15s     Synthesize event
+    t =    18.45s     Wait for ch.zielgerade.app to idle
+    t =    18.45s Type 'Abhaken Eins' into "aufgabe.bezeichnung" TextField
+    t =    18.45s     Wait for ch.zielgerade.app to idle
+    t =    18.46s     Find the "aufgabe.bezeichnung" TextField
+    t =    18.91s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    19.15s     Synthesize event
+    t =    19.55s     Wait for ch.zielgerade.app to idle
+    t =    19.70s Tap "Sichern" Button
+    t =    19.70s     Wait for ch.zielgerade.app to idle
+    t =    19.70s     Find the "Sichern" Button
+    t =    19.92s     Check for interrupting elements affecting "Sichern" Button
+    t =    20.04s     Synthesize event
+    t =    20.41s     Wait for ch.zielgerade.app to idle
+    t =    21.19s Waiting 5.0s for Any (First Match) to exist
+    t =    22.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    22.23s         Checking existence of `Any (First Match)`
+    t =    22.45s Waiting 5.0s for "art.lokal" Any to exist
+    t =    23.47s     Checking `Expect predicate `existsNoRetry == 1` for object "art.lokal" Any`
+    t =    23.47s         Checking existence of `"art.lokal" Any`
+    t =    23.85s Tap "art.lokal" Any
+    t =    23.85s     Wait for ch.zielgerade.app to idle
+    t =    23.86s     Find the "art.lokal" Any
+    t =    24.14s     Check for interrupting elements affecting "art.lokal" Button
+    t =    24.24s     Synthesize event
+    t =    24.53s     Wait for ch.zielgerade.app to idle
+    t =    25.56s Checking `Expect predicate `label == "Wieder öffnen"` for object "art.lokal" Button`
+    t =    25.56s     Find the "art.lokal" Button
+    t =    25.87s Waiting 5.0s for Any (First Match) to exist
+    t =    26.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.89s         Checking existence of `Any (First Match)`
+    t =    27.07s Find the Target Application 'ch.zielgerade.app'
+    t =    27.32s Added attachment named 'ios-UC04-erledigt'
+    t =    27.33s Tap "art.lokal" Button
+    t =    27.33s     Wait for ch.zielgerade.app to idle
+    t =    27.33s     Find the "art.lokal" Button
+    t =    27.56s     Check for interrupting elements affecting "art.lokal" Button
+    t =    27.69s     Synthesize event
+    t =    28.00s     Wait for ch.zielgerade.app to idle
+    t =    29.04s Checking `Expect predicate `label == "Abhaken"` for object "art.lokal" Button`
+    t =    29.04s     Find the "art.lokal" Button
+    t =    29.42s Tear Down
+    t =    29.42s     Terminate ch.zielgerade.app:32735
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (30.505 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' started.
+    t =     0.00s Start Test at 2026-12-21 21:58:14.824
+    t =     0.03s Set Up
+    t =     0.03s     Open ch.zielgerade.app
+    t =     0.03s         Launch ch.zielgerade.app
+2026-12-21 21:58:14.894 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:58:14.894 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.89s             Setting up automation session
+    t =     2.35s             Wait for ch.zielgerade.app to idle
+    t =     4.12s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     4.13s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     5.18s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     5.18s         Checking existence of `"neuesVorhaben" Button`
+    t =     5.26s Tap "neuesVorhaben" Button
+    t =     5.26s     Wait for ch.zielgerade.app to idle
+    t =     5.26s     Find the "neuesVorhaben" Button
+    t =     5.30s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     5.35s     Synthesize event
+    t =     5.65s     Wait for ch.zielgerade.app to idle
+    t =     7.20s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     8.25s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     8.25s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     8.56s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.59s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.59s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    10.08s Tap "vorhaben.bezeichnung" TextField
+    t =    10.08s     Wait for ch.zielgerade.app to idle
+    t =    10.08s     Find the "vorhaben.bezeichnung" TextField
+    t =    10.59s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    10.72s     Synthesize event
+    t =    11.02s     Wait for ch.zielgerade.app to idle
+    t =    11.10s Type 'Bedienung Vorhaben' into "vorhaben.bezeichnung" TextField
+    t =    11.10s     Wait for ch.zielgerade.app to idle
+    t =    11.10s     Find the "vorhaben.bezeichnung" TextField
+    t =    12.08s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    12.23s     Synthesize event
+    t =    12.77s     Wait for ch.zielgerade.app to idle
+    t =    12.97s Tap "Sichern" Button
+    t =    12.97s     Wait for ch.zielgerade.app to idle
+    t =    12.98s     Find the "Sichern" Button
+    t =    13.43s     Check for interrupting elements affecting "Sichern" Button
+    t =    13.60s     Synthesize event
+    t =    13.93s     Wait for ch.zielgerade.app to idle
+    t =    15.60s Waiting 5.0s for "vorhaben.bearbeiten" Button to exist
+    t =    16.63s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bearbeiten" Button`
+    t =    16.63s         Checking existence of `"vorhaben.bearbeiten" Button`
+    t =    16.85s Tap "vorhaben.bearbeiten" Button
+    t =    16.85s     Wait for ch.zielgerade.app to idle
+    t =    16.86s     Find the "vorhaben.bearbeiten" Button
+    t =    17.05s     Check for interrupting elements affecting "vorhaben.bearbeiten" Button
+    t =    17.12s     Synthesize event
+    t =    17.44s     Wait for ch.zielgerade.app to idle
+    t =    17.60s Waiting 5.0s for "inspektor.vorhaben.bezeichnung" TextField to exist
+    t =    18.63s     Checking `Expect predicate `existsNoRetry == 1` for object "inspektor.vorhaben.bezeichnung" TextField`
+    t =    18.63s         Checking existence of `"inspektor.vorhaben.bezeichnung" TextField`
+    t =    19.12s Tap "inspektor.vorhaben.bezeichnung" TextField
+    t =    19.12s     Wait for ch.zielgerade.app to idle
+    t =    19.13s     Find the "inspektor.vorhaben.bezeichnung" TextField
+    t =    19.54s     Check for interrupting elements affecting "inspektor.vorhaben.bezeichnung" TextField
+    t =    19.83s     Synthesize event
+    t =    20.13s     Wait for ch.zielgerade.app to idle
+    t =    20.67s Type '...' into "inspektor.vorhaben.bezeichnung" TextField
+    t =    20.67s     Wait for ch.zielgerade.app to idle
+    t =    21.03s     Find the "inspektor.vorhaben.bezeichnung" TextField
+    t =    21.55s     Check for interrupting elements affecting "inspektor.vorhaben.bezeichnung" TextField
+    t =    21.71s     Synthesize event
+    t =    22.25s     Wait for ch.zielgerade.app to idle
+    t =    22.91s Type 'X' into "inspektor.vorhaben.bezeichnung" TextField
+    t =    22.91s     Wait for ch.zielgerade.app to idle
+    t =    22.92s     Find the "inspektor.vorhaben.bezeichnung" TextField
+    t =    23.33s     Check for interrupting elements affecting "inspektor.vorhaben.bezeichnung" TextField
+    t =    23.55s     Synthesize event
+    t =    23.78s     Wait for ch.zielgerade.app to idle
+    t =    23.79s Waiting 5.0s for "feldhinweis" Any to exist
+    t =    24.84s     Checking `Expect predicate `existsNoRetry == 1` for object "feldhinweis" Any`
+    t =    24.84s         Checking existence of `"feldhinweis" Any`
+    t =    25.04s Find the Target Application 'ch.zielgerade.app'
+    t =    25.45s Added attachment named 'ios-UC08-5a-zu-kurz'
+    t =    25.45s Type 'y Vorhaben' into "inspektor.vorhaben.bezeichnung" TextField
+    t =    25.45s     Wait for ch.zielgerade.app to idle
+    t =    25.45s     Find the "inspektor.vorhaben.bezeichnung" TextField
+    t =    25.86s     Check for interrupting elements affecting "inspektor.vorhaben.bezeichnung" TextField
+    t =    26.02s     Synthesize event
+    t =    26.39s     Wait for ch.zielgerade.app to idle
+    t =    26.40s Waiting 2.0s for "feldhinweis" Any to exist
+    t =    27.43s     Checking `Expect predicate `existsNoRetry == 1` for object "feldhinweis" Any`
+    t =    27.43s         Checking existence of `"feldhinweis" Any`
+    t =    27.60s         Capturing element debug description
+    t =    28.40s     Checking `Expect predicate `existsNoRetry == 1` for object "feldhinweis" Any`
+    t =    28.41s         Checking existence of `"feldhinweis" Any`
+    t =    28.54s         Capturing element debug description
+    t =    28.54s     Checking existence of `"feldhinweis" Any`
+    t =    28.71s Collecting debug information to assist test failure triage
+    t =    28.71s     Requesting snapshot of accessibility hierarchy for app with pid 34203
+    t =    29.00s Find the Target Application 'ch.zielgerade.app'
+    t =    29.37s Added attachment named 'ios-UC08-inspektor'
+    t =    29.37s Tear Down
+    t =    29.37s     Terminate ch.zielgerade.app:34203
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (30.489 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' started.
+    t =     0.00s Start Test at 2026-12-21 21:58:45.313
+2026-12-21 21:58:45.379 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:58:45.379 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.04s Set Up
+    t =     0.04s     Open ch.zielgerade.app
+    t =     0.04s         Launch ch.zielgerade.app
+    t =     0.75s             Setting up automation session
+    t =     3.16s             Wait for ch.zielgerade.app to idle
+    t =     5.02s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     5.02s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.03s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.03s         Checking existence of `"neuesVorhaben" Button`
+    t =     6.13s Tap "neuesVorhaben" Button
+    t =     6.13s     Wait for ch.zielgerade.app to idle
+    t =     6.14s     Find the "neuesVorhaben" Button
+    t =     6.20s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     6.29s     Synthesize event
+    t =     6.61s     Wait for ch.zielgerade.app to idle
+    t =     8.15s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.21s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.21s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     9.71s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    10.75s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    10.75s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.01s Tap "vorhaben.bezeichnung" TextField
+    t =    11.01s     Wait for ch.zielgerade.app to idle
+    t =    11.02s     Find the "vorhaben.bezeichnung" TextField
+    t =    11.29s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    11.42s     Synthesize event
+    t =    11.74s     Wait for ch.zielgerade.app to idle
+    t =    11.84s Type 'Bedienung Priorität' into "vorhaben.bezeichnung" TextField
+    t =    11.84s     Wait for ch.zielgerade.app to idle
+    t =    12.23s     Find the "vorhaben.bezeichnung" TextField
+    t =    13.02s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    13.26s     Synthesize event
+    t =    13.80s     Wait for ch.zielgerade.app to idle
+    t =    14.12s Tap "Sichern" Button
+    t =    14.12s     Wait for ch.zielgerade.app to idle
+    t =    14.13s     Find the "Sichern" Button
+    t =    14.78s     Check for interrupting elements affecting "Sichern" Button
+    t =    15.09s     Synthesize event
+    t =    15.44s     Wait for ch.zielgerade.app to idle
+    t =    17.42s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    18.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    18.43s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    18.70s Tap "Aufgabe hinzufügen" Button
+    t =    18.70s     Wait for ch.zielgerade.app to idle
+    t =    18.70s     Find the "Aufgabe hinzufügen" Button
+    t =    18.92s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    19.00s     Synthesize event
+    t =    19.31s     Wait for ch.zielgerade.app to idle
+    t =    19.56s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    20.63s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    20.63s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    21.26s Tap "aufgabe.bezeichnung" TextField
+    t =    21.26s     Wait for ch.zielgerade.app to idle
+    t =    21.27s     Find the "aufgabe.bezeichnung" TextField
+    t =    21.60s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    21.78s     Synthesize event
+    t =    22.07s     Wait for ch.zielgerade.app to idle
+    t =    22.08s Type 'Wichtig' into "aufgabe.bezeichnung" TextField
+    t =    22.08s     Wait for ch.zielgerade.app to idle
+    t =    22.12s     Find the "aufgabe.bezeichnung" TextField
+    t =    22.87s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    23.02s     Synthesize event
+    t =    23.35s     Wait for ch.zielgerade.app to idle
+    t =    23.59s Tap "Sichern" Button
+    t =    23.59s     Wait for ch.zielgerade.app to idle
+    t =    23.59s     Find the "Sichern" Button
+    t =    23.90s     Check for interrupting elements affecting "Sichern" Button
+    t =    24.04s     Synthesize event
+    t =    24.37s     Wait for ch.zielgerade.app to idle
+    t =    25.18s Waiting 5.0s for Any (First Match) to exist
+    t =    26.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    26.21s         Checking existence of `Any (First Match)`
+    t =    26.46s Waiting 5.0s for "prioritaet.Wichtig" Any to exist
+    t =    27.49s     Checking `Expect predicate `existsNoRetry == 1` for object "prioritaet.Wichtig" Any`
+    t =    27.49s         Checking existence of `"prioritaet.Wichtig" Any`
+    t =    27.81s Tap "prioritaet.Wichtig" Any
+    t =    27.81s     Wait for ch.zielgerade.app to idle
+    t =    27.81s     Find the "prioritaet.Wichtig" Any
+    t =    28.29s     Check for interrupting elements affecting "prioritaet.Wichtig" Button
+    t =    28.47s     Synthesize event
+    t =    28.77s     Wait for ch.zielgerade.app to idle
+    t =    30.12s Waiting 5.0s for "hoch" Button to exist
+    t =    31.17s     Checking `Expect predicate `existsNoRetry == 1` for object "hoch" Button`
+    t =    31.17s         Checking existence of `"hoch" Button`
+    t =    31.26s Tap "hoch" Button
+    t =    31.26s     Wait for ch.zielgerade.app to idle
+    t =    31.27s     Find the "hoch" Button
+    t =    31.33s     Check for interrupting elements affecting "hoch" Button
+    t =    31.49s     Synthesize event
+    t =    31.79s     Wait for ch.zielgerade.app to idle
+    t =    33.89s Waiting 5.0s for Any (First Match) to exist
+    t =    34.95s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    34.95s         Checking existence of `Any (First Match)`
+    t =    35.19s Find the Target Application 'ch.zielgerade.app'
+    t =    35.49s Added attachment named 'ios-UC13-prioritaet'
+    t =    35.49s Tear Down
+    t =    35.49s     Terminate ch.zielgerade.app:35548
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (36.752 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' started.
+    t =     0.00s Start Test at 2026-12-21 21:59:22.068
+    t =     0.07s Set Up
+    t =     0.07s     Open ch.zielgerade.app
+    t =     0.07s         Launch ch.zielgerade.app
+2026-12-21 21:59:22.145 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 21:59:22.145 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.15s             Setting up automation session
+    t =     4.41s             Wait for ch.zielgerade.app to idle
+    t =     6.46s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     6.46s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     7.47s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     7.47s         Checking existence of `"neuesVorhaben" Button`
+    t =     7.56s Tap "neuesVorhaben" Button
+    t =     7.56s     Wait for ch.zielgerade.app to idle
+    t =     7.56s     Find the "neuesVorhaben" Button
+    t =     7.59s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     7.62s     Synthesize event
+    t =     7.94s     Wait for ch.zielgerade.app to idle
+    t =     9.70s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    10.74s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    10.74s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.05s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    12.07s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    12.07s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    12.31s Tap "vorhaben.bezeichnung" TextField
+    t =    12.31s     Wait for ch.zielgerade.app to idle
+    t =    12.31s     Find the "vorhaben.bezeichnung" TextField
+    t =    12.55s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    12.69s     Synthesize event
+    t =    13.00s     Wait for ch.zielgerade.app to idle
+    t =    13.12s Type 'Bedienung Umbenenn...' into "vorhaben.bezeichnung" TextField
+    t =    13.12s     Wait for ch.zielgerade.app to idle
+    t =    13.52s     Find the "vorhaben.bezeichnung" TextField
+    t =    14.15s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    14.28s     Synthesize event
+    t =    14.86s     Wait for ch.zielgerade.app to idle
+    t =    15.17s Tap "Sichern" Button
+    t =    15.17s     Wait for ch.zielgerade.app to idle
+    t =    15.19s     Find the "Sichern" Button
+    t =    15.61s     Check for interrupting elements affecting "Sichern" Button
+    t =    15.84s     Synthesize event
+    t =    16.18s     Wait for ch.zielgerade.app to idle
+    t =    18.39s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    19.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    19.49s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    19.99s Tap "Aufgabe hinzufügen" Button
+    t =    19.99s     Wait for ch.zielgerade.app to idle
+    t =    20.00s     Find the "Aufgabe hinzufügen" Button
+    t =    20.32s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    20.43s     Synthesize event
+    t =    20.77s     Wait for ch.zielgerade.app to idle
+    t =    21.20s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    22.28s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    22.28s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    23.14s Tap "aufgabe.bezeichnung" TextField
+    t =    23.14s     Wait for ch.zielgerade.app to idle
+    t =    23.15s     Find the "aufgabe.bezeichnung" TextField
+    t =    23.73s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    23.88s     Synthesize event
+    t =    24.21s     Wait for ch.zielgerade.app to idle
+    t =    24.24s Type 'Alter Name' into "aufgabe.bezeichnung" TextField
+    t =    24.24s     Wait for ch.zielgerade.app to idle
+    t =    24.64s     Find the "aufgabe.bezeichnung" TextField
+    t =    25.51s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    25.68s     Synthesize event
+    t =    26.06s     Wait for ch.zielgerade.app to idle
+    t =    26.25s Tap "Sichern" Button
+    t =    26.25s     Wait for ch.zielgerade.app to idle
+    t =    26.26s     Find the "Sichern" Button
+    t =    26.87s     Check for interrupting elements affecting "Sichern" Button
+    t =    27.00s     Synthesize event
+    t =    27.41s     Wait for ch.zielgerade.app to idle
+    t =    28.20s Waiting 5.0s for Any (First Match) to exist
+    t =    29.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    29.22s         Checking existence of `Any (First Match)`
+    t =    29.67s Waiting 5.0s for "aktionen.Alter Name" Any to exist
+    t =    30.72s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Alter Name" Any`
+    t =    30.72s         Checking existence of `"aktionen.Alter Name" Any`
+    t =    31.30s Tap "aktionen.Alter Name" Any
+    t =    31.30s     Wait for ch.zielgerade.app to idle
+    t =    31.31s     Find the "aktionen.Alter Name" Any
+    t =    31.82s     Check for interrupting elements affecting "aktionen.Alter Name" Button
+    t =    32.06s     Synthesize event
+    t =    32.37s     Wait for ch.zielgerade.app to idle
+    t =    33.73s Waiting 5.0s for "Umbenennen" Button to exist
+    t =    34.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Umbenennen" Button`
+    t =    34.77s         Checking existence of `"Umbenennen" Button`
+    t =    34.86s Tap "Umbenennen" Button
+    t =    34.86s     Wait for ch.zielgerade.app to idle
+    t =    34.86s     Find the "Umbenennen" Button
+    t =    34.94s     Check for interrupting elements affecting "pencil" Button
+    t =    35.07s     Synthesize event
+    t =    35.38s     Wait for ch.zielgerade.app to idle
+    t =    37.02s Waiting 5.0s for "zeile.bezeichnung" TextField to exist
+    t =    38.02s     Checking `Expect predicate `existsNoRetry == 1` for object "zeile.bezeichnung" TextField`
+    t =    38.02s         Checking existence of `"zeile.bezeichnung" TextField`
+    t =    38.45s Type '' into "zeile.bezeichnung" TextField
+    t =    38.45s     Wait for ch.zielgerade.app to idle
+    t =    38.45s     Find the "zeile.bezeichnung" TextField
+    t =    38.78s     Check for interrupting elements affecting "zeile.bezeichnung" TextField
+    t =    38.90s     Synthesize event
+    t =    39.31s     Wait for ch.zielgerade.app to idle
+    t =    39.68s Type 'Neuer Name
+' into "zeile.bezeichnung" TextField
+    t =    39.68s     Wait for ch.zielgerade.app to idle
+    t =    39.69s     Find the "zeile.bezeichnung" TextField
+    t =    40.03s     Check for interrupting elements affecting "zeile.bezeichnung" TextField
+    t =    40.14s     Synthesize event
+    t =    40.54s     Wait for ch.zielgerade.app to idle
+    t =    40.59s Waiting 5.0s for Any (First Match) to exist
+    t =    41.62s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.62s         Checking existence of `Any (First Match)`
+    t =    41.86s Checking existence of `Any (First Match)`
+    t =    42.22s Find the Target Application 'ch.zielgerade.app'
+    t =    42.49s Added attachment named 'ios-UC13-umbenannt'
+    t =    42.49s Tear Down
+    t =    42.49s     Terminate ch.zielgerade.app:36961
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (43.578 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' started.
+    t =     0.00s Start Test at 2026-12-21 22:00:05.648
+    t =     0.05s Set Up
+    t =     0.05s     Open ch.zielgerade.app
+    t =     0.05s         Launch ch.zielgerade.app
+2026-12-21 22:00:05.731 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 22:00:05.731 xcodebuild[13598:43851] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.84s             Setting up automation session
+    t =     3.24s             Wait for ch.zielgerade.app to idle
+    t =     5.35s     Wait for ch.zielgerade.app to become Running Foreground
+    t =     5.36s Waiting 10.0s for "neuesVorhaben" Button to exist
+    t =     6.36s     Checking `Expect predicate `existsNoRetry == 1` for object "neuesVorhaben" Button`
+    t =     6.36s         Checking existence of `"neuesVorhaben" Button`
+    t =     6.43s Tap "neuesVorhaben" Button
+    t =     6.43s     Wait for ch.zielgerade.app to idle
+    t =     6.44s     Find the "neuesVorhaben" Button
+    t =     6.47s     Check for interrupting elements affecting "neuesVorhaben" Button
+    t =     6.51s     Synthesize event
+    t =     6.81s     Wait for ch.zielgerade.app to idle
+    t =     8.38s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =     9.40s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =     9.41s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =     9.69s Waiting 5.0s for "vorhaben.bezeichnung" TextField to exist
+    t =    10.72s     Checking `Expect predicate `existsNoRetry == 1` for object "vorhaben.bezeichnung" TextField`
+    t =    10.72s         Checking existence of `"vorhaben.bezeichnung" TextField`
+    t =    11.12s Tap "vorhaben.bezeichnung" TextField
+    t =    11.12s     Wait for ch.zielgerade.app to idle
+    t =    11.12s     Find the "vorhaben.bezeichnung" TextField
+    t =    11.48s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    11.62s     Synthesize event
+    t =    11.95s     Wait for ch.zielgerade.app to idle
+    t =    12.03s Type 'Bedienung Entfernen' into "vorhaben.bezeichnung" TextField
+    t =    12.03s     Wait for ch.zielgerade.app to idle
+    t =    12.42s     Find the "vorhaben.bezeichnung" TextField
+    t =    12.86s     Check for interrupting elements affecting "vorhaben.bezeichnung" TextField
+    t =    12.98s     Synthesize event
+    t =    13.51s     Wait for ch.zielgerade.app to idle
+    t =    13.63s Tap "Sichern" Button
+    t =    13.63s     Wait for ch.zielgerade.app to idle
+    t =    13.64s     Find the "Sichern" Button
+    t =    14.01s     Check for interrupting elements affecting "Sichern" Button
+    t =    14.17s     Synthesize event
+    t =    14.49s     Wait for ch.zielgerade.app to idle
+    t =    16.33s Waiting 5.0s for "Aufgabe hinzufügen" Button to exist
+    t =    17.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Aufgabe hinzufügen" Button`
+    t =    17.36s         Checking existence of `"Aufgabe hinzufügen" Button`
+    t =    17.52s Tap "Aufgabe hinzufügen" Button
+    t =    17.52s     Wait for ch.zielgerade.app to idle
+    t =    17.53s     Find the "Aufgabe hinzufügen" Button
+    t =    17.73s     Check for interrupting elements affecting "Aufgabe hinzufügen" Button
+    t =    17.80s     Synthesize event
+    t =    18.11s     Wait for ch.zielgerade.app to idle
+    t =    18.37s Waiting 5.0s for "aufgabe.bezeichnung" TextField to exist
+    t =    19.43s     Checking `Expect predicate `existsNoRetry == 1` for object "aufgabe.bezeichnung" TextField`
+    t =    19.43s         Checking existence of `"aufgabe.bezeichnung" TextField`
+    t =    19.93s Tap "aufgabe.bezeichnung" TextField
+    t =    19.93s     Wait for ch.zielgerade.app to idle
+    t =    19.95s     Find the "aufgabe.bezeichnung" TextField
+    t =    20.33s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    20.48s     Synthesize event
+    t =    20.78s     Wait for ch.zielgerade.app to idle
+    t =    20.97s Type 'Wegwerfen' into "aufgabe.bezeichnung" TextField
+    t =    20.97s     Wait for ch.zielgerade.app to idle
+    t =    21.23s     Find the "aufgabe.bezeichnung" TextField
+    t =    21.68s     Check for interrupting elements affecting "aufgabe.bezeichnung" TextField
+    t =    21.83s     Synthesize event
+    t =    22.19s     Wait for ch.zielgerade.app to idle
+    t =    22.39s Tap "Sichern" Button
+    t =    22.39s     Wait for ch.zielgerade.app to idle
+    t =    22.39s     Find the "Sichern" Button
+    t =    22.68s     Check for interrupting elements affecting "Sichern" Button
+    t =    22.85s     Synthesize event
+    t =    23.18s     Wait for ch.zielgerade.app to idle
+    t =    24.00s Waiting 5.0s for Any (First Match) to exist
+    t =    25.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    25.04s         Checking existence of `Any (First Match)`
+    t =    25.26s Waiting 5.0s for "aktionen.Wegwerfen" Any to exist
+    t =    26.30s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Wegwerfen" Any`
+    t =    26.30s         Checking existence of `"aktionen.Wegwerfen" Any`
+    t =    26.57s Tap "aktionen.Wegwerfen" Any
+    t =    26.57s     Wait for ch.zielgerade.app to idle
+    t =    26.57s     Find the "aktionen.Wegwerfen" Any
+    t =    26.78s     Check for interrupting elements affecting "aktionen.Wegwerfen" Button
+    t =    26.92s     Synthesize event
+    t =    27.21s     Wait for ch.zielgerade.app to idle
+    t =    28.50s Waiting 5.0s for "Entfernen" Button to exist
+    t =    29.51s     Checking `Expect predicate `existsNoRetry == 1` for object "Entfernen" Button`
+    t =    29.52s         Checking existence of `"Entfernen" Button`
+    t =    29.61s Tap "Entfernen" Button
+    t =    29.61s     Wait for ch.zielgerade.app to idle
+    t =    29.61s     Find the "Entfernen" Button
+    t =    29.69s     Check for interrupting elements affecting "trash" Button
+    t =    29.82s     Synthesize event
+    t =    30.18s     Wait for ch.zielgerade.app to idle
+    t =    31.70s Waiting 5.0s for "rueckgaengig" Button to exist
+    t =    32.74s     Checking `Expect predicate `existsNoRetry == 1` for object "rueckgaengig" Button`
+    t =    32.74s         Checking existence of `"rueckgaengig" Button`
+    t =    32.86s Tap "rueckgaengig" Button
+    t =    32.87s     Wait for ch.zielgerade.app to idle
+    t =    32.87s     Find the "rueckgaengig" Button
+    t =    32.99s     Check for interrupting elements affecting "rueckgaengig" Button
+    t =    33.09s     Synthesize event
+    t =    33.39s     Wait for ch.zielgerade.app to idle
+    t =    33.39s Waiting 5.0s for "aktionen.Wegwerfen" Any to exist
+    t =    34.40s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Wegwerfen" Any`
+    t =    34.41s         Checking existence of `"aktionen.Wegwerfen" Any`
+    t =    34.79s Waiting 5.0s for "aktionen.Wegwerfen" Any to exist
+    t =    35.84s     Checking `Expect predicate `existsNoRetry == 1` for object "aktionen.Wegwerfen" Any`
+    t =    35.84s         Checking existence of `"aktionen.Wegwerfen" Any`
+    t =    36.06s Tap "aktionen.Wegwerfen" Any
+    t =    36.06s     Wait for ch.zielgerade.app to idle
+    t =    36.06s     Find the "aktionen.Wegwerfen" Any
+    t =    36.40s     Check for interrupting elements affecting "aktionen.Wegwerfen" Button
+    t =    36.53s     Synthesize event
+    t =    36.83s     Wait for ch.zielgerade.app to idle
+    t =    38.12s Waiting 5.0s for "Entfernen" Button to exist
+    t =    39.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Entfernen" Button`
+    t =    39.14s         Checking existence of `"Entfernen" Button`
+    t =    39.23s Tap "Entfernen" Button
+    t =    39.23s     Wait for ch.zielgerade.app to idle
+    t =    39.23s     Find the "Entfernen" Button
+    t =    39.44s     Check for interrupting elements affecting "trash" Button
+    t =    39.55s     Synthesize event
+    t =    39.87s     Wait for ch.zielgerade.app to idle
+    t =    42.38s Checking `Expect predicate `exists == 0` for object "aktionen.Wegwerfen" Any`
+    t =    42.38s     Checking existence of `"aktionen.Wegwerfen" Any`
+    t =    42.77s Find the Target Application 'ch.zielgerade.app'
+    t =    42.99s Added attachment named 'ios-UC14-entfernt'
+    t =    43.00s Tear Down
+    t =    43.00s     Terminate ch.zielgerade.app:38977
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (44.135 seconds).
+Test Suite 'Inkrement3UITests' passed at 2026-12-21 22:00:49.786.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 223.757 (223.767) seconds
+Test Suite 'ZielgeradeIOSUITests.xctest' passed at 2026-12-21 22:00:49.786.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 648.774 (648.812) seconds
+Test Suite 'All tests' passed at 2026-12-21 22:00:49.787.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 648.774 (648.814) seconds
+2026-12-21 22:00:51.481 xcodebuild[13598:43851] [MT] IDETestOperationsObserverDebug: 684.404 elapsed -- Testing started completed.
+2026-12-21 22:00:51.482 xcodebuild[13598:43851] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 22:00:51.482 xcodebuild[13598:43851] [MT] IDETestOperationsObserverDebug: 684.404 sec, +684.404 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Zielgerade/Zielgerade/ci/ios-ui.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
