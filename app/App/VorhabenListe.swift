@@ -102,6 +102,7 @@ struct VorhabenListe: View {
             }
             #if os(macOS)
             .listStyle(.sidebar)
+            .tint(.alpenAuswahl)  // gedämpfte Auswahl statt des kräftigen Akzents
             #endif
         }
     }
