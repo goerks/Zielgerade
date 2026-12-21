@@ -18,7 +18,7 @@ version: 0.2
 - **Seitenleiste Mac:** Die Auswahl ist gedämpft, Terrakotta #A86E5C als Mac-Variante von `AccentColor` im Asset-Katalog. `.tint` wirkt dort nicht.
 - **CI auf main:**
   - Der Lauf auf 3fe0755 war auf dem iPhone rot, ein Fehler der Testumgebung: «bundle identifier … couldn't be read», kein Test lief an. Im PR war derselbe Stand grün.
-  - Der Lauf auf a3fe329 lief beim Sitzungsende noch. **Als Erstes prüfen:** `gh api "repos/goerks/Zielgerade/actions/runs?branch=main&per_page=5"`.
+  - Lauf auf a3fe329: Mac und iPhone grün. Das iPad wurde nach **genau 15 Minuten Warten ohne einen einzigen Schritt abgebrochen**, wie schon einmal auf 3fe0755 im PR. Vermutlich bekommt der dritte macOS-Job keinen Runner. Der Job wurde neu gestartet. **Als Erstes prüfen:** `gh api "repos/goerks/Zielgerade/actions/runs?branch=main&per_page=5"`. Tritt das wieder auf, die Ursache suchen (Grenze gleichzeitiger macOS-Runner, Zeitgrenze in der Warteschlange) oder iPhone und iPad in einen Job zusammenlegen.
 - **Lücke im Änderungsfilter der CI:** Job `aenderungen` vergleicht mit `github.event.before`. Wird ein Lauf abgebrochen, prüft der nächste dessen Änderungen nicht. Vorschlag: mit dem letzten Commit vergleichen, dessen Lauf grün war, oder bei PRs mit der Basis.
 - **Offen beim Auftraggeber:**
   - **F-29**: Das Repository ist öffentlich, damit auch das Interview-Protokoll samt Git-Geschichte. Wege: (1) privat stellen, braucht GitHub Pro für Pages; (2) Geschichte umschreiben; (3) Code privat, Website in eigenem öffentlichen Repository. Empfehlung: 1, sonst 3.
