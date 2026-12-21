@@ -354,3 +354,11 @@ Vorschlag: Kennungen B-nn und Q-INT bleiben, der Wortlaut wird sinngemäss und a
 ## B-76 · Auftraggeber · Vorschlag angenommen
 
 Der Vorschlag ist in Ordnung und soll vollständig umgesetzt werden. Das Repository wird nicht auf privat umgestellt. Welcher Weg für die Git-Geschichte gilt, ist in der Spracheingabe nicht eindeutig erkennbar (Rückfrage gestellt).
+
+## B-77 · Auftraggeber · Kontakte umsetzen, Varianten
+
+Nach dem Merge sollen Kontakte für ein Vorhaben umgesetzt werden: direkt ein lokaler Kontakt oder ein globaler über das Adressbuch. Umwandeln geht nur in Richtung Adressbuch. Globale Kontakte sollen auch gesucht und verlinkt werden können. Zuerst zwei bis drei Mockups als Varianten zur Auswahl.
+
+## B-78 · Agent (gekürzt)
+
+B-77 als Q-INT-01-90 aufgenommen. Drei klickbare Mockups (Artifact «Zielgerade – Kontakte: Varianten»): A Plus-Menü wie bei Erinnerungen, B eine Suche für alles, C Personen über alle Vorhaben. Offene Fragen F-30 bis F-32.

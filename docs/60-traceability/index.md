@@ -12,12 +12,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 89 | – |
+| Quellen (Interview) | 90 | – |
 | Anforderungen | 81 | 42 Entwurf, 39 Freigegeben |
 | Use Cases | 15 | 14 Entwurf, 1 Freigegeben |
 | Entitäten | 11 | – |
 | Annahmen | 48 | 21 bestätigt, 1 bestätigt,, 26 offen |
-| Offene Fragen | 29 | 1 beantwortet, 7 beantwortet:, 19 offen, 2 teilweise |
+| Offene Fragen | 32 | 1 beantwortet, 7 beantwortet:, 22 offen, 2 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
@@ -200,6 +200,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md |
+| Q-INT-01-90 | – | 10-anforderungen/annahmen-und-fragen.md, 50-prototyp/index.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
