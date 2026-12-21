@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.4
+version: 0.5
 ---
 
 # Glossar (ergänzend zum Datenmodell)
 
-> **Status: Entwurf** · Version 0.4 (gegenüber v0.3: Entfernen, Inspektor, Seitenleiste, Verknüpfung lösen) · Version 0.3 (gegenüber v0.2: Erinnerung, lokale Aufgabe, Liste des Vorhabens, Umwandeln, Verlinken) · Version 0.2: Fortschritt, Kritikalität, Zustand · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
+> **Status: Entwurf** · Version 0.5 (gegenüber v0.4: lokaler und verlinkter Kontakt, Übernehmen) · Version 0.4 (gegenüber v0.3: Entfernen, Inspektor, Seitenleiste, Verknüpfung lösen) · Version 0.3 (gegenüber v0.2: Erinnerung, lokale Aufgabe, Liste des Vorhabens, Umwandeln, Verlinken) · Version 0.2: Fortschritt, Kritikalität, Zustand · Die Entitäten und Attribute sind im [Datenmodell](datenmodell.md) erklärt. Hier stehen nur die **übrigen** Begriffe.
 
 ## Fachbegriffe
 
@@ -17,6 +17,9 @@ version: 0.4
 | **Seitenleiste** | Spalte links mit allen Vorhaben auf iPad und Mac, zum Wechseln zwischen Vorhaben ohne zurückzugehen (⚠️ A-46). |
 | **Verknüpfung lösen** | Eine Erinnerung gehört nicht mehr zum Vorhaben, bleibt aber in Apple Erinnerungen bestehen (⚠️ A-41). |
 | **Adressbuch** | Die Apple-App *Kontakte* des Nutzers (iCloud). |
+| **Lokaler Kontakt** | Ein Kontakt, der nur in Zielgerade geführt wird (FA-KON-03). |
+| **Verlinkter Kontakt** | Ein Kontakt, der im Adressbuch liegt; Zielgerade verweist darauf (FA-KON-02, ⚠️ A-49). |
+| **Übernehmen** (ins Adressbuch) | Einen lokalen Kontakt zum verlinkten machen; nur in diese Richtung (FA-KON-04). |
 | **Apple Kalender** | Die Kalender-App des Nutzers (iCloud). |
 | **Apple Erinnerungen** | Die Aufgabenliste von Apple («Erinnerungen»). |
 | **Erinnerung** | Eine Aufgabe in Apple Erinnerungen. Als Art einer Aufgabe: Sie liegt in Erinnerungen und wird von dort gelesen (Gegenstück: **lokale Aufgabe**). |

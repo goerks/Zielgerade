@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.5
+version: 0.6
 ---
 
 # Datenmodell (fachlich) – zugleich Glossar
 
-> **Status: Entwurf** · Version 0.5 (gegenüber v0.4: Vorhaben mit Beschreibung und Regel für die Bezeichnung; gelöste Verknüpfungen; B-48) · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> **Status: Entwurf** · Version 0.6 (gegenüber v0.5: Kontakt mit einzelnen Angaben und Kennung im Adressbuch; Beteiligung je Vorhaben; UC-05, Q-INT-01-91) · Version 0.5 (gegenüber v0.4: Vorhaben mit Beschreibung und Regel für die Bezeichnung; gelöste Verknüpfungen; B-48) · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
 > Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
 > Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
 
@@ -56,10 +56,14 @@ classDiagram
         DatumZeit ende
     }
     class Kontakt {
-        Text name
         Aufzählung herkunft
-        Link adressbuchVerweis ?
-        Text kontaktangaben ?
+        Text vorname ?
+        Text nachname ?
+        Text firma ?
+        Text telefon ?
+        Text email ?
+        Kennung adressbuchKennung ?
+        Text anzeigename ?
     }
     class Beteiligung {
         Text rolle ?
@@ -143,7 +147,7 @@ Etwas, das im Rahmen eines Vorhabens zu tun ist. Eine Art von Eckpunkt.
 | art | Aufzählung: *lokal*, *Erinnerung* | *lokal*: nur im Vorhaben. *Erinnerung*: liegt in Apple Erinnerungen, die für alle Angaben massgebend ist; Zielgerade hält eine Kopie zur Anzeige. Anfangswert *lokal*. | FA-AUF-05, FA-AUF-08 |
 | erinnerung | Kennung? | Verknüpfung zur Erinnerung (nur bei *Erinnerung*): geräteübergreifende Kennung und Rückverweis, siehe ADR-0008. | FA-AUF-09, FA-AUF-11, NFA-DAT-04 |
 
-Verwendet in: UC-02, UC-04, UC-05, UC-12.
+Verwendet in: UC-02, UC-04, UC-12; Verknüpfung mit Kontakten später (FA-AUF-04, F-33).
 
 ### DM-Frist
 
@@ -168,7 +172,7 @@ Ein Ereignis zu einer bestimmten Zeit, z. B. eine Sitzung. Eine Art von Eckpunkt
 | ort | Text? | Wo der Termin stattfindet. | ⚠️ A-13 |
 | link | Link? | Link zur Online-Sitzung. | FA-TER-02 |
 
-Verwendet in: UC-02, UC-05.
+Verwendet in: UC-02; Verknüpfung mit Kontakten später (FA-TER-04, F-33).
 
 ### DM-Arbeitsblock
 
@@ -187,20 +191,26 @@ Eine Person oder Firma, mit der der Nutzer im Rahmen von Vorhaben zu tun hat, z.
 
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
-| name | Text | Name der Person oder Firma. | FA-KON-01 |
-| herkunft | Aufzählung: *Adressbuch*, *nur in der App* | Ob der Kontakt aus dem Adressbuch stammt oder nur in der App geführt wird. | FA-KON-02, FA-KON-03 |
-| adressbuchVerweis | Link? | Verweis auf den Eintrag im Adressbuch (nur bei Herkunft *Adressbuch*). | FA-KON-02 |
-| kontaktangaben | Text? | Telefon, Mail usw. (nur bei Herkunft *nur in der App*). | FA-KON-03, ⚠️ A-23 |
+| herkunft | Aufzählung: *Adressbuch*, *nur in der App* | Ob der Kontakt mit dem Adressbuch verlinkt ist oder nur in der App geführt wird. Wechsel nur von *nur in der App* zu *Adressbuch*. | FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-09 |
+| vorname | Text? | Vorname oder Spitzname; Pflicht bei *nur in der App*. | FA-KON-03, ⚠️ A-58 |
+| nachname | Text? | Nachname (nur bei *nur in der App*). | FA-KON-03, ⚠️ A-50 |
+| firma | Text? | Firma (nur bei *nur in der App*; Firma ohne Person siehe F-36). | FA-KON-03, ⚠️ A-50 |
+| telefon | Text? | Eine Telefonnummer (nur bei *nur in der App*). | FA-KON-03, ⚠️ A-50 |
+| email | Text? | Eine E-Mail-Adresse (nur bei *nur in der App*). | FA-KON-03, ⚠️ A-50 |
+| adressbuchKennung | Kennung? | Verweis auf den Eintrag im Adressbuch (nur bei *Adressbuch*, ADR-0011). | FA-KON-02, ⚠️ A-49 |
+| anzeigename | Text? | Zuletzt gelesener Name (nur bei *Adressbuch*), Rückfall ohne Zugriff oder nach dem Löschen. | FA-KON-13, ⚠️ A-54 |
+
+Bei verlinkten Kontakten werden die Angaben aus dem Adressbuch gelesen, nicht gespeichert (⚠️ A-49). Ein Kontakt kann in mehreren Vorhaben vorkommen (FA-KON-06); er bleibt bestehen, wenn er aus einem Vorhaben entfernt wird (⚠️ A-52).
 
 Verwendet in: UC-05.
 
 ### DM-Beteiligung
 
-Verbindet einen Kontakt mit einem Vorhaben.
+Verbindet einen Kontakt mit einem Vorhaben; je Vorhaben und Kontakt höchstens eine (⚠️ A-56).
 
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
-| rolle | Text? | Rolle des Kontakts in diesem Vorhaben, z. B. «Anbieter». | FA-KON-01, ⚠️ A-15 |
+| rolle | Text? | Rolle des Kontakts in diesem Vorhaben, z. B. «Anbieter». | FA-KON-01, FA-KON-07, ⚠️ A-15, A-57 |
 
 Verwendet in: UC-05.
 

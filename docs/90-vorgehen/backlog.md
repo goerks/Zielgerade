@@ -1,16 +1,16 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Backlog
 
-> **Status: Entwurf** · Version 0.2 · Wünsche des Auftraggebers, die **später** umgesetzt werden, und mögliche Pakete. Ein Eintrag wird erst nach Spezifikation und Freigabe gebaut (CLAUDE.md, Regel 1). Die Pakete aus [Inkrement 3](../70-umsetzung/inkrement-3.md#mogliche-weitere-pakete) gehören ebenfalls hierher.
+> **Status: Entwurf** · Version 0.3 · Wünsche des Auftraggebers, die **später** umgesetzt werden, und mögliche Pakete. Ein Eintrag wird erst nach Spezifikation und Freigabe gebaut (CLAUDE.md, Regel 1). Die Pakete aus [Inkrement 3](../70-umsetzung/inkrement-3.md#mogliche-weitere-pakete) gehören ebenfalls hierher.
 
 | Nr. | Eintrag | Quelle | Stand | Bemerkung |
 |---|---|---|---|---|
 | BL-01 | **Website zur Rückverfolgbarkeit auf GitHub Pages:** Anforderungen, Use Cases, CRUD-Matrix und Rückverfolgbarkeit samt den **interaktiven Prototypen** auf einer eigenen, öffentlich erreichbaren Website; zeigt die Idee des Tracings. | Q-INT-01-79, Q-INT-01-85, Q-INT-01-86, Q-INT-01-87, Q-INT-01-88, A-48, ADR-0010 | **umgesetzt** | Variante D, erzeugt mit `tools/website.py`, bereitgestellt über `.github/workflows/website.yml` (ADR-0010). Ohne wortgetreues Interview-Protokoll, Aussagen anonymisiert, Datenschutzprüfung vor jeder Bereitstellung. Offen: F-29 (Repository öffentlich). |
-| BL-02 | **Kontakte führen:** lokaler Kontakt im Vorhaben; bestehenden Kontakt aus dem Adressbuch **verlinken**; lokalen Kontakt **ins Adressbuch überführen** (nur in diese Richtung). Pflichtangabe mindestens Vorname oder Spitzname (wie Apple Kontakte). Vorhabenübergreifende und wichtige Kontakte. Analog zu den Erinnerungen (UC-12, ADR-0008), aber nicht gleich. | Q-INT-01-80, FA-KON-01 bis FA-KON-04 | als Nächstes (Q-INT-01-90) | Wird zu UC-05 «Kontakt einem Vorhaben zuordnen» ausgearbeitet; offen F-28, F-30 bis F-32. Mockups A–C zur Auswahl: [Artifact](https://claude.ai/artifact/FM8B46rNTCNM63TaCYQRYu). |
+| BL-02 | **Kontakte führen:** lokaler Kontakt im Vorhaben; bestehenden Kontakt aus dem Adressbuch **verlinken**; lokalen Kontakt **ins Adressbuch überführen** (nur in diese Richtung). Pflichtangabe mindestens Vorname oder Spitzname (wie Apple Kontakte). Vorhabenübergreifende und wichtige Kontakte. Analog zu den Erinnerungen (UC-12, ADR-0008), aber nicht gleich. | Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, FA-KON-01 bis FA-KON-14 | **spezifiziert (Entwurf)** | [UC-05](../20-use-cases/UC-05-kontakt-zuordnen.md), [ADR-0011](../40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md), [Inkrement 4](../70-umsetzung/inkrement-4.md); wartet auf Freigabe. Variante B mit Schalter gewählt ([Mockups](https://claude.ai/artifact/FM8B46rNTCNM63TaCYQRYu)). Offen F-28, F-33 bis F-37. |
 | BL-03 | **Abgleich zwischen Geräten** (Mac, iPad, iPhone): jetzt ohne bezahltes Apple-Konto über einen gemeinsamen Ordner in iCloud Drive, später auf CloudKit überführbar. [Details unten](#bl-03-abgleich-zwischen-geraten). | Q-INT-01-82 bis Q-INT-01-84, NFA-DAT-01, NFA-DAT-02, ⚠️ A-05 | **als Nächstes** | Weg noch nicht entschieden (Auftraggeber entscheidet später). |
 | BL-04 | Überblick: Zustand, Fortschritt, Sortierung, Sammelansichten | UC-11 | vorgeschlagen | |
 | BL-05 | Abschliessen und Archiv | UC-09, F-22 | vorgeschlagen | |
@@ -18,6 +18,7 @@ version: 0.2
 | BL-07 | Dokumente, Mail, Projektordner | UC-06, UC-07 | vorgeschlagen | |
 | BL-08 | Arbeitszeit einplanen | UC-03 | in BL-06 enthalten | Arbeitsblöcke sind Teil der Terminverwaltung (Q-INT-01-81). |
 | BL-09 | Verteilung: TestFlight, App Store, In-App-Käufe | F-23, RB-ORG-04 | vorgeschlagen | |
+| BL-10 | **Personen-Übersicht** über alle Vorhaben (Idee aus dem Mockup «Variante C»): wer ist wo in welcher Rolle beteiligt. | Q-INT-01-91, F-32 | Idee | Jetzt nicht vorgesehen. |
 
 ## BL-03: Abgleich zwischen Geräten
 

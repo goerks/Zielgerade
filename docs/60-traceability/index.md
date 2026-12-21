@@ -12,12 +12,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 90 | – |
-| Anforderungen | 81 | 42 Entwurf, 39 Freigegeben |
+| Quellen (Interview) | 91 | – |
+| Anforderungen | 91 | 52 Entwurf, 39 Freigegeben |
 | Use Cases | 15 | 14 Entwurf, 1 Freigegeben |
 | Entitäten | 11 | – |
-| Annahmen | 48 | 21 bestätigt, 1 bestätigt,, 26 offen |
-| Offene Fragen | 32 | 1 beantwortet, 7 beantwortet:, 22 offen, 2 teilweise |
+| Annahmen | 58 | 21 bestätigt, 1 bestätigt,, 36 offen |
+| Offene Fragen | 37 | 1 beantwortet, 10 beantwortet:, 24 offen, 2 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 0 Hinweise
 
@@ -46,7 +46,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-AUF-01 | Freigegeben | Q-INT-01-02, Q-INT-01-04 | UC-02 | DM-Aufgabe |
 | FA-AUF-02 | Freigegeben | Q-INT-01-04, A-22 | UC-02, UC-13 | DM-Aufgabe |
 | FA-AUF-03 | Freigegeben | A-01, A-44 | UC-04 | DM-Aufgabe |
-| FA-AUF-04 | Entwurf | Q-INT-01-06 | UC-05 | – |
+| FA-AUF-04 | Entwurf | Q-INT-01-06 | UC-05 | DM-Aufgabe |
 | FA-AUF-05 | Freigegeben | Q-INT-01-56, Q-INT-01-60 | UC-02, UC-04, UC-10, UC-12, UC-13, UC-14 | DM-Aufgabe |
 | FA-AUF-06 | Freigegeben | Q-INT-01-59 | UC-02, UC-13 | DM-Aufgabe |
 | FA-AUF-07 | Freigegeben | Q-INT-01-59, A-32 | UC-02, UC-13 | DM-Aufgabe |
@@ -60,16 +60,26 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-TER-01 | Freigegeben | Q-INT-01-02, Q-INT-01-04 | UC-02, UC-15 | DM-Termin |
 | FA-TER-02 | Entwurf | Q-INT-01-02 | UC-02 | DM-Termin |
 | FA-TER-03 | Entwurf | Q-INT-01-02, Q-INT-01-04 | UC-02 | DM-Frist |
-| FA-TER-04 | Entwurf | Q-INT-01-06 | UC-05 | – |
+| FA-TER-04 | Entwurf | Q-INT-01-06 | UC-05 | DM-Termin |
 | FA-TER-05 | Entwurf | A-03 | UC-10 | – |
 | FA-TER-06 | Entwurf | Q-INT-01-77, A-42 | UC-15 | – |
 | FA-ZEI-01 | Entwurf | Q-INT-01-05 | UC-03 | DM-Arbeitsblock |
 | FA-ZEI-02 | Entwurf | Q-INT-01-05 | UC-03 | – |
 | FA-ZEI-03 | Entwurf | A-03 | UC-10 | – |
-| FA-KON-01 | Entwurf | Q-INT-01-06 | UC-05 | DM-Beteiligung, DM-Kontakt |
-| FA-KON-02 | Entwurf | Q-INT-01-06 | UC-05 | DM-Kontakt |
-| FA-KON-03 | Entwurf | Q-INT-01-06 | UC-05 | DM-Kontakt |
-| FA-KON-04 | Entwurf | Q-INT-01-06 | UC-05 | – |
+| FA-KON-01 | Entwurf (präzisiert v0.6) | Q-INT-01-06, Q-INT-01-90 | UC-05 | DM-Beteiligung |
+| FA-KON-02 | Entwurf (präzisiert v0.6) | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-49 | UC-05 | DM-Kontakt |
+| FA-KON-03 | Entwurf (präzisiert v0.6) | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-50, A-58 | UC-05 | DM-Kontakt |
+| FA-KON-04 | Entwurf (präzisiert v0.6) | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-51 | UC-05 | DM-Kontakt |
+| FA-KON-05 | Entwurf | Q-INT-01-91, A-56 | UC-05 | – |
+| FA-KON-06 | Entwurf | Q-INT-01-91 | UC-05 | DM-Kontakt |
+| FA-KON-07 | Entwurf | Q-INT-01-91, A-15, A-57 | UC-05 | DM-Beteiligung |
+| FA-KON-08 | Entwurf | Q-INT-01-91 | UC-05 | – |
+| FA-KON-09 | Entwurf | Q-INT-01-91, A-50 | UC-05 | DM-Kontakt |
+| FA-KON-10 | Entwurf | Q-INT-01-91, A-50, A-52 | UC-05 | – |
+| FA-KON-11 | Entwurf | Q-INT-01-91, A-50 | UC-05 | – |
+| FA-KON-12 | Entwurf | Q-INT-01-91, A-53 | UC-05 | – |
+| FA-KON-13 | Entwurf | Q-INT-01-91, A-54 | UC-05 | DM-Kontakt |
+| FA-KON-14 | Entwurf | Q-INT-01-91, A-55 | UC-05 | – |
 | FA-DOK-01 | Entwurf | Q-INT-01-02, Q-INT-01-07 | UC-06 | DM-Dokumentverweis |
 | FA-DOK-02 | Entwurf | Q-INT-01-07 | UC-07 | DM-Projektordner |
 | FA-DOK-03 | Entwurf | Q-INT-01-08 | UC-06 | DM-Mailverweis |
@@ -79,14 +89,14 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-INT-03 | Entwurf | Q-INT-01-38, Q-INT-01-59, A-29 | UC-10, UC-12 | – |
 | FA-INT-04 | Freigegeben | Q-INT-01-60, A-33 | UC-08, UC-12 | DM-Vorhaben |
 | FA-INT-05 | Entwurf | Q-INT-01-54 | UC-10 | – |
-| NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-12 | – |
-| NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
-| NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
+| NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-05, UC-12 | – |
+| NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12 | – |
+| NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12 | – |
 | NFA-BEN-04 | Freigegeben | Q-INT-01-34, A-28, A-30 | UC-01 | – |
 | NFA-BEN-05 | Freigegeben | Q-INT-01-74, A-46 | UC-08, UC-13 | – |
 | NFA-BEN-06 | Freigegeben | Q-INT-01-75, A-47 | UC-04, UC-08, UC-13, UC-14, UC-15 | – |
 | NFA-BEN-07 | Freigegeben | Q-INT-01-73, Q-INT-01-74, Q-INT-01-77 | UC-08, UC-13, UC-15 | – |
-| NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02, UC-12 | – |
+| NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02, UC-05, UC-12 | – |
 | NFA-DAT-02 | Entwurf | A-05 | – | – |
 | NFA-DAT-03 | Freigegeben | Q-INT-01-48 | UC-01, UC-02 | – |
 | NFA-DAT-04 | Freigegeben | Q-INT-01-57, Q-INT-01-60 | UC-04, UC-08, UC-12, UC-13, UC-14 | DM-Aufgabe |
@@ -116,7 +126,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-03 | FA-VOR-02, FA-VOR-03 | 20-use-cases/UC-01-vorhaben-aufsetzen.md |
 | Q-INT-01-04 | FA-VOR-09, FA-AUF-01, FA-AUF-02, FA-TER-01, FA-TER-03 | 20-use-cases/UC-02-eckpunkte-erfassen.md, 30-datenmodell/glossar.md |
 | Q-INT-01-05 | FA-VOR-09, FA-ZEI-01, FA-ZEI-02 | 90-vorgehen/konventionen.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
-| Q-INT-01-06 | FA-AUF-04, FA-TER-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04 | 40-architektur/entscheidungen/0001-native-apple-app.md |
+| Q-INT-01-06 | FA-AUF-04, FA-TER-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04 | 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0001-native-apple-app.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md |
 | Q-INT-01-07 | FA-DOK-01, FA-DOK-02, RB-TEC-03 | – |
 | Q-INT-01-08 | FA-DOK-03, FA-DOK-04 | – |
 | Q-INT-01-09 | NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, RB-TEC-01, RB-TEC-02 | 40-architektur/entscheidungen/vorlage.md |
@@ -176,7 +186,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-63 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 70-umsetzung/inkrement-2.md |
 | Q-INT-01-64 | – | 70-umsetzung/inkrement-2.md |
 | Q-INT-01-65 | – | 70-umsetzung/inkrement-2.md, 70-umsetzung/inkrement-3.md |
-| Q-INT-01-66 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 50-prototyp/index.md, 70-umsetzung/inkrement-2.md |
+| Q-INT-01-66 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 50-prototyp/index.md, 70-umsetzung/inkrement-2.md |
 | Q-INT-01-67 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 70-umsetzung/inkrement-2.md |
 | Q-INT-01-68 | – | 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 70-umsetzung/inkrement-3.md |
 | Q-INT-01-69 | FA-AUF-12 | 20-use-cases/UC-13-aufgabe-bearbeiten.md |
@@ -190,7 +200,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-77 | FA-TER-06, NFA-BEN-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
 | Q-INT-01-78 | – | 30-datenmodell/crud-matrix.md |
 | Q-INT-01-79 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
-| Q-INT-01-80 | – | 90-vorgehen/backlog.md |
+| Q-INT-01-80 | FA-KON-02, FA-KON-03, FA-KON-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md, 90-vorgehen/backlog.md |
 | Q-INT-01-81 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-82 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-83 | – | 90-vorgehen/backlog.md |
@@ -200,7 +210,8 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md |
-| Q-INT-01-90 | – | 10-anforderungen/annahmen-und-fragen.md, 50-prototyp/index.md, 90-vorgehen/backlog.md |
+| Q-INT-01-90 | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/index.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 50-prototyp/index.md, 70-umsetzung/inkrement-4.md, 90-vorgehen/backlog.md |
+| Q-INT-01-91 | FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/index.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -210,7 +221,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | UC-02 Eckpunkte eines Vorhabens erfassen | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | DM-Aufgabe, DM-Frist, DM-Termin, DM-Vorhaben | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24, A-32 |
 | UC-03 Arbeitszeit für ein Vorhaben einplanen | identifiziert | FA-ZEI-01, FA-ZEI-02 | – | – |
 | UC-04 Aufgabe erledigen | ★ ausgearbeitet | FA-AUF-03, FA-AUF-05, FA-AUF-08 | DM-Aufgabe | A-01, A-44, A-47 |
-| UC-05 Kontakt einem Vorhaben zuordnen | identifiziert | FA-AUF-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-TER-04 | – | – |
+| UC-05 Kontakt einem Vorhaben zuordnen | ★ ausgearbeitet | FA-AUF-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-TER-04 | DM-Beteiligung, DM-Kontakt, DM-Vorhaben | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58 |
 | UC-06 Dokument oder Mail verlinken | identifiziert | FA-DOK-01, FA-DOK-03, FA-DOK-04 | – | – |
 | UC-07 Projektordner verwalten | identifiziert | FA-DOK-02 | – | – |
 | UC-08 Vorhaben einsehen, bearbeiten und starten | ★ ausgearbeitet | FA-INT-04, FA-VOR-03, FA-VOR-09, FA-VOR-14, FA-VOR-16, FA-VOR-17, FA-VOR-18 | DM-Abschlusskriterium, DM-Vorhaben | A-31, A-33, A-38, A-40, A-45 |
@@ -240,7 +251,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-12 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 50-prototyp/index.md |
 | A-13 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
 | A-14 | offen | 20-use-cases/UC-02-eckpunkte-erfassen.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md |
-| A-15 | offen | 30-datenmodell/datenmodell.md |
+| A-15 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md |
 | A-16 | offen | 30-datenmodell/datenmodell.md |
 | A-17 | offen | 40-architektur/arc42.md, 90-vorgehen/protokoll/2026-12-19-rm-pruefung.md |
 | A-18 | offen | 40-architektur/arc42.md |
@@ -274,6 +285,16 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-46 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md, 70-umsetzung/uebergabe.md |
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
 | A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| A-49 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md |
+| A-50 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md |
+| A-51 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md |
+| A-52 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/crud-matrix.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-4.md |
+| A-53 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md |
+| A-54 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md |
+| A-55 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md |
+| A-56 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md |
+| A-57 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md |
+| A-58 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-4.md |
 
 ## Befunde der Prüfung
 
