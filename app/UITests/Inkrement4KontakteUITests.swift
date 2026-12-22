@@ -185,10 +185,7 @@ final class Inkrement4KontakteUITests: UITestBasis {
         eingeben("kontakt.email", "hanna@example.com" + ende)
         knopf("Sichern").druecken()
         XCTAssertTrue(text("Hanna Weber").waitForExistence(timeout: 5), "Geänderter Name fehlt auf der Karte (UC-05*h2)")
-        // Auf iOS fasst die Zeile «E-Mail» Beschriftung und Link zu einem Element zusammen: deshalb «enthält».
-        let email = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "hanna@example.com", "hanna@example.com")).firstMatch
-        XCTAssertTrue(email.waitForExistence(timeout: 5), "E-Mail fehlt auf der Karte (UC-05*h2)")
+        XCTAssertTrue(emailSichtbar("hanna@example.com"), "E-Mail fehlt auf der Karte (UC-05*h2)")
         foto("UC05-h-ergaenzt")
         knopf("karte.fertig").druecken()
         XCTAssertTrue(sichtbar(element("kontaktzeile.Hanna Weber")), "Zeile zeigt den neuen Namen nicht (A-57)")
@@ -327,5 +324,23 @@ final class Inkrement4KontakteUITests: UITestBasis {
         case let text as String: text == "true" ? "1" : (text == "false" ? "0" : text)
         default: ""
         }
+    }
+
+    /// Auf iOS fasst die Zeile «E-Mail» Beschriftung und Link zu einem Element zusammen, deshalb dort «enthält».
+    /// «enthält» über alle Elemente ist auf dem Mac zu langsam (Zeitüberschreitung der Abfrage); dort genügt der genaue Text.
+    private func emailSichtbar(_ adresse: String) -> Bool {
+        #if os(macOS)
+        return text(adresse).waitForExistence(timeout: 5)
+        #else
+        let regel = NSPredicate(format: "label CONTAINS %@", adresse)
+        let frist = Date().addingTimeInterval(5)
+        repeat {
+            for menge in [app.buttons, app.links, app.staticTexts, app.cells] {
+                if menge.matching(regel).firstMatch.exists { return true }
+            }
+            Thread.sleep(forTimeInterval: 0.5)
+        } while Date() < frist
+        return false
+        #endif
     }
 }
