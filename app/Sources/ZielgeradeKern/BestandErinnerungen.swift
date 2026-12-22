@@ -140,7 +140,12 @@ extension Bestand {
                     ?? gelesen.first { Rueckverweis.aufgabe(aus: $0.url) == aufgabenID }
                 if let treffer {
                     var aktuell = Self.aufgabe(aus: treffer, id: aufgabenID)
-                    verknuepfung.kennung = treffer.kennung
+                    // Die gerätebezogene Kennung nur nachführen, wenn die Erinnerung nicht schon über die geräteübergreifende
+                    // Kennung erkannt wird; sonst überschrieben sich Geräte beim Abgleich gegenseitig (UC-16, ADR-0011).
+                    if !verknuepfung.kennung.gleicheErinnerung(wie: treffer.kennung)
+                        || (verknuepfung.kennung.extern == nil && treffer.kennung.extern != nil) {
+                        verknuepfung.kennung = treffer.kennung
+                    }
                     verknuepfung.listenName = treffer.listenName
                     verknuepfung.nichtGefunden = false
                     aktuell.verknuepfung = verknuepfung

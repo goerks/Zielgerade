@@ -268,6 +268,6 @@ Diese Angaben sind Buchhaltung für den Abgleich (UC-16, ADR-0011). Der Nutzer s
 | Kennung | Kennung | Jeder Eintrag hat schon heute eine eindeutige Kennung. Über sie werden Einträge verschiedener Geräte einander zugeordnet; später wird sie der Name des CloudKit-Datensatzes. | FA-ABG-03, NFA-DAT-07 |
 | Änderungsstempel | Stempel (Zeit, Zähler, Gerät) | Pro **Attribut**: wann und auf welchem Gerät die Angabe zuletzt geändert wurde. Beim Zusammenführen gilt pro Attribut der spätere Stempel. | FA-ABG-03, ⚠️ A-50, A-51 |
 | Löschvermerk | Kennung, Art, Stempel | Bleibt nach dem Entfernen eines Eintrags stehen, damit er nicht von einem anderen Gerät zurückkommt. Löschvermerke werden aufbewahrt (bei wenigen Vorhaben pro Jahr unkritisch, NFA-MEN-01). | FA-ABG-04 |
-| erfasstAm (Aufgabe) | DatumZeit | Zeitpunkt der Erfassung; ordnet Aufgaben ohne Fälligkeitsdatum (ersetzt die Position in der gespeicherten Liste). | FA-ABG-03, ⚠️ A-56 |
+| angelegt (alle) | Stempel | Stempel der Erfassung; ordnet Aufgaben ohne Fälligkeitsdatum und die übrigen untergeordneten Einträge (ersetzt die Position in der gespeicherten Liste), Vorhaben neueste zuerst. | FA-ABG-03, ⚠️ A-56 |
 
 Zusammenführen: Ein Eintrag, den nur ein Gerät kennt, wird übernommen. Kennen ihn beide, wird jedes Attribut einzeln verglichen. Mehrfachwerte (gelöste Erinnerungen) werden vereinigt. Die abgeleiteten Grössen (Stand, Zustand, Fortschritt) werden nach dem Zusammenführen neu berechnet und nie abgeglichen.

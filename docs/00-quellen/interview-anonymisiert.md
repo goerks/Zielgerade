@@ -378,3 +378,11 @@ Der Auftraggeber will die Empfehlung so umgesetzt haben: Vorschläge zu F-30 bis
 ## B-82 · Agent (gekürzt)
 
 B-81 als Q-INT-01-92 aufgenommen. F-30: die spätere Handlung gewinnt; F-31: die ältere Liste bleibt, die Erinnerungen der anderen werden verschoben, die leere Liste gelöscht; F-32: später. UC-16 und ADR-0011 nachgeführt (weiterhin Entwurf). Spike 02 in `spikes/02-icloud-ordner` als Wegwerf-Code mit Testprotokoll für die eigenen Geräte. Die Freigabe von UC-16 folgt nach dem Spike.
+
+## B-83 · Auftraggeber · Umsetzen statt Spike testen
+
+Der Auftraggeber will den Spike nicht testen. Der Agent soll den Abgleich für alle drei Gerätetypen umsetzen; der Auftraggeber baut die App danach selbst und probiert sie aus.
+
+## B-84 · Agent (gekürzt)
+
+B-83 als Q-INT-01-93 aufgenommen und als Freigabe von UC-16 v1.0 zur Umsetzung gewertet (mit FA-ABG-01 bis FA-ABG-06, NFA-DAT-02, NFA-DAT-05 bis NFA-DAT-07, A-50 bis A-57). Der Spike entfällt; das Risiko beim Nachladen unter iOS wird beim Ausprobieren auf den eigenen Geräten geprüft. Umsetzung im Kern (Zusammenführen pro Attribut, Speicherformat 4) mit Tests unter Linux, in der App die Ordnerwahl, die Ansicht «Abgleich» und die Auslöser.

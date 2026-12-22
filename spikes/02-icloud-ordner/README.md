@@ -5,7 +5,7 @@
 | **Art** | Technischer Spike (**Wegwerf-Code**, wird nicht weiterentwickelt und nicht in die App übernommen) |
 | **Rolle** | Architekt / Entwickler (Agent); Test durch den Auftraggeber auf den eigenen Geräten |
 | **Datum** | 2026-12-22 |
-| **Status** | gebaut · Test auf den Geräten offen |
+| **Status** | gebaut · **nicht getestet**: Der Auftraggeber lässt den Abgleich direkt umsetzen (Q-INT-01-93). Der Spike bleibt als Werkzeug zur Fehlersuche. |
 | **Bezug** | [ADR-0011](../../docs/40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md), [UC-16](../../docs/20-use-cases/UC-16-datenstand-abgleichen.md), Q-INT-01-92 |
 
 ## Fragestellung

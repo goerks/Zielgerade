@@ -82,6 +82,15 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: ch.zielgerade.app
             CFBundleURLSchemes: [zielgerade]
+    # UC-16, ADR-0011: Lese- und Schreibzugriff auf den selbst gewählten Abgleichsordner und dauerhafte Lesezeichen
+    # (ohne bezahltes Konto erlaubt). Die Sandbox-Einstellungen unten gelten weiter; die Datei ergänzt die Lesezeichen.
+    entitlements:
+      path: Mac/Zielgerade.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.personal-information.calendars: true
     dependencies:
       - package: ZielgeradeKern
     settings:
@@ -90,7 +99,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: ch.zielgerade.app
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
         ENABLE_APP_SANDBOX: YES
-        ENABLE_USER_SELECTED_FILES: readonly
+        ENABLE_USER_SELECTED_FILES: readwrite
         # Sandbox-Berechtigung für Kalender und Erinnerungen (UC-12, ADR-0008)
         ENABLE_RESOURCE_ACCESS_CALENDARS: YES
     scheme:

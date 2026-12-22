@@ -11,16 +11,35 @@ public final class Bestand {
     /// Gesetzt, wenn der gespeicherte Bestand nicht gelesen werden konnte. Dann wird nichts überschrieben.
     public private(set) var ladefehler: Speicherfehler?
 
+    /// Buchhaltung des Abgleichs: Gerät, Stempel, Löschvermerke (UC-16, Speicherformat 4).
+    public private(set) var stempel: Stempelbuch
+    /// Das Stempelbuch ist neu (erster Start oder Migration) und noch nicht gespeichert.
+    var stempelUngesichert = false
+
     private let speicher: any Speicher
     /// Zugang zu Apple Erinnerungen (UC-12, ADR-0008); `nil`, wo es keine gibt (z. B. unter Linux).
     public let erinnerungen: (any Erinnerungsquelle)?
+    /// Liefert die Zeit für Stempel; in Tests fest.
+    private let uhrzeit: @Sendable () -> Date
+    /// Wird nach jeder eigenen Änderung aufgerufen, z. B. um den Abgleich anzustossen (A-52). Nicht nach dem Zusammenführen.
+    @ObservationIgnored public var nachAenderung: (@MainActor () -> Void)?
 
-    public init(speicher: any Speicher, erinnerungen: (any Erinnerungsquelle)? = nil) {
+    /// - Parameter geraetename: Name dieses Geräts, falls es zum ersten Mal am Abgleich teilnimmt (z. B. «iPhone»).
+    public init(speicher: any Speicher, erinnerungen: (any Erinnerungsquelle)? = nil, geraetename: String = "Gerät",
+                uhrzeit: @escaping @Sendable () -> Date = { Date() }) {
         self.speicher = speicher
         self.erinnerungen = erinnerungen
+        self.uhrzeit = uhrzeit
+        let neuesGeraet = Geraet(kennung: Geraet.neueKennung(), name: geraetename)
+        stempel = Stempelbuch(geraet: neuesGeraet)
         do {
             if let daten = try speicher.laden() {
-                vorhaben = try Speicherformat.lesen(daten)
+                let gelesen = try Speicherformat.lesenMitStempeln(daten, neuesGeraet: neuesGeraet)
+                vorhaben = gelesen.vorhaben
+                stempel = gelesen.stempel
+                stempelUngesichert = gelesen.migriert
+            } else {
+                stempelUngesichert = true
             }
         } catch {
             ladefehler = error
@@ -64,7 +83,20 @@ public final class Bestand {
 
     func uebernehmen(_ neu: [Vorhaben]) throws {
         if ladefehler != nil { throw Speicherfehler.schreibschutz }
-        try speicher.sichern(Speicherformat.schreiben(neu))
+        var buch = stempel
+        do {
+            try buch.erfassen(alt: vorhaben, neu: neu, jetzt: uhrzeit())  // UC-16: geänderte Attribute stempeln
+        } catch {
+            throw Speicherfehler.schreiben(String(describing: error))
+        }
+        try sichern(neu, buch)
+        nachAenderung?()
+    }
+
+    func sichern(_ neu: [Vorhaben], _ buch: Stempelbuch) throws(Speicherfehler) {
+        try speicher.sichern(Speicherformat.schreiben(neu, stempel: buch))
         vorhaben = neu
+        stempel = buch
+        stempelUngesichert = false
     }
 }

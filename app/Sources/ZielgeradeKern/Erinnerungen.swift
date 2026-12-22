@@ -82,6 +82,9 @@ public protocol Erinnerungsquelle: AnyObject {
     func rueckverweisEntfernen(_ kennung: ErinnerungsKennung) throws(Erinnerungsfehler)
     /// Benennt eine Liste um (UC-08.7a, A-45).
     func listeUmbenennen(kennung: String, name: String) throws(Erinnerungsfehler)
+    /// Verschiebt alle Erinnerungen der Liste `von` in die Liste `nach` und löscht `von`, wenn sie danach leer ist
+    /// (UC-16.7d2–3, Q-INT-01-92). Ist eine der Listen auf diesem Gerät unbekannt, geschieht nichts.
+    func listeZusammenlegen(von: String, nach: String) async throws(Erinnerungsfehler)
     /// Alle Erinnerungen der Listen und die mit diesen Kennungen; wo eine Kennung nichts findet, auch Erinnerungen mit
     /// Rückverweis (ADR-0008, Punkt 3). `nil`, wenn nicht gelesen werden konnte.
     func lesen(listen: [String], kennungen: [ErinnerungsKennung]) async -> [GeleseneErinnerung]?
@@ -197,6 +200,16 @@ public final class NachgebildeteErinnerungen: Erinnerungsquelle {
         guard listen[kennung] != nil else { throw .nichtGefunden }
         listen[kennung] = name
         for index in erinnerungen.indices where erinnerungen[index].listenKennung == kennung { erinnerungen[index].listenName = name }
+    }
+
+    public func listeZusammenlegen(von: String, nach: String) async throws(Erinnerungsfehler) {
+        guard zugriff else { throw .keinZugriff }
+        guard von != nach, listen[von] != nil, let name = listen[nach] else { return }
+        for index in erinnerungen.indices where erinnerungen[index].listenKennung == von {
+            erinnerungen[index].listenKennung = nach
+            erinnerungen[index].listenName = name
+        }
+        listen[von] = nil
     }
 
     /// Wie der Nutzer eine Erinnerung direkt in Erinnerungen ändert (UC-12*a).

@@ -1,0 +1,70 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# Abgleich zwischen Geräten (UC-16)
+
+> **Status: Entwurf** · Version 0.1 · Umsetzung von [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.0 (freigegeben 2026-12-22, Q-INT-01-93) nach [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md). Gebaut für iPhone, iPad und Mac; **Test auf den eigenen Geräten durch den Auftraggeber offen.**
+
+## Umfang
+
+| Teil | Inhalt | Spezifikation |
+|---|---|---|
+| Einrichten | Ordner in iCloud Drive wählen, wechseln, Abgleich ausschalten; Name des Geräts | UC-16.1–4, \*a, FA-ABG-01, A-55 |
+| Abgleich | Eigenes Gerätebuch schreiben, die anderen laden und lesen, pro Attribut zusammenführen, Entferntes entfernen | UC-16.5–8, FA-ABG-02 bis FA-ABG-04, A-50, A-51 |
+| Auslöser | Beim Start, beim Wechsel in den Vordergrund, 3 s nach jeder Änderung, jede Minute, solange die App offen ist | A-52 |
+| Stand | Zuletzt abgeglichen, andere Geräte, Hinweise; «Jetzt abgleichen» | UC-16.9, \*b, \*c, FA-ABG-05, FA-ABG-06, A-53 |
+| Regeln | Spätere Änderung gilt; spätere Handlung gewinnt gegen Entfernen; doppelte Bezeichnung wird gekennzeichnet; ältere Liste in Erinnerungen bleibt | UC-16.4a, 7c, 7d, A-54, Q-INT-01-92 |
+| Schutz | Nicht geladene, beschädigte und neuere Gerätebücher werden gemeldet und nicht übernommen; ohne Ordner bleibt alles benutzbar | UC-16.6a, 6b, 7a, 7b, A-57, NFA-DAT-06 |
+| Speicherformat 4 | Buchhaltung des Abgleichs (Gerät, Uhr, Stempel pro Attribut, Löschvermerke); Migration aus Version 3 | NFA-DAT-03, A-56 |
+
+## Aufbau im Code
+
+| Baustein | Ort | Inhalt |
+|---|---|---|
+| Stempel, Uhr, Regeln | `app/Sources/ZielgeradeKern/Abgleich/Abgleichsstand.swift` | `Stempel`, `Uhr` (hybride logische Uhr), `Abgleichsstand.zusammengefuehrt` |
+| Zerlegen und Zusammensetzen | `…/Abgleich/Projektion.swift` | Vorhaben ↔ Einträge mit Attributen (generisch über das Speicherformat) |
+| Buchhaltung | `…/Abgleich/Stempelbuch.swift` | Stempel pro Attribut, Löschvermerke, Migration, DM-Gerät |
+| Gerätebuch | `…/Abgleich/Geraetebuch.swift` | Datei im Ordner, eigene Formatversion |
+| Ablauf | `…/Abgleich/Abgleich.swift`, `…/Abgleich/BestandAbgleich.swift` | Schnittstelle `Abgleichsablage`, Steuerung, Zusammenführen im Bestand |
+| Ordner in iCloud Drive | `app/App/OrdnerAblage.swift` | Lesezeichen, Dateikoordination, Laden anfordern |
+| Ansicht | `app/App/AbgleichAnsicht.swift` | Einrichten und Stand des Abgleichs (Symbol oben in der Liste der Vorhaben) |
+| Mac-Berechtigung | `app/Mac/Zielgerade.entitlements`, `app/project.yml` | Lesen und Schreiben vom Nutzer gewählter Ordner, dauerhafte Lesezeichen |
+
+Angepasst: Die Verknüpfung mit Erinnerungen überschreibt die gerätebezogene Kennung einer Erinnerung nicht mehr, wenn die geräteübergreifende passt (sonst überschrieben sich Geräte gegenseitig). Fehlt die Liste eines Vorhabens unter ihrer Kennung, sucht die App eine gleichnamige Liste, bevor sie eine neue anlegt.
+
+## Tests
+
+| Test | Prüft |
+|---|---|
+| `UC16AbgleichTests` (23 Tests, Kern, Linux und macOS) | Uhr und Regeln (kommutativ, assoziativ, idempotent), Ankommen, erster Abgleich vereinigt, pro Attribut, spätere gilt, nachgehende Uhr, Entfernen, entfernt und später geändert, «Rückgängig», drei Geräte, Reihenfolge, doppelte Bezeichnung, nicht geladen, nicht erreichbar, neueres und beschädigtes Gerätebuch, Konfliktkopien, doppelte Liste in Erinnerungen, Migration v3 → v4, Formatversion 4, Gerätename, Anstossen |
+| `SpeicherformatTests` | Formatversionen 1–3 werden weiterhin gelesen und auf Version 4 geschrieben |
+| `AbgleichUITests.test_UC16_AbgleichOhneOrdner` (Mac, iPhone, iPad) | Ansicht «Abgleich» ohne Ordner, Foto `UC16-1-ohne-ordner` |
+
+Nicht automatisch prüfbar: die Ordnerwahl des Systems und iCloud Drive selbst. Das prüft der Auftraggeber beim Ausprobieren.
+
+## Ausprobieren auf den eigenen Geräten
+
+1. In Xcode `app/Zielgerade.xcodeproj` öffnen, eigenes Team wählen, auf Mac, iPhone und iPad installieren (wie bisher).
+2. In der Dateien-App bzw. im Finder unter iCloud Drive einen Ordner **Zielgerade** anlegen.
+3. Auf jedem Gerät oben in der Liste der Vorhaben auf das Symbol **Abgleich** (☁︎ mit Schrägstrich) tippen, **Ordner in iCloud Drive wählen …**, den Ordner **Zielgerade** wählen. Der Name des Geräts lässt sich anpassen.
+4. Prüfen:
+
+| Nr. | Was | Erwartung |
+|---|---|---|
+| 1 | Auf dem Mac ein Vorhaben anlegen; das iPhone hat Zielgerade offen. | Erscheint auf dem iPhone nach wenigen Sekunden bis etwa einer Minute. |
+| 2 | Auf dem iPhone eine Aufgabe ergänzen, auf dem Mac gleichzeitig das Ziel desselben Vorhabens ändern. | Beides ist nachher auf beiden Geräten zu sehen. |
+| 3 | Zielgerade auf dem iPhone schliessen, auf dem Mac etwas ändern, iPhone wieder öffnen. | Die Änderung erscheint beim Öffnen. |
+| 4 | Eine Aufgabe auf einem Gerät entfernen. | Sie verschwindet überall und kommt nicht zurück. |
+| 5 | Ansicht «Abgleich» öffnen. | Zeigt «Zuletzt abgeglichen» und die anderen Geräte; Hinweise nur, wenn etwas nicht ging. |
+| 6 | Im Ordner nachsehen. | Pro Gerät genau eine Datei `geraet-….json`, keine Konfliktkopien. |
+| 7 | Die bisherigen Daten auf jedem Gerät. | Bleiben erhalten und werden beim ersten Abgleich vereinigt. Gleich benannte Vorhaben sind gekennzeichnet («Bezeichnung doppelt») und lassen sich umbenennen. |
+
+Meldet die Ansicht «noch nicht geladen» über längere Zeit, lädt iOS die Datei nicht nach (das bekannte Risiko aus ADR-0011). Dann bitte Bescheid geben, mit iOS-Version.
+
+## Grenzen
+
+- Kein Abgleich im Hintergrund auf iPhone und iPad (A-52).
+- Die Kennung einer Liste in Erinnerungen kann je Gerät verschieden sein; die App findet die Liste dann über ihren Namen. Neue Erinnerungen, die direkt in Erinnerungen in der Liste erfasst werden (UC-12\*c), erscheinen nur auf Geräten, die die Liste unter ihrer Kennung kennen. Zu beobachten.
+- Ein Gerät aus dem Abgleich entfernen folgt später (Q-INT-01-92).

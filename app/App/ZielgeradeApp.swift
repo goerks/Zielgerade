@@ -2,25 +2,47 @@ import EventKit
 import SwiftUI
 import ZielgeradeKern
 
-/// Zielgerade – Inkrement 3: Bearbeiten und Bedienung (UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13, UC-14; ADR-0009).
+/// Zielgerade – Inkrement 3: Bearbeiten und Bedienung (UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13, UC-14; ADR-0009);
+/// Abgleich zwischen Geräten (UC-16 v1.0, ADR-0011).
 @main
 struct ZielgeradeApp: App {
-    @State private var bestand = Start.bestand()
+    @State private var bestand: Bestand
+    @State private var abgleich: Abgleich
     @Environment(\.scenePhase) private var phase
+    /// UC-16, A-52: regelmässig abgleichen, solange die App offen ist.
+    private let takt = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
+
+    init() {
+        let bestand = Start.bestand()
+        _bestand = State(initialValue: bestand)
+        _abgleich = State(initialValue: Start.abgleich(bestand))
+    }
 
     var body: some Scene {
         WindowGroup {
             VorhabenListe()
                 .environment(bestand)
+                .environment(abgleich)
                 .environment(\.locale, Locale(identifier: "de_CH"))
                 .tint(.alpenAkzent)
                 // UC-12*a–*c: Stand aus Erinnerungen beim Start, beim Wechsel in den Vordergrund und bei Änderungen (ADR-0008, Punkt 5).
+                // UC-16, A-52: Abgleich zwischen Geräten beim Start, beim Wechsel in den Vordergrund und regelmässig.
                 .task {
                     await Start.vorbereiten(bestand)
                     await bestand.abgleichen()
+                    await abgleich.abgleichen()
                 }
                 .onChange(of: phase) { _, neu in
-                    if neu == .active { Task { await bestand.abgleichen() } }
+                    if neu == .active {
+                        Task {
+                            await bestand.abgleichen()
+                            await abgleich.abgleichen()
+                        }
+                    }
+                }
+                .onReceive(takt) { _ in
+                    guard phase == .active else { return }
+                    Task { await abgleich.abgleichen() }
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in
                     Task { await bestand.abgleichen() }
@@ -64,6 +86,14 @@ enum Start {
             return Bestand(speicher: DateiSpeicher(url: ordner.appendingPathComponent("zielgerade.json")), erinnerungen: EventKitErinnerungen())
         }
         #endif
-        return Bestand(speicher: DateiSpeicher.standard(), erinnerungen: EventKitErinnerungen())
+        return Bestand(speicher: DateiSpeicher.standard(), erinnerungen: EventKitErinnerungen(), geraetename: Abgleichsordner.geraetename)
+    }
+
+    /// UC-16: der gewählte Abgleichsordner dieses Geräts. Demo und UI-Tests gleichen nie ab.
+    static func abgleich(_ bestand: Bestand) -> Abgleich {
+        #if DEBUG
+        if argumente.contains("-demo") || argumente.contains("-uitest") { return Abgleich(bestand: bestand) }
+        #endif
+        return Abgleich(bestand: bestand, ablage: Abgleichsordner.gespeicherteAblage())
     }
 }

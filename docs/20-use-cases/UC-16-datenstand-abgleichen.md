@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.2
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-16: Datenstand zwischen Geräten abgleichen
 
-> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: Erweiterungen 7c und 7d nach Q-INT-01-92) · Notation nach Cockburn (Fully Dressed) · Grundlage: Q-INT-01-91 (Weg 4 gewählt), Q-INT-01-90 (ohne Abo, feingranular, stabil, später umstellbar) · Technischer Weg: [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md)
+> **Status: Freigegeben 2026-12-22, v1.0** (Freigabe zur Umsetzung durch den Auftraggeber, B-83 / Q-INT-01-93; ohne Test des Spikes) · v0.2: Erweiterungen 7c und 7d nach Q-INT-01-92 · Notation nach Cockburn (Fully Dressed) · Grundlage: Q-INT-01-91 (Weg 4 gewählt), Q-INT-01-90 (ohne Abo, feingranular, stabil, später umstellbar) · Technischer Weg: [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md)
 
 | | |
 |---|---|
@@ -99,19 +99,19 @@ version: 0.2
 
 | Inkrement | Umfang |
 |---|---|
-| Abgleich (nächstes Paket) | Hauptszenarien und alle Erweiterungen. Vorher Spike 02 auf den eigenen Geräten. |
+| Abgleich (umgesetzt, [Umsetzung](../70-umsetzung/abgleich.md)) | Hauptszenarien und alle Erweiterungen. Der Spike entfällt (Q-INT-01-93); geprüft wird beim Ausprobieren auf den eigenen Geräten. |
 | später | Gerät aus dem Abgleich entfernen (Q-INT-01-92); Umstellung auf CloudKit (NFA-DAT-07). |
 
 ## Offene Punkte
 
-- Spike 02 (`spikes/02-icloud-ordner`): Lädt iOS die Gerätebücher der anderen Geräte aus einem selbst gewählten Ordner zuverlässig nach (ADR-0011)?
+- Beim Ausprobieren zu prüfen (Q-INT-01-93): Lädt iOS die Gerätebücher der anderen Geräte aus einem selbst gewählten Ordner zuverlässig nach (ADR-0011)?
 - 7d setzt voraus, dass sich die Kennung einer Liste in Erinnerungen geräteübergreifend vergleichen lässt (ADR-0011, Konsequenzen).
 
 ## Rückverfolgbarkeit
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-90, Q-INT-01-91, Q-INT-01-92 |
+| Quellen | Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, Q-INT-01-93 |
 | Anforderungen | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06, NFA-DAT-01, NFA-DAT-02, NFA-DAT-03, NFA-DAT-04, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 |
 | Datenmodell | DM-Gerät, DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin |
 | Annahmen | A-50, A-51, A-52, A-53, A-54, A-55, A-57 |

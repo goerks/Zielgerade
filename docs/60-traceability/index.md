@@ -12,11 +12,11 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 92 | – |
-| Anforderungen | 90 | 51 Entwurf, 39 Freigegeben |
-| Use Cases | 16 | 15 Entwurf, 1 Freigegeben |
+| Quellen (Interview) | 93 | – |
+| Anforderungen | 90 | 41 Entwurf, 49 Freigegeben |
+| Use Cases | 16 | 14 Entwurf, 2 Freigegeben |
 | Entitäten | 12 | – |
-| Annahmen | 57 | 22 bestätigt, 1 bestätigt,, 34 offen |
+| Annahmen | 57 | 30 bestätigt, 1 bestätigt,, 26 offen |
 | Offene Fragen | 32 | 1 beantwortet, 10 beantwortet:, 19 offen, 2 teilweise |
 
 **Prüfung:** 0 Fehler · 1 Warnungen · 1 Hinweise
@@ -79,12 +79,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-INT-03 | Entwurf | Q-INT-01-38, Q-INT-01-59, A-29 | UC-10, UC-12 | – |
 | FA-INT-04 | Freigegeben | Q-INT-01-60, A-33 | UC-08, UC-12 | DM-Vorhaben |
 | FA-INT-05 | Entwurf | Q-INT-01-54 | UC-10 | – |
-| FA-ABG-01 | Entwurf | Q-INT-01-91, A-55 | UC-16 | DM-Gerät |
-| FA-ABG-02 | Entwurf | Q-INT-01-91, A-52 | UC-16 | – |
-| FA-ABG-03 | Entwurf | Q-INT-01-90, A-50, A-51 | UC-16 | DM-Gerät |
-| FA-ABG-04 | Entwurf | Q-INT-01-91, Q-INT-01-92 | UC-16 | DM-Gerät |
-| FA-ABG-05 | Entwurf | Q-INT-01-90, A-53 | UC-16 | DM-Gerät |
-| FA-ABG-06 | Entwurf | Q-INT-01-90, A-53 | UC-16 | – |
+| FA-ABG-01 | Freigegeben | Q-INT-01-91, A-55 | UC-16 | DM-Gerät |
+| FA-ABG-02 | Freigegeben | Q-INT-01-91, A-52 | UC-16 | – |
+| FA-ABG-03 | Freigegeben | Q-INT-01-90, A-50, A-51 | UC-16 | DM-Gerät |
+| FA-ABG-04 | Freigegeben | Q-INT-01-91, Q-INT-01-92 | UC-16 | DM-Gerät |
+| FA-ABG-05 | Freigegeben | Q-INT-01-90, A-53 | UC-16 | DM-Gerät |
+| FA-ABG-06 | Freigegeben | Q-INT-01-90, A-53 | UC-16 | – |
 | NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-12 | – |
 | NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
 | NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
@@ -93,12 +93,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | NFA-BEN-06 | Freigegeben | Q-INT-01-75, A-47 | UC-04, UC-08, UC-13, UC-14, UC-15 | – |
 | NFA-BEN-07 | Freigegeben | Q-INT-01-73, Q-INT-01-74, Q-INT-01-77 | UC-08, UC-13, UC-15 | – |
 | NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02, UC-12, UC-16 | – |
-| NFA-DAT-02 | Entwurf | Q-INT-01-91 | UC-16 | – |
+| NFA-DAT-02 | Freigegeben | Q-INT-01-91 | UC-16 | – |
 | NFA-DAT-03 | Freigegeben | Q-INT-01-48 | UC-01, UC-02, UC-16 | – |
 | NFA-DAT-04 | Freigegeben | Q-INT-01-57, Q-INT-01-60 | UC-04, UC-08, UC-12, UC-13, UC-14, UC-16 | DM-Aufgabe |
-| NFA-DAT-05 | Entwurf | Q-INT-01-90 | UC-16 | – |
-| NFA-DAT-06 | Entwurf | Q-INT-01-90 | UC-16 | – |
-| NFA-DAT-07 | Entwurf | Q-INT-01-90 | UC-16 | DM-Gerät |
+| NFA-DAT-05 | Freigegeben | Q-INT-01-90 | UC-16 | – |
+| NFA-DAT-06 | Freigegeben | Q-INT-01-90 | UC-16 | – |
+| NFA-DAT-07 | Freigegeben | Q-INT-01-90 | UC-16 | DM-Gerät |
 | NFA-MEN-01 | Entwurf | Q-INT-01-01 | – | DM-Gerät |
 | RB-TEC-01 | Entwurf | Q-INT-01-09 | – | – |
 | RB-TEC-02 | Entwurf | Q-INT-01-09 | – | – |
@@ -210,8 +210,9 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 | Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/inkrement-1.md, 70-umsetzung/uebergabe.md |
 | Q-INT-01-90 | FA-ABG-03, FA-ABG-05, FA-ABG-06, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
-| Q-INT-01-91 | FA-ABG-01, FA-ABG-02, FA-ABG-04, NFA-DAT-02 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 20-use-cases/index.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
-| Q-INT-01-92 | FA-ABG-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-91 | FA-ABG-01, FA-ABG-02, FA-ABG-04, NFA-DAT-02 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-92 | FA-ABG-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 90-vorgehen/backlog.md |
+| Q-INT-01-93 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 20-use-cases/index.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -232,7 +233,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | UC-13 Aufgabe bearbeiten | ★ ausgearbeitet | FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-12 | DM-Aufgabe | A-32, A-36, A-37, A-47 |
 | UC-14 Aufgabe entfernen | ★ ausgearbeitet | FA-AUF-05, FA-AUF-13, FA-AUF-14 | DM-Aufgabe, DM-Vorhaben | A-41, A-42, A-47 |
 | UC-15 Termin bearbeiten oder entfernen | ★ ausgearbeitet | FA-TER-01, FA-TER-06 | DM-Termin | A-13, A-42 |
-| UC-16 Datenstand zwischen Geräten abgleichen | ausgearbeitet (Konzept) | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | DM-Abschlusskriterium, DM-Aufgabe, DM-Gerät, DM-Termin, DM-Vorhaben | A-50, A-51, A-52, A-53, A-54, A-55, A-57 |
+| UC-16 Datenstand zwischen Geräten abgleichen | ★ ausgearbeitet | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | DM-Abschlusskriterium, DM-Aufgabe, DM-Gerät, DM-Termin, DM-Vorhaben | A-50, A-51, A-52, A-53, A-54, A-55, A-57 |
 
 ## Annahmen → Verwendung
 
@@ -287,14 +288,14 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
 | A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 | A-49 | offen | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
-| A-50 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
-| A-51 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
-| A-52 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
-| A-53 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md |
-| A-54 | offen | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
-| A-55 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md |
-| A-56 | offen | 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
-| A-57 | offen | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
+| A-50 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 90-vorgehen/backlog.md |
+| A-51 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 90-vorgehen/backlog.md |
+| A-52 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
+| A-53 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 70-umsetzung/abgleich.md |
+| A-54 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
+| A-55 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 70-umsetzung/abgleich.md |
+| A-56 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
+| A-57 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-93) | 00-quellen/interview-anonymisiert.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
 
 ## Anforderung → Screens (Bildschirmfotos der UI-Tests, Prototyp-Stellen)
 
@@ -302,8 +303,8 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 
 | | direkt | nur über Use Case | ohne Screen |
 |---|---|---|---|
-| Freigegebene FA (28) | 17 | 11 | 0 |
-| Alle FA (60) | 24 | 16 | 20 |
+| Freigegebene FA (34) | 18 | 16 | 0 |
+| Alle FA (60) | 25 | 21 | 14 |
 
 | Anforderung | Status | direkt | über Use Case |
 |---|---|---|---|
@@ -361,12 +362,12 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-INT-03 | Entwurf | Foto UC12-1-erinnerung, Foto UC12-d-erinnerungen-app, Foto UC12-d-erinnerungen-app-1, Prototyp prototyp | 6 Screens |
 | FA-INT-04 | Freigegeben | – | 11 Screens |
 | FA-INT-05 | Entwurf | – | 1 Screens |
-| FA-ABG-01 | Entwurf | – | – |
-| FA-ABG-02 | Entwurf | – | – |
-| FA-ABG-03 | Entwurf | – | – |
-| FA-ABG-04 | Entwurf | – | – |
-| FA-ABG-05 | Entwurf | – | – |
-| FA-ABG-06 | Entwurf | – | – |
+| FA-ABG-01 | Freigegeben | Foto UC16-1-ohne-ordner | – |
+| FA-ABG-02 | Freigegeben | – | 1 Screens |
+| FA-ABG-03 | Freigegeben | – | 1 Screens |
+| FA-ABG-04 | Freigegeben | – | 1 Screens |
+| FA-ABG-05 | Freigegeben | – | 1 Screens |
+| FA-ABG-06 | Freigegeben | – | 1 Screens |
 | NFA-BEN-01 | Freigegeben | – | – |
 | NFA-BEN-02 | Freigegeben | – | – |
 | NFA-BEN-03 | Freigegeben | – | – |
@@ -375,12 +376,12 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | NFA-BEN-06 | Freigegeben | Prototyp inkrement-3 | – |
 | NFA-BEN-07 | Freigegeben | – | – |
 | NFA-DAT-01 | Freigegeben | – | – |
-| NFA-DAT-02 | Entwurf | – | – |
+| NFA-DAT-02 | Freigegeben | – | – |
 | NFA-DAT-03 | Freigegeben | – | – |
 | NFA-DAT-04 | Freigegeben | – | – |
-| NFA-DAT-05 | Entwurf | – | – |
-| NFA-DAT-06 | Entwurf | – | – |
-| NFA-DAT-07 | Entwurf | – | – |
+| NFA-DAT-05 | Freigegeben | – | – |
+| NFA-DAT-06 | Freigegeben | – | – |
+| NFA-DAT-07 | Freigegeben | – | – |
 | NFA-MEN-01 | Entwurf | – | – |
 | RB-TEC-01 | Entwurf | – | – |
 | RB-TEC-02 | Entwurf | – | – |

@@ -1,6 +1,6 @@
 # ADR-0011: Abgleich über Gerätebücher in einem selbst gewählten iCloud-Drive-Ordner, später CloudKit
 
-- **Status:** Entwurf · vorgeschlagen (Weg vom Auftraggeber gewählt, Q-INT-01-91; das technische Konzept ist ein Vorschlag des Agenten in der Rolle Architekt)
+- **Status:** Entwurf · vorgeschlagen (Weg vom Auftraggeber gewählt, Q-INT-01-91; Umsetzung mit UC-16 v1.0 freigegeben, Q-INT-01-93; das technische Konzept ist ein Vorschlag des Agenten in der Rolle Architekt)
 - **Datum:** 2026-12-22
 - **Rolle:** Architekt (Agent)
 - **Quellen:** Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, NFA-DAT-01, NFA-DAT-02, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07, UC-16
@@ -20,7 +20,7 @@ Die Daten liegen heute pro Gerät in einem JSON-Dokument (ADR-0007). Der Auftrag
 | Lädt iOS geänderte Dateien anderer Geräte von selbst? | **Nicht verlässlich.** Seit iOS 18.4 wird laut Entwicklerforum die neuste Fassung einer Datei nicht mehr sofort geladen. Der Weg: vor dem Lesen das Laden **ausdrücklich anfordern** (`startDownloadingUbiquitousItem`), den Ladezustand prüfen und koordiniert lesen. | Apple Developer Forums, Beitrag 785030 (gemeldet als FB17662379) |
 | Kann die App Änderungen im Ordner beobachten? | Nur eingeschränkt: Die Suche nach iCloud-Dateien (`NSMetadataQuery`) braucht die iCloud-Berechtigung. Darum gleicht die App zu festen Anlässen ab (A-52), nicht auf Benachrichtigung. | Archivierte Anleitung von Apple zur Dokumentauswahl |
 
-**Ergebnis:** Weg 4 ist ohne bezahltes Konto möglich. Das verbleibende Risiko ist das Nachladen unter iOS; es wird mit einem Spike auf den Geräten des Auftraggebers geprüft, bevor gebaut wird.
+**Ergebnis:** Weg 4 ist ohne bezahltes Konto möglich. Das verbleibende Risiko ist das Nachladen unter iOS; der Auftraggeber prüft es beim Ausprobieren der fertigen App (Q-INT-01-93).
 
 ## Entscheid (Vorschlag)
 
@@ -85,7 +85,7 @@ Bei der Umstellung liest die App den Ordner ein letztes Mal, führt zusammen und
 - Speicherformat 4 mit Migration; Kern und Tests wachsen um das Zusammenführen.
 - Die Mac-App braucht Lese- und Schreibzugriff auf vom Nutzer gewählte Dateien statt nur Lesezugriff.
 - Der Abgleich ist nicht sofort: auf iPhone und iPad nur, solange die App offen ist (A-52).
-- **Spike vor dem Bau** ([Spike 02](../../../spikes/02-icloud-ordner/README.md), Wegwerf-Code, vom Auftraggeber auf den eigenen Geräten getestet): Ordner wählen, Lesezeichen nach Neustart und nach Neuinstallation nach 7 Tagen, Datei auf einem Gerät schreiben und auf den anderen nachladen, inklusive iOS 18.4 und neuer.
+- **Spike** ([Spike 02](../../../spikes/02-icloud-ordner/README.md), Wegwerf-Code): vom Auftraggeber **nicht getestet**; er lässt direkt umsetzen und prüft beim Ausprobieren (Q-INT-01-93). Der Spike bleibt als Werkzeug zur Fehlersuche. Zu prüfen sind: Ordner wählen, Lesezeichen nach Neustart und nach Neuinstallation nach 7 Tagen, Datei auf einem Gerät schreiben und auf den anderen nachladen, inklusive iOS 18.4 und neuer.
 - Erinnerungen: Zu prüfen ist, ob die geräteübergreifende Kennung auf dem anderen Gerät zur selben Erinnerung führt (ADR-0008) und ob die Kennung der Liste eines Vorhabens geräteübergreifend gilt.
 
 ## Quellen der Machbarkeitsprüfung

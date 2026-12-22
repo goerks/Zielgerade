@@ -18,13 +18,22 @@ public enum Speicherfehler: Error, Equatable, Sendable {
 /// 2. Die bisherige Struktur als `DokumentVn` einfrieren und eine Migration `vn → vn+1` ergänzen.
 /// 3. Eine Beispieldatei `Tests/ZielgeradeKernTests/Formate/format-vn.json` behalten und testen.
 public enum Speicherformat {
-    public static let aktuelleVersion = 3
+    public static let aktuelleVersion = 4
 
     struct Kopf: Decodable {
         let formatVersion: Int
     }
 
-    /// Formatversion 3 (Inkrement 3): Vorhaben mit Beschreibung (FA-VOR-17) und gelösten Verknüpfungen (UC-14.1a2, A-41).
+    /// Formatversion 4 (Abgleich, UC-16, ADR-0011): wie Version 3, dazu die Buchhaltung des Abgleichs
+    /// (Gerät, Uhr, Stempel pro Attribut, Löschvermerke). Die Vorhaben selbst sind gegenüber Version 3 unverändert.
+    struct DokumentV4: Codable {
+        var formatVersion: Int
+        var vorhaben: [Vorhaben]
+        var abgleich: Stempelbuch
+    }
+
+    /// Formatversion 3 (Inkrement 3), eingefroren: Vorhaben mit Beschreibung (FA-VOR-17) und gelösten Verknüpfungen (UC-14.1a2, A-41).
+    /// Migration v3 → v4: Stempel mit Zeit 0 in der bisherigen Reihenfolge (`Stempelbuch.migriert`, A-56).
     struct DokumentV3: Codable {
         var formatVersion: Int
         var vorhaben: [Vorhaben]
@@ -111,8 +120,31 @@ public enum Speicherformat {
         return encoder
     }
 
-    /// Liest ein Dokument jeder bekannten Formatversion und migriert es auf die aktuelle.
+    /// Liest ein Dokument jeder bekannten Formatversion und migriert es auf die aktuelle (nur die Vorhaben).
     public static func lesen(_ daten: Data) throws(Speicherfehler) -> [Vorhaben] {
+        try lesenMitStempeln(daten, neuesGeraet: Geraet(kennung: Geraet.neueKennung(), name: "Gerät")).vorhaben
+    }
+
+    /// Liest ein Dokument jeder bekannten Formatversion samt Buchhaltung des Abgleichs. Bei älteren Versionen
+    /// entsteht das Stempelbuch für `neuesGeraet` (`migriert` = true); es sollte bald gespeichert werden.
+    public static func lesenMitStempeln(_ daten: Data, neuesGeraet: Geraet) throws(Speicherfehler)
+        -> (vorhaben: [Vorhaben], stempel: Stempelbuch, migriert: Bool) {
+        do {
+            let kopf = try decoder().decode(Kopf.self, from: daten)
+            if kopf.formatVersion == 4 {
+                let dokument = try decoder().decode(DokumentV4.self, from: daten)
+                return (dokument.vorhaben, dokument.abgleich, false)
+            }
+            let vorhaben = try vorhabenAlterVersion(daten, kopf: kopf)
+            return (vorhaben, Stempelbuch.migriert(vorhaben, geraet: neuesGeraet), true)
+        } catch let fehler as Speicherfehler {
+            throw fehler
+        } catch {
+            throw .unlesbar(String(describing: error))
+        }
+    }
+
+    static func vorhabenAlterVersion(_ daten: Data, kopf: Kopf) throws -> [Vorhaben] {
         do {
             let kopf = try decoder().decode(Kopf.self, from: daten)
             switch kopf.formatVersion {
@@ -130,14 +162,15 @@ public enum Speicherformat {
         } catch let fehler as Speicherfehler {
             throw fehler
         } catch {
-            throw .unlesbar(String(describing: error))
+            throw Speicherfehler.unlesbar(String(describing: error))
         }
     }
 
-    /// Schreibt den Bestand in der aktuellen Formatversion.
-    public static func schreiben(_ vorhaben: [Vorhaben]) throws(Speicherfehler) -> Data {
+    /// Schreibt den Bestand in der aktuellen Formatversion. Ohne Stempelbuch entsteht eines wie bei einer Migration.
+    public static func schreiben(_ vorhaben: [Vorhaben], stempel: Stempelbuch? = nil) throws(Speicherfehler) -> Data {
         do {
-            return try encoder().encode(DokumentV3(formatVersion: aktuelleVersion, vorhaben: vorhaben))
+            let buch = stempel ?? Stempelbuch.migriert(vorhaben, geraet: Geraet(kennung: Geraet.neueKennung(), name: "Gerät"))
+            return try encoder().encode(DokumentV4(formatVersion: aktuelleVersion, vorhaben: vorhaben, abgleich: buch))
         } catch {
             throw .schreiben(String(describing: error))
         }
