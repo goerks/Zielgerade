@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'ch.zielgerade.app'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate 'label CONTAINS "hanna@example.com" OR value CONTAINS "hanna@example.com"'
+      ↪︎Find: First Match
