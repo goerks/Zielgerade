@@ -1,6 +1,6 @@
 # ADR-0011: Verknüpfung von Kontakten mit dem Adressbuch
 
-- **Status:** Entwurf · vorgeschlagen (die Bedienung ist mit Variante B gewählt, Q-INT-01-91; die technischen Einzelheiten sind ein Vorschlag des Agenten in der Rolle Architekt)
+- **Status:** Entwurf · vorgeschlagen (fachlicher Kern mit UC-05 und A-49, A-53, A-59, A-61 vom Auftraggeber freigegeben, Q-INT-01-97; technische Einzelheiten sind ein Vorschlag des Agenten in der Rolle Architekt)
 - **Datum:** 2026-12-21
 - **Rolle:** Architekt (Agent)
 - **Quellen:** Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, FA-KON-01 bis FA-KON-14, NFA-DAT-01, NFA-DAT-03, UC-05

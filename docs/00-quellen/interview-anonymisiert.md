@@ -370,3 +370,7 @@ Variante B (eine Suche für alles) soll umgesetzt werden, ergänzt um den Schalt
 ## B-80 · Auftraggeber · Antworten zu den Kontakten
 
 Zu F-35: Antippen öffnet eine Kontaktkarte mit den Einzelheiten; weitere Angaben lassen sich über eine zusätzliche Schaltfläche ergänzen. Dafür möglichst nutzen, was das Betriebssystem schon bereitstellt. Zu F-36: Bei einer Firma genügt der Firmenname, eine Kontaktperson wäre aber sehr hilfreich, weil man meist mit bestimmten Personen zu tun hat. Zu F-33: Kontakte an Aufgaben und Terminen kommen später. Zu F-34: Lokale Kontakte lassen sich über ein Menü löschen, mit Bestätigung; globale lassen sich in Zielgerade nicht löschen, sie werden im Adressbuch gelöscht. Zu F-37: Ist das Standardkonto nicht iCloud, soll die App einen Hinweis geben, was dann geschieht; für den Auftraggeber selbst muss es mit iCloud funktionieren. Die Annahmen sollen nochmals aufgelistet werden.
+
+## B-81 · Auftraggeber · Freigabe Kontakte
+
+UC-05 und alle Annahmen (A-15, A-49 bis A-61) sind freigegeben; die Umsetzung soll starten.

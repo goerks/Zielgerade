@@ -5,7 +5,7 @@ version: 0.1
 
 # Inkrement 4: Kontakte
 
-> **Status: Entwurf** · Version 0.1 · Freigabe-Paket zu Q-INT-01-90 und Q-INT-01-91. **Noch nichts gebaut:** Code und Tests entstehen erst nach Freigabe (CLAUDE.md, Regel 1).
+> **Status: Freigegeben 2026-12-22 (B-81, Q-INT-01-97), Umsetzung läuft** · Version 0.1 · Freigabe-Paket zu Q-INT-01-90 und Q-INT-01-91. **Noch nichts gebaut:** Code und Tests entstehen erst nach Freigabe (CLAUDE.md, Regel 1).
 
 ## Umfang
 

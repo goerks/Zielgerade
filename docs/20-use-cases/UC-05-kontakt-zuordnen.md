@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.2
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-05: Kontakt einem Vorhaben zuordnen
 
-> **Status: Entwurf** · Version 0.2 (Antworten B-80 eingearbeitet) · Noch **nicht freigegeben**, darf nicht umgesetzt werden · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante B mit dem Schalter «Gleich ins Adressbuch» (Q-INT-01-91) sowie Q-INT-01-06, Q-INT-01-80 und Q-INT-01-90
+> **Status: Freigegeben 2026-12-22, v1.0** (Freigabe durch den Auftraggeber, B-81 / Q-INT-01-97; v0.2 mit Antworten B-80) · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante B mit dem Schalter «Gleich ins Adressbuch» (Q-INT-01-91) sowie Q-INT-01-06, Q-INT-01-80 und Q-INT-01-90
 
 | | |
 |---|---|
@@ -139,7 +139,7 @@ Umgesetzt werden nach Freigabe das Hauptszenario und alle oben beschriebenen Erw
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-06, Q-INT-01-66, Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, Q-INT-01-93, Q-INT-01-94, Q-INT-01-95, Q-INT-01-96 |
+| Quellen | Q-INT-01-97, Q-INT-01-06, Q-INT-01-66, Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, Q-INT-01-93, Q-INT-01-94, Q-INT-01-95, Q-INT-01-96 |
 | Anforderungen | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-KON-15, FA-KON-16, FA-KON-17, FA-AUF-04, FA-TER-04, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01 |
 | Datenmodell | DM-Vorhaben, DM-Kontakt, DM-Beteiligung |
 | Annahmen | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58, A-59, A-60, A-61 |

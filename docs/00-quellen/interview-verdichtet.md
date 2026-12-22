@@ -144,3 +144,4 @@ version: 0.2
 | Q-INT-01-94 | Kontakte an **Aufgaben und Terminen** kommen **später**. | B-80 |
 | Q-INT-01-95 | **Lokale** Kontakte lassen sich über ein **Menü löschen**, mit **Bestätigung**. **Globale** lassen sich in Zielgerade **nicht löschen**; sie werden im Adressbuch gelöscht. | B-80 |
 | Q-INT-01-96 | Ist das **Standardkonto** des Adressbuchs **nicht iCloud**, gibt die App einen **Hinweis**, was dann geschieht. Für den Auftraggeber muss es mit **iCloud** funktionieren. | B-80 |
+| Q-INT-01-97 | **Freigabe** von UC-05 (v0.2) und **allen Annahmen** dazu (A-15, A-49 bis A-61); die **Umsetzung** (Inkrement 4) startet. | B-81 |
