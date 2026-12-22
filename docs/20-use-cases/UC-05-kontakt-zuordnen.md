@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
 # UC-05: Kontakt einem Vorhaben zuordnen
 
-> **Status: Entwurf** · Version 0.1 · Noch **nicht freigegeben**, darf nicht umgesetzt werden · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante B mit dem Schalter «Gleich ins Adressbuch» (Q-INT-01-91) sowie Q-INT-01-06, Q-INT-01-80 und Q-INT-01-90
+> **Status: Entwurf** · Version 0.2 (Antworten B-80 eingearbeitet) · Noch **nicht freigegeben**, darf nicht umgesetzt werden · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante B mit dem Schalter «Gleich ins Adressbuch» (Q-INT-01-91) sowie Q-INT-01-06, Q-INT-01-80 und Q-INT-01-90
 
 | | |
 |---|---|
@@ -62,11 +62,13 @@ Der Nutzer will festhalten, wer an einem Vorhaben beteiligt ist, z. B. «Lea Mus
 - **5a. Der Nutzer wählt einen Kontakt der Gruppe «In Zielgerade»** (FA-KON-06, Q-INT-01-91):
   - 5a1. Das System ordnet **denselben** Kontakt auch diesem Vorhaben zu, mit eigener, noch leerer Rolle (⚠️ A-57). Weiter bei 7, mit seiner Herkunft.
 - **5b. Der Nutzer legt einen neuen Kontakt an** (FA-KON-03):
-  - 5b1. Das System fragt **Vorname oder Spitzname** (Pflicht, Q-INT-01-80, ⚠️ A-58), Nachname, Firma, Rolle in diesem Vorhaben, Telefon und E-Mail ab und bietet die Wahl **«Gleich ins Adressbuch»** an, Anfangswert *aus* (FA-KON-08, ⚠️ A-50). Die Eingabe aus der Suche ist vorausgefüllt.
+  - 5b1. Das System fragt **Vorname oder Spitzname** oder **Firma** (eines davon Pflicht, Q-INT-01-80, Q-INT-01-93, ⚠️ A-58), Nachname, Firma, Rolle in diesem Vorhaben, Telefon und E-Mail ab und bietet die Wahl **«Gleich ins Adressbuch»** an, Anfangswert *aus* (FA-KON-08, ⚠️ A-50). Die Eingabe aus der Suche ist vorausgefüllt.
   - 5b2. Der Nutzer erfasst die Angaben und sichert.
   - 5b3. Das System legt den Kontakt **nur in Zielgerade** an und ordnet ihn dem Vorhaben zu. Weiter bei 7, als «nur in Zielgerade» gekennzeichnet.
-- **5b2a. Vorname oder Spitzname fehlt:**
+- **5b2a. Weder Vorname/Spitzname noch Firma ist erfasst:**
   - 5b2a1. Das System zeigt das beim Feld und speichert nicht. Weiter bei 5b2.
+- **5b2d. Nur die Firma ist erfasst** (Q-INT-01-93):
+  - 5b2d1. Das System weist darauf hin, dass eine Kontaktperson hilfreich wäre, und speichert auf Wunsch trotzdem.
 - **5b2b. Es gibt schon einen Kontakt mit diesem Namen** (in Zielgerade oder im Adressbuch) (FA-KON-14, ⚠️ **Annahme A-55**):
   - 5b2b1. Das System weist darauf hin und bietet an, den bestehenden zu verwenden.
   - 5b2b2. Der Nutzer verwendet den bestehenden (weiter bei 5a bzw. 6) oder legt trotzdem einen neuen an (weiter bei 5b3 bzw. 5b2c).
@@ -80,6 +82,7 @@ Der Nutzer will festhalten, wer an einem Vorhaben beteiligt ist, z. B. «Lea Mus
   - \*a3. Das System legt den Kontakt mit seinen Angaben im Adressbuch an und verlinkt ihn erst danach. Er ist damit in **allen** Vorhaben, in denen er vorkommt, verlinkt; die Rollen bleiben.
   - \*a4. Schlägt das Anlegen fehl, meldet das System es; der Kontakt bleibt wie vorher.
   - \*a5. Ohne Zugriff auf das Adressbuch ist das Übernehmen gesperrt, mit Erklärung (⚠️ A-53).
+  - \*a6. Ist das Standardkonto des Adressbuchs nicht iCloud, nennt das System in der Rückfrage das Konto und dass der Kontakt dann nicht über iCloud abgeglichen wird (FA-KON-17, ⚠️ A-61). Dasselbe gilt bei 5b2c.
 - **\*b. Der Nutzer will einen verlinkten Kontakt im Adressbuch öffnen** (FA-KON-11, ⚠️ A-50):
   - \*b1. Das System zeigt den Kontakt mit den Angaben aus dem Adressbuch; geändert wird er dort (⚠️ A-49, F-28).
 - **\*c. Der Nutzer ändert die Rolle eines Kontakts** (FA-KON-07, ⚠️ A-15):
@@ -92,6 +95,16 @@ Der Nutzer will festhalten, wer an einem Vorhaben beteiligt ist, z. B. «Lea Mus
   - \*e2. Der Nutzer kann die Rolle ändern oder den Kontakt aus dem Vorhaben entfernen. Zurück zu «nur in Zielgerade» geht nicht (Q-INT-01-90).
 - **\*f. Ein verlinkter Kontakt wurde im Adressbuch geändert:**
   - \*f1. Das System zeigt beim nächsten Lesen den Stand des Adressbuchs (⚠️ A-49).
+- **\*h. Der Nutzer tippt einen Kontakt an** (FA-KON-15, Q-INT-01-92):
+  - \*h1. Das System zeigt die **Kontaktkarte** mit allen Angaben, möglichst als Kontaktansicht des Systems (⚠️ A-59).
+  - \*h2. Bei einem lokalen Kontakt kann der Nutzer über eine Schaltfläche Angaben ergänzen oder ändern; das System speichert sie in Zielgerade, für alle Vorhaben gleich (⚠️ A-57).
+  - \*h3. Bei einem verlinkten Kontakt zeigt die Karte die Angaben aus dem Adressbuch; geändert wird dort (⚠️ A-49).
+- **\*i. Der Nutzer löscht einen lokalen Kontakt** (FA-KON-16, Q-INT-01-95):
+  - \*i1. Der Nutzer wählt im Menü «Kontakt löschen».
+  - \*i2. Das System fragt nach und nennt, in wie vielen Vorhaben der Kontakt vorkommt (⚠️ A-60).
+  - \*i3. Der Nutzer bestätigt. Das System löscht den Kontakt und entfernt ihn aus allen Vorhaben. *(Lehnt er ab, bleibt alles unverändert.)*
+- **\*j. Der Nutzer will einen verlinkten Kontakt löschen:**
+  - \*j1. Das Menü bietet kein Löschen an, sondern den Hinweis, den Kontakt im Adressbuch zu löschen (Q-INT-01-95, ⚠️ A-60). Danach gilt \*e.
 - **\*g. Der Nutzer bricht die Suche oder die Erfassung ab:**
   - \*g1. Das System führt ohne Rückfrage zum Vorhaben zurück; nichts wird gespeichert (Q-INT-01-66).
 
@@ -109,25 +122,25 @@ Der Nutzer will festhalten, wer an einem Vorhaben beteiligt ist, z. B. «Lea Mus
 
 **Geräte:** iPhone, iPad und Mac (NFA-BEN-01, NFA-BEN-02, NFA-BEN-03). Wie «Im Adressbuch öffnen» je Gerät aussieht, klärt ADR-0011.
 
-**Beispiele** (erfunden): «Lea Muster» (Architektin, verlinkt), «Schreinerei Holzwerk» (Anbieter, nur in Zielgerade; vorläufig als Vorname erfasst, F-36).
+**Beispiele** (erfunden): «Lea Muster» (Architektin, verlinkt), «Schreinerei Holzwerk» (Anbieter, nur in Zielgerade; nur Firma erfasst, Q-INT-01-93).
 
 ## Umfang Inkrement 4 (Vorschlag)
 
 Umgesetzt werden nach Freigabe das Hauptszenario und alle oben beschriebenen Erweiterungen.
 
-**Später:** Kontakte mit Aufgaben und Terminen verknüpfen (FA-AUF-04, FA-TER-04; im gewählten Mockup nicht gezeigt, F-33), Übersicht aller Personen (BL-10), lokale Kontakte bearbeiten oder endgültig löschen (F-34, F-35).
+**Später:** Kontakte mit Aufgaben und Terminen verknüpfen (FA-AUF-04, FA-TER-04, Q-INT-01-94), Übersicht aller Personen (BL-10).
 
 ## Offene Punkte
 
 - F-28: Was bedeutet «nur schreibend mit Link»? Bis zur Antwort gilt A-49.
-- F-33, F-34, F-35, F-36, F-37 (siehe [Annahmen und offene Fragen](../10-anforderungen/annahmen-und-fragen.md)).
+- F-33 bis F-37 sind beantwortet (Q-INT-01-92 bis Q-INT-01-96). Offen bleibt F-28; bis zur Antwort gilt A-49.
 
 ## Rückverfolgbarkeit
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-06, Q-INT-01-66, Q-INT-01-80, Q-INT-01-90, Q-INT-01-91 |
-| Anforderungen | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-AUF-04, FA-TER-04, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01 |
+| Quellen | Q-INT-01-06, Q-INT-01-66, Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, Q-INT-01-93, Q-INT-01-94, Q-INT-01-95, Q-INT-01-96 |
+| Anforderungen | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-KON-15, FA-KON-16, FA-KON-17, FA-AUF-04, FA-TER-04, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01 |
 | Datenmodell | DM-Vorhaben, DM-Kontakt, DM-Beteiligung |
-| Annahmen | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58 |
+| Annahmen | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58, A-59, A-60, A-61 |
 | Architektur | ADR-0011 |

@@ -79,7 +79,7 @@ version: 0.6
 |---|---|---|---|
 | FA-KON-01 | Die App muss mir die Möglichkeit bieten, einem Vorhaben **Kontakte** zuzuordnen und sie beim Vorhaben anzuzeigen. | Q-INT-01-06, Q-INT-01-90 | Entwurf (präzisiert v0.6) |
 | FA-KON-02 | Die App muss mir die Möglichkeit bieten, einen bestehenden Kontakt aus dem **Adressbuch** zu suchen und mit einem Vorhaben zu **verlinken**. ⚠️ A-49 | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-49 | Entwurf (präzisiert v0.6) |
-| FA-KON-03 | Die App muss mir die Möglichkeit bieten, einen Kontakt **nur in der App** zu führen, ohne ihn ins Adressbuch aufzunehmen. Pflicht ist **Vorname oder Spitzname**; Nachname, Firma, Telefon und E-Mail sind freiwillig. ⚠️ A-50, A-58 | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-50, A-58 | Entwurf (präzisiert v0.6) |
+| FA-KON-03 | Die App muss mir die Möglichkeit bieten, einen Kontakt **nur in der App** zu führen, ohne ihn ins Adressbuch aufzunehmen. Pflicht ist **Vorname oder Spitzname oder Firma**; bei einer Firma ohne Person weist die App darauf hin, dass eine Kontaktperson hilfreich wäre. Nachname, Telefon und E-Mail sind freiwillig. ⚠️ A-50, A-58 | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, Q-INT-01-93, A-50, A-58 | Entwurf (geändert v0.7) |
 | FA-KON-04 | Die App muss mir die Möglichkeit bieten, einen nur in der App geführten Kontakt **ins Adressbuch zu übernehmen**. Vorher fragt sie nach. Der Weg zurück ist nicht möglich. Der Kontakt ist danach in allen Vorhaben, in denen er vorkommt, verlinkt. ⚠️ A-51 (bisher «soll») | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-51 | Entwurf (präzisiert v0.6) |
 | FA-KON-05 | Die App muss mir beim Hinzufügen **eine Suche** bieten, die Kontakte aus Zielgerade (andere Vorhaben) und aus dem Adressbuch getrennt gruppiert zeigt; bereits zugeordnete erscheinen nicht. Nicht Gefundenes kann ich von dort aus neu anlegen. ⚠️ A-56 | Q-INT-01-91, A-56 | Entwurf |
 | FA-KON-06 | Die App muss mir die Möglichkeit bieten, **denselben Kontakt in mehreren Vorhaben** zu führen, ohne ihn erneut zu erfassen. | Q-INT-01-91 | Entwurf |
@@ -91,6 +91,9 @@ version: 0.6
 | FA-KON-12 | Die App muss auch **ohne Zugriff auf das Adressbuch** Kontakte in der App führen lassen, auf den fehlenden Zugriff hinweisen und die Funktionen sperren, die ihn brauchen, mit Erklärung. ⚠️ A-53 | Q-INT-01-91, A-53 | Entwurf |
 | FA-KON-13 | Die App darf einen verlinkten Kontakt, der im Adressbuch gelöscht wurde, **nicht stillschweigend entfernen**; sie zeigt den letzten Namen mit dem Hinweis «nicht mehr im Adressbuch». ⚠️ A-54 | Q-INT-01-91, A-54 | Entwurf |
 | FA-KON-14 | Die App soll beim Neu-Anlegen **darauf hinweisen**, wenn schon ein Kontakt mit diesem Namen besteht, und ihn zur Verwendung anbieten. ⚠️ A-55 | Q-INT-01-91, A-55 | Entwurf |
+| FA-KON-15 | Die App muss beim Antippen eines Kontakts eine **Kontaktkarte** mit allen Angaben zeigen und bei lokalen Kontakten das **Ergänzen und Ändern** über eine Schaltfläche erlauben; sie nutzt dafür möglichst die **Kontaktansicht des Systems**. ⚠️ A-59 | Q-INT-01-92, A-59 | Entwurf |
+| FA-KON-16 | Die App muss mir die Möglichkeit bieten, einen **lokalen** Kontakt über ein Menü **endgültig zu löschen**, nach einer **Bestätigung**. Verlinkte Kontakte löscht sie nicht; dafür verweist sie aufs Adressbuch. ⚠️ A-60 | Q-INT-01-95, A-60 | Entwurf |
+| FA-KON-17 | Die App muss vor dem Anlegen im Adressbuch **darauf hinweisen**, wenn das Standardkonto **nicht iCloud** ist, und sagen, was das bedeutet. ⚠️ A-61 | Q-INT-01-96, A-61 | Entwurf |
 
 ### 1.6 Dokumente und Mails (DOK)
 

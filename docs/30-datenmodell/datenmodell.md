@@ -192,7 +192,7 @@ Eine Person oder Firma, mit der der Nutzer im Rahmen von Vorhaben zu tun hat, z.
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
 | herkunft | Aufzählung: *Adressbuch*, *nur in der App* | Ob der Kontakt mit dem Adressbuch verlinkt ist oder nur in der App geführt wird. Wechsel nur von *nur in der App* zu *Adressbuch*. | FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-09 |
-| vorname | Text? | Vorname oder Spitzname; Pflicht bei *nur in der App*. | FA-KON-03, ⚠️ A-58 |
+| vorname | Text? | Vorname oder Spitzname. Bei *nur in der App* ist vorname **oder** firma Pflicht. | FA-KON-03, ⚠️ A-58 |
 | nachname | Text? | Nachname (nur bei *nur in der App*). | FA-KON-03, ⚠️ A-50 |
 | firma | Text? | Firma (nur bei *nur in der App*; Firma ohne Person siehe F-36). | FA-KON-03, ⚠️ A-50 |
 | telefon | Text? | Eine Telefonnummer (nur bei *nur in der App*). | FA-KON-03, ⚠️ A-50 |

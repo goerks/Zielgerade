@@ -18,7 +18,7 @@ Zeilen: Use Cases UC-01 bis UC-15. Spalten: Entitäten des Datenmodells. Zeilen 
 | UC-02 | [Eckpunkte erfassen](../20-use-cases/UC-02-eckpunkte-erfassen.md) | RU² | | CR | C³ | CR | | | | | | |
 | UC-03 | Arbeitszeit einplanen (vorläufig) | R | | | | | CR | | | | | |
 | UC-04 | [Aufgabe erledigen](../20-use-cases/UC-04-aufgabe-erledigen.md) | | | RU | | | | | | | | |
-| UC-05 | [Kontakt zuordnen](../20-use-cases/UC-05-kontakt-zuordnen.md) | R | | | | | | CRU⁸ | CRUD | | | |
+| UC-05 | [Kontakt zuordnen](../20-use-cases/UC-05-kontakt-zuordnen.md) | R | | | | | | CRUD⁸ | CRUD | | | |
 | UC-06 | Dokument oder Mail verlinken (vorläufig) | R | | | | | | | | CR | CR | |
 | UC-07 | Projektordner verwalten (vorläufig) | R | | | | | | | | | | CR |
 | UC-08 | [Vorhaben einsehen, bearbeiten und starten](../20-use-cases/UC-08-vorhaben-bearbeiten.md) | RU | CRUD⁴ | | | | | | | | | |
@@ -53,7 +53,7 @@ Zeilen: Use Cases UC-01 bis UC-15. Spalten: Entitäten des Datenmodells. Zeilen 
 5. UC-12: C durch Erweiterung 1b (verlinkte Erinnerung wird zur Aufgabe) und \*c (in Erinnerungen erfasste Erinnerung erscheint als Aufgabe); U durch Umwandeln in beide Richtungen; D durch \*b2 («entfernen») und 1a3 (die Erinnerung wird zur lokalen Aufgabe, die alte Verknüpfung entfällt).
 6. UC-14: Das Vorhaben wird geändert, weil die Kennung der gelösten Erinnerung dort vermerkt wird (*geloesteErinnerungen*, Erweiterung 1a2).
 7. UC-14 und UC-15: C durch «Rückgängig» (die Aufgabe bzw. der Termin wird mit allen Angaben wiederhergestellt).
-8. UC-05: Kein D auf dem Kontakt; beim Entfernen aus dem Vorhaben entfällt nur die Beteiligung (⚠️ A-52). Kontakte an Aufgaben und Terminen (FA-AUF-04, FA-TER-04) sind noch nicht beschrieben (F-33), darum dort keine Zellen.
+8. UC-05: D auf dem Kontakt nur für lokale Kontakte, über das Menü mit Bestätigung (FA-KON-16, ⚠️ A-60); beim Entfernen aus dem Vorhaben entfällt nur die Beteiligung (⚠️ A-52). Kontakte an Aufgaben und Terminen kommen später (Q-INT-01-94).
 
 ## Prüfungen
 

@@ -13,7 +13,7 @@ version: 0.1
 |---|---|
 | [UC-05](../20-use-cases/UC-05-kontakt-zuordnen.md) v0.1 | Abschnitt «Kontakte» im Vorhaben; eine Suche über Zielgerade und Adressbuch; verlinken, wiederverwenden, neu anlegen (mit «Gleich ins Adressbuch»); ins Adressbuch übernehmen; öffnen; Rolle ändern; entfernen; Verhalten ohne Zugriff und bei gelöschten Einträgen |
 
-Nicht im Umfang: Kontakte an Aufgaben und Terminen (FA-AUF-04, FA-TER-04, F-33), Personen-Übersicht (BL-10), lokale Kontakte bearbeiten oder endgültig löschen (F-34, F-35).
+Nicht im Umfang: Kontakte an Aufgaben und Terminen (FA-AUF-04, FA-TER-04, Q-INT-01-94), Personen-Übersicht (BL-10).
 
 ## Zur Freigabe liegt vor
 
@@ -30,11 +30,11 @@ Nicht im Umfang: Kontakte an Aufgaben und Terminen (FA-AUF-04, FA-TER-04, F-33),
 | Punkt | Vorschlag, falls nicht anders entschieden |
 |---|---|
 | F-28: «nur schreibend mit Link» | A-49: bei verlinkten Kontakten nur Kennung, Anzeigename und Rolle speichern; geändert wird im Adressbuch |
-| F-33: Kontakte an Aufgaben und Terminen | später, eigenes Mockup |
-| F-34: lokalen Kontakt endgültig löschen | später; bis dahin bleibt er gespeichert (A-52) |
-| F-35: lokale Kontakte ansehen und bearbeiten | **vor der Freigabe klären**: Das gewählte Mockup zeigt nicht, wo Telefon und E-Mail wieder sichtbar sind |
-| F-36: Firma ohne Person | bis zur Antwort Firmenname im Feld «Vorname oder Spitzname» |
-| F-37: Adressbuchkonto ausserhalb iCloud | Standardkonto des Geräts verwenden |
+| F-33: Kontakte an Aufgaben und Terminen | beantwortet: später (Q-INT-01-94) |
+| F-34: lokalen Kontakt endgültig löschen | beantwortet: Menü mit Bestätigung, verlinkte nur im Adressbuch (FA-KON-16, A-60) |
+| F-35: lokale Kontakte ansehen und bearbeiten | beantwortet: Kontaktkarte, möglichst Systemansicht (FA-KON-15, A-59; Spike) |
+| F-36: Firma ohne Person | beantwortet: Firma genügt, Hinweis auf Kontaktperson (FA-KON-03, A-58) |
+| F-37: Adressbuchkonto ausserhalb iCloud | beantwortet: Hinweis, was geschieht (FA-KON-17, A-61) |
 
 ## Reihenfolge (nach Freigabe)
 

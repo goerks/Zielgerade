@@ -25,7 +25,8 @@ Kontakte sind entweder **nur in Zielgerade** geführt oder mit dem **Adressbuch*
 ## Datenschutz
 
 - Die Daten bleiben auf dem Gerät bzw. dort, wo das Adressbuch des Nutzers sie führt (iCloud); die App nutzt **keine Drittanbieter** und sendet nichts (NFA-DAT-01, ADR-0003).
-- Ist das Standardkonto des Adressbuchs nicht iCloud, landet ein übernommener Kontakt in diesem Konto; das ist mit NFA-DAT-01 zu klären (F-37).
+- Ist das Standardkonto des Adressbuchs nicht iCloud, landet ein übernommener Kontakt in diesem Konto. Die App sagt das vorher (FA-KON-17, A-61, Q-INT-01-96); mit iCloud erscheint kein Hinweis.
+- **Kontaktkarte** (FA-KON-15, Q-INT-01-92): möglichst die Kontaktansicht des Systems (`CNContactViewController`, ContactsUI). Ob sie für lokale, nicht im Adressbuch gespeicherte Kontakte das Bearbeiten so erlaubt, dass Zielgerade die Änderungen übernimmt, prüft der Spike; sonst eine eigene, gleich aufgebaute Karte (A-59).
 - Von verlinkten Kontakten wird nur das Nötigste gespeichert (Punkt 3).
 
 ## Betrachtete Alternativen

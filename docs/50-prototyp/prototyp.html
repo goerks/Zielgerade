@@ -572,8 +572,8 @@ const SPEC = {
 },
 "FA-KON-03": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, einen Kontakt nur in der App zu führen, ohne ihn ins Adressbuch aufzunehmen. Pflicht ist Vorname oder Spitzname; Nachname, Firma, Telefon und E-Mail sind freiwillig. ⚠️ A-50, A-58",
-"s": "Entwurf (präzisiert v0.6)",
+"x": "Die App muss mir die Möglichkeit bieten, einen Kontakt nur in der App zu führen, ohne ihn ins Adressbuch aufzunehmen. Pflicht ist Vorname oder Spitzname oder Firma; bei einer Firma ohne Person weist die App darauf hin, dass eine Kontaktperson hilfreich wäre. Nachname, Telefon und E-Mail sind freiwillig. ⚠️ A-50, A-58",
+"s": "Entwurf (geändert v0.7)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
 },
 "FA-KON-04": {
@@ -639,6 +639,24 @@ const SPEC = {
 "FA-KON-14": {
 "k": "Anforderung",
 "x": "Die App soll beim Neu-Anlegen darauf hinweisen, wenn schon ein Kontakt mit diesem Namen besteht, und ihn zur Verwendung anbieten. ⚠️ A-55",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-15": {
+"k": "Anforderung",
+"x": "Die App muss beim Antippen eines Kontakts eine Kontaktkarte mit allen Angaben zeigen und bei lokalen Kontakten das Ergänzen und Ändern über eine Schaltfläche erlauben; sie nutzt dafür möglichst die Kontaktansicht des Systems. ⚠️ A-59",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-16": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen lokalen Kontakt über ein Menü endgültig zu löschen, nach einer Bestätigung. Verlinkte Kontakte löscht sie nicht; dafür verweist sie aufs Adressbuch. ⚠️ A-60",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-17": {
+"k": "Anforderung",
+"x": "Die App muss vor dem Anlegen im Adressbuch darauf hinweisen, wenn das Standardkonto nicht iCloud ist, und sagen, was das bedeutet. ⚠️ A-61",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
 },
@@ -1166,7 +1184,7 @@ const SPEC = {
 },
 "A-52": {
 "k": "Annahme",
-"x": "Entfernen aus dem Vorhaben geschieht ohne Rückfrage. Der Kontakt bleibt gespeichert, auch wenn er in keinem Vorhaben mehr vorkommt; ein nur in der App geführter erscheint weiterhin unter «In Zielgerade».",
+"x": "Entfernen aus dem Vorhaben geschieht ohne Rückfrage. Der Kontakt bleibt gespeichert, auch wenn er in keinem Vorhaben mehr vorkommt; ein nur in der App geführter erscheint weiterhin unter «In Zielgerade». Endgültig löschen ist ein eigener Schritt (FA-KON-16).",
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
@@ -1202,7 +1220,25 @@ const SPEC = {
 },
 "A-58": {
 "k": "Annahme",
-"x": "«Vorname oder Spitzname» ist ein Feld; beim Übernehmen wird es als Vorname ins Adressbuch geschrieben.",
+"x": "«Vorname oder Spitzname» ist ein Feld; beim Übernehmen wird es als Vorname ins Adressbuch geschrieben. Pflicht ist dieses Feld oder die Firma (Q-INT-01-93); fehlt bei einer Firma die Person, weist die App freundlich darauf hin, dass eine Kontaktperson hilfreich wäre, speichert aber trotzdem.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-59": {
+"k": "Annahme",
+"x": "Die Kontaktkarte ist die Kontaktansicht des Systems (ContactsUI): Verlinkte zeigt sie mit den Angaben aus dem Adressbuch; für lokale baut Zielgerade die Karte aus den eigenen Angaben und speichert Änderungen in Zielgerade. Weitere Angaben (z. B. zweite Nummer, Adresse) ergänzt der Nutzer über «Bearbeiten» in der Karte. Geht das mit lokalen Kontakten nicht sauber, zeigt Zielgerade eine eigene, gleich aufgebaute Karte (Spike vor der Umsetzung).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-60": {
+"k": "Annahme",
+"x": "Löschen eines lokalen Kontakts entfernt ihn aus allen Vorhaben; die Rückfrage nennt, in wie vielen Vorhaben er vorkommt. Bei verlinkten bietet das Menü kein Löschen, sondern den Hinweis, ihn im Adressbuch zu löschen (danach gilt A-54).",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-61": {
+"k": "Annahme",
+"x": "Ist das Standardkonto nicht iCloud, nennt die App vor dem Übernehmen bzw. beim Schalter «Gleich ins Adressbuch» das Konto, in dem der Kontakt landet, und dass er dann nicht über iCloud auf die anderen Geräte kommt; der Nutzer kann trotzdem übernehmen oder abbrechen.",
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
@@ -1401,31 +1437,31 @@ const SPEC = {
 "F-33": {
 "k": "Offene Frage",
 "x": "Kontakte: Sollen sich Kontakte schon in diesem Paket auch mit Aufgaben und Terminen verknüpfen lassen? Die Mockups zeigen nur das Vorhaben. Vorschlag: später, mit eigenem Mockup.",
-"s": "offen",
+"s": "beantwortet (Q-INT-01-94): später, nicht in Inkrement 4",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "F-34": {
 "k": "Offene Frage",
 "x": "Wie soll ein nur in Zielgerade geführter Kontakt endgültig gelöscht werden (z. B. aus Datenschutzgründen)? Heute bleibt er gespeichert (A-52).",
-"s": "offen",
+"s": "beantwortet (Q-INT-01-95): lokale über ein Menü löschen, mit Bestätigung; verlinkte nur im Adressbuch (FA-KON-16)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "F-35": {
 "k": "Offene Frage",
 "x": "Wo will ich Telefon und E-Mail eines nur in Zielgerade geführten Kontakts wieder ansehen und ändern? Das gewählte Mockup zeigt es nicht. Vorschlag: Antippen der Zeile öffnet die Angaben, dort auch ändern.",
-"s": "offen",
+"s": "beantwortet (Q-INT-01-92): Antippen öffnet eine Kontaktkarte, Ergänzen über eine Schaltfläche, Systembausteine nutzen (FA-KON-15, A-59)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "F-36": {
 "k": "Offene Frage",
 "x": "Eine Firma ohne Ansprechperson: Soll dann die Firma als Pflichtangabe genügen? Q-INT-01-80 verlangt mindestens Vorname oder Spitzname.",
-"s": "offen",
+"s": "beantwortet (Q-INT-01-93): Firmenname genügt, Kontaktperson wird empfohlen (FA-KON-03)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "F-37": {
 "k": "Offene Frage",
 "x": "Falls das Standardkonto des Adressbuchs nicht iCloud ist: Darf ein übernommener Kontakt dort landen (NFA-DAT-01)? Vorschlag: Standardkonto des Geräts verwenden.",
-"s": "offen",
+"s": "beantwortet (Q-INT-01-96): Hinweis, was geschieht; mit iCloud muss es funktionieren (FA-KON-17)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "Q-INT-01-01": {
@@ -1974,6 +2010,36 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
 },
+"Q-INT-01-92": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Antippen eines Kontakts öffnet eine Kontaktkarte mit den Einzelheiten; weitere Angaben lassen sich über eine zusätzliche Schaltfläche ergänzen. Dafür möglichst die Bausteine des Betriebssystems nutzen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-93": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Bei einer Firma genügt der Firmenname; eine Kontaktperson ist aber sehr hilfreich, weil man meist mit bestimmten Personen zu tun hat.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-94": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Kontakte an Aufgaben und Terminen kommen später.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-95": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Lokale Kontakte lassen sich über ein Menü löschen, mit Bestätigung. Globale lassen sich in Zielgerade nicht löschen; sie werden im Adressbuch gelöscht.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-96": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Ist das Standardkonto des Adressbuchs nicht iCloud, gibt die App einen Hinweis, was dann geschieht. Für den Auftraggeber muss es mit iCloud funktionieren.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
 "UC-01": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben aufsetzen",
@@ -2342,7 +2408,7 @@ const SPEC = {
 },
 "UC-05.5b1": {
 "k": "UC-05 Erweiterung, Schritt 5b1",
-"x": "Das System fragt Vorname oder Spitzname (Pflicht, Q-INT-01-80, ⚠️ A-58), Nachname, Firma, Rolle in diesem Vorhaben, Telefon und E-Mail ab und bietet die Wahl «Gleich ins Adressbuch» an, Anfangswert aus (FA-KON-08, ⚠️ A-50). Die Eingabe aus der Suche ist vorausgefüllt.",
+"x": "Das System fragt Vorname oder Spitzname oder Firma (eines davon Pflicht, Q-INT-01-80, Q-INT-01-93, ⚠️ A-58), Nachname, Firma, Rolle in diesem Vorhaben, Telefon und E-Mail ab und bietet die Wahl «Gleich ins Adressbuch» an, Anfangswert aus (FA-KON-08, ⚠️ A-50). Die Eingabe aus der Suche ist vorausgefüllt.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
 },
@@ -2360,13 +2426,25 @@ const SPEC = {
 },
 "UC-05.5b2a": {
 "k": "UC-05 Erweiterung 5b2a",
-"x": "Vorname oder Spitzname fehlt",
+"x": "Weder Vorname/Spitzname noch Firma ist erfasst",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
 },
 "UC-05.5b2a1": {
 "k": "UC-05 Erweiterung, Schritt 5b2a1",
 "x": "Das System zeigt das beim Feld und speichert nicht. Weiter bei 5b2.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2d": {
+"k": "UC-05 Erweiterung 5b2d",
+"x": "Nur die Firma ist erfasst",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2d1": {
+"k": "UC-05 Erweiterung, Schritt 5b2d1",
+"x": "Das System weist darauf hin, dass eine Kontaktperson hilfreich wäre, und speichert auf Wunsch trotzdem.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
 },
@@ -2448,6 +2526,12 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
 },
+"UC-05*a6": {
+"k": "UC-05 Erweiterung, Schritt *a6",
+"x": "Ist das Standardkonto des Adressbuchs nicht iCloud, nennt das System in der Rückfrage das Konto und dass der Kontakt dann nicht über iCloud abgeglichen wird (FA-KON-17, ⚠️ A-61). Dasselbe gilt bei 5b2c.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
 "UC-05*b": {
 "k": "UC-05 Erweiterung *b",
 "x": "Der Nutzer will einen verlinkten Kontakt im Adressbuch öffnen",
@@ -2517,6 +2601,66 @@ const SPEC = {
 "UC-05*f1": {
 "k": "UC-05 Erweiterung, Schritt *f1",
 "x": "Das System zeigt beim nächsten Lesen den Stand des Adressbuchs (⚠️ A-49).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h": {
+"k": "UC-05 Erweiterung *h",
+"x": "Der Nutzer tippt einen Kontakt an",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h1": {
+"k": "UC-05 Erweiterung, Schritt *h1",
+"x": "Das System zeigt die Kontaktkarte mit allen Angaben, möglichst als Kontaktansicht des Systems (⚠️ A-59).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h2": {
+"k": "UC-05 Erweiterung, Schritt *h2",
+"x": "Bei einem lokalen Kontakt kann der Nutzer über eine Schaltfläche Angaben ergänzen oder ändern; das System speichert sie in Zielgerade, für alle Vorhaben gleich (⚠️ A-57).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h3": {
+"k": "UC-05 Erweiterung, Schritt *h3",
+"x": "Bei einem verlinkten Kontakt zeigt die Karte die Angaben aus dem Adressbuch; geändert wird dort (⚠️ A-49).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i": {
+"k": "UC-05 Erweiterung *i",
+"x": "Der Nutzer löscht einen lokalen Kontakt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i1": {
+"k": "UC-05 Erweiterung, Schritt *i1",
+"x": "Der Nutzer wählt im Menü «Kontakt löschen».",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i2": {
+"k": "UC-05 Erweiterung, Schritt *i2",
+"x": "Das System fragt nach und nennt, in wie vielen Vorhaben der Kontakt vorkommt (⚠️ A-60).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i3": {
+"k": "UC-05 Erweiterung, Schritt *i3",
+"x": "Der Nutzer bestätigt. Das System löscht den Kontakt und entfernt ihn aus allen Vorhaben. (Lehnt er ab, bleibt alles unverändert.)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*j": {
+"k": "UC-05 Erweiterung *j",
+"x": "Der Nutzer will einen verlinkten Kontakt löschen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*j1": {
+"k": "UC-05 Erweiterung, Schritt *j1",
+"x": "Das Menü bietet kein Löschen an, sondern den Hinweis, den Kontakt im Adressbuch zu löschen (Q-INT-01-95, ⚠️ A-60). Danach gilt *e.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
 },
