@@ -1,0 +1,115 @@
+---
+status: Entwurf
+version: 0.1
+---
+
+# UC-16: Datenstand zwischen Geräten abgleichen
+
+> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: Q-INT-01-91 (Weg 4 gewählt), Q-INT-01-90 (ohne Abo, feingranular, stabil, später umstellbar) · Technischer Weg: [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md)
+
+| | |
+|---|---|
+| **Ziel im Kontext** | Ich arbeite abwechselnd auf iPhone, iPad und Mac und will überall denselben Stand meiner Vorhaben sehen, ohne an den Abgleich denken zu müssen. |
+| **Systemgrenze** | System Zielgerade auf einem Gerät (Black Box); der Abgleichsordner in iCloud Drive und die anderen Geräte liegen ausserhalb. |
+| **Ebene** | 🌊 Benutzerziel (Einrichten) mit 🐟 Teilfunktion (laufender Abgleich) |
+| **Primärakteur** | Nutzer (Einrichten); danach löst das System den Abgleich selbst aus (A-51) |
+| **Häufigkeit** | Einrichten einmal pro Gerät; Abgleich laufend |
+
+## Stakeholder und Interessen
+
+- **Nutzer im Alltag:** will unterwegs auf dem iPhone erfassen und am Mac weiterarbeiten; nichts soll verloren gehen oder doppelt erscheinen.
+- **Nutzer als Dateneigentümer:** die Daten bleiben in der eigenen iCloud (NFA-DAT-01), ohne bezahltes Konto (NFA-DAT-05).
+- **Nutzer, später mit Abo:** will auf den Abgleich von Apple umstellen, ohne etwas neu erfassen zu müssen (NFA-DAT-07).
+
+## Vorbedingungen
+
+- Auf dem Gerät ist iCloud Drive eingeschaltet und mit derselben Apple-ID angemeldet wie auf den anderen Geräten.
+
+## Minimalgarantie
+
+- Der Datenstand auf dem Gerät bleibt vollständig und benutzbar, auch wenn der Abgleich fehlschlägt, unterbrochen wird oder der Ordner nicht erreichbar ist (NFA-DAT-06).
+- Das Gerät schreibt nur seine eigene Datei im Ordner; die Dateien der anderen Geräte verändert es nie.
+
+## Erfolgsgarantie
+
+- Alle Änderungen, die auf irgendeinem Gerät gemacht und in den Ordner geschrieben wurden, sind auf diesem Gerät übernommen; Änderungen an verschiedenen Angaben sind alle erhalten (FA-ABG-03), Entferntes ist entfernt (FA-ABG-04).
+- Der Stand des Abgleichs ist nachgeführt (FA-ABG-05).
+
+## Auslöser
+
+- **Einrichten:** Der Nutzer will den Abgleich auf einem Gerät einschalten.
+- **Abgleich:** Öffnen der App, Rückkehr in den Vordergrund, eine Änderung oder der regelmässige Takt, solange die App offen ist (A-51).
+
+## Hauptszenario: Abgleich einrichten
+
+1. Der Nutzer will den Abgleich einschalten.
+2. Das System lässt ihn einen Ordner in iCloud Drive wählen (z. B. «Zielgerade») und schlägt für das Gerät einen Namen vor (z. B. «iPhone»).
+3. Der Nutzer bestätigt Ordner und Namen.
+4. Das System merkt sich den Zugriff auf den Ordner dauerhaft und führt den ersten Abgleich aus (Schritte 5–9). Dabei vereinigt es die Daten des Geräts mit denen im Ordner; nichts wird überschrieben (A-54).
+
+## Hauptszenario: Abgleichen (vom System ausgelöst)
+
+5. Das System schreibt den eigenen Datenstand samt Änderungsstempeln und Löschvermerken in die **Datei des Geräts** im Ordner (Gerätebuch).
+6. Das System findet die Gerätebücher der anderen Geräte im Ordner und fordert bei iCloud an, dass sie auf das Gerät geladen werden.
+7. Das System liest jedes geladene Gerätebuch und führt es mit dem eigenen Stand zusammen: pro Angabe gilt die Änderung mit dem späteren Stempel (A-49, A-50); Einträge mit Löschvermerk werden entfernt (FA-ABG-04).
+8. Hat das Zusammenführen etwas am eigenen Stand geändert, speichert das System ihn auf dem Gerät und schreibt sein Gerätebuch neu (wie Schritt 5).
+9. Das System zeigt den neuen Stand an und führt den Stand des Abgleichs nach: Zeitpunkt, beteiligte Geräte, allfällige Probleme (FA-ABG-05, A-52).
+
+## Erweiterungen
+
+- **2a. Im gewählten Ordner liegen schon Gerätebücher:**
+  - 2a1. Das System zeigt, welche Geräte schon abgleichen, und fährt fort. Der vorgeschlagene Name darf keinem dieser Geräte entsprechen.
+- **2b. Der Nutzer wählt keinen Ordner (bricht ab):**
+  - 2b1. Das System arbeitet weiter nur mit den Daten auf dem Gerät (A-54).
+- **4a. Nach dem ersten Abgleich gibt es zwei Vorhaben mit derselben Bezeichnung:**
+  - 4a1. Das System behält beide, kennzeichnet sie und verlangt beim nächsten Bearbeiten eine eindeutige Bezeichnung (A-53).
+- **6a. Ein Gerätebuch ist noch nicht geladen:**
+  - 6a1. Das System führt mit den übrigen zusammen, merkt sich das fehlende und holt es beim nächsten Abgleich nach. Der Stand des Abgleichs nennt das Gerät (A-52).
+- **6b. Der Ordner ist nicht erreichbar (iCloud aus, Zugriff verloren, Ordner gelöscht):**
+  - 6b1. Das System arbeitet mit den Daten auf dem Gerät weiter, zeigt den Hinweis im Stand des Abgleichs und bietet an, den Ordner neu zu wählen.
+- **7a. Ein Gerätebuch hat ein neueres Speicherformat:**
+  - 7a1. Das System übernimmt daraus nichts und weist darauf hin, die App auf diesem Gerät zu aktualisieren (A-56).
+- **7b. Ein Gerätebuch ist beschädigt oder unlesbar:**
+  - 7b1. Das System übergeht es, verändert es nicht und zeigt den Hinweis im Stand des Abgleichs.
+- **7c. Ein Eintrag wurde auf einem Gerät entfernt und auf einem anderen später geändert:**
+  - 7c1. Offen, siehe F-30.
+- **7d. Zwei Geräte haben im selben Vorhaben eine eigene Liste in Apple Erinnerungen angelegt:**
+  - 7d1. Offen, siehe F-31.
+- **\*a. Der Nutzer will den Abgleich ausschalten oder den Ordner wechseln:**
+  - \*a1. Das System gibt den Zugriff auf den bisherigen Ordner auf. Die Daten auf dem Gerät bleiben (A-54). Beim Wechsel geht es weiter mit Schritt 2.
+- **\*b. Der Nutzer will sofort abgleichen:**
+  - \*b1. Das System führt die Schritte 5–9 sofort aus (FA-ABG-06).
+- **\*c. Der Nutzer will den Stand des Abgleichs sehen:**
+  - \*c1. Das System zeigt Zeitpunkt des letzten Abgleichs, die beteiligten Geräte mit ihrem letzten Abgleich und offene Probleme (FA-ABG-05).
+
+## Technologie- und Datenvariationen
+
+| Thema | Variation |
+|---|---|
+| Ordner | Ein beliebiger Ordner in iCloud Drive, auf jedem Gerät derselbe. Zugriff über die Ordnerauswahl des Systems und ein dauerhaftes Lesezeichen (ADR-0011). |
+| Gerätebuch | Eine Datei pro Gerät, z. B. `geraet-<Kennung>.json`, mit dem vollständigen Stand des Geräts, Änderungsstempeln, Löschvermerken und eigener Formatversion. |
+| Was nicht abgeglichen wird | Gewählter Ordner, Name und Kennung des Geräts, gerätebezogene Kennungen von Erinnerungen (die geräteübergreifende Kennung und der Rückverweis werden abgeglichen, ADR-0008). |
+| Erinnerungen | Die Erinnerungen selbst gleicht Apple ab; Zielgerade gleicht nur die Verknüpfung ab. |
+| iPhone, iPad | Kein Abgleich im Hintergrund (A-51). |
+| Später mit Abo | Schritte 5–6 laufen über CloudKit statt über den Ordner; Schritt 7 bleibt gleich (NFA-DAT-07). |
+
+## Umfang je Inkrement
+
+| Inkrement | Umfang |
+|---|---|
+| Abgleich (nächstes Paket) | Hauptszenarien und alle Erweiterungen ausser 7c und 7d, solange F-30 und F-31 offen sind; dann nach Antwort. |
+| später | Gerät entfernen (F-32); Umstellung auf CloudKit (NFA-DAT-07). |
+
+## Offene Punkte
+
+- F-30, F-31, F-32
+- Spike: Lädt iOS die Gerätebücher der anderen Geräte aus einem selbst gewählten Ordner zuverlässig nach (ADR-0011)?
+
+## Rückverfolgbarkeit
+
+| Art | IDs |
+|---|---|
+| Quellen | Q-INT-01-90, Q-INT-01-91 |
+| Anforderungen | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06, NFA-DAT-01, NFA-DAT-02, NFA-DAT-03, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 |
+| Datenmodell | DM-Gerät, DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin |
+| Annahmen | A-49, A-50, A-51, A-52, A-53, A-54, A-56 |

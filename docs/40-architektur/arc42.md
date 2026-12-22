@@ -60,7 +60,7 @@ flowchart LR
     adressbuch["📇 Adressbuch"]
     mail["✉️ Apple Mail"]
     ablage["📁 iCloud Drive / OneDrive"]
-    icloud["☁️ iCloud (Abgleich)"]
+    icloud["☁️ iCloud Drive (Abgleichsordner)"]
 
     nutzer -- "Vorhaben, Ziele, Eckpunkte" --> app
     app -. "Termine, Fristen, Arbeitsblöcke ⚠️ A-03" .-> kalender
@@ -68,7 +68,7 @@ flowchart LR
     app -- "Kontakte verknüpfen / übernehmen" --> adressbuch
     app -- "Mail-Verweise öffnen" --> mail
     app -- "Dokumente verlinken, Projektordner" --> ablage
-    app -. "Datenstand ⚠️ A-05" .-> icloud
+    app -- "Gerätebuch (ADR-0011)" --> icloud
 ```
 
 | Nachbar | Austausch | Anforderungen |
@@ -78,7 +78,7 @@ flowchart LR
 | Adressbuch | Kontakte verknüpfen, übernehmen | FA-KON-02, FA-KON-04 |
 | Apple Mail | Verweise auf Mails öffnen | FA-DOK-03, FA-DOK-04 |
 | iCloud Drive / OneDrive | Dokumente, Projektordner | FA-DOK-01, FA-DOK-02 |
-| iCloud | Abgleich zwischen den Geräten | NFA-DAT-02 |
+| iCloud Drive (Abgleichsordner) | Abgleich zwischen den Geräten über Gerätebücher (ADR-0011) | NFA-DAT-02, FA-ABG-01 bis FA-ABG-06 |
 
 ### 3.2 Technischer Kontext
 
@@ -136,7 +136,7 @@ flowchart LR
         mac["Mac"]
     end
     icloud["iCloud des Nutzers"]
-    iphone & ipad & mac -. "Abgleich ⚠️ A-05" .- icloud
+    iphone & ipad & mac -- "Abgleich über Gerätebücher (ADR-0011)" --- icloud
 
     subgraph entwicklung["Entwicklung (ADR-0002)"]
         container["A · Linux-Container<br/>Kern, Tests, Doku"]
@@ -151,7 +151,7 @@ flowchart LR
 | Konzept | Stand |
 |---|---|
 | **Rückverfolgbarkeit** | IDs nach [Konventionen](../90-vorgehen/konventionen.md). Code und Tests nennen die IDs der Anforderungen und Use-Case-Schritte; geprüft durch `tools/trace.py`. |
-| **Datenhaltung** | Ab Inkrement 1: versioniertes JSON-Dokument auf dem Gerät, Migration im Kern ([ADR-0007](entscheidungen/0007-datenhaltung-inkrement-1.md), NFA-DAT-03). Abgleich zwischen Geräten (A-05) wird später entschieden. |
+| **Datenhaltung** | Ab Inkrement 1: versioniertes JSON-Dokument auf dem Gerät, Migration im Kern ([ADR-0007](entscheidungen/0007-datenhaltung-inkrement-1.md), NFA-DAT-03). Abgleich zwischen Geräten über Gerätebücher in einem selbst gewählten iCloud-Drive-Ordner, Zusammenführen pro Attribut im Kern, später CloudKit ([ADR-0011](entscheidungen/0011-abgleich-ueber-geraetebuecher.md), Entwurf). |
 | **Sprache** | Oberfläche Deutsch (Schweiz). ⚠️ A-18: keine weiteren Sprachen nötig. |
 | **Gestaltung** | Farbwelt und App-Symbol: Varianten im [Prototyp](../50-prototyp/index.md); Entscheid durch den Auftraggeber (Q-INT-01-32). |
 
@@ -177,7 +177,8 @@ Siehe [Entscheidungen](entscheidungen/README.md).
 | Abgleich mit dem Kalender in beide Richtungen ist aufwendig | Aufwand, Konflikte | Erst F-03 klären; ggf. nur eine Richtung. Für Erinnerungen gelöst: Erinnerungen ist massgebend, keine Doppelführung (ADR-0008) |
 | Das Öffnen der Erinnerungen-App direkt bei einer Erinnerung beruht auf einem nicht dokumentierten Link (auf iOS 26.5 und macOS 26.7 in der CI geprüft: öffnet die Liste mit der Erinnerung) | FA-INT-03 evtl. nur «Erinnerungen-App öffnen»; Link kann mit neuen Systemversionen wegfallen | Spike vor Inkrement 2 (ADR-0008); Rückfall auf allgemeines Öffnen |
 | macOS-Builds in GitHub Actions sind bei privaten Repositories kontingentiert | Kosten, langsamere Rückmeldung | Builds gezielt auslösen; Repository evtl. öffentlich (Q-INT-01-28) |
-| iCloud-Abgleich und dauerhafte Installation brauchen das kostenpflichtige Apple-Developer-Konto | Ohne Konto kein Abgleich, App läuft 7 Tage | Konto vor Umsetzung des Abgleichs lösen |
+| Ohne kostenpflichtiges Apple-Developer-Konto keine iCloud-Berechtigung; App auf iPhone und iPad läuft 7 Tage | Abgleich nur über selbst gewählten Ordner; Neuinstallation alle 7 Tage | Abgleich über Gerätebücher (ADR-0011); später CloudKit |
+| iOS lädt Dateien anderer Geräte aus dem Ordner nicht verlässlich nach (seit iOS 18.4) | Abgleich verzögert | Laden ausdrücklich anfordern; Spike auf den eigenen Geräten vor dem Bau (ADR-0011) |
 | Der explorative Prototyp (Branch `archiv/explorativer-prototyp`) wurde ohne Spezifikation gebaut | Versuchung, Code ungeprüft zu übernehmen | Nur als Lernmaterial; Umsetzung neu aus der freigegebenen Spezifikation |
 
 ## 12. Glossar

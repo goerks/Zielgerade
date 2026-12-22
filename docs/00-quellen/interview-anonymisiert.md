@@ -354,3 +354,19 @@ Vorschlag: Kennungen B-nn und Q-INT bleiben, der Wortlaut wird sinngemäss und a
 ## B-76 · Auftraggeber · Vorschlag angenommen
 
 Der Vorschlag ist in Ordnung und soll vollständig umgesetzt werden. Das Repository wird nicht auf privat umgestellt. Welcher Weg für die Git-Geschichte gilt, ist in der Spracheingabe nicht eindeutig erkennbar (Rückfrage gestellt).
+
+## B-77 · Auftraggeber · Abgleich, Wege zusammenfassen
+
+Der Auftraggeber möchte die Wege für den Abgleich über iCloud zwischen den drei Geräten noch einmal datentechnisch zusammengefasst haben. Der Abgleich soll **ohne bezahltes Konto** funktionieren, **möglichst feingranular** und **möglichst stabil** sein. Später plant er, das bezahlte Konto zu kaufen; dann soll sich **einfach umstellen** lassen. Gefragt ist der am besten geeignete Weg.
+
+## B-78 · Agent (gekürzt)
+
+Zusammenfassung der sieben bewerteten Wege aus dem Backlog (BL-03). Empfehlung: Weg 4, Gerätebücher in einem selbst gewählten Ordner in iCloud Drive, Zusammenführen pro Eintrag oder pro Feld im Kern; später wird nur der Transport auf CloudKit umgestellt. Fragen: A-05 bestätigen; pro Eintrag oder pro Feld zusammenführen?
+
+## B-79 · Auftraggeber · Weg 4 gewählt
+
+Der Auftraggeber will **Weg 4** umgesetzt haben: Abgleich über iCloud mit einem selbst gewählten Ordner. Der Agent soll noch einmal prüfen, ob das wirklich möglich ist, danach mit der **Erarbeitung des Konzepts** beginnen und kurz beschreiben, was er umsetzen möchte.
+
+## B-80 · Agent (gekürzt)
+
+Machbarkeit an den Quellen von Apple geprüft: Ohne bezahltes Konto gibt es keine iCloud-Berechtigung, aber den Zugriff auf einen vom Nutzer gewählten Ordner (auch in iCloud Drive) mit dauerhaftem Lesezeichen und Dateikoordination; auf dem Mac ist die Sandbox mit vom Nutzer gewählten Dateien auch ohne Konto verfügbar. Risiko: Dateien anderer Geräte lädt iOS nicht immer von selbst nach. Konzept als Entwurf angelegt (UC-16, FA-ABG, ADR-0011), mit Annahmen und Fragen.

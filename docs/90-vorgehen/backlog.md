@@ -11,7 +11,7 @@ version: 0.2
 |---|---|---|---|---|
 | BL-01 | **Website zur Rückverfolgbarkeit auf GitHub Pages:** Anforderungen, Use Cases, CRUD-Matrix und Rückverfolgbarkeit samt den **interaktiven Prototypen** auf einer eigenen, öffentlich erreichbaren Website; zeigt die Idee des Tracings. | Q-INT-01-79, Q-INT-01-85, Q-INT-01-86, Q-INT-01-87, Q-INT-01-88, A-48, ADR-0010 | **umgesetzt** | Variante D, erzeugt mit `tools/website.py`, bereitgestellt über `.github/workflows/website.yml` (ADR-0010). Ohne wortgetreues Interview-Protokoll, Aussagen anonymisiert, Datenschutzprüfung vor jeder Bereitstellung. Offen: F-29 (Repository öffentlich). |
 | BL-02 | **Kontakte führen:** lokaler Kontakt im Vorhaben; bestehenden Kontakt aus dem Adressbuch **verlinken**; lokalen Kontakt **ins Adressbuch überführen** (nur in diese Richtung). Pflichtangabe mindestens Vorname oder Spitzname (wie Apple Kontakte). Vorhabenübergreifende und wichtige Kontakte. Analog zu den Erinnerungen (UC-12, ADR-0008), aber nicht gleich. | Q-INT-01-80, FA-KON-01 bis FA-KON-04 | später | Wird zu UC-05 «Kontakt einem Vorhaben zuordnen» ausgearbeitet; offen F-28. |
-| BL-03 | **Abgleich zwischen Geräten** (Mac, iPad, iPhone): jetzt ohne bezahltes Apple-Konto über einen gemeinsamen Ordner in iCloud Drive, später auf CloudKit überführbar. [Details unten](#bl-03-abgleich-zwischen-geraten). | Q-INT-01-82 bis Q-INT-01-84, NFA-DAT-01, NFA-DAT-02, ⚠️ A-05 | **als Nächstes** | Weg noch nicht entschieden (Auftraggeber entscheidet später). |
+| BL-03 | **Abgleich zwischen Geräten** (Mac, iPad, iPhone): jetzt ohne bezahltes Apple-Konto über einen gemeinsamen Ordner in iCloud Drive, später auf CloudKit überführbar. [Details unten](#bl-03-abgleich-zwischen-geraten). | Q-INT-01-82 bis Q-INT-01-84, Q-INT-01-90, Q-INT-01-91, NFA-DAT-01, NFA-DAT-02 | **in Arbeit** | Weg 4 gewählt (Q-INT-01-91). Konzept als Entwurf: UC-16, FA-ABG-01 bis FA-ABG-06, ADR-0011. |
 | BL-04 | Überblick: Zustand, Fortschritt, Sortierung, Sammelansichten | UC-11 | vorgeschlagen | |
 | BL-05 | Abschliessen und Archiv | UC-09, F-22 | vorgeschlagen | |
 | BL-06 | **Terminverwaltung und Kalender:** Blocker für Arbeiten und Termine (z. B. Besuche, Telefonate) einplanen; **lokal** im Vorhaben oder **global** im Apple Kalender; **umwandeln** und **abgleichen** analog zu den Erinnerungen (UC-12, ADR-0008). Dazu Fristen und ganztägige Termine. | Q-INT-01-81, UC-03, UC-10, FA-TER-05, ⚠️ A-03, F-13 | später | Ob das Umwandeln in beide Richtungen geht (wie bei Erinnerungen) oder nur lokal → global (wie bei Kontakten), wird bei der Ausarbeitung gefragt. |
@@ -21,13 +21,13 @@ version: 0.2
 
 ## BL-03: Abgleich zwischen Geräten
 
-**Stand:** als nächstes Paket vorgesehen (Q-INT-01-84). **Noch nicht entschieden**, welcher Weg gilt; das entscheidet der Auftraggeber später. Bis dahin ist das Folgende eine Empfehlung des Agenten (Entwurf), keine Spezifikation.
+**Stand:** **Weg 4 gewählt** (Q-INT-01-91, 22.12.2026). Machbarkeit an den Quellen von Apple geprüft und das Konzept als Entwurf erarbeitet: [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md), FA-ABG-01 bis FA-ABG-06, NFA-DAT-05 bis NFA-DAT-07, [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md). Die folgende Bewertung bleibt zur Nachvollziehbarkeit stehen.
 
 ### Rahmen
 
 - **NFA-DAT-01:** Daten nur auf den eigenen Geräten, in der eigenen iCloud oder im eigenen OneDrive.
 - **Ohne bezahltes Apple-Developer-Konto** (Q-INT-01-82): App auf iPhone und iPad 7 Tage lauffähig, dann vom Mac aus neu installieren (Daten bleiben); höchstens drei selbst installierte Apps pro Gerät; die Mac-App läuft ohne Frist. Die App erhält **keine iCloud-Berechtigung** (kein CloudKit, kein eigener iCloud-Ordner der App). Erinnerungen und Kalender funktionieren auch ohne Konto.
-- ⚠️ Die Aussagen zu Berechtigungen und Frist sind Wissensstand des Agenten und vor der Spezifikation an der Quelle (Apple) zu prüfen.
+- ✅ Die Aussagen zu Berechtigungen und Frist sind an der Quelle (Apple) geprüft, siehe ADR-0011, Abschnitt «Machbarkeit».
 
 ### Bewertete Wege
 
@@ -71,7 +71,7 @@ Bei der Umstellung liest die App den Ordner ein letztes Mal, führt zusammen und
 
 ### Vorgehen, sobald entschieden
 
-1. Spezifikation als Entwurf: Use Case «Daten zwischen Geräten abgleichen», Regeln für Konflikte, ADR «Abgleich über Gerätebücher, später CloudKit», A-05 bestätigen lassen, Speicherformat 4 mit Migration.
+1. ✅ Spezifikation als Entwurf (22.12.2026): UC-16, Regeln für Konflikte (A-49, A-50, F-30), ADR-0011, A-05 bestätigt, Speicherformat 4 mit Migration (im ADR beschrieben). **Wartet auf Antworten zu F-30 bis F-32 und auf Freigabe.**
 2. **Spike** zum iCloud-Drive-Ordner (Wegwerf-Code in `spikes/`), getestet vom Auftraggeber auf den eigenen Geräten.
 3. Nach Freigabe bauen: Kern mit Tests, App mit Ordnerwahl.
 4. Später mit Abo: Umsetzung «CloudKit» ergänzen und einmal übernehmen.
