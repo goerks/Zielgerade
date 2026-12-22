@@ -1,0 +1,27 @@
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (18.046 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (11.119 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (13.098 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (17.973 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (26.512 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (23.081 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (33.628 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (20.618 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (19.976 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (51.202 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (30.476 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (25.174 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (21.020 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (23.970 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (27.750 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (32.625 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5a_AusZielgerade_und_d_Entfernen]' passed (44.763 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b2a_Pflicht_und_5b2d_NurFirma]' passed (27.409 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b2c_GleichInsAdressbuch]' passed (24.220 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b_NeuNurInZielgerade]' passed (26.597 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_a_InsAdressbuchUebernehmen]' passed (36.409 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_c_RolleAendern]' passed (38.890 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_h_KontaktkarteLokal]' passed (38.183 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_Hauptszenario_AusAdressbuchVerlinken]' passed (32.830 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_i_LokalLoeschen]' passed (43.240 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_Kontaktliste]' passed (62.000 seconds).
+** TEST EXECUTE SUCCEEDED **

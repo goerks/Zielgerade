@@ -1,0 +1,243 @@
+Building for debugging...
+[0/9] /Users/runner/work/Zielgerade/Zielgerade/app/.build/arm64-apple-macosx/debug/ZielgeradeKernPackageTests.derived/runner.swift
+[0/9] Copying Info.plist
+[2/9] Write sources
+[2/9] Copying Formate
+[2/9] Write sources
+[6/9] Write swift-version-7974D3F7F03D5E95.txt
+[8/18] Emitting module ZielgeradeKern
+[9/18] Compiling ZielgeradeKern Adressbuch.swift
+[10/18] Compiling ZielgeradeKern Bestand.swift
+[11/18] Compiling ZielgeradeKern BestandBearbeiten.swift
+[12/18] Compiling ZielgeradeKern BestandErinnerungen.swift
+[13/18] Compiling ZielgeradeKern BestandKontakte.swift
+[14/18] Compiling ZielgeradeKern Erfassung.swift
+[15/18] Compiling ZielgeradeKern Erinnerungen.swift
+[16/18] Compiling ZielgeradeKern Kalendertag.swift
+[17/21] Compiling ZielgeradeKern Modell.swift
+[18/21] Compiling ZielgeradeKern Speicher.swift
+[19/21] Compiling ZielgeradeKern Speicherformat.swift
+[20/27] Compiling ZielgeradeKernTests UC02EckpunkteErfassenTests.swift
+[21/27] Compiling ZielgeradeKernTests UC05KontakteTests.swift
+[22/29] Emitting module ZielgeradeKernTests
+[23/29] Compiling ZielgeradeKernTests Inkrement3BearbeitenTests.swift
+[24/29] Compiling ZielgeradeKernTests SpeicherformatTests.swift
+[25/29] Compiling ZielgeradeKernTests UC01VorhabenAufsetzenTests.swift
+[26/29] Compiling ZielgeradeKernTests UC12ErinnerungenTests.swift
+[27/29] Compiling ZielgeradeKernTests resource_bundle_accessor.swift
+[28/31] Emitting module ZielgeradeKernPackageTests
+[29/31] Compiling ZielgeradeKernPackageTests runner.swift
+[29/31] Write Objects.LinkFileList
+[30/31] Linking ZielgeradeKernPackageTests
+Build complete! (36.08s)
+Test Suite 'All tests' started at 2026-12-22 08:51:29.208.
+Test Suite 'All tests' passed at 2026-12-22 08:51:29.215.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.007) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "UC-05 Kontakt einem Vorhaben zuordnen" started.
+◇ Suite "UC-12 Aufgaben mit Erinnerungen verknüpfen" started.
+◇ Suite "NFA-DAT-03 Speicherformat und Migration" started.
+◇ Suite "UC-02 Eckpunkte erfassen" started.
+◇ Suite "Inkrement 3 Bearbeiten" started.
+◇ Suite "UC-01 Vorhaben aufsetzen" started.
+◇ Test "UC-05*a6: Hinweis mit Kontoname nur, wenn das Standardkonto nicht iCloud ist (FA-KON-17, A-61)" started.
+◇ Test "UC-05.5b2c2: scheitert das Anlegen im Adressbuch, wird nichts gespeichert (FA-KON-08)" started.
+◇ Test "UC-05.5b2b3: ist der gleichnamige schon zugeordnet, wird das gesagt; verlinkte zählen nicht doppelt (FA-KON-14)" started.
+◇ Test "UC-05.5b2a: ohne Vorname/Spitzname und Firma wird nichts gespeichert (FA-KON-03, A-58)" started.
+◇ Test "UC-05*i: lokalen Kontakt löschen – aus allen Vorhaben, mit Anzahl für die Rückfrage (FA-KON-16, A-60)" started.
+◇ Test "UC-05*a3: Übernehmen verlinkt in allen Vorhaben, Rollen bleiben, lokale Angaben entfallen (FA-KON-04, A-49)" started.
+◇ Test "UC-05*c: Rolle je Vorhaben ändern oder leeren (FA-KON-07, A-15)" started.
+◇ Test "UC-05.5b2d: nur Firma – Hinweis auf Kontaktperson, speichert trotzdem (FA-KON-03, A-58)" started.
+◇ Test "UC-05.5a: derselbe Kontakt in zwei Vorhaben, Rolle zuerst leer, höchstens einmal (FA-KON-06, A-56, A-57)" started.
+◇ Test "UC-05.3a: ohne Stichwort erscheinen alle noch nicht zugeordneten, nach Name (FA-KON-05)" started.
+◇ Test "UC-05.2: bekannte Kontakte nur unter «In Zielgerade», zugeordnete gar nicht; verlinkte auch über die Firma (FA-KON-05, A-56)" started.
+◇ Test "UC-05.4: Stichwort trifft Vorname, Nachname und Firma in beiden Gruppen (FA-KON-05, A-56)" started.
+◇ Test "UC-05*a4, *a5: scheitert das Anlegen oder fehlt der Zugriff, bleibt der Kontakt wie vorher (FA-KON-04, FA-KON-12)" started.
+◇ Test "UC-05*e: ohne Zugriff, bei Lesefehler oder eingeschränktem Zugriff gilt nichts als gelöscht (FA-KON-13, ADR-0011)" started.
+◇ Test "UC-05.5b2b: Hinweis auf gleichen Namen in Zielgerade und im Adressbuch, ohne Gross/Klein (FA-KON-14, A-55)" started.
+◇ Test "UC-05*j: verlinkte Kontakte lassen sich nicht löschen (FA-KON-16, A-60)" started.
+◇ Test "UC-05.2a2: ohne Zugriff gehen «In Zielgerade» und Neu-Anlegen weiter, «Gleich ins Adressbuch» ist gesperrt (FA-KON-12)" started.
+◇ Test "ADR-0008: Rückverweis führt zur Aufgabe und ihrem Vorhaben" started.
+◇ Test "UC-05.1–7: Eintrag aus dem Adressbuch verlinken; nur Kennung und Anzeigename werden gespeichert (FA-KON-01, FA-KON-02, FA-KON-09, A-49)" started.
+◇ Test "UC-12.1a: Erinnerung wird lokale Aufgabe, danach in Erinnerungen gelöscht (FA-AUF-10)" started.
+◇ Test "UC-05 Minimalgarantie: scheitert das Speichern in Zielgerade, bleibt der Bestand unverändert" started.
+◇ Test "UC-05*h3: Angaben verlinkter Kontakte werden nicht in Zielgerade geändert (FA-KON-15, A-49)" started.
+◇ Test "UC-05.5b2c1: «Gleich ins Adressbuch» legt an und verlinkt (FA-KON-08)" started.
+◇ Test "UC-12.1–4: lokale Aufgabe wird zur Erinnerung, mit allen Angaben und am selben Platz (FA-AUF-09)" started.
+◇ Test "UC-05.5b: neuen Kontakt nur in Zielgerade anlegen, mit allen Angaben und Rolle (FA-KON-03)" started.
+◇ Test "UC-05.2a3: bei eingeschränktem Zugriff nur die freigegebenen Einträge (FA-KON-12, A-53)" started.
+◇ Test "UC-12.1b: bestehende Erinnerungen suchen und verlinken; sie bleiben in ihrer Liste (FA-AUF-11, A-34, A-35)" started.
+◇ Test "UC-05*g: Suchen und Prüfen allein speichern nichts" started.
+◇ Test "UC-05.2a1: beim ersten Mal bittet die Suche um Zugriff (FA-KON-12, A-53)" started.
+◇ Test "UC-05*f: Änderungen im Adressbuch erscheinen beim nächsten Lesen (A-49)" started.
+◇ Test "UC-05*d: aus dem Vorhaben entfernen; der Kontakt bleibt und ist wieder wählbar (FA-KON-10, A-52)" started.
+◇ Test "UC-02.6a: ohne Bezeichnung wird auch keine Erinnerung angelegt" started.
+◇ Test "UC-05*e: im Adressbuch gelöscht – Zeile bleibt mit letztem Namen und Hinweis (FA-KON-13, A-54)" started.
+◇ Test "UC-05*h2: lokale Angaben ergänzen, für alle Vorhaben gleich, mit Pflichtprüfung (FA-KON-15, A-57)" started.
+◇ Test "UC-02.5a: Aufgabe gleich als Erinnerung in der Liste des Vorhabens (FA-AUF-05, FA-INT-04, A-33)" started.
+◇ Test "UC-12.2a: ohne Zugriff bleibt die Aufgabe lokal" started.
+◇ Test "UC-12*b: ohne Zugriff wird nichts als «nicht gefunden» markiert" started.
+◇ Test "UC-12, A-33: die zweite Erinnerung kommt in dieselbe Liste" started.
+◇ Test "NFA-DAT-04: scheitert das Speichern in Zielgerade, wird die neue Erinnerung wieder entfernt (nichts doppelt)" started.
+◇ Test "UC-02.6b: ohne Zugriff entsteht weder Erinnerung noch Aufgabe" started.
+◇ Test "UC-05*b: ein verlinkter Kontakt kennt die Kennung zum Öffnen im Adressbuch (FA-KON-11)" started.
+◇ Test "UC-12*b: in Erinnerungen gelöscht – nicht stillschweigend entfernt, sondern gekennzeichnet (NFA-DAT-04)" started.
+◇ Test "UC-12.2b: scheitert das Speichern in Erinnerungen, bleibt alles unverändert (NFA-DAT-04)" started.
+◇ Test "UC-12*a: Änderungen in Erinnerungen werden übernommen (FA-AUF-05)" started.
+◇ Test "ADR-0008: wechselt die Kennung, wird die Erinnerung über die externe Kennung oder den Rückverweis wiedergefunden" started.
+◇ Test "UC-12.1a, NFA-DAT-04: scheitert das Löschen, bleibt die Erinnerung verknüpft" started.
+◇ Test "UC-02 v1.1: Aufgabe mit Beschreibung und Priorität; Anfangswert keine (FA-AUF-06, FA-AUF-07, A-32)" started.
+◇ Test "ADR-0007: beschädigte Datei wird nicht überschrieben" started.
+◇ Test "UC-12*c: direkt in der Liste des Vorhabens erfasste Erinnerung erscheint im Vorhaben (FA-INT-04)" started.
+◇ Test "ADR-0007: eine Datei aus einer neueren App-Version wird erkannt und nicht überschrieben" started.
+◇ Test "Kalendertag wird als JJJJ-MM-TT gespeichert und verglichen" started.
+◇ Test "NFA-DAT-03: Schreiben und wieder Lesen ergibt denselben Bestand" started.
+◇ Test "NFA-DAT-03: Formatversion 1 wird auf Version 2 migriert – Aufgaben lokal, Priorität keine (A-32)" started.
+◇ Test "ADR-0007: Dateispeicher schreibt und liest das Dokument" started.
+◇ Test "NFA-DAT-03: Formatversion 4 mit Kontakten und Beteiligungen, Rundlauf (UC-05, FA-KON-06)" started.
+◇ Test "NFA-DAT-03: Formatversion 1 wird vollständig gelesen" started.
+◇ Test "NFA-DAT-03: Formatversion 2 wird vollständig gelesen (ADR-0008)" started.
+◇ Test "UC-08.5a/5b: ungültige Bezeichnung wird nicht gespeichert" started.
+◇ Test "NFA-DAT-03: Formatversion 3 wird auf Version 4 migriert – keine Kontakte, keine Beteiligungen (UC-05)" started.
+◇ Test "UC-12.1b1 v1.1: ohne Suchbegriff alle offenen Erinnerungen, mit «Auch erledigte» alle (FA-AUF-11, A-43)" started.
+◇ Test "UC-04.2a1: bei einer Erinnerung wird «erledigt» zuerst in Erinnerungen gesetzt" started.
+◇ Test "UC-08.4c: geplantes Vorhaben starten heisst Startdatum heute (FA-VOR-16, A-31)" started.
+◇ Test "UC-01.5a v1.2: beim Aufsetzen entsteht kein Vorhaben mit vergebener oder zu kurzer Bezeichnung (A-39)" started.
+◇ Test "UC-13.5b2, NFA-DAT-04: scheitert das Speichern in Erinnerungen, bleibt die Aufgabe unverändert" started.
+◇ Test "UC-14.2: lokale Aufgabe ohne Rückfrage entfernen; 2a: rückgängig am selben Platz (FA-AUF-13, A-42)" started.
+◇ Test "UC-13.5: lokale Aufgabe bearbeiten, am selben Platz (FA-AUF-12)" started.
+◇ Test "FA-VOR-18: Bezeichnung nicht leer, mindestens 2 Zeichen, eindeutig ohne Gross-/Kleinschreibung und Randleerzeichen (A-38)" started.
+◇ Test "UC-08.7a: beim Umbenennen wird die Liste in Erinnerungen mit umbenannt (A-45)" started.
+◇ Test "UC-14.1a: eine Erinnerung entfernt sich nicht ohne Wahl" started.
+◇ Test "UC-04.2: abhaken; erledigte stehen nach den offenen (FA-AUF-03, A-44); 1a: wieder öffnen" started.
+◇ Test "UC-14.1b: in Erinnerungen nicht mehr vorhanden – ohne Rückfrage entfernen" started.
+◇ Test "UC-08.7a1: gelingt das Umbenennen der Liste nicht, sind die Angaben trotzdem gespeichert" started.
+◇ Test "UC-14.1a2: nur Verknüpfung lösen – Erinnerung bleibt ohne Rückverweis und kommt nicht zurück (FA-AUF-14, A-41)" started.
+◇ Test "UC-08.7: Bezeichnung, Ziel, Beschreibung und Daten ändern; Aufgaben bleiben (FA-VOR-14, FA-VOR-17)" started.
+◇ Test "UC-02.6: Aufgabe mit Fälligkeitsdatum wird beim Vorhaben gespeichert (FA-AUF-01, FA-AUF-02)" started.
+◇ Test "UC-13.5b2 → UC-12*b: Erinnerung nicht mehr vorhanden wird gekennzeichnet, nicht entfernt" started.
+◇ Test "UC-14.1a3: auch die Erinnerung löschen; 1a3a: scheitert das, bleibt alles" started.
+◇ Test "UC-13.5b1: Änderung einer Erinnerung kommt in Apple Erinnerungen an (FA-AUF-05, A-37)" started.
+◇ Test "UC-02.*a1: Nachfrage beim Abbrechen nur mit Eingaben (A-10)" started.
+◇ Test "UC-13.5a: leere Bezeichnung wird nicht gespeichert" started.
+◇ Test "FA-AUF-02: Fälligkeitsdatum ist freiwillig (A-22)" started.
+◇ Test "UC-02.6: Aufgaben nach Fälligkeit, ohne Datum am Schluss; Termine nach Beginn (A-12)" started.
+◇ Test "NFA-DAT-03: Formatversion 3 wird vollständig gelesen (FA-VOR-17, A-41)" started.
+◇ Test "UC-02.6: Termin mit Datum und Zeit wird beim Vorhaben gespeichert (FA-TER-01)" started.
+◇ Test "UC-02.6a: ein Termin braucht Bezeichnung sowie Datum und Zeit (A-13)" started.
+◇ Test "UC-02.6a: ohne Bezeichnung entsteht keine Aufgabe" started.
+◇ Test "UC-01.5: Vorhaben mit allen Angaben wird gespeichert (FA-VOR-01, -02, -04, -05, -13, -15)" started.
+◇ Test "FA-VOR-06: neueste Vorhaben zuerst" started.
+◇ Test "FA-VOR-15: geplant vor dem Startdatum, laufend ab dem Startdatum (Q-INT-01-44)" started.
+◇ Test "UC-01.*a1: das System fragt nur nach, wenn schon etwas eingegeben ist (A-10)" started.
+◇ Test "UC-01.5a: ohne Bezeichnung entsteht kein Vorhaben (Q-INT-01-42)" started.
+◇ Test "UC-01.3b: Startdatum heute heisst sofort laufend (A-31)" started.
+◇ Test "UC-01.3a: ohne Angabe ist die Kritikalität hoch (Q-INT-01-43)" started.
+◇ Test "UC-01.5: nur mit Bezeichnung (A-09); Ziel offen (A-08)" started.
+◇ Test case passing 1 argument bezeichnung → "" to "UC-01.5a: ohne Bezeichnung entsteht kein Vorhaben (Q-INT-01-42)" started.
+◇ Test case passing 1 argument bezeichnung → "   " to "UC-01.5a: ohne Bezeichnung entsteht kein Vorhaben (Q-INT-01-42)" started.
+◇ Test case passing 1 argument bezeichnung → "
+" to "UC-01.5a: ohne Bezeichnung entsteht kein Vorhaben (Q-INT-01-42)" started.
+✔ Test "UC-05.5b2b3: ist der gleichnamige schon zugeordnet, wird das gesagt; verlinkte zählen nicht doppelt (FA-KON-14)" passed after 0.008 seconds.
+✔ Test "UC-05*i: lokalen Kontakt löschen – aus allen Vorhaben, mit Anzahl für die Rückfrage (FA-KON-16, A-60)" passed after 0.009 seconds.
+✔ Test "UC-05*a3: Übernehmen verlinkt in allen Vorhaben, Rollen bleiben, lokale Angaben entfallen (FA-KON-04, A-49)" passed after 0.009 seconds.
+✔ Test "UC-05*c: Rolle je Vorhaben ändern oder leeren (FA-KON-07, A-15)" passed after 0.009 seconds.
+✔ Test "UC-05.5b2d: nur Firma – Hinweis auf Kontaktperson, speichert trotzdem (FA-KON-03, A-58)" passed after 0.010 seconds.
+✔ Test "UC-05.5a: derselbe Kontakt in zwei Vorhaben, Rolle zuerst leer, höchstens einmal (FA-KON-06, A-56, A-57)" passed after 0.021 seconds.
+✔ Test "UC-05.3a: ohne Stichwort erscheinen alle noch nicht zugeordneten, nach Name (FA-KON-05)" passed after 0.022 seconds.
+✔ Test "UC-05.2: bekannte Kontakte nur unter «In Zielgerade», zugeordnete gar nicht; verlinkte auch über die Firma (FA-KON-05, A-56)" passed after 0.022 seconds.
+✔ Test "UC-05.4: Stichwort trifft Vorname, Nachname und Firma in beiden Gruppen (FA-KON-05, A-56)" passed after 0.024 seconds.
+✔ Test "UC-05*e: ohne Zugriff, bei Lesefehler oder eingeschränktem Zugriff gilt nichts als gelöscht (FA-KON-13, ADR-0011)" passed after 0.024 seconds.
+✔ Test "UC-05.5b2b: Hinweis auf gleichen Namen in Zielgerade und im Adressbuch, ohne Gross/Klein (FA-KON-14, A-55)" passed after 0.025 seconds.
+✔ Test "UC-05.1–7: Eintrag aus dem Adressbuch verlinken; nur Kennung und Anzeigename werden gespeichert (FA-KON-01, FA-KON-02, FA-KON-09, A-49)" passed after 0.027 seconds.
+✔ Test "UC-12.1a: Erinnerung wird lokale Aufgabe, danach in Erinnerungen gelöscht (FA-AUF-10)" passed after 0.028 seconds.
+✔ Test "UC-05.5b2c1: «Gleich ins Adressbuch» legt an und verlinkt (FA-KON-08)" passed after 0.028 seconds.
+✔ Test "UC-12.1–4: lokale Aufgabe wird zur Erinnerung, mit allen Angaben und am selben Platz (FA-AUF-09)" passed after 0.029 seconds.
+✔ Test "UC-05.5b: neuen Kontakt nur in Zielgerade anlegen, mit allen Angaben und Rolle (FA-KON-03)" passed after 0.029 seconds.
+✔ Test "UC-05.2a3: bei eingeschränktem Zugriff nur die freigegebenen Einträge (FA-KON-12, A-53)" passed after 0.030 seconds.
+✔ Test "UC-12.1b: bestehende Erinnerungen suchen und verlinken; sie bleiben in ihrer Liste (FA-AUF-11, A-34, A-35)" passed after 0.032 seconds.
+✔ Test "UC-05.2a1: beim ersten Mal bittet die Suche um Zugriff (FA-KON-12, A-53)" passed after 0.032 seconds.
+✔ Test "UC-05*f: Änderungen im Adressbuch erscheinen beim nächsten Lesen (A-49)" passed after 0.033 seconds.
+✔ Test "UC-05*d: aus dem Vorhaben entfernen; der Kontakt bleibt und ist wieder wählbar (FA-KON-10, A-52)" passed after 0.033 seconds.
+✔ Test "UC-05*e: im Adressbuch gelöscht – Zeile bleibt mit letztem Namen und Hinweis (FA-KON-13, A-54)" passed after 0.034 seconds.
+✔ Test "UC-05*h2: lokale Angaben ergänzen, für alle Vorhaben gleich, mit Pflichtprüfung (FA-KON-15, A-57)" passed after 0.035 seconds.
+✔ Test "UC-02.5a: Aufgabe gleich als Erinnerung in der Liste des Vorhabens (FA-AUF-05, FA-INT-04, A-33)" passed after 0.036 seconds.
+✔ Test "UC-12*b: ohne Zugriff wird nichts als «nicht gefunden» markiert" passed after 0.037 seconds.
+✔ Test "UC-12, A-33: die zweite Erinnerung kommt in dieselbe Liste" passed after 0.037 seconds.
+✔ Test "UC-12*b: in Erinnerungen gelöscht – nicht stillschweigend entfernt, sondern gekennzeichnet (NFA-DAT-04)" passed after 0.039 seconds.
+✔ Test "ADR-0008: wechselt die Kennung, wird die Erinnerung über die externe Kennung oder den Rückverweis wiedergefunden" passed after 0.040 seconds.
+✔ Test "UC-12*a: Änderungen in Erinnerungen werden übernommen (FA-AUF-05)" passed after 0.040 seconds.
+✔ Test "UC-12.1a, NFA-DAT-04: scheitert das Löschen, bleibt die Erinnerung verknüpft" passed after 0.040 seconds.
+✔ Test "UC-12*c: direkt in der Liste des Vorhabens erfasste Erinnerung erscheint im Vorhaben (FA-INT-04)" passed after 0.040 seconds.
+✔ Test "UC-12.1b1 v1.1: ohne Suchbegriff alle offenen Erinnerungen, mit «Auch erledigte» alle (FA-AUF-11, A-43)" passed after 0.040 seconds.
+✔ Test "UC-04.2a1: bei einer Erinnerung wird «erledigt» zuerst in Erinnerungen gesetzt" passed after 0.040 seconds.
+✔ Test "UC-13.5b2, NFA-DAT-04: scheitert das Speichern in Erinnerungen, bleibt die Aufgabe unverändert" passed after 0.040 seconds.
+✔ Test "UC-08.7a: beim Umbenennen wird die Liste in Erinnerungen mit umbenannt (A-45)" passed after 0.040 seconds.
+✔ Test "UC-14.1a: eine Erinnerung entfernt sich nicht ohne Wahl" passed after 0.040 seconds.
+✔ Test "UC-14.1b: in Erinnerungen nicht mehr vorhanden – ohne Rückfrage entfernen" passed after 0.040 seconds.
+✔ Test "UC-08.7a1: gelingt das Umbenennen der Liste nicht, sind die Angaben trotzdem gespeichert" passed after 0.040 seconds.
+✔ Test "UC-14.1a2: nur Verknüpfung lösen – Erinnerung bleibt ohne Rückverweis und kommt nicht zurück (FA-AUF-14, A-41)" passed after 0.040 seconds.
+✔ Test "UC-13.5b2 → UC-12*b: Erinnerung nicht mehr vorhanden wird gekennzeichnet, nicht entfernt" passed after 0.040 seconds.
+✔ Test "UC-14.1a3: auch die Erinnerung löschen; 1a3a: scheitert das, bleibt alles" passed after 0.040 seconds.
+✔ Test "UC-13.5b1: Änderung einer Erinnerung kommt in Apple Erinnerungen an (FA-AUF-05, A-37)" passed after 0.040 seconds.
+✔ Test "UC-05*g: Suchen und Prüfen allein speichern nichts" passed after 0.043 seconds.
+✔ Test "UC-05.5b2c2: scheitert das Anlegen im Adressbuch, wird nichts gespeichert (FA-KON-08)" passed after 0.044 seconds.
+✔ Test "UC-05.5b2a: ohne Vorname/Spitzname und Firma wird nichts gespeichert (FA-KON-03, A-58)" passed after 0.044 seconds.
+✔ Test "UC-05.2a2: ohne Zugriff gehen «In Zielgerade» und Neu-Anlegen weiter, «Gleich ins Adressbuch» ist gesperrt (FA-KON-12)" passed after 0.043 seconds.
+✔ Test "UC-12.2a: ohne Zugriff bleibt die Aufgabe lokal" passed after 0.044 seconds.
+✔ Test "UC-02.6a: ohne Bezeichnung wird auch keine Erinnerung angelegt" passed after 0.044 seconds.
+✔ Test "UC-02.6b: ohne Zugriff entsteht weder Erinnerung noch Aufgabe" passed after 0.045 seconds.
+✔ Test "UC-12.2b: scheitert das Speichern in Erinnerungen, bleibt alles unverändert (NFA-DAT-04)" passed after 0.045 seconds.
+✔ Test "UC-05 Minimalgarantie: scheitert das Speichern in Zielgerade, bleibt der Bestand unverändert" passed after 0.075 seconds.
+✔ Test "UC-05*a4, *a5: scheitert das Anlegen oder fehlt der Zugriff, bleibt der Kontakt wie vorher (FA-KON-04, FA-KON-12)" passed after 0.075 seconds.
+✔ Test "UC-05*j: verlinkte Kontakte lassen sich nicht löschen (FA-KON-16, A-60)" passed after 0.075 seconds.
+✔ Test "ADR-0008: Rückverweis führt zur Aufgabe und ihrem Vorhaben" passed after 0.075 seconds.
+✔ Test "UC-05*h3: Angaben verlinkter Kontakte werden nicht in Zielgerade geändert (FA-KON-15, A-49)" passed after 0.075 seconds.
+✔ Test "UC-05*a6: Hinweis mit Kontoname nur, wenn das Standardkonto nicht iCloud ist (FA-KON-17, A-61)" passed after 0.076 seconds.
+✔ Test "UC-05*b: ein verlinkter Kontakt kennt die Kennung zum Öffnen im Adressbuch (FA-KON-11)" passed after 0.075 seconds.
+✔ Test "UC-02 v1.1: Aufgabe mit Beschreibung und Priorität; Anfangswert keine (FA-AUF-06, FA-AUF-07, A-32)" passed after 0.074 seconds.
+✔ Test "NFA-DAT-04: scheitert das Speichern in Zielgerade, wird die neue Erinnerung wieder entfernt (nichts doppelt)" passed after 0.075 seconds.
+✔ Test "ADR-0007: eine Datei aus einer neueren App-Version wird erkannt und nicht überschrieben" passed after 0.074 seconds.
+✔ Test "ADR-0007: beschädigte Datei wird nicht überschrieben" passed after 0.074 seconds.
+✔ Test "Kalendertag wird als JJJJ-MM-TT gespeichert und verglichen" passed after 0.074 seconds.
+✔ Test "NFA-DAT-03: Formatversion 1 wird auf Version 2 migriert – Aufgaben lokal, Priorität keine (A-32)" passed after 0.074 seconds.
+✔ Test "NFA-DAT-03: Schreiben und wieder Lesen ergibt denselben Bestand" passed after 0.074 seconds.
+✔ Test "ADR-0007: Dateispeicher schreibt und liest das Dokument" passed after 0.074 seconds.
+✔ Test "NFA-DAT-03: Formatversion 4 mit Kontakten und Beteiligungen, Rundlauf (UC-05, FA-KON-06)" passed after 0.074 seconds.
+✔ Test "NFA-DAT-03: Formatversion 1 wird vollständig gelesen" passed after 0.074 seconds.
+✔ Test "NFA-DAT-03: Formatversion 2 wird vollständig gelesen (ADR-0008)" passed after 0.074 seconds.
+✔ Test "UC-08.5a/5b: ungültige Bezeichnung wird nicht gespeichert" passed after 0.074 seconds.
+✔ Test "UC-08.4c: geplantes Vorhaben starten heisst Startdatum heute (FA-VOR-16, A-31)" passed after 0.074 seconds.
+✔ Test "UC-14.2: lokale Aufgabe ohne Rückfrage entfernen; 2a: rückgängig am selben Platz (FA-AUF-13, A-42)" passed after 0.074 seconds.
+✔ Test "NFA-DAT-03: Formatversion 3 wird auf Version 4 migriert – keine Kontakte, keine Beteiligungen (UC-05)" passed after 0.074 seconds.
+✔ Test "UC-13.5: lokale Aufgabe bearbeiten, am selben Platz (FA-AUF-12)" passed after 0.074 seconds.
+✔ Test "UC-01.5a v1.2: beim Aufsetzen entsteht kein Vorhaben mit vergebener oder zu kurzer Bezeichnung (A-39)" passed after 0.074 seconds.
+✔ Test "UC-04.2: abhaken; erledigte stehen nach den offenen (FA-AUF-03, A-44); 1a: wieder öffnen" passed after 0.074 seconds.
+✔ Test "FA-VOR-18: Bezeichnung nicht leer, mindestens 2 Zeichen, eindeutig ohne Gross-/Kleinschreibung und Randleerzeichen (A-38)" passed after 0.074 seconds.
+✔ Test "UC-02.*a1: Nachfrage beim Abbrechen nur mit Eingaben (A-10)" passed after 0.074 seconds.
+✔ Test "UC-08.7: Bezeichnung, Ziel, Beschreibung und Daten ändern; Aufgaben bleiben (FA-VOR-14, FA-VOR-17)" passed after 0.074 seconds.
+✔ Test "UC-02.6: Aufgabe mit Fälligkeitsdatum wird beim Vorhaben gespeichert (FA-AUF-01, FA-AUF-02)" passed after 0.074 seconds.
+✔ Test "UC-13.5a: leere Bezeichnung wird nicht gespeichert" passed after 0.074 seconds.
+✔ Test "NFA-DAT-03: Formatversion 3 wird vollständig gelesen (FA-VOR-17, A-41)" passed after 0.074 seconds.
+✔ Test "UC-02.6: Aufgaben nach Fälligkeit, ohne Datum am Schluss; Termine nach Beginn (A-12)" passed after 0.073 seconds.
+✔ Test "FA-AUF-02: Fälligkeitsdatum ist freiwillig (A-22)" passed after 0.074 seconds.
+✔ Test "UC-02.6: Termin mit Datum und Zeit wird beim Vorhaben gespeichert (FA-TER-01)" passed after 0.073 seconds.
+✔ Test "UC-02.6a: ohne Bezeichnung entsteht keine Aufgabe" passed after 0.073 seconds.
+✔ Test "UC-02.6a: ein Termin braucht Bezeichnung sowie Datum und Zeit (A-13)" passed after 0.073 seconds.
+✔ Test "FA-VOR-15: geplant vor dem Startdatum, laufend ab dem Startdatum (Q-INT-01-44)" passed after 0.073 seconds.
+✔ Test "UC-01.3b: Startdatum heute heisst sofort laufend (A-31)" passed after 0.073 seconds.
+✔ Test "UC-01.*a1: das System fragt nur nach, wenn schon etwas eingegeben ist (A-10)" passed after 0.073 seconds.
+✔ Test "UC-01.3a: ohne Angabe ist die Kritikalität hoch (Q-INT-01-43)" passed after 0.073 seconds.
+✔ Test "UC-01.5a: ohne Bezeichnung entsteht kein Vorhaben (Q-INT-01-42)" with 3 test cases passed after 0.073 seconds.
+✔ Test "UC-01.5: nur mit Bezeichnung (A-09); Ziel offen (A-08)" passed after 0.074 seconds.
+✔ Test "FA-VOR-06: neueste Vorhaben zuerst" passed after 0.073 seconds.
+✔ Suite "UC-05 Kontakt einem Vorhaben zuordnen" passed after 0.078 seconds.
+✔ Suite "NFA-DAT-03 Speicherformat und Migration" passed after 0.078 seconds.
+✔ Suite "UC-12 Aufgaben mit Erinnerungen verknüpfen" passed after 0.078 seconds.
+✔ Suite "Inkrement 3 Bearbeiten" passed after 0.078 seconds.
+✔ Suite "UC-02 Eckpunkte erfassen" passed after 0.078 seconds.
+✔ Test "UC-01.5: Vorhaben mit allen Angaben wird gespeichert (FA-VOR-01, -02, -04, -05, -13, -15)" passed after 0.073 seconds.
+✔ Suite "UC-01 Vorhaben aufsetzen" passed after 0.078 seconds.
+✔ Test run with 94 tests in 6 suites passed after 0.079 seconds.
