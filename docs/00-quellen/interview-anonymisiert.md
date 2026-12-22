@@ -370,3 +370,11 @@ Der Auftraggeber will **Weg 4** umgesetzt haben: Abgleich über iCloud mit einem
 ## B-80 · Agent (gekürzt)
 
 Machbarkeit an den Quellen von Apple geprüft: Ohne bezahltes Konto gibt es keine iCloud-Berechtigung, aber den Zugriff auf einen vom Nutzer gewählten Ordner (auch in iCloud Drive) mit dauerhaftem Lesezeichen und Dateikoordination; auf dem Mac ist die Sandbox mit vom Nutzer gewählten Dateien auch ohne Konto verfügbar. Risiko: Dateien anderer Geräte lädt iOS nicht immer von selbst nach. Konzept als Entwurf angelegt (UC-16, FA-ABG, ADR-0011), mit Annahmen und Fragen.
+
+## B-81 · Auftraggeber · Empfehlung umsetzen
+
+Der Auftraggeber will die Empfehlung so umgesetzt haben: Vorschläge zu F-30 bis F-32 übernehmen, danach den Spike zum iCloud-Drive-Ordner bauen.
+
+## B-82 · Agent (gekürzt)
+
+B-81 als Q-INT-01-92 aufgenommen. F-30: die spätere Handlung gewinnt; F-31: die ältere Liste bleibt, die Erinnerungen der anderen werden verschoben, die leere Liste gelöscht; F-32: später. UC-16 und ADR-0011 nachgeführt (weiterhin Entwurf). Spike 02 in `spikes/02-icloud-ordner` als Wegwerf-Code mit Testprotokoll für die eigenen Geräte. Die Freigabe von UC-16 folgt nach dem Spike.

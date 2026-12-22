@@ -3,7 +3,7 @@
 - **Status:** Entwurf · vorgeschlagen (Weg vom Auftraggeber gewählt, Q-INT-01-91; das technische Konzept ist ein Vorschlag des Agenten in der Rolle Architekt)
 - **Datum:** 2026-12-22
 - **Rolle:** Architekt (Agent)
-- **Quellen:** Q-INT-01-90, Q-INT-01-91, NFA-DAT-01, NFA-DAT-02, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07, UC-16
+- **Quellen:** Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, NFA-DAT-01, NFA-DAT-02, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07, UC-16
 
 ## Kontext
 
@@ -35,10 +35,10 @@ Die Daten liegen heute pro Gerät in einem JSON-Dokument (ADR-0007). Der Auftrag
 
 - **Kennung** jedes Eintrags (gibt es schon) ordnet Einträge zwischen Geräten zu.
 - **Änderungsstempel pro Attribut** (A-49, A-50): Zeit, Zähler und Kennung des Geräts (hybride logische Uhr). Pro Attribut gilt der spätere Stempel. Mehrfachwerte (gelöste Erinnerungen) werden vereinigt.
-- **Löschvermerke** (FA-ABG-04): Entfernte Einträge hinterlassen Kennung und Stempel und kommen so nicht zurück. Was gilt, wenn ein Gerät denselben Eintrag später geändert hat, entscheidet F-30.
+- **Löschvermerke** (FA-ABG-04): Entfernte Einträge hinterlassen Kennung und Stempel und kommen so nicht zurück. Hat ein Gerät denselben Eintrag später geändert, gewinnt die spätere Handlung (Q-INT-01-92): Ein Löschvermerk gilt nur, wenn sein Stempel später ist als jede Änderung des Eintrags.
 - Die Regeln sind **kommutativ, assoziativ und idempotent**: Die Reihenfolge, in der Bücher gelesen werden, und wie oft, ändert das Ergebnis nicht. Damit sehen alle Geräte nach dem Abgleich denselben Stand (NFA-DAT-02). Das ist die Grundlage der Tests für NFA-DAT-06.
 - Regeln der Fachlichkeit, die über mehrere Einträge gehen (Bezeichnung eindeutig, FA-VOR-18), werden nach dem Zusammenführen **geprüft und angezeigt**, nicht durch Verwerfen von Daten erzwungen (A-53).
-- Verknüpfte Erinnerungen: Abgeglichen werden geräteübergreifende Kennung und Rückverweis (ADR-0008), nicht die gerätebezogene Kennung. Doppelte Listen pro Vorhaben siehe F-31.
+- Verknüpfte Erinnerungen: Abgeglichen werden geräteübergreifende Kennung und Rückverweis (ADR-0008), nicht die gerätebezogene Kennung. Doppelte Listen pro Vorhaben: Die Liste mit dem früheren Stempel bleibt, die Erinnerungen der anderen werden verschoben, die leere Liste gelöscht (Q-INT-01-92, UC-16.7d).
 
 ### 3. Ablauf eines Abgleichs (UC-16, Schritte 5–9)
 
@@ -85,7 +85,7 @@ Bei der Umstellung liest die App den Ordner ein letztes Mal, führt zusammen und
 - Speicherformat 4 mit Migration; Kern und Tests wachsen um das Zusammenführen.
 - Die Mac-App braucht Lese- und Schreibzugriff auf vom Nutzer gewählte Dateien statt nur Lesezugriff.
 - Der Abgleich ist nicht sofort: auf iPhone und iPad nur, solange die App offen ist (A-51).
-- **Spike vor dem Bau** (Wegwerf-Code in `spikes/`, vom Auftraggeber auf den eigenen Geräten getestet): Ordner wählen, Lesezeichen nach Neustart und nach Neuinstallation nach 7 Tagen, Datei auf einem Gerät schreiben und auf den anderen nachladen, inklusive iOS 18.4 und neuer.
+- **Spike vor dem Bau** ([Spike 02](../../../spikes/02-icloud-ordner/README.md), Wegwerf-Code, vom Auftraggeber auf den eigenen Geräten getestet): Ordner wählen, Lesezeichen nach Neustart und nach Neuinstallation nach 7 Tagen, Datei auf einem Gerät schreiben und auf den anderen nachladen, inklusive iOS 18.4 und neuer.
 - Erinnerungen: Zu prüfen ist, ob die geräteübergreifende Kennung auf dem anderen Gerät zur selben Erinnerung führt (ADR-0008) und ob die Kennung der Liste eines Vorhabens geräteübergreifend gilt.
 
 ## Quellen der Machbarkeitsprüfung

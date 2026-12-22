@@ -12,12 +12,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 91 | – |
+| Quellen (Interview) | 92 | – |
 | Anforderungen | 90 | 51 Entwurf, 39 Freigegeben |
 | Use Cases | 16 | 15 Entwurf, 1 Freigegeben |
 | Entitäten | 12 | – |
 | Annahmen | 56 | 22 bestätigt, 1 bestätigt,, 33 offen |
-| Offene Fragen | 32 | 1 beantwortet, 7 beantwortet:, 22 offen, 2 teilweise |
+| Offene Fragen | 32 | 1 beantwortet, 10 beantwortet:, 19 offen, 2 teilweise |
 
 **Prüfung:** 0 Fehler · 0 Warnungen · 1 Hinweise
 
@@ -82,7 +82,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-ABG-01 | Entwurf | Q-INT-01-91, A-54 | UC-16 | DM-Gerät |
 | FA-ABG-02 | Entwurf | Q-INT-01-91, A-51 | UC-16 | – |
 | FA-ABG-03 | Entwurf | Q-INT-01-90, A-49, A-50 | UC-16 | DM-Gerät |
-| FA-ABG-04 | Entwurf | Q-INT-01-91 | UC-16 | DM-Gerät |
+| FA-ABG-04 | Entwurf | Q-INT-01-91, Q-INT-01-92 | UC-16 | DM-Gerät |
 | FA-ABG-05 | Entwurf | Q-INT-01-90, A-52 | UC-16 | DM-Gerät |
 | FA-ABG-06 | Entwurf | Q-INT-01-90, A-52 | UC-16 | – |
 | NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-12 | – |
@@ -95,7 +95,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02, UC-12, UC-16 | – |
 | NFA-DAT-02 | Entwurf | Q-INT-01-91 | UC-16 | – |
 | NFA-DAT-03 | Freigegeben | Q-INT-01-48 | UC-01, UC-02, UC-16 | – |
-| NFA-DAT-04 | Freigegeben | Q-INT-01-57, Q-INT-01-60 | UC-04, UC-08, UC-12, UC-13, UC-14 | DM-Aufgabe |
+| NFA-DAT-04 | Freigegeben | Q-INT-01-57, Q-INT-01-60 | UC-04, UC-08, UC-12, UC-13, UC-14, UC-16 | DM-Aufgabe |
 | NFA-DAT-05 | Entwurf | Q-INT-01-90 | UC-16 | – |
 | NFA-DAT-06 | Entwurf | Q-INT-01-90 | UC-16 | – |
 | NFA-DAT-07 | Entwurf | Q-INT-01-90 | UC-16 | DM-Gerät |
@@ -211,6 +211,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/inkrement-1.md, 70-umsetzung/uebergabe.md |
 | Q-INT-01-90 | FA-ABG-03, FA-ABG-05, FA-ABG-06, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
 | Q-INT-01-91 | FA-ABG-01, FA-ABG-02, FA-ABG-04, NFA-DAT-02 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 20-use-cases/index.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-92 | FA-ABG-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 

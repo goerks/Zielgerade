@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.1
+version: 0.2
 ---
 
 # UC-16: Datenstand zwischen Geräten abgleichen
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: Q-INT-01-91 (Weg 4 gewählt), Q-INT-01-90 (ohne Abo, feingranular, stabil, später umstellbar) · Technischer Weg: [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md)
+> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: Erweiterungen 7c und 7d nach Q-INT-01-92) · Notation nach Cockburn (Fully Dressed) · Grundlage: Q-INT-01-91 (Weg 4 gewählt), Q-INT-01-90 (ohne Abo, feingranular, stabil, später umstellbar) · Technischer Weg: [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md)
 
 | | |
 |---|---|
@@ -71,10 +71,12 @@ version: 0.1
   - 7a1. Das System übernimmt daraus nichts und weist darauf hin, die App auf diesem Gerät zu aktualisieren (A-56).
 - **7b. Ein Gerätebuch ist beschädigt oder unlesbar:**
   - 7b1. Das System übergeht es, verändert es nicht und zeigt den Hinweis im Stand des Abgleichs.
-- **7c. Ein Eintrag wurde auf einem Gerät entfernt und auf einem anderen später geändert:**
-  - 7c1. Offen, siehe F-30.
-- **7d. Zwei Geräte haben im selben Vorhaben eine eigene Liste in Apple Erinnerungen angelegt:**
-  - 7d1. Offen, siehe F-31.
+- **7c. Ein Eintrag wurde auf einem Gerät entfernt und auf einem anderen danach geändert:**
+  - 7c1. Die spätere Handlung gewinnt (Q-INT-01-92): Ist die Änderung später als das Entfernen, bleibt der Eintrag mit allen Angaben und der Änderung erhalten; sonst wird er entfernt.
+- **7d. Zwei Geräte haben im selben Vorhaben je eine eigene Liste in Apple Erinnerungen angelegt:**
+  - 7d1. Das System behält die Liste mit dem früheren Stempel als Liste des Vorhabens (Q-INT-01-92).
+  - 7d2. Das System verschiebt die Erinnerungen der anderen Liste in diese Liste; die Verknüpfungen der Aufgaben bleiben bestehen (NFA-DAT-04).
+  - 7d3. Ist die andere Liste danach leer, löscht das System sie. Enthält sie noch Erinnerungen, die nicht zum Vorhaben gehören, lässt es sie stehen.
 - **\*a. Der Nutzer will den Abgleich ausschalten oder den Ordner wechseln:**
   - \*a1. Das System gibt den Zugriff auf den bisherigen Ordner auf. Die Daten auf dem Gerät bleiben (A-54). Beim Wechsel geht es weiter mit Schritt 2.
 - **\*b. Der Nutzer will sofort abgleichen:**
@@ -97,19 +99,19 @@ version: 0.1
 
 | Inkrement | Umfang |
 |---|---|
-| Abgleich (nächstes Paket) | Hauptszenarien und alle Erweiterungen ausser 7c und 7d, solange F-30 und F-31 offen sind; dann nach Antwort. |
-| später | Gerät entfernen (F-32); Umstellung auf CloudKit (NFA-DAT-07). |
+| Abgleich (nächstes Paket) | Hauptszenarien und alle Erweiterungen. Vorher Spike 02 auf den eigenen Geräten. |
+| später | Gerät aus dem Abgleich entfernen (Q-INT-01-92); Umstellung auf CloudKit (NFA-DAT-07). |
 
 ## Offene Punkte
 
-- F-30, F-31, F-32
-- Spike: Lädt iOS die Gerätebücher der anderen Geräte aus einem selbst gewählten Ordner zuverlässig nach (ADR-0011)?
+- Spike 02 (`spikes/02-icloud-ordner`): Lädt iOS die Gerätebücher der anderen Geräte aus einem selbst gewählten Ordner zuverlässig nach (ADR-0011)?
+- 7d setzt voraus, dass sich die Kennung einer Liste in Erinnerungen geräteübergreifend vergleichen lässt (ADR-0011, Konsequenzen).
 
 ## Rückverfolgbarkeit
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-90, Q-INT-01-91 |
-| Anforderungen | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06, NFA-DAT-01, NFA-DAT-02, NFA-DAT-03, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 |
+| Quellen | Q-INT-01-90, Q-INT-01-91, Q-INT-01-92 |
+| Anforderungen | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06, NFA-DAT-01, NFA-DAT-02, NFA-DAT-03, NFA-DAT-04, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 |
 | Datenmodell | DM-Gerät, DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin |
 | Annahmen | A-49, A-50, A-51, A-52, A-53, A-54, A-56 |

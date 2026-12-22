@@ -123,11 +123,10 @@ git tag baseline/uc-01-v1.0 a966dab && git tag baseline/uc-02-v1.0 a966dab && gi
 
 ## Nächstes Paket
 
-**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84). Die Ausarbeitung steht im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten): bewertete Wege, Empfehlung «Gerätebücher im iCloud-Drive-Ordner, später CloudKit» und Vorgehen. **Weg 4 gewählt** (Q-INT-01-91). Konzept als Entwurf: [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md), FA-ABG-01 bis FA-ABG-06, NFA-DAT-05 bis NFA-DAT-07, [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md) mit Machbarkeitsprüfung. Nächste Schritte: Antworten auf F-30 bis F-32, Spike zum iCloud-Drive-Ordner, Freigabe; erst dann bauen.
+**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84). Die Ausarbeitung steht im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten): bewertete Wege, Empfehlung «Gerätebücher im iCloud-Drive-Ordner, später CloudKit» und Vorgehen. **Weg 4 gewählt** (Q-INT-01-91). Konzept als Entwurf: [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md), FA-ABG-01 bis FA-ABG-06, NFA-DAT-05 bis NFA-DAT-07, [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md) mit Machbarkeitsprüfung. F-30 bis F-32 beantwortet (Q-INT-01-92). Nächste Schritte: [Spike 02](../../spikes/02-icloud-ordner/README.md) auf den eigenen Geräten testen, dann Freigabe von UC-16; erst dann bauen.
 
 ## Offene Fragen an den Auftraggeber
 
-- F-30 bis F-32: Abgleich (entfernt und gleichzeitig geändert, doppelte Liste in Erinnerungen, Gerät entfernen)
 
 - F-22: Liste in Erinnerungen beim Abschliessen eines Vorhabens
 - F-23: In-App-Käufe

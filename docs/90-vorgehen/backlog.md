@@ -71,8 +71,8 @@ Bei der Umstellung liest die App den Ordner ein letztes Mal, führt zusammen und
 
 ### Vorgehen, sobald entschieden
 
-1. ✅ Spezifikation als Entwurf (22.12.2026): UC-16, Regeln für Konflikte (A-49, A-50, F-30), ADR-0011, A-05 bestätigt, Speicherformat 4 mit Migration (im ADR beschrieben). **Wartet auf Antworten zu F-30 bis F-32 und auf Freigabe.**
-2. **Spike** zum iCloud-Drive-Ordner (Wegwerf-Code in `spikes/`), getestet vom Auftraggeber auf den eigenen Geräten.
+1. ✅ Spezifikation als Entwurf (22.12.2026): UC-16, Regeln für Konflikte (A-49, A-50, F-30), ADR-0011, A-05 bestätigt, Speicherformat 4 mit Migration (im ADR beschrieben). F-30 bis F-32 beantwortet (Q-INT-01-92).
+2. **Spike** zum iCloud-Drive-Ordner ([Spike 02](../../spikes/02-icloud-ordner/README.md), Wegwerf-Code), getestet vom Auftraggeber auf den eigenen Geräten. **← jetzt**
 3. Nach Freigabe bauen: Kern mit Tests, App mit Ordnerwahl.
 4. Später mit Abo: Umsetzung «CloudKit» ergänzen und einmal übernehmen.
 
