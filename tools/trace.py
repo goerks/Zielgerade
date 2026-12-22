@@ -154,6 +154,67 @@ def pruefe_crud(befunde: Befunde, use_cases: dict, entitaeten: dict) -> None:
                 befunde.add("Fehler", where, msg)
 
 
+def pruefe_screens(befunde: Befunde, anforderungen: dict, use_cases: dict, fa_zu_uc: dict) -> dict:
+    """Bildschirmfotos der UI-Tests und Prototyp-Stellen gegen die Spezifikation prüfen (tools/screens.py).
+
+    Gibt je Anforderung die Screens zurück: direkt (Foto oder Prototyp-Stelle nennt die Anforderung oder einen
+    Schritt, dessen Wortlaut sie nennt) und nur über den Use Case.
+    """
+    import importlib.util
+    sys.path.insert(0, str(ROOT / "tools"))
+    import screens as scr
+    spec_ps = importlib.util.spec_from_file_location("ps", ROOT / "tools" / "prototyp-spec.py")
+    ps = importlib.util.module_from_spec(spec_ps)
+    spec_ps.loader.exec_module(ps)
+    spec = ps.collect("")
+    bekannt = set(spec) | set(anforderungen) | set(use_cases) | {"ADR-" + p.name[:4] for p in D_ADR.glob("[0-9]*.md")}
+    texte = {k: v["x"] for k, v in spec.items() if re.match(r"UC-\d\d[.*]", k)}
+
+    sk = scr.schritt_kennungen()
+
+    def erweitert(ids):
+        out = set(ids)
+        for i in list(out):
+            out |= set(REQ.findall(texte.get(i, ""))) | {x for x in sk.get(i, []) if REQ.fullmatch(x)}
+        return out
+
+    direkt: dict[str, set] = defaultdict(set)
+    ueber_uc: dict[str, set] = defaultdict(set)
+    uc_mit_screen: dict[str, set] = defaultdict(set)
+    for f in scr.fotos_aus_tests():
+        wo = f"app/UITests/{f['datei']}:{f['zeile']}"
+        if not f["ref"]:
+            befunde.add("Fehler", wo, f"Foto «{f['name']}» beginnt nicht mit einer Kennung (UCnn-… oder ADRnnnn-…, A-49)")
+            continue
+        for i in [f["ref"], f["schritt"]] + f["ids"]:
+            if i and i not in bekannt:
+                befunde.add("Fehler", wo, f"Foto «{f['name']}» bzw. Test {f['test']} nennt {i}, das es nicht gibt")
+        name = "Foto " + f["name"]
+        for a in erweitert(f["ids"] + [f["schritt"] or ""]):
+            if a in anforderungen:
+                direkt[a].add(name)
+        uc_mit_screen[f["ref"]].add(name)
+    unbekannt = defaultdict(set)
+    for st in scr.prototyp_stellen():
+        if st["id"] not in bekannt:
+            unbekannt[st["proto"]].add(st["id"])
+            continue
+        name = f"Prototyp {st['proto']}"
+        for a in erweitert([st["id"]]):
+            if a in anforderungen:
+                direkt[a].add(name)
+        if st["id"].startswith("UC-"):
+            uc_mit_screen[st["id"][:5]].add(name)
+    for proto, ids in unbekannt.items():
+        befunde.add("Warnung", f"Prototyp {proto}", "Spec-Hinweise auf Schritte, die es nicht mehr gibt: " + ", ".join(sorted(ids)))
+    for a in anforderungen:
+        for uc in fa_zu_uc.get(a, ()):
+            ueber_uc[a] |= uc_mit_screen.get(uc, set())
+        if a.startswith("FA-") and anforderungen[a]["status"].startswith("Freigegeben") and not direkt[a] and not ueber_uc[a]:
+            befunde.add("Warnung", a, "freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case)")
+    return {"direkt": direkt, "ueber_uc": ueber_uc}
+
+
 def main() -> int:
     befunde = Befunde()
     defs: dict[str, list[str]] = defaultdict(list)  # id -> [Ort]
@@ -308,6 +369,8 @@ def main() -> int:
         if req["status"] == "Freigegeben" and front_status(F_ANF) == "Entwurf":
             pass  # einzelne Freigaben in einem Entwurfsdokument sind erlaubt
 
+    screens_info = pruefe_screens(befunde, anforderungen, use_cases, fa_zu_uc)
+
     # --- Datenschutz: keine Begriffe aus der Sperrliste (CLAUDE.md Regel 6) -------
     import sperrliste
     if sperrliste.begriffe():
@@ -324,12 +387,12 @@ def main() -> int:
           f"{len(entitaeten)} Entitäten, {len(annahmen)} Annahmen, {len(fragen)} Fragen")
 
     if "--check" not in sys.argv:
-        OUT.write_text(render(quellen, anforderungen, use_cases, entitaeten, annahmen, fragen, fa_zu_uc, verwendet, befunde), encoding="utf-8")
+        OUT.write_text(render(quellen, anforderungen, use_cases, entitaeten, annahmen, fragen, fa_zu_uc, verwendet, befunde, screens_info), encoding="utf-8")
         print(f"Matrix geschrieben: {OUT.relative_to(ROOT)}")
     return 1 if befunde.count("Fehler") else 0
 
 
-def render(quellen, anforderungen, use_cases, entitaeten, annahmen, fragen, fa_zu_uc, verwendet, befunde) -> str:
+def render(quellen, anforderungen, use_cases, entitaeten, annahmen, fragen, fa_zu_uc, verwendet, befunde, screens_info=None) -> str:
     def status_counts(items):
         counts = defaultdict(int)
         for item in items:
@@ -384,6 +447,22 @@ def render(quellen, anforderungen, use_cases, entitaeten, annahmen, fragen, fa_z
     for a, ann in annahmen.items():
         orte = sorted(verwendet.get(a, set()) - {"10-anforderungen/annahmen-und-fragen.md"})
         out.append(f"| {a} | {ann['status']} | {', '.join(orte) or '–'} |")
+
+    if screens_info:
+        d, u = screens_info["direkt"], screens_info["ueber_uc"]
+        fa = [a for a in anforderungen if a.startswith("FA-")]
+        frei = [a for a in fa if anforderungen[a]["status"].startswith("Freigegeben")]
+        n = lambda ids, m: sum(1 for a in ids if m(a))  # noqa: E731
+        out += ["", "## Anforderung → Screens (Bildschirmfotos der UI-Tests, Prototyp-Stellen)", "",
+                "Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle nennt die Anforderung oder einen "
+                "Schritt, dessen Wortlaut sie nennt. **Über Use Case:** nur ein Use Case der Anforderung hat einen Screen.", "",
+                "| | direkt | nur über Use Case | ohne Screen |", "|---|---|---|---|",
+                f"| Freigegebene FA ({len(frei)}) | {n(frei, lambda a: d[a])} | {n(frei, lambda a: not d[a] and u[a])} | {n(frei, lambda a: not d[a] and not u[a])} |",
+                f"| Alle FA ({len(fa)}) | {n(fa, lambda a: d[a])} | {n(fa, lambda a: not d[a] and u[a])} | {n(fa, lambda a: not d[a] and not u[a])} |",
+                "", "| Anforderung | Status | direkt | über Use Case |", "|---|---|---|---|"]
+        for a, req in anforderungen.items():
+            out.append(f"| {a} | {req['status']} | {', '.join(sorted(d[a])) or '–'} | "
+                       f"{len(u[a] - d[a]) and str(len(u[a] - d[a])) + ' Screens' or '–'} |")
 
     out += ["", "## Befunde der Prüfung", ""]
     if befunde.items:

@@ -16,10 +16,10 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Anforderungen | 90 | 51 Entwurf, 39 Freigegeben |
 | Use Cases | 16 | 15 Entwurf, 1 Freigegeben |
 | Entitäten | 12 | – |
-| Annahmen | 56 | 22 bestätigt, 1 bestätigt,, 33 offen |
+| Annahmen | 57 | 22 bestätigt, 1 bestätigt,, 34 offen |
 | Offene Fragen | 32 | 1 beantwortet, 10 beantwortet:, 19 offen, 2 teilweise |
 
-**Prüfung:** 0 Fehler · 0 Warnungen · 1 Hinweise
+**Prüfung:** 0 Fehler · 1 Warnungen · 1 Hinweise
 
 ## Anforderung → Quelle → Use Case → Datenmodell
 
@@ -79,12 +79,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-INT-03 | Entwurf | Q-INT-01-38, Q-INT-01-59, A-29 | UC-10, UC-12 | – |
 | FA-INT-04 | Freigegeben | Q-INT-01-60, A-33 | UC-08, UC-12 | DM-Vorhaben |
 | FA-INT-05 | Entwurf | Q-INT-01-54 | UC-10 | – |
-| FA-ABG-01 | Entwurf | Q-INT-01-91, A-54 | UC-16 | DM-Gerät |
-| FA-ABG-02 | Entwurf | Q-INT-01-91, A-51 | UC-16 | – |
-| FA-ABG-03 | Entwurf | Q-INT-01-90, A-49, A-50 | UC-16 | DM-Gerät |
+| FA-ABG-01 | Entwurf | Q-INT-01-91, A-55 | UC-16 | DM-Gerät |
+| FA-ABG-02 | Entwurf | Q-INT-01-91, A-52 | UC-16 | – |
+| FA-ABG-03 | Entwurf | Q-INT-01-90, A-50, A-51 | UC-16 | DM-Gerät |
 | FA-ABG-04 | Entwurf | Q-INT-01-91, Q-INT-01-92 | UC-16 | DM-Gerät |
-| FA-ABG-05 | Entwurf | Q-INT-01-90, A-52 | UC-16 | DM-Gerät |
-| FA-ABG-06 | Entwurf | Q-INT-01-90, A-52 | UC-16 | – |
+| FA-ABG-05 | Entwurf | Q-INT-01-90, A-53 | UC-16 | DM-Gerät |
+| FA-ABG-06 | Entwurf | Q-INT-01-90, A-53 | UC-16 | – |
 | NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-12 | – |
 | NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
 | NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-12 | – |
@@ -232,7 +232,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | UC-13 Aufgabe bearbeiten | ★ ausgearbeitet | FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-12 | DM-Aufgabe | A-32, A-36, A-37, A-47 |
 | UC-14 Aufgabe entfernen | ★ ausgearbeitet | FA-AUF-05, FA-AUF-13, FA-AUF-14 | DM-Aufgabe, DM-Vorhaben | A-41, A-42, A-47 |
 | UC-15 Termin bearbeiten oder entfernen | ★ ausgearbeitet | FA-TER-01, FA-TER-06 | DM-Termin | A-13, A-42 |
-| UC-16 Datenstand zwischen Geräten abgleichen | ausgearbeitet (Konzept) | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | DM-Abschlusskriterium, DM-Aufgabe, DM-Gerät, DM-Termin, DM-Vorhaben | A-49, A-50, A-51, A-52, A-53, A-54, A-56 |
+| UC-16 Datenstand zwischen Geräten abgleichen | ausgearbeitet (Konzept) | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | DM-Abschlusskriterium, DM-Aufgabe, DM-Gerät, DM-Termin, DM-Vorhaben | A-50, A-51, A-52, A-53, A-54, A-55, A-57 |
 
 ## Annahmen → Verwendung
 
@@ -286,17 +286,121 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-46 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md, 70-umsetzung/uebergabe.md |
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
 | A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
-| A-49 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
+| A-49 | offen | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | A-50 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
-| A-51 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
-| A-52 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md |
-| A-53 | offen | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
-| A-54 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md |
-| A-55 | offen | 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
-| A-56 | offen | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
+| A-51 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
+| A-52 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
+| A-53 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 30-datenmodell/datenmodell.md |
+| A-54 | offen | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
+| A-55 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md |
+| A-56 | offen | 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
+| A-57 | offen | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md |
+
+## Anforderung → Screens (Bildschirmfotos der UI-Tests, Prototyp-Stellen)
+
+Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle nennt die Anforderung oder einen Schritt, dessen Wortlaut sie nennt. **Über Use Case:** nur ein Use Case der Anforderung hat einen Screen.
+
+| | direkt | nur über Use Case | ohne Screen |
+|---|---|---|---|
+| Freigegebene FA (28) | 17 | 11 | 0 |
+| Alle FA (60) | 24 | 16 | 20 |
+
+| Anforderung | Status | direkt | über Use Case |
+|---|---|---|---|
+| FA-VOR-01 | Freigegeben | Prototyp prototyp | 5 Screens |
+| FA-VOR-02 | Freigegeben | Prototyp prototyp | 5 Screens |
+| FA-VOR-03 | Freigegeben | Prototyp prototyp | 8 Screens |
+| FA-VOR-04 | Freigegeben | Prototyp prototyp | 5 Screens |
+| FA-VOR-05 | Freigegeben | Prototyp prototyp | 5 Screens |
+| FA-VOR-06 | Freigegeben | Prototyp prototyp | 5 Screens |
+| FA-VOR-07 | Entwurf | – | – |
+| FA-VOR-08 | Entwurf | – | 6 Screens |
+| FA-VOR-09 | Freigegeben | Prototyp prototyp | 9 Screens |
+| FA-VOR-10 | Entwurf | Prototyp prototyp | – |
+| FA-VOR-11 | Entwurf | Prototyp prototyp | – |
+| FA-VOR-12 | Entwurf | Prototyp prototyp | – |
+| FA-VOR-13 | Freigegeben | Prototyp prototyp | 5 Screens |
+| FA-VOR-14 | Freigegeben | Foto UC08-5a-zu-kurz, Foto UC08-inspektor | 1 Screens |
+| FA-VOR-15 | Freigegeben | – | 6 Screens |
+| FA-VOR-16 | Freigegeben | – | 3 Screens |
+| FA-VOR-17 | Freigegeben | – | 9 Screens |
+| FA-VOR-18 | Freigegeben | Foto UC01-5a-meldung, Prototyp prototyp | 7 Screens |
+| FA-AUF-01 | Freigegeben | – | 7 Screens |
+| FA-AUF-02 | Freigegeben | Prototyp prototyp | 9 Screens |
+| FA-AUF-03 | Freigegeben | Prototyp prototyp | 2 Screens |
+| FA-AUF-04 | Entwurf | – | – |
+| FA-AUF-05 | Freigegeben | – | 20 Screens |
+| FA-AUF-06 | Freigegeben | – | 10 Screens |
+| FA-AUF-07 | Freigegeben | – | 10 Screens |
+| FA-AUF-08 | Freigegeben | Foto UC12-1-erinnerung, Foto UC12-d-erinnerungen-app, Foto UC12-d-erinnerungen-app-1 | 14 Screens |
+| FA-AUF-09 | Freigegeben | – | 9 Screens |
+| FA-AUF-10 | Freigegeben | Foto UC12-1a-lokal, Foto UC12-1a-rueckfrage | 7 Screens |
+| FA-AUF-11 | Freigegeben | Foto UC02-5a-erfassen, Foto UC02-5a-ergebnis, Foto UC12-1b-plus, Foto UC12-1b-suche, Foto UC12-1b-verlinkt, Prototyp inkrement-3 | 5 Screens |
+| FA-AUF-12 | Freigegeben | – | 3 Screens |
+| FA-AUF-13 | Freigegeben | Foto UC14-entfernt | 1 Screens |
+| FA-AUF-14 | Freigegeben | – | 2 Screens |
+| FA-TER-01 | Freigegeben | Prototyp prototyp | 6 Screens |
+| FA-TER-02 | Entwurf | Prototyp prototyp | 6 Screens |
+| FA-TER-03 | Entwurf | Prototyp prototyp | 6 Screens |
+| FA-TER-04 | Entwurf | – | – |
+| FA-TER-05 | Entwurf | – | 1 Screens |
+| FA-TER-06 | Entwurf | – | – |
+| FA-ZEI-01 | Entwurf | – | – |
+| FA-ZEI-02 | Entwurf | – | – |
+| FA-ZEI-03 | Entwurf | – | 1 Screens |
+| FA-KON-01 | Entwurf | – | – |
+| FA-KON-02 | Entwurf | – | – |
+| FA-KON-03 | Entwurf | – | – |
+| FA-KON-04 | Entwurf | – | – |
+| FA-DOK-01 | Entwurf | – | – |
+| FA-DOK-02 | Entwurf | – | – |
+| FA-DOK-03 | Entwurf | – | – |
+| FA-DOK-04 | Entwurf | – | – |
+| FA-INT-01 | Entwurf | Prototyp prototyp | 9 Screens |
+| FA-INT-02 | Entwurf | – | 1 Screens |
+| FA-INT-03 | Entwurf | Foto UC12-1-erinnerung, Foto UC12-d-erinnerungen-app, Foto UC12-d-erinnerungen-app-1, Prototyp prototyp | 6 Screens |
+| FA-INT-04 | Freigegeben | – | 11 Screens |
+| FA-INT-05 | Entwurf | – | 1 Screens |
+| FA-ABG-01 | Entwurf | – | – |
+| FA-ABG-02 | Entwurf | – | – |
+| FA-ABG-03 | Entwurf | – | – |
+| FA-ABG-04 | Entwurf | – | – |
+| FA-ABG-05 | Entwurf | – | – |
+| FA-ABG-06 | Entwurf | – | – |
+| NFA-BEN-01 | Freigegeben | – | – |
+| NFA-BEN-02 | Freigegeben | – | – |
+| NFA-BEN-03 | Freigegeben | – | – |
+| NFA-BEN-04 | Freigegeben | Prototyp prototyp | – |
+| NFA-BEN-05 | Freigegeben | Prototyp inkrement-3 | – |
+| NFA-BEN-06 | Freigegeben | Prototyp inkrement-3 | – |
+| NFA-BEN-07 | Freigegeben | – | – |
+| NFA-DAT-01 | Freigegeben | – | – |
+| NFA-DAT-02 | Entwurf | – | – |
+| NFA-DAT-03 | Freigegeben | – | – |
+| NFA-DAT-04 | Freigegeben | – | – |
+| NFA-DAT-05 | Entwurf | – | – |
+| NFA-DAT-06 | Entwurf | – | – |
+| NFA-DAT-07 | Entwurf | – | – |
+| NFA-MEN-01 | Entwurf | – | – |
+| RB-TEC-01 | Entwurf | – | – |
+| RB-TEC-02 | Entwurf | – | – |
+| RB-TEC-03 | Entwurf | – | – |
+| RB-KI-01 | Freigegeben | – | – |
+| RB-ORG-01 | Entwurf | – | – |
+| RB-ORG-02 | Entwurf | – | – |
+| RB-ORG-03 | Entwurf | – | – |
+| RB-ORG-04 | Entwurf | – | – |
+| RB-PRO-01 | Entwurf | – | – |
+| RB-PRO-02 | Entwurf | – | – |
+| RB-PRO-03 | Entwurf | – | – |
+| RB-PRO-04 | Entwurf | – | – |
+| RB-PRO-05 | Entwurf | – | – |
+| RB-PRO-06 | Entwurf | – | – |
+| RB-PRO-07 | Entwurf | – | – |
 
 ## Befunde der Prüfung
 
 | Stufe | Ort | Befund |
 |---|---|---|
+| Warnung | Prototyp prototyp | Spec-Hinweise auf Schritte, die es nicht mehr gibt: UC-01.4a, UC-01.4a2, UC-01.6, UC-01.6a, UC-01.7, UC-01.7a, UC-01.8, UC-02.5a2, UC-02.5b1, UC-02.5b2, UC-02.7 |
 | Hinweis | Sperrliste | keine Sperrliste gesetzt (SPERRLISTE oder .sperrliste), Prüfung übersprungen |

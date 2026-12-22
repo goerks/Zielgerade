@@ -107,12 +107,12 @@ version: 0.6
 
 | ID | Anforderung | Quelle | Status |
 |---|---|---|---|
-| FA-ABG-01 | Die App muss mir die Möglichkeit bieten, auf jedem Gerät einen **Abgleichsordner** in iCloud Drive zu **wählen**, zu **wechseln** und den Abgleich wieder **auszuschalten**. Ohne gewählten Ordner arbeitet die App nur mit den Daten auf dem Gerät. ⚠️ A-54 | Q-INT-01-91, A-54 | Entwurf |
-| FA-ABG-02 | Die App muss den Datenstand **selbsttätig** mit den anderen Geräten abgleichen, ohne dass ich etwas auslöse. ⚠️ A-51 | Q-INT-01-91, A-51 | Entwurf |
-| FA-ABG-03 | Die App muss Änderungen, die auf verschiedenen Geräten an **verschiedenen Angaben** gemacht wurden, **beide übernehmen** (Zusammenführen pro Angabe). Nur wenn dieselbe Angabe auf zwei Geräten geändert wurde, gilt die spätere Änderung. ⚠️ A-49, A-50 | Q-INT-01-90, A-49, A-50 | Entwurf |
+| FA-ABG-01 | Die App muss mir die Möglichkeit bieten, auf jedem Gerät einen **Abgleichsordner** in iCloud Drive zu **wählen**, zu **wechseln** und den Abgleich wieder **auszuschalten**. Ohne gewählten Ordner arbeitet die App nur mit den Daten auf dem Gerät. ⚠️ A-55 | Q-INT-01-91, A-55 | Entwurf |
+| FA-ABG-02 | Die App muss den Datenstand **selbsttätig** mit den anderen Geräten abgleichen, ohne dass ich etwas auslöse. ⚠️ A-52 | Q-INT-01-91, A-52 | Entwurf |
+| FA-ABG-03 | Die App muss Änderungen, die auf verschiedenen Geräten an **verschiedenen Angaben** gemacht wurden, **beide übernehmen** (Zusammenführen pro Angabe). Nur wenn dieselbe Angabe auf zwei Geräten geändert wurde, gilt die spätere Änderung. ⚠️ A-50, A-51 | Q-INT-01-90, A-50, A-51 | Entwurf |
 | FA-ABG-04 | Die App muss **Entferntes** auf allen Geräten entfernen; ein entfernter Eintrag darf nicht von einem anderen Gerät zurückkommen. Hat ein anderes Gerät denselben Eintrag **nach** dem Entfernen geändert, gilt die spätere Handlung: Der Eintrag bleibt mit der Änderung erhalten. | Q-INT-01-91, Q-INT-01-92 | Entwurf |
-| FA-ABG-05 | Die App muss mir den **Stand des Abgleichs** zeigen: wann zuletzt abgeglichen wurde, mit welchen Geräten, und ob etwas nicht abgeglichen werden konnte. ⚠️ A-52 | Q-INT-01-90, A-52 | Entwurf |
-| FA-ABG-06 | Die App kann mir die Möglichkeit bieten, den Abgleich **sofort** auszulösen. ⚠️ A-52 | Q-INT-01-90, A-52 | Entwurf |
+| FA-ABG-05 | Die App muss mir den **Stand des Abgleichs** zeigen: wann zuletzt abgeglichen wurde, mit welchen Geräten, und ob etwas nicht abgeglichen werden konnte. ⚠️ A-53 | Q-INT-01-90, A-53 | Entwurf |
+| FA-ABG-06 | Die App kann mir die Möglichkeit bieten, den Abgleich **sofort** auszulösen. ⚠️ A-53 | Q-INT-01-90, A-53 | Entwurf |
 
 ## 2. Nicht-funktionale Anforderungen
 

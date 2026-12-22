@@ -251,9 +251,9 @@ Ein Gerät (iPhone, iPad, Mac), auf dem Zielgerade installiert ist und das am Ab
 
 | Attribut | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
-| kennung | Kennung | Eindeutige Kennung der Installation; wird beim ersten Abgleich erzeugt und bleibt beim Neuinstallieren nach sieben Tagen erhalten, solange die App nicht gelöscht wird. Teil jedes Änderungsstempels. | FA-ABG-01, ⚠️ A-49 |
+| kennung | Kennung | Eindeutige Kennung der Installation; wird beim ersten Abgleich erzeugt und bleibt beim Neuinstallieren nach sieben Tagen erhalten, solange die App nicht gelöscht wird. Teil jedes Änderungsstempels. | FA-ABG-01, ⚠️ A-50 |
 | name | Text | Name, unter dem das Gerät im Stand des Abgleichs erscheint, z. B. «iPhone». | FA-ABG-05 |
-| zuletztAbgeglichen | DatumZeit? | Wann das Gerät zuletzt sein Gerätebuch geschrieben hat. | FA-ABG-05, ⚠️ A-52 |
+| zuletztAbgeglichen | DatumZeit? | Wann das Gerät zuletzt sein Gerätebuch geschrieben hat. | FA-ABG-05, ⚠️ A-53 |
 
 Nur auf dem eigenen Gerät gespeichert (nicht abgeglichen): der gewählte Abgleichsordner (dauerhafter Zugriff) und welche Gerätebücher zuletzt gelesen wurden.
 
@@ -266,8 +266,8 @@ Diese Angaben sind Buchhaltung für den Abgleich (UC-16, ADR-0011). Der Nutzer s
 | Angabe | Typ | Bedeutung | Herkunft |
 |---|---|---|---|
 | Kennung | Kennung | Jeder Eintrag hat schon heute eine eindeutige Kennung. Über sie werden Einträge verschiedener Geräte einander zugeordnet; später wird sie der Name des CloudKit-Datensatzes. | FA-ABG-03, NFA-DAT-07 |
-| Änderungsstempel | Stempel (Zeit, Zähler, Gerät) | Pro **Attribut**: wann und auf welchem Gerät die Angabe zuletzt geändert wurde. Beim Zusammenführen gilt pro Attribut der spätere Stempel. | FA-ABG-03, ⚠️ A-49, A-50 |
+| Änderungsstempel | Stempel (Zeit, Zähler, Gerät) | Pro **Attribut**: wann und auf welchem Gerät die Angabe zuletzt geändert wurde. Beim Zusammenführen gilt pro Attribut der spätere Stempel. | FA-ABG-03, ⚠️ A-50, A-51 |
 | Löschvermerk | Kennung, Art, Stempel | Bleibt nach dem Entfernen eines Eintrags stehen, damit er nicht von einem anderen Gerät zurückkommt. Löschvermerke werden aufbewahrt (bei wenigen Vorhaben pro Jahr unkritisch, NFA-MEN-01). | FA-ABG-04 |
-| erfasstAm (Aufgabe) | DatumZeit | Zeitpunkt der Erfassung; ordnet Aufgaben ohne Fälligkeitsdatum (ersetzt die Position in der gespeicherten Liste). | FA-ABG-03, ⚠️ A-55 |
+| erfasstAm (Aufgabe) | DatumZeit | Zeitpunkt der Erfassung; ordnet Aufgaben ohne Fälligkeitsdatum (ersetzt die Position in der gespeicherten Liste). | FA-ABG-03, ⚠️ A-56 |
 
 Zusammenführen: Ein Eintrag, den nur ein Gerät kennt, wird übernommen. Kennen ihn beide, wird jedes Attribut einzeln verglichen. Mehrfachwerte (gelöste Erinnerungen) werden vereinigt. Die abgeleiteten Grössen (Stand, Zustand, Fortschritt) werden nach dem Zusammenführen neu berechnet und nie abgeglichen.
