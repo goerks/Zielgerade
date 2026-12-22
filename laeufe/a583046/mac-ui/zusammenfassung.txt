@@ -1,0 +1,18 @@
+Test Case '-[ZielgeradeMacUITests.AbgleichUITests test_UC16_AbgleichOhneOrdner]' passed (11.303 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (9.507 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (10.301 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (12.276 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (15.627 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (25.187 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (21.288 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (30.779 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (19.968 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (18.092 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (46.792 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (26.776 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (22.622 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (18.273 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (24.147 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (26.233 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (30.637 seconds).
+** TEST EXECUTE SUCCEEDED **
