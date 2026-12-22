@@ -1,7 +1,7 @@
 import SwiftUI
 import ZielgeradeKern
 
-/// Ein Vorhaben mit Aufgaben und Terminen in eigenen Abschnitten (UC-02.2, Q-INT-01-47).
+/// Ein Vorhaben mit Aufgaben, Terminen und Kontakten in eigenen Abschnitten (UC-02.2, Q-INT-01-47; UC-05).
 /// Inkrement 3, Variante C (ADR-0009): Schnelles direkt in der Zeile (umbenennen, abhaken, Fälligkeit, Priorität),
 /// alle Angaben im Inspektor; Entfernen mit Rückfrage bei Erinnerungen (UC-14) und «Rückgängig» (A-42).
 struct VorhabenDetail: View {
@@ -29,6 +29,8 @@ struct VorhabenDetail: View {
     @FocusState private var titelFokus: Bool
     /// Zuletzt entfernte lokale Aufgabe, für «Rückgängig» (UC-14.2a).
     @State private var entfernt: EntfernteAufgabe?
+    /// Abschnitt «Kontakte» (UC-05): offene Blätter und Rückfragen.
+    @State private var kontakte = KontaktZustand()
 
     var body: some View {
         if let vorhaben = bestand.vorhaben(id) {
@@ -87,8 +89,12 @@ struct VorhabenDetail: View {
                 } message: {
                     Text(fehlermeldung ?? "")
                 }
+                .modifier(KontaktBlaetter(vorhabenID: id, zustand: $kontakte))
                 .overlay(alignment: .bottom) { rueckgaengigHinweis }
-                .task { await bestand.abgleichen() }
+                .task {
+                    await bestand.abgleichen()
+                    await bestand.kontakteAbgleichen()  // UC-05*e, *f (ADR-0011, Punkt 5)
+                }
                 .onAppear {
                     guard !startAngewandt else { return }
                     startAngewandt = true
@@ -201,6 +207,9 @@ struct VorhabenDetail: View {
             } header: {
                 Text("Termine")
             }
+
+            // UC-05, Variante B (A-50)
+            KontakteAbschnitt(vorhabenID: vorhaben.id, zustand: $kontakte)
         }
         #if os(macOS)
         // A-47: ⌫ entfernt die gewählte Aufgabe.
@@ -497,6 +506,8 @@ extension VorhabenDetail {
     static func meldung(_ fehler: any Error) -> String {
         if let erinnerung = fehler as? Erinnerungsfehler { return erinnerung.meldung }
         if let erfassung = fehler as? Erfassungsfehler { return erfassung.meldung }
+        if let kontakt = fehler as? Kontaktfehler { return kontakt.meldung }
+        if let adressbuch = fehler as? Adressbuchfehler { return adressbuch.meldung }
         return String(describing: fehler)
     }
 }

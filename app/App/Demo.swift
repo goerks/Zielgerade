@@ -7,7 +7,7 @@ import ZielgeradeKern
 enum Demo {
     static func bestand() -> Bestand {
         let erinnerungen = NachgebildeteErinnerungen()
-        let bestand = Bestand(speicher: ArbeitsspeicherSpeicher(), erinnerungen: erinnerungen)
+        let bestand = Bestand(speicher: ArbeitsspeicherSpeicher(), erinnerungen: erinnerungen, adressbuch: adressbuch())
         let heute = Date.now
         func tag(_ tage: Int) -> Kalendertag { Kalendertag(Calendar.current.date(byAdding: .day, value: tage, to: heute) ?? heute) }
         func zeit(_ tage: Int, _ stunde: Int) -> Date {
@@ -60,6 +60,31 @@ enum Demo {
         kurs.bezeichnung = "Kurs überarbeiten"
         _ = try? bestand.anlegen(kurs)
         return bestand
+    }
+
+    /// Nachgebildetes Adressbuch mit erfundenen, neutralen Einträgen (UC-05; Demo und UI-Tests).
+    static func adressbuch() -> AdressbuchFake {
+        AdressbuchFake(eintraege: [
+            Adressbucheintrag(kennung: "adr-lea", vorname: "Lea", nachname: "Muster", firma: "Atelier Muster"),
+            Adressbucheintrag(kennung: "adr-luca", vorname: "Luca", nachname: "Beispiel"),
+            Adressbucheintrag(kennung: "adr-funke", firma: "Elektro Funke AG"),
+            Adressbucheintrag(kennung: "adr-nora", vorname: "Nora", nachname: "Probst"),
+        ])
+    }
+
+    /// UC-05: Kontakte im Vorhaben «Renovation Gemeinschaftsraum» wie im Mockup, ein verlinkter und zwei nur in Zielgerade.
+    /// Asynchron, weil das Anlegen über das Adressbuch gehen kann; läuft beim Start (`Start.vorbereiten`).
+    static func kontakte(_ bestand: Bestand) async {
+        guard let renovation = bestand.vorhaben.first(where: { $0.bezeichnung == "Renovation Gemeinschaftsraum" }),
+              bestand.beteiligte(in: renovation.id).isEmpty else { return }
+        if let lea = await bestand.adressbuch?.suchen("Lea Muster").first,
+           let kontakt = try? bestand.verlinken(lea, mit: renovation.id) {
+            try? bestand.rolleAendern(kontakt: kontakt.id, in: renovation.id, rolle: "Architektin")
+        }
+        _ = try? await bestand.kontaktAnlegen(KontaktAngaben(firma: "Schreinerei Holzwerk", telefon: "000 000 00 00"),
+                                              rolle: "Anbieter", zu: renovation.id)
+        _ = try? await bestand.kontaktAnlegen(KontaktAngaben(vorname: "Sandra", nachname: "Vogel", email: "sandra@example.com"),
+                                              rolle: "Verwaltung", zu: renovation.id)
     }
 }
 #endif
