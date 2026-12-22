@@ -8,6 +8,8 @@ import Observation
 public final class Bestand {
     /// Neueste zuerst. Sortieren nach Kritikalität usw. folgt mit UC-11 (nicht in Inkrement 1).
     public private(set) var vorhaben: [Vorhaben] = []
+    /// Alle Kontakte, unabhängig von den Vorhaben (FA-KON-06); nur in Zielgerade geführte und verlinkte.
+    public private(set) var kontakte: [Kontakt] = []
     /// Gesetzt, wenn der gespeicherte Bestand nicht gelesen werden konnte. Dann wird nichts überschrieben.
     public private(set) var ladefehler: Speicherfehler?
 
@@ -15,12 +17,16 @@ public final class Bestand {
     /// Zugang zu Apple Erinnerungen (UC-12, ADR-0008); `nil`, wo es keine gibt (z. B. unter Linux).
     public let erinnerungen: (any Erinnerungsquelle)?
 
-    public init(speicher: any Speicher, erinnerungen: (any Erinnerungsquelle)? = nil) {
+    /// Zugang zum Adressbuch (UC-05, ADR-0011); `nil`, wo es keines gibt.
+    public let adressbuch: (any Adressbuch)?
+
+    public init(speicher: any Speicher, erinnerungen: (any Erinnerungsquelle)? = nil, adressbuch: (any Adressbuch)? = nil) {
         self.speicher = speicher
         self.erinnerungen = erinnerungen
+        self.adressbuch = adressbuch
         do {
             if let daten = try speicher.laden() {
-                vorhaben = try Speicherformat.lesen(daten)
+                (vorhaben, kontakte) = try Speicherformat.lesenMitKontakten(daten)
             }
         } catch {
             ladefehler = error
@@ -62,9 +68,12 @@ public final class Bestand {
         try uebernehmen(neu)
     }
 
-    func uebernehmen(_ neu: [Vorhaben]) throws {
+    /// Vorhaben und Kontakte liegen in einem Dokument und werden in einem Schritt gesichert.
+    func uebernehmen(_ neu: [Vorhaben], kontakte neueKontakte: [Kontakt]? = nil) throws {
         if ladefehler != nil { throw Speicherfehler.schreibschutz }
-        try speicher.sichern(Speicherformat.schreiben(neu))
+        let alleKontakte = neueKontakte ?? kontakte
+        try speicher.sichern(Speicherformat.schreiben(neu, kontakte: alleKontakte))
         vorhaben = neu
+        kontakte = alleKontakte
     }
 }

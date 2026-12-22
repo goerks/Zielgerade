@@ -1,0 +1,42 @@
+{
+  "formatVersion": 4,
+  "kontakte": [
+    {
+      "email": "lea@example.org",
+      "herkunft": "lokal",
+      "id": "7D2F3E20-0000-4000-8000-000000000010",
+      "nachname": "Muster",
+      "nichtImAdressbuch": false,
+      "telefon": "000 000 00 00",
+      "vorname": "Lea"
+    },
+    {
+      "adressbuchKennung": "adr-1",
+      "anzeigename": "Beispiel Bau",
+      "herkunft": "verlinkt",
+      "id": "7D2F3E20-0000-4000-8000-000000000011",
+      "nichtImAdressbuch": true
+    }
+  ],
+  "vorhaben": [
+    {
+      "abschlusskriterien": [],
+      "aufgaben": [],
+      "beteiligungen": [
+        {
+          "kontaktID": "7D2F3E20-0000-4000-8000-000000000010",
+          "rolle": "Architektin"
+        },
+        {
+          "kontaktID": "7D2F3E20-0000-4000-8000-000000000011"
+        }
+      ],
+      "bezeichnung": "Beispielvorhaben",
+      "erstelltAm": "2027-01-01T10:00:00Z",
+      "geloesteErinnerungen": [],
+      "id": "7D2F3E20-0000-4000-8000-000000000000",
+      "kritikalitaet": "mittel",
+      "termine": []
+    }
+  ]
+}

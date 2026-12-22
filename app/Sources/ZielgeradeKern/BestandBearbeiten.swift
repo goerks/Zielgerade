@@ -47,7 +47,7 @@ public struct EntfernteAufgabe: Equatable, Sendable {
     public let aufgabe: Aufgabe
 }
 
-private func ohneLeeres(_ text: String) -> String? {
+func ohneLeeres(_ text: String) -> String? {
     let t = bereinigt(text)
     return t.isEmpty ? nil : t
 }
