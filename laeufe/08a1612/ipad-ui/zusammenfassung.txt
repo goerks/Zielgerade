@@ -1,0 +1,31 @@
+objc[9327]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109690310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108998398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (68.882 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (33.959 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (27.487 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (46.518 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (57.496 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (47.115 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (58.674 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (37.203 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (37.958 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (85.244 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (52.211 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (42.852 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (52.225 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (38.427 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (46.066 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (55.408 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5a_AusZielgerade_und_d_Entfernen]' passed (82.235 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5b2a_Pflicht_und_5b2d_NurFirma]' passed (60.029 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5b2c_GleichInsAdressbuch]' passed (58.537 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5b_NeuNurInZielgerade]' passed (50.014 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_a_InsAdressbuchUebernehmen]' passed (76.948 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_c_RolleAendern]' passed (81.298 seconds).
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/Inkrement4KontakteUITests.swift:188: error: -[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_h_KontaktkarteLokal] : XCTAssertTrue failed - E-Mail fehlt auf der Karte (UC-05*h2)
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_h_KontaktkarteLokal]' failed (76.046 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+objc[50362]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1076fc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1077a4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_Hauptszenario_AusAdressbuchVerlinken]' passed (62.906 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_i_LokalLoeschen]' passed (89.926 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_Kontaktliste]' passed (128.921 seconds).
+** TEST EXECUTE FAILED **
