@@ -185,7 +185,10 @@ final class Inkrement4KontakteUITests: UITestBasis {
         eingeben("kontakt.email", "hanna@example.com" + ende)
         knopf("Sichern").druecken()
         XCTAssertTrue(text("Hanna Weber").waitForExistence(timeout: 5), "Geänderter Name fehlt auf der Karte (UC-05*h2)")
-        XCTAssertTrue(text("hanna@example.com").exists, "E-Mail fehlt auf der Karte (UC-05*h2)")
+        // Auf iOS fasst die Zeile «E-Mail» Beschriftung und Link zu einem Element zusammen: deshalb «enthält».
+        let email = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "hanna@example.com", "hanna@example.com")).firstMatch
+        XCTAssertTrue(email.waitForExistence(timeout: 5), "E-Mail fehlt auf der Karte (UC-05*h2)")
         foto("UC05-h-ergaenzt")
         knopf("karte.fertig").druecken()
         XCTAssertTrue(sichtbar(element("kontaktzeile.Hanna Weber")), "Zeile zeigt den neuen Namen nicht (A-57)")
