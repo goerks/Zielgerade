@@ -211,8 +211,8 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-85 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-86 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
-| Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
-| Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md |
+| Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/inkrement-1.md, 70-umsetzung/uebergabe.md |
 | Q-INT-01-90 | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/index.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 50-prototyp/index.md, 70-umsetzung/inkrement-4.md, 90-vorgehen/backlog.md |
 | Q-INT-01-91 | FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/index.md, 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md, 90-vorgehen/backlog.md |
 | Q-INT-01-92 | FA-KON-15 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md |
@@ -220,7 +220,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-94 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/crud-matrix.md, 70-umsetzung/inkrement-4.md |
 | Q-INT-01-95 | FA-KON-16 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md |
 | Q-INT-01-96 | FA-KON-17 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md |
-| Q-INT-01-97 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md |
+| Q-INT-01-97 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -293,7 +293,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-45 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
 | A-46 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md, 70-umsetzung/uebergabe.md |
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
-| A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 | A-49 | bestätigt (Freigabe Inkrement 4, Q-INT-01-97) | 00-quellen/interview-anonymisiert.md, 00-quellen/interview-verdichtet.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md |
 | A-50 | bestätigt (Freigabe Inkrement 4, Q-INT-01-97) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 30-datenmodell/datenmodell.md |
 | A-51 | bestätigt (Freigabe Inkrement 4, Q-INT-01-97) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md |
