@@ -85,7 +85,7 @@ def collect(base: str) -> dict:
         uc, rel = path.name[:5], f"docs/20-use-cases/{path.name}"
         spec[uc]["u"] = base + rel
         for h, line in sections(path):
-            if h == "Hauptszenario" and (m := re.match(r"^(\d+)\. (.+)$", line)):
+            if h.startswith("Hauptszenario") and (m := re.match(r"^(\d+)\. (.+)$", line)):
                 put(f"{uc}.{m.group(1)}", f"{uc} Hauptszenario, Schritt {m.group(1)}", m.group(2), rel, h)
             elif h == "Erweiterungen":
                 if m := re.match(r"^- \*\*(\\?\*?\w*)\. (.+?)\*\*", line):
