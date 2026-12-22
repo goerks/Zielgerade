@@ -198,8 +198,8 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-85 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-86 | – | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 | Q-INT-01-87 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
-| Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
-| Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md |
+| Q-INT-01-88 | – | 10-anforderungen/annahmen-und-fragen.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-89 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/inkrement-1.md, 70-umsetzung/uebergabe.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -272,7 +272,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-45 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 20-use-cases/UC-08-vorhaben-bearbeiten.md, 30-datenmodell/datenmodell.md |
 | A-46 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 30-datenmodell/glossar.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md, 70-umsetzung/uebergabe.md |
 | A-47 | bestätigt (Freigabe Inkrement 3, Q-INT-01-77) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 40-architektur/entscheidungen/0009-navigation-und-bearbeiten-je-geraet.md, 70-umsetzung/inkrement-3.md |
-| A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
+| A-48 | bestätigt (Q-INT-01-88) | 00-quellen/interview-anonymisiert.md, 40-architektur/entscheidungen/0010-oeffentliche-website.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 | A-49 | offen | 40-architektur/entscheidungen/0010-oeffentliche-website.md, 90-vorgehen/backlog.md |
 
 ## Anforderung → Screens (Bildschirmfotos der UI-Tests, Prototyp-Stellen)
