@@ -5,12 +5,12 @@
 | **Art** | Technischer Spike (**Wegwerf-Code**, wird nicht weiterentwickelt und nicht in die App übernommen) |
 | **Rolle** | Architekt / Entwickler (Agent); Test durch den Auftraggeber auf den eigenen Geräten |
 | **Datum** | 2026-12-22 |
-| **Status** | gebaut · **nicht getestet**: Der Auftraggeber lässt den Abgleich direkt umsetzen (Q-INT-01-93). Der Spike bleibt als Werkzeug zur Fehlersuche. |
-| **Bezug** | [ADR-0011](../../docs/40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md), [UC-16](../../docs/20-use-cases/UC-16-datenstand-abgleichen.md), Q-INT-01-92 |
+| **Status** | gebaut · **nicht getestet**: Der Auftraggeber lässt den Abgleich direkt umsetzen (Q-INT-01-102). Der Spike bleibt als Werkzeug zur Fehlersuche. |
+| **Bezug** | [ADR-0012](../../docs/40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md), [UC-16](../../docs/20-use-cases/UC-16-datenstand-abgleichen.md), Q-INT-01-101 |
 
 ## Fragestellung
 
-Funktioniert der Weg aus ADR-0011 **ohne bezahltes Apple-Konto** auf iPhone, iPad und Mac?
+Funktioniert der Weg aus ADR-0012 **ohne bezahltes Apple-Konto** auf iPhone, iPad und Mac?
 
 1. Lässt sich auf jedem Gerät derselbe Ordner in iCloud Drive wählen, und bleibt der Zugriff nach einem Neustart und nach dem Neuinstallieren erhalten (Lesezeichen)?
 2. Kommt eine Datei, die ein Gerät schreibt, auf den anderen Geräten an, und wie schnell, wenn die App offen ist und wenn sie geschlossen war?
@@ -61,14 +61,14 @@ Am Schluss bitte das **Protokoll** jedes Geräts über «Teilen» schicken (z. B
 
 ## Auswertung (nach dem Test)
 
-| Frage | Ergebnis | Folgerung für ADR-0011 |
+| Frage | Ergebnis | Folgerung für ADR-0012 |
 |---|---|---|
 | 1 Ordner und Lesezeichen | | |
 | 2 Ankommen (Sekunden, App offen / geschlossen) | | |
 | 3 Keine Konfliktkopien | | |
 | 4 Nachladen unter iOS 18.4+ | | |
 
-Geht alles auf: UC-16 zur Freigabe vorlegen und den Abgleich bauen. Geht etwas nicht: ADR-0011 anpassen (z. B. anderer Takt, Hinweis an den Nutzer) oder einen anderen Weg aus BL-03 vorschlagen.
+Geht alles auf: UC-16 zur Freigabe vorlegen und den Abgleich bauen. Geht etwas nicht: ADR-0012 anpassen (z. B. anderer Takt, Hinweis an den Nutzer) oder einen anderen Weg aus BL-03 vorschlagen.
 
 ## Nicht Teil des Spikes
 

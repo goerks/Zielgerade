@@ -1,9 +1,9 @@
 import Foundation
 
-// Abgleich zwischen Geräten (UC-16 v1.0, ADR-0011): Stempel, Einträge und die Regeln zum Zusammenführen.
+// Abgleich zwischen Geräten (UC-16 v1.0, ADR-0012): Stempel, Einträge und die Regeln zum Zusammenführen.
 // Plattformunabhängig und unter Linux getestet (NFA-DAT-06). Später mit CloudKit unverändert weiterverwendet (NFA-DAT-07).
 
-/// Änderungsstempel (A-50): Zeit, Zähler und Gerät. Geordnet zuerst nach Zeit, dann Zähler, dann Gerät,
+/// Änderungsstempel (A-63): Zeit, Zähler und Gerät. Geordnet zuerst nach Zeit, dann Zähler, dann Gerät,
 /// damit alle Geräte bei gleicher Zeit zum gleichen Ergebnis kommen.
 public struct Stempel: Codable, Hashable, Comparable, Sendable, CustomStringConvertible {
     /// Millisekunden seit 1970 (Uhr des Geräts, nie kleiner als ein schon gesehener Stempel).
@@ -24,7 +24,7 @@ public struct Stempel: Codable, Hashable, Comparable, Sendable, CustomStringConv
     public var description: String { "\(zeit).\(zaehler)@\(geraet)" }
 }
 
-/// Hybride logische Uhr eines Geräts (A-50): Ein neuer Stempel ist immer später als jeder, den das Gerät schon kennt,
+/// Hybride logische Uhr eines Geräts (A-63): Ein neuer Stempel ist immer später als jeder, den das Gerät schon kennt,
 /// auch wenn die Uhr des Geräts nachgeht.
 public struct Uhr: Codable, Equatable, Sendable {
     public var geraet: String
@@ -59,7 +59,7 @@ public enum Eintragsart: String, Codable, Sendable, CaseIterable {
     case vorhaben, abschlusskriterium, aufgabe, termin
 }
 
-/// Ein Attribut mit seinem Wert und dem Stempel seiner letzten Änderung (A-51).
+/// Ein Attribut mit seinem Wert und dem Stempel seiner letzten Änderung (A-64).
 public struct Feld: Codable, Equatable, Sendable {
     public var wert: JSONWert
     public var stempel: Stempel
@@ -73,7 +73,7 @@ public struct Feld: Codable, Equatable, Sendable {
 /// Ein Eintrag (Vorhaben, Aufgabe, …) mit allen Attributen. Untergeordnete Einträge tragen das Attribut `vorhaben`.
 public struct Eintrag: Codable, Equatable, Sendable {
     public var art: Eintragsart
-    /// Wann der Eintrag angelegt wurde; ordnet Einträge ohne andere Reihenfolge (A-56).
+    /// Wann der Eintrag angelegt wurde; ordnet Einträge ohne andere Reihenfolge (A-69).
     public var angelegt: Stempel
     public var felder: [String: Feld]
 
@@ -102,16 +102,16 @@ public struct Abgleichsstand: Codable, Equatable, Sendable {
         self.loeschvermerke = loeschvermerke
     }
 
-    /// Attribute mit eigener Regel (A-51, Q-INT-01-92).
+    /// Attribute mit eigener Regel (A-64, Q-INT-01-101).
     enum Regel {
         /// Mehrfachwerte werden vereinigt (gelöste Erinnerungen, A-41).
         static let vereinigen: Set<String> = ["geloesteErinnerungen"]
-        /// Bei zwei verschiedenen Werten gilt der frühere (Liste in Erinnerungen, UC-16.7d1, Q-INT-01-92).
+        /// Bei zwei verschiedenen Werten gilt der frühere (Liste in Erinnerungen, UC-16.7d1, Q-INT-01-101).
         static let frueherGilt: Set<String> = ["erinnerungsliste"]
     }
 
     /// Lebt der Eintrag? Ein Löschvermerk gilt nur, wenn er später ist als jede Änderung des Eintrags:
-    /// Die spätere Handlung gewinnt (UC-16.7c, Q-INT-01-92).
+    /// Die spätere Handlung gewinnt (UC-16.7c, Q-INT-01-101).
     public func lebt(_ id: String) -> Bool {
         guard let eintrag = eintraege[id] else { return false }
         guard let entfernt = loeschvermerke[id] else { return true }

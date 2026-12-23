@@ -2,12 +2,12 @@ import Foundation
 import Testing
 @testable import ZielgeradeKern
 
-/// Tests zu UC-16 «Datenstand zwischen Geräten abgleichen» v1.0 (Q-INT-01-93), FA-ABG-01 bis FA-ABG-06,
-/// NFA-DAT-02, NFA-DAT-06, ADR-0011. Mehrere «Geräte» (Bestände) teilen sich einen Ordner im Arbeitsspeicher.
+/// Tests zu UC-16 «Datenstand zwischen Geräten abgleichen» v1.0 (Q-INT-01-102), FA-ABG-01 bis FA-ABG-06,
+/// NFA-DAT-02, NFA-DAT-06, ADR-0012. Mehrere «Geräte» (Bestände) teilen sich einen Ordner im Arbeitsspeicher.
 @MainActor
 @Suite("UC-16 Datenstand zwischen Geräten abgleichen")
 struct UC16AbgleichTests {
-    /// Eine stellbare Uhr pro Gerät (Uhren verschiedener Geräte dürfen abweichen, A-50).
+    /// Eine stellbare Uhr pro Gerät (Uhren verschiedener Geräte dürfen abweichen, A-63).
     final class Zeitgeber: @unchecked Sendable {
         var jetzt: Date
         init(_ jetzt: Date = Date(timeIntervalSince1970: 1_800_000_000)) { self.jetzt = jetzt }
@@ -66,9 +66,9 @@ struct UC16AbgleichTests {
         return (ablage, Endgeraet("Mac", ablage: ablage), Endgeraet("iPhone", ablage: ablage))
     }
 
-    // MARK: Stempel und Regeln (A-50, A-51, NFA-DAT-06)
+    // MARK: Stempel und Regeln (A-63, A-64, NFA-DAT-06)
 
-    @Test("A-50: neue Stempel sind immer später, auch wenn die Uhr zurückspringt oder ein anderes Gerät voraus ist")
+    @Test("A-63: neue Stempel sind immer später, auch wenn die Uhr zurückspringt oder ein anderes Gerät voraus ist")
     func uhrMonoton() {
         var uhr = Uhr(geraet: "a")
         let s1 = uhr.naechster(jetzt: Date(timeIntervalSince1970: 1000))
@@ -119,7 +119,7 @@ struct UC16AbgleichTests {
         #expect(iphone.abgleich.geraete.map(\.geraet.name) == ["Mac"])
     }
 
-    @Test("UC-16.4, A-55: beim ersten Abgleich werden die Daten beider Geräte vereinigt, nichts wird überschrieben")
+    @Test("UC-16.4, A-68: beim ersten Abgleich werden die Daten beider Geräte vereinigt, nichts wird überschrieben")
     func ersterAbgleichVereinigt() async throws {
         let (_, mac, iphone) = zweiGeraete()
         let a = try mac.vorhaben("Testvorhaben Weiterbildung")
@@ -131,7 +131,7 @@ struct UC16AbgleichTests {
         #expect(mac.bestand.vorhaben == iphone.bestand.vorhaben)
     }
 
-    @Test("FA-ABG-03, A-51: Änderungen an verschiedenen Angaben bleiben beide erhalten")
+    @Test("FA-ABG-03, A-64: Änderungen an verschiedenen Angaben bleiben beide erhalten")
     func proAttribut() async throws {
         let (_, mac, iphone) = zweiGeraete()
         let v = try mac.vorhaben("Testvorhaben Garten")
@@ -165,7 +165,7 @@ struct UC16AbgleichTests {
         #expect(try iphone.v(v.id).ziel == "später")
     }
 
-    @Test("A-50: auch mit nachgehender Uhr gewinnt eine Änderung, die nach dem Abgleich gemacht wurde")
+    @Test("A-63: auch mit nachgehender Uhr gewinnt eine Änderung, die nach dem Abgleich gemacht wurde")
     func nachgehendeUhr() async throws {
         let ablage = ArbeitsspeicherAblage()
         let mac = Endgeraet("Mac", ablage: ablage)
@@ -199,7 +199,7 @@ struct UC16AbgleichTests {
         #expect(try iphone.v(v.id).aufgaben.isEmpty)
     }
 
-    @Test("UC-16.7c, Q-INT-01-92: entfernt und danach auf einem anderen Gerät geändert – die spätere Handlung gewinnt")
+    @Test("UC-16.7c, Q-INT-01-101: entfernt und danach auf einem anderen Gerät geändert – die spätere Handlung gewinnt")
     func entferntUndSpaeterGeaendert() async throws {
         let (_, mac, iphone) = zweiGeraete()
         let v = try mac.vorhaben("Testvorhaben Umzug")
@@ -263,7 +263,7 @@ struct UC16AbgleichTests {
         for g in geraete { #expect(try g.v(v.id) == erwartet) }
     }
 
-    @Test("A-56: Aufgaben ohne Datum behalten die Reihenfolge ihrer Erfassung")
+    @Test("A-69: Aufgaben ohne Datum behalten die Reihenfolge ihrer Erfassung")
     func reihenfolge() async throws {
         let (_, mac, iphone) = zweiGeraete()
         let v = try mac.vorhaben("Testvorhaben Reihenfolge")
@@ -274,7 +274,7 @@ struct UC16AbgleichTests {
         #expect(try mac.v(v.id).aufgabenGeordnet.map(\.bezeichnung) == ["A", "B", "C"])
     }
 
-    @Test("UC-16.4a, A-54: doppelte Bezeichnung nach dem Abgleich – beide bleiben und werden gekennzeichnet")
+    @Test("UC-16.4a, A-67: doppelte Bezeichnung nach dem Abgleich – beide bleiben und werden gekennzeichnet")
     func doppelteBezeichnung() async throws {
         let (_, mac, iphone) = zweiGeraete()
         let a = try mac.vorhaben("Testvorhaben Fest")
@@ -318,7 +318,7 @@ struct UC16AbgleichTests {
         #expect(mac.bestand.vorhaben.count == 2)
     }
 
-    @Test("UC-16.7a, A-57: ein Gerätebuch aus einer neueren Version wird nicht übernommen, sondern gemeldet")
+    @Test("UC-16.7a, A-70: ein Gerätebuch aus einer neueren Version wird nicht übernommen, sondern gemeldet")
     func neueresFormat() async throws {
         let (ablage, mac, _) = zweiGeraete()
         try mac.vorhaben("Testvorhaben Version")
@@ -348,7 +348,7 @@ struct UC16AbgleichTests {
 
     // MARK: UC-16.7d Liste in Erinnerungen
 
-    @Test("UC-16.7d, Q-INT-01-92: zwei Listen für dasselbe Vorhaben – die ältere bleibt, die Erinnerungen werden verschoben")
+    @Test("UC-16.7d, Q-INT-01-101: zwei Listen für dasselbe Vorhaben – die ältere bleibt, die Erinnerungen werden verschoben")
     func doppelteListe() async throws {
         let ablage = ArbeitsspeicherAblage()
         let erinnerungen = NachgebildeteErinnerungen()  // Apple gleicht Erinnerungen selbst ab: beide Geräte sehen dieselben
@@ -418,7 +418,7 @@ struct UC16AbgleichTests {
         #expect(iphone.abgleich.geraete.map(\.geraet.name) == ["Mac im Büro"])
     }
 
-    @Test("A-52: nach einer eigenen Änderung stösst der Bestand den Abgleich an")
+    @Test("A-65: nach einer eigenen Änderung stösst der Bestand den Abgleich an")
     func anstossen() async throws {
         let (ablage, mac, _) = zweiGeraete()
         mac.abgleich.verzoegerung = .milliseconds(10)

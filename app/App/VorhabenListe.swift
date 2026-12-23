@@ -121,7 +121,7 @@ struct VorhabenListe: View {
         }
     }
 
-    /// UC-16.4a, A-54: nach dem Abgleich mehrfach vorkommende Bezeichnungen.
+    /// UC-16.4a, A-67: nach dem Abgleich mehrfach vorkommende Bezeichnungen.
     private var doppelt: Set<Vorhaben.ID> { bestand.doppelteBezeichnungen }
 
     private var abgleichPlatz: ToolbarItemPlacement {
@@ -147,7 +147,7 @@ struct VorhabenListe: View {
 
 struct VorhabenZeile: View {
     let vorhaben: Vorhaben
-    /// Bezeichnung kommt nach dem Abgleich mehrfach vor (UC-16.4a, A-54).
+    /// Bezeichnung kommt nach dem Abgleich mehrfach vor (UC-16.4a, A-67).
     var doppelt = false
 
     var body: some View {

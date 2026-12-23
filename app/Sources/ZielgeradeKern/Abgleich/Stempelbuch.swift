@@ -65,7 +65,7 @@ public struct Stempelbuch: Codable, Equatable, Sendable {
     }
 
     /// Stempel für einen Bestand ohne Abgleich (Migration v3 → v4, NFA-DAT-03): Zeit 0, damit jede echte Änderung später ist;
-    /// der Zähler hält die bisherige Reihenfolge fest (Vorhaben neueste zuerst, untergeordnete wie gespeichert, A-56).
+    /// der Zähler hält die bisherige Reihenfolge fest (Vorhaben neueste zuerst, untergeordnete wie gespeichert, A-69).
     public static func migriert(_ vorhaben: [Vorhaben], geraet: Geraet) -> Stempelbuch {
         var buch = Stempelbuch(geraet: geraet)
         var zaehler = 0
@@ -108,7 +108,7 @@ public struct Stempelbuch: Codable, Equatable, Sendable {
                 loeschvermerke[id] = nil
             }
         }
-        // Die Stempel entfernter Einträge bleiben, damit «Rückgängig» den Eintrag an seinem Platz wiederherstellt (A-56).
+        // Die Stempel entfernter Einträge bleiben, damit «Rückgängig» den Eintrag an seinem Platz wiederherstellt (A-69).
         for id in vorher.keys where nachher[id] == nil {
             loeschvermerke[id] = s
         }

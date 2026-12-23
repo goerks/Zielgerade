@@ -82,7 +82,7 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: ch.zielgerade.app
             CFBundleURLSchemes: [zielgerade]
-    # UC-16, ADR-0011: Lese- und Schreibzugriff auf den selbst gewählten Abgleichsordner und dauerhafte Lesezeichen
+    # UC-16, ADR-0012: Lese- und Schreibzugriff auf den selbst gewählten Abgleichsordner und dauerhafte Lesezeichen
     # (ohne bezahltes Konto erlaubt). Die Sandbox-Einstellungen unten gelten weiter; die Datei ergänzt die Lesezeichen.
     entitlements:
       path: Mac/Zielgerade.entitlements

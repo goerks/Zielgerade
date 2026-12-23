@@ -5,19 +5,19 @@ version: 0.1
 
 # Abgleich zwischen Geräten (UC-16)
 
-> **Status: Entwurf** · Version 0.1 · Umsetzung von [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.0 (freigegeben 2026-12-22, Q-INT-01-93) nach [ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md). Gebaut für iPhone, iPad und Mac; **Test auf den eigenen Geräten durch den Auftraggeber offen.**
+> **Status: Entwurf** · Version 0.1 · Umsetzung von [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.0 (freigegeben 2026-12-22, Q-INT-01-102) nach [ADR-0012](../40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md). Gebaut für iPhone, iPad und Mac; **Test auf den eigenen Geräten durch den Auftraggeber offen.**
 
 ## Umfang
 
 | Teil | Inhalt | Spezifikation |
 |---|---|---|
-| Einrichten | Ordner in iCloud Drive wählen, wechseln, Abgleich ausschalten; Name des Geräts | UC-16.1–4, \*a, FA-ABG-01, A-55 |
-| Abgleich | Eigenes Gerätebuch schreiben, die anderen laden und lesen, pro Attribut zusammenführen, Entferntes entfernen | UC-16.5–8, FA-ABG-02 bis FA-ABG-04, A-50, A-51 |
-| Auslöser | Beim Start, beim Wechsel in den Vordergrund, 3 s nach jeder Änderung, jede Minute, solange die App offen ist | A-52 |
-| Stand | Zuletzt abgeglichen, andere Geräte, Hinweise; «Jetzt abgleichen» | UC-16.9, \*b, \*c, FA-ABG-05, FA-ABG-06, A-53 |
-| Regeln | Spätere Änderung gilt; spätere Handlung gewinnt gegen Entfernen; doppelte Bezeichnung wird gekennzeichnet; ältere Liste in Erinnerungen bleibt | UC-16.4a, 7c, 7d, A-54, Q-INT-01-92 |
-| Schutz | Nicht geladene, beschädigte und neuere Gerätebücher werden gemeldet und nicht übernommen; ohne Ordner bleibt alles benutzbar | UC-16.6a, 6b, 7a, 7b, A-57, NFA-DAT-06 |
-| Speicherformat 4 | Buchhaltung des Abgleichs (Gerät, Uhr, Stempel pro Attribut, Löschvermerke); Migration aus Version 3 | NFA-DAT-03, A-56 |
+| Einrichten | Ordner in iCloud Drive wählen, wechseln, Abgleich ausschalten; Name des Geräts | UC-16.1–4, \*a, FA-ABG-01, A-68 |
+| Abgleich | Eigenes Gerätebuch schreiben, die anderen laden und lesen, pro Attribut zusammenführen, Entferntes entfernen | UC-16.5–8, FA-ABG-02 bis FA-ABG-04, A-63, A-64 |
+| Auslöser | Beim Start, beim Wechsel in den Vordergrund, 3 s nach jeder Änderung, jede Minute, solange die App offen ist | A-65 |
+| Stand | Zuletzt abgeglichen, andere Geräte, Hinweise; «Jetzt abgleichen» | UC-16.9, \*b, \*c, FA-ABG-05, FA-ABG-06, A-66 |
+| Regeln | Spätere Änderung gilt; spätere Handlung gewinnt gegen Entfernen; doppelte Bezeichnung wird gekennzeichnet; ältere Liste in Erinnerungen bleibt | UC-16.4a, 7c, 7d, A-67, Q-INT-01-101 |
+| Schutz | Nicht geladene, beschädigte und neuere Gerätebücher werden gemeldet und nicht übernommen; ohne Ordner bleibt alles benutzbar | UC-16.6a, 6b, 7a, 7b, A-70, NFA-DAT-06 |
+| Speicherformat 4 | Buchhaltung des Abgleichs (Gerät, Uhr, Stempel pro Attribut, Löschvermerke); Migration aus Version 3 | NFA-DAT-03, A-69 |
 
 ## Aufbau im Code
 
@@ -61,10 +61,10 @@ Nicht automatisch prüfbar: die Ordnerwahl des Systems und iCloud Drive selbst. 
 | 6 | Im Ordner nachsehen. | Pro Gerät genau eine Datei `geraet-….json`, keine Konfliktkopien. |
 | 7 | Die bisherigen Daten auf jedem Gerät. | Bleiben erhalten und werden beim ersten Abgleich vereinigt. Gleich benannte Vorhaben sind gekennzeichnet («Bezeichnung doppelt») und lassen sich umbenennen. |
 
-Meldet die Ansicht «noch nicht geladen» über längere Zeit, lädt iOS die Datei nicht nach (das bekannte Risiko aus ADR-0011). Dann bitte Bescheid geben, mit iOS-Version.
+Meldet die Ansicht «noch nicht geladen» über längere Zeit, lädt iOS die Datei nicht nach (das bekannte Risiko aus ADR-0012). Dann bitte Bescheid geben, mit iOS-Version.
 
 ## Grenzen
 
-- Kein Abgleich im Hintergrund auf iPhone und iPad (A-52).
+- Kein Abgleich im Hintergrund auf iPhone und iPad (A-65).
 - Die Kennung einer Liste in Erinnerungen kann je Gerät verschieden sein; die App findet die Liste dann über ihren Namen. Neue Erinnerungen, die direkt in Erinnerungen in der Liste erfasst werden (UC-12\*c), erscheinen nur auf Geräten, die die Liste unter ihrer Kennung kennen. Zu beobachten.
-- Ein Gerät aus dem Abgleich entfernen folgt später (Q-INT-01-92).
+- Ein Gerät aus dem Abgleich entfernen folgt später (Q-INT-01-101).

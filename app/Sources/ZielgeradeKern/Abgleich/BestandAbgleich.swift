@@ -4,7 +4,7 @@ import Foundation
 public struct Zusammenfuehrung: Equatable, Sendable {
     /// Hat sich am eigenen Bestand etwas geändert?
     public var geaendert: Bool
-    /// Vorhaben, deren Liste in Erinnerungen durch die eines anderen Geräts ersetzt wurde (UC-16.7d, Q-INT-01-92).
+    /// Vorhaben, deren Liste in Erinnerungen durch die eines anderen Geräts ersetzt wurde (UC-16.7d, Q-INT-01-101).
     public var listenwechsel: [(vorhaben: Vorhaben.ID, alt: String, neu: String)]
 
     public static func == (a: Zusammenfuehrung, b: Zusammenfuehrung) -> Bool {
@@ -58,7 +58,7 @@ extension Bestand {
         try sichern(vorhaben, buch)
     }
 
-    /// UC-16.4a, A-54: Vorhaben, deren Bezeichnung nach dem Abgleich mehrfach vorkommt. Beim nächsten Bearbeiten
+    /// UC-16.4a, A-67: Vorhaben, deren Bezeichnung nach dem Abgleich mehrfach vorkommt. Beim nächsten Bearbeiten
     /// verlangt die Prüfung der Bezeichnung (FA-VOR-18) eine eindeutige.
     public var doppelteBezeichnungen: Set<Vorhaben.ID> {
         var je: [String: [Vorhaben.ID]] = [:]

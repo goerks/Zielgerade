@@ -5,7 +5,7 @@ version: 0.7
 
 # Anforderungen
 
-> **Status: Entwurf** · Version 0.7 (gegenüber v0.6: FA-ABG-01 bis FA-ABG-06, NFA-DAT-02 und NFA-DAT-05 bis NFA-DAT-07 freigegeben mit UC-16 v1.0, B-83 / Q-INT-01-93) · Version 0.6 (gegenüber v0.5: Abgleich zwischen Geräten FA-ABG-01 bis FA-ABG-06, NFA-DAT-05 bis NFA-DAT-07; NFA-DAT-02 mit Quelle statt Annahme; FA-ABG-04 mit Regel aus F-30; B-77, B-79, B-81) · Version 0.5 (gegenüber v0.4: Bearbeiten und Bedienung FA-VOR-17, FA-VOR-18, FA-AUF-12 bis FA-AUF-14, NFA-BEN-05 bis NFA-BEN-07; FA-VOR-14, FA-AUF-03 ergänzt; FA-AUF-11 geändert, wieder Entwurf; B-48) · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) bzw. UC-02 v1.1 und UC-12 v1.0 (B-42, 20.12.2026) bzw. UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 (B-50, 20.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
+> **Status: Entwurf** · Version 0.7 (gegenüber v0.6: FA-ABG-01 bis FA-ABG-06, NFA-DAT-02 und NFA-DAT-05 bis NFA-DAT-07 freigegeben mit UC-16 v1.0, B-90 / Q-INT-01-102) · Version 0.6 (gegenüber v0.5: Abgleich zwischen Geräten FA-ABG-01 bis FA-ABG-06, NFA-DAT-05 bis NFA-DAT-07; NFA-DAT-02 mit Quelle statt Annahme; FA-ABG-04 mit Regel aus F-38; B-84, B-86, B-88) · Version 0.5 (gegenüber v0.4: Bearbeiten und Bedienung FA-VOR-17, FA-VOR-18, FA-AUF-12 bis FA-AUF-14, NFA-BEN-05 bis NFA-BEN-07; FA-VOR-14, FA-AUF-03 ergänzt; FA-AUF-11 geändert, wieder Entwurf; B-48) · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) bzw. UC-02 v1.1 und UC-12 v1.0 (B-42, 20.12.2026) bzw. UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 (B-50, 20.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
 >
 > Satzschablone, Verbindlichkeit (muss/soll/kann) und IDs: siehe [Konventionen](../90-vorgehen/konventionen.md). «Ich» bezeichnet den Nutzer (= Auftraggeber). Begriffe in **Fettschrift** sind im [Datenmodell](../30-datenmodell/datenmodell.md) bzw. [Glossar](../30-datenmodell/glossar.md) erklärt.
 > Annahmen (⚠️ `A-nn`) und offene Fragen (`F-nn`): [Annahmen und offene Fragen](annahmen-und-fragen.md).
@@ -103,16 +103,16 @@ version: 0.7
 
 ### 1.8 Abgleich zwischen Geräten (ABG)
 
-> Weg gemäss Q-INT-01-91: selbst gewählter Ordner in iCloud Drive ([ADR-0011](../40-architektur/entscheidungen/0011-abgleich-ueber-geraetebuecher.md)). Use Case: [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md).
+> Weg gemäss Q-INT-01-100: selbst gewählter Ordner in iCloud Drive ([ADR-0012](../40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md)). Use Case: [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md).
 
 | ID | Anforderung | Quelle | Status |
 |---|---|---|---|
-| FA-ABG-01 | Die App muss mir die Möglichkeit bieten, auf jedem Gerät einen **Abgleichsordner** in iCloud Drive zu **wählen**, zu **wechseln** und den Abgleich wieder **auszuschalten**. Ohne gewählten Ordner arbeitet die App nur mit den Daten auf dem Gerät. ⚠️ A-55 | Q-INT-01-91, A-55 | Freigegeben |
-| FA-ABG-02 | Die App muss den Datenstand **selbsttätig** mit den anderen Geräten abgleichen, ohne dass ich etwas auslöse. ⚠️ A-52 | Q-INT-01-91, A-52 | Freigegeben |
-| FA-ABG-03 | Die App muss Änderungen, die auf verschiedenen Geräten an **verschiedenen Angaben** gemacht wurden, **beide übernehmen** (Zusammenführen pro Angabe). Nur wenn dieselbe Angabe auf zwei Geräten geändert wurde, gilt die spätere Änderung. ⚠️ A-50, A-51 | Q-INT-01-90, A-50, A-51 | Freigegeben |
-| FA-ABG-04 | Die App muss **Entferntes** auf allen Geräten entfernen; ein entfernter Eintrag darf nicht von einem anderen Gerät zurückkommen. Hat ein anderes Gerät denselben Eintrag **nach** dem Entfernen geändert, gilt die spätere Handlung: Der Eintrag bleibt mit der Änderung erhalten. | Q-INT-01-91, Q-INT-01-92 | Freigegeben |
-| FA-ABG-05 | Die App muss mir den **Stand des Abgleichs** zeigen: wann zuletzt abgeglichen wurde, mit welchen Geräten, und ob etwas nicht abgeglichen werden konnte. ⚠️ A-53 | Q-INT-01-90, A-53 | Freigegeben |
-| FA-ABG-06 | Die App kann mir die Möglichkeit bieten, den Abgleich **sofort** auszulösen. ⚠️ A-53 | Q-INT-01-90, A-53 | Freigegeben |
+| FA-ABG-01 | Die App muss mir die Möglichkeit bieten, auf jedem Gerät einen **Abgleichsordner** in iCloud Drive zu **wählen**, zu **wechseln** und den Abgleich wieder **auszuschalten**. Ohne gewählten Ordner arbeitet die App nur mit den Daten auf dem Gerät. ⚠️ A-68 | Q-INT-01-100, A-68 | Freigegeben |
+| FA-ABG-02 | Die App muss den Datenstand **selbsttätig** mit den anderen Geräten abgleichen, ohne dass ich etwas auslöse. ⚠️ A-65 | Q-INT-01-100, A-65 | Freigegeben |
+| FA-ABG-03 | Die App muss Änderungen, die auf verschiedenen Geräten an **verschiedenen Angaben** gemacht wurden, **beide übernehmen** (Zusammenführen pro Angabe). Nur wenn dieselbe Angabe auf zwei Geräten geändert wurde, gilt die spätere Änderung. ⚠️ A-63, A-64 | Q-INT-01-99, A-63, A-64 | Freigegeben |
+| FA-ABG-04 | Die App muss **Entferntes** auf allen Geräten entfernen; ein entfernter Eintrag darf nicht von einem anderen Gerät zurückkommen. Hat ein anderes Gerät denselben Eintrag **nach** dem Entfernen geändert, gilt die spätere Handlung: Der Eintrag bleibt mit der Änderung erhalten. | Q-INT-01-100, Q-INT-01-101 | Freigegeben |
+| FA-ABG-05 | Die App muss mir den **Stand des Abgleichs** zeigen: wann zuletzt abgeglichen wurde, mit welchen Geräten, und ob etwas nicht abgeglichen werden konnte. ⚠️ A-66 | Q-INT-01-99, A-66 | Freigegeben |
+| FA-ABG-06 | Die App kann mir die Möglichkeit bieten, den Abgleich **sofort** auszulösen. ⚠️ A-66 | Q-INT-01-99, A-66 | Freigegeben |
 
 ## 2. Nicht-funktionale Anforderungen
 
@@ -133,12 +133,12 @@ version: 0.7
 | ID | Anforderung | Quelle | Status |
 |---|---|---|---|
 | NFA-DAT-01 | Die App darf Daten nur auf meinen Geräten, in meiner **iCloud** oder in meinem **OneDrive** speichern, nirgends sonst. | Q-INT-01-10 | Freigegeben |
-| NFA-DAT-02 | Die App muss auf iPhone, iPad und Mac denselben Datenstand zeigen (**Abgleich**), sobald die Geräte abgeglichen haben. *Änderung: Quelle Q-INT-01-91 statt Annahme A-05, «muss» statt «soll».* | Q-INT-01-91 | Freigegeben |
+| NFA-DAT-02 | Die App muss auf iPhone, iPad und Mac denselben Datenstand zeigen (**Abgleich**), sobald die Geräte abgeglichen haben. *Änderung: Quelle Q-INT-01-100 statt Annahme A-05, «muss» statt «soll».* | Q-INT-01-100 | Freigegeben |
 | NFA-DAT-03 | Die App muss beim Wechsel auf eine neue Version alle bisherigen Daten **übernehmen**: ältere Datenstände werden automatisch auf das neue Format **migriert**, ohne Verlust. Prüfbar: Für jedes frühere Datenformat gibt es einen Test, der es fehlerfrei einliest. | Q-INT-01-48 | Freigegeben |
 | NFA-DAT-04 | Die Verknüpfung zwischen einer Aufgabe und ihrer Erinnerung muss **sauber** sein: Beim Umwandeln entsteht zuerst das Neue und erst danach wird das Alte ersetzt; schlägt ein Schritt fehl, bleibt alles unverändert. Eine in Erinnerungen gelöschte Erinnerung entfernt die App nicht stillschweigend. | Q-INT-01-57, Q-INT-01-60 | Freigegeben |
-| NFA-DAT-05 | Der Abgleich muss **ohne bezahltes Apple-Developer-Konto** funktionieren, also ohne iCloud-Berechtigung der App (kein CloudKit, kein eigener iCloud-Ordner der App). | Q-INT-01-90 | Freigegeben |
-| NFA-DAT-06 | Der Abgleich muss **stabil** sein: Er darf keine Konfliktkopien erzeugen und keine Daten verlieren, auch wenn er unterbrochen wird, ein Gerät länger nicht abgleicht oder zwei Geräte gleichzeitig ändern. Prüfbar: Tests im Kern für gleichzeitige Änderungen, Unterbrechung und lange Pausen. | Q-INT-01-90 | Freigegeben |
-| NFA-DAT-07 | Der Abgleich muss sich später **ohne Datenverlust** auf den Abgleich von Apple mit bezahltem Konto (CloudKit) **umstellen** lassen; die Regeln zum Zusammenführen bleiben dabei gleich. | Q-INT-01-90 | Freigegeben |
+| NFA-DAT-05 | Der Abgleich muss **ohne bezahltes Apple-Developer-Konto** funktionieren, also ohne iCloud-Berechtigung der App (kein CloudKit, kein eigener iCloud-Ordner der App). | Q-INT-01-99 | Freigegeben |
+| NFA-DAT-06 | Der Abgleich muss **stabil** sein: Er darf keine Konfliktkopien erzeugen und keine Daten verlieren, auch wenn er unterbrochen wird, ein Gerät länger nicht abgleicht oder zwei Geräte gleichzeitig ändern. Prüfbar: Tests im Kern für gleichzeitige Änderungen, Unterbrechung und lange Pausen. | Q-INT-01-99 | Freigegeben |
+| NFA-DAT-07 | Der Abgleich muss sich später **ohne Datenverlust** auf den Abgleich von Apple mit bezahltem Konto (CloudKit) **umstellen** lassen; die Regeln zum Zusammenführen bleiben dabei gleich. | Q-INT-01-99 | Freigegeben |
 
 ### 2.3 Mengengerüst (MEN)
 

@@ -355,34 +355,34 @@ Vorschlag: Kennungen B-nn und Q-INT bleiben, der Wortlaut wird sinngemäss und a
 
 Der Vorschlag ist in Ordnung und soll vollständig umgesetzt werden. Das Repository wird nicht auf privat umgestellt. Welcher Weg für die Git-Geschichte gilt, ist in der Spracheingabe nicht eindeutig erkennbar (Rückfrage gestellt).
 
-## B-77 · Auftraggeber · Abgleich, Wege zusammenfassen
+## B-84 · Auftraggeber · Abgleich, Wege zusammenfassen
 
 Der Auftraggeber möchte die Wege für den Abgleich über iCloud zwischen den drei Geräten noch einmal datentechnisch zusammengefasst haben. Der Abgleich soll **ohne bezahltes Konto** funktionieren, **möglichst feingranular** und **möglichst stabil** sein. Später plant er, das bezahlte Konto zu kaufen; dann soll sich **einfach umstellen** lassen. Gefragt ist der am besten geeignete Weg.
 
-## B-78 · Agent (gekürzt)
+## B-85 · Agent (gekürzt)
 
 Zusammenfassung der sieben bewerteten Wege aus dem Backlog (BL-03). Empfehlung: Weg 4, Gerätebücher in einem selbst gewählten Ordner in iCloud Drive, Zusammenführen pro Eintrag oder pro Feld im Kern; später wird nur der Transport auf CloudKit umgestellt. Fragen: A-05 bestätigen; pro Eintrag oder pro Feld zusammenführen?
 
-## B-79 · Auftraggeber · Weg 4 gewählt
+## B-86 · Auftraggeber · Weg 4 gewählt
 
 Der Auftraggeber will **Weg 4** umgesetzt haben: Abgleich über iCloud mit einem selbst gewählten Ordner. Der Agent soll noch einmal prüfen, ob das wirklich möglich ist, danach mit der **Erarbeitung des Konzepts** beginnen und kurz beschreiben, was er umsetzen möchte.
 
-## B-80 · Agent (gekürzt)
+## B-87 · Agent (gekürzt)
 
-Machbarkeit an den Quellen von Apple geprüft: Ohne bezahltes Konto gibt es keine iCloud-Berechtigung, aber den Zugriff auf einen vom Nutzer gewählten Ordner (auch in iCloud Drive) mit dauerhaftem Lesezeichen und Dateikoordination; auf dem Mac ist die Sandbox mit vom Nutzer gewählten Dateien auch ohne Konto verfügbar. Risiko: Dateien anderer Geräte lädt iOS nicht immer von selbst nach. Konzept als Entwurf angelegt (UC-16, FA-ABG, ADR-0011), mit Annahmen und Fragen.
+Machbarkeit an den Quellen von Apple geprüft: Ohne bezahltes Konto gibt es keine iCloud-Berechtigung, aber den Zugriff auf einen vom Nutzer gewählten Ordner (auch in iCloud Drive) mit dauerhaftem Lesezeichen und Dateikoordination; auf dem Mac ist die Sandbox mit vom Nutzer gewählten Dateien auch ohne Konto verfügbar. Risiko: Dateien anderer Geräte lädt iOS nicht immer von selbst nach. Konzept als Entwurf angelegt (UC-16, FA-ABG, ADR-0012), mit Annahmen und Fragen.
 
-## B-81 · Auftraggeber · Empfehlung umsetzen
+## B-88 · Auftraggeber · Empfehlung umsetzen
 
-Der Auftraggeber will die Empfehlung so umgesetzt haben: Vorschläge zu F-30 bis F-32 übernehmen, danach den Spike zum iCloud-Drive-Ordner bauen.
+Der Auftraggeber will die Empfehlung so umgesetzt haben: Vorschläge zu F-38 bis F-40 übernehmen, danach den Spike zum iCloud-Drive-Ordner bauen.
 
-## B-82 · Agent (gekürzt)
+## B-89 · Agent (gekürzt)
 
-B-81 als Q-INT-01-92 aufgenommen. F-30: die spätere Handlung gewinnt; F-31: die ältere Liste bleibt, die Erinnerungen der anderen werden verschoben, die leere Liste gelöscht; F-32: später. UC-16 und ADR-0011 nachgeführt (weiterhin Entwurf). Spike 02 in `spikes/02-icloud-ordner` als Wegwerf-Code mit Testprotokoll für die eigenen Geräte. Die Freigabe von UC-16 folgt nach dem Spike.
+B-88 als Q-INT-01-101 aufgenommen. F-38: die spätere Handlung gewinnt; F-39: die ältere Liste bleibt, die Erinnerungen der anderen werden verschoben, die leere Liste gelöscht; F-40: später. UC-16 und ADR-0012 nachgeführt (weiterhin Entwurf). Spike 02 in `spikes/02-icloud-ordner` als Wegwerf-Code mit Testprotokoll für die eigenen Geräte. Die Freigabe von UC-16 folgt nach dem Spike.
 
-## B-83 · Auftraggeber · Umsetzen statt Spike testen
+## B-90 · Auftraggeber · Umsetzen statt Spike testen
 
 Der Auftraggeber will den Spike nicht testen. Der Agent soll den Abgleich für alle drei Gerätetypen umsetzen; der Auftraggeber baut die App danach selbst und probiert sie aus.
 
-## B-84 · Agent (gekürzt)
+## B-91 · Agent (gekürzt)
 
-B-83 als Q-INT-01-93 aufgenommen und als Freigabe von UC-16 v1.0 zur Umsetzung gewertet (mit FA-ABG-01 bis FA-ABG-06, NFA-DAT-02, NFA-DAT-05 bis NFA-DAT-07, A-50 bis A-57). Der Spike entfällt; das Risiko beim Nachladen unter iOS wird beim Ausprobieren auf den eigenen Geräten geprüft. Umsetzung im Kern (Zusammenführen pro Attribut, Speicherformat 4) mit Tests unter Linux, in der App die Ordnerwahl, die Ansicht «Abgleich» und die Auslöser.
+B-90 als Q-INT-01-102 aufgenommen und als Freigabe von UC-16 v1.0 zur Umsetzung gewertet (mit FA-ABG-01 bis FA-ABG-06, NFA-DAT-02, NFA-DAT-05 bis NFA-DAT-07, A-63 bis A-70). Der Spike entfällt; das Risiko beim Nachladen unter iOS wird beim Ausprobieren auf den eigenen Geräten geprüft. Umsetzung im Kern (Zusammenführen pro Attribut, Speicherformat 4) mit Tests unter Linux, in der App die Ordnerwahl, die Ansicht «Abgleich» und die Auslöser.

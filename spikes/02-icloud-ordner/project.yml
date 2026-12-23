@@ -1,4 +1,4 @@
-# Spike 02 (Wegwerf-Code): Abgleich über einen selbst gewählten Ordner in iCloud Drive (ADR-0011).
+# Spike 02 (Wegwerf-Code): Abgleich über einen selbst gewählten Ordner in iCloud Drive (ADR-0012).
 # Erzeugt mit XcodeGen (`xcodegen generate`); das Projekt ist eingecheckt, damit es sich ohne XcodeGen öffnen lässt.
 name: SpikeICloudOrdner
 options:

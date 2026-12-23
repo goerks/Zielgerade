@@ -21,7 +21,7 @@ public final class Bestand {
     public let erinnerungen: (any Erinnerungsquelle)?
     /// Liefert die Zeit für Stempel; in Tests fest.
     private let uhrzeit: @Sendable () -> Date
-    /// Wird nach jeder eigenen Änderung aufgerufen, z. B. um den Abgleich anzustossen (A-52). Nicht nach dem Zusammenführen.
+    /// Wird nach jeder eigenen Änderung aufgerufen, z. B. um den Abgleich anzustossen (A-65). Nicht nach dem Zusammenführen.
     @ObservationIgnored public var nachAenderung: (@MainActor () -> Void)?
 
     /// - Parameter geraetename: Name dieses Geräts, falls es zum ersten Mal am Abgleich teilnimmt (z. B. «iPhone»).

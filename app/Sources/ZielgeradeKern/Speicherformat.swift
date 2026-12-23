@@ -24,7 +24,7 @@ public enum Speicherformat {
         let formatVersion: Int
     }
 
-    /// Formatversion 4 (Abgleich, UC-16, ADR-0011): wie Version 3, dazu die Buchhaltung des Abgleichs
+    /// Formatversion 4 (Abgleich, UC-16, ADR-0012): wie Version 3, dazu die Buchhaltung des Abgleichs
     /// (Gerät, Uhr, Stempel pro Attribut, Löschvermerke). Die Vorhaben selbst sind gegenüber Version 3 unverändert.
     struct DokumentV4: Codable {
         var formatVersion: Int
@@ -33,7 +33,7 @@ public enum Speicherformat {
     }
 
     /// Formatversion 3 (Inkrement 3), eingefroren: Vorhaben mit Beschreibung (FA-VOR-17) und gelösten Verknüpfungen (UC-14.1a2, A-41).
-    /// Migration v3 → v4: Stempel mit Zeit 0 in der bisherigen Reihenfolge (`Stempelbuch.migriert`, A-56).
+    /// Migration v3 → v4: Stempel mit Zeit 0 in der bisherigen Reihenfolge (`Stempelbuch.migriert`, A-69).
     struct DokumentV3: Codable {
         var formatVersion: Int
         var vorhaben: [Vorhaben]

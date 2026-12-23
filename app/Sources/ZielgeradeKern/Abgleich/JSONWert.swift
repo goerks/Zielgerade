@@ -1,6 +1,6 @@
 import Foundation
 
-/// Ein beliebiger JSON-Wert. Der Abgleich führt Angaben generisch pro Attribut zusammen (UC-16, A-51):
+/// Ein beliebiger JSON-Wert. Der Abgleich führt Angaben generisch pro Attribut zusammen (UC-16, A-64):
 /// Jede Entität wird in ihre Attribute zerlegt, jedes Attribut ist ein `JSONWert` mit eigenem Stempel.
 /// So werden neue Attribute späterer Versionen ohne eigene Regel mit abgeglichen.
 public enum JSONWert: Codable, Hashable, Sendable {

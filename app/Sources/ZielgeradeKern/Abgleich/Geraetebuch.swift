@@ -4,7 +4,7 @@ import Foundation
 public enum Abgleichsfehler: Error, Equatable, Sendable {
     /// Kein Abgleichsordner gewählt oder der Zugriff ist verloren (UC-16.6b).
     case ordnerNichtErreichbar(String)
-    /// Das Gerätebuch stammt aus einer neueren App-Version (UC-16.7a, A-57).
+    /// Das Gerätebuch stammt aus einer neueren App-Version (UC-16.7a, A-70).
     case neueresFormat(Int)
     /// Das Gerätebuch ist beschädigt (UC-16.7b).
     case unlesbar(String)
@@ -20,10 +20,10 @@ public enum Abgleichsfehler: Error, Equatable, Sendable {
     }
 }
 
-/// Das Gerätebuch: die Datei eines Geräts im Abgleichsordner mit seinem vollständigen Stand (ADR-0011, Punkt 1).
+/// Das Gerätebuch: die Datei eines Geräts im Abgleichsordner mit seinem vollständigen Stand (ADR-0012, Punkt 1).
 /// Jedes Gerät schreibt nur sein eigenes Buch und liest die der anderen (NFA-DAT-06: keine Konfliktkopien).
 public struct Geraetebuch: Codable, Equatable, Sendable {
-    /// Version des Buchformats; ein Gerät übernimmt nichts aus Büchern mit höherer Version (A-57).
+    /// Version des Buchformats; ein Gerät übernimmt nichts aus Büchern mit höherer Version (A-70).
     public static let aktuelleVersion = 1
     public static let praefix = "geraet-"
 

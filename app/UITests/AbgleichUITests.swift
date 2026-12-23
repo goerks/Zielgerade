@@ -5,7 +5,7 @@ import XCTest
 /// Das Zusammenführen selbst prüfen die Tests im Kern (UC16AbgleichTests).
 @MainActor
 final class AbgleichUITests: UITestBasis {
-    /// UC-16.1–2: ohne gewählten Ordner bietet das System die Ordnerwahl und den Namen des Geräts an (FA-ABG-01, A-55).
+    /// UC-16.1–2: ohne gewählten Ordner bietet das System die Ordnerwahl und den Namen des Geräts an (FA-ABG-01, A-68).
     func test_UC16_AbgleichOhneOrdner() {
         let symbol = knopf("abgleich")
         XCTAssertTrue(symbol.waitForExistence(timeout: 10), "Knopf «Abgleich» fehlt")

@@ -83,7 +83,7 @@ public protocol Erinnerungsquelle: AnyObject {
     /// Benennt eine Liste um (UC-08.7a, A-45).
     func listeUmbenennen(kennung: String, name: String) throws(Erinnerungsfehler)
     /// Verschiebt alle Erinnerungen der Liste `von` in die Liste `nach` und löscht `von`, wenn sie danach leer ist
-    /// (UC-16.7d2–3, Q-INT-01-92). Ist eine der Listen auf diesem Gerät unbekannt, geschieht nichts.
+    /// (UC-16.7d2–3, Q-INT-01-101). Ist eine der Listen auf diesem Gerät unbekannt, geschieht nichts.
     func listeZusammenlegen(von: String, nach: String) async throws(Erinnerungsfehler)
     /// Alle Erinnerungen der Listen und die mit diesen Kennungen; wo eine Kennung nichts findet, auch Erinnerungen mit
     /// Rückverweis (ADR-0008, Punkt 3). `nil`, wenn nicht gelesen werden konnte.

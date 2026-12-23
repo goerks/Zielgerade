@@ -6,7 +6,7 @@ version: 0.3
 # Use Cases – Übersicht
 
 > **Status: Entwurf** · Notation nach Alistair Cockburn, *Writing Effective Use Cases* ([Vorlage](vorlage.md)).
-> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07) und für Inkrement 2 UC-12 (Q-INT-01-60). UC-16 (Abgleich) ist ausgearbeitet und freigegeben (Q-INT-01-93). Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
+> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07) und für Inkrement 2 UC-12 (Q-INT-01-60). UC-16 (Abgleich) ist ausgearbeitet und freigegeben (Q-INT-01-102). Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
 
 ## Diagramm
 

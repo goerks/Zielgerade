@@ -1,6 +1,6 @@
 import Foundation
 
-/// Zerlegt den Bestand in einzelne Einträge mit ihren Attributen und setzt ihn wieder zusammen (UC-16, ADR-0011).
+/// Zerlegt den Bestand in einzelne Einträge mit ihren Attributen und setzt ihn wieder zusammen (UC-16, ADR-0012).
 /// Vorhaben, Abschlusskriterien, Aufgaben und Termine werden je ein Eintrag; untergeordnete tragen das Attribut `vorhaben`.
 enum Projektion {
     struct Werte: Equatable {
@@ -36,7 +36,7 @@ enum Projektion {
         return ergebnis
     }
 
-    /// Setzt die lebenden Einträge wieder zu Vorhaben zusammen: Vorhaben neueste zuerst, untergeordnete in der Reihenfolge ihrer Anlage (A-56).
+    /// Setzt die lebenden Einträge wieder zu Vorhaben zusammen: Vorhaben neueste zuerst, untergeordnete in der Reihenfolge ihrer Anlage (A-69).
     /// Einträge, die sich nicht lesen lassen, und solche ohne lebendes Vorhaben werden übergangen.
     static func vorhaben(aus stand: Abgleichsstand) -> [Vorhaben] {
         let lebend = stand.eintraege.filter { stand.lebt($0.key) }

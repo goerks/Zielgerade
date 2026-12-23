@@ -15,7 +15,7 @@ public struct AbgelegteDatei: Sendable, Equatable {
     }
 }
 
-/// Transport des Abgleichs (ADR-0011, Punkt 4): Gerätebücher schreiben und lesen.
+/// Transport des Abgleichs (ADR-0012, Punkt 4): Gerätebücher schreiben und lesen.
 /// In der App ein selbst gewählter Ordner in iCloud Drive, in Tests der Arbeitsspeicher, später CloudKit (NFA-DAT-07).
 /// Die Methoden laufen ausserhalb des Main Actors und dürfen blockieren (Dateikoordination).
 public protocol Abgleichsablage: Sendable {
@@ -71,7 +71,7 @@ public final class ArbeitsspeicherAblage: Abgleichsablage, @unchecked Sendable {
     }
 }
 
-/// Ein Problem beim letzten Abgleich (FA-ABG-05, A-53).
+/// Ein Problem beim letzten Abgleich (FA-ABG-05, A-66).
 public struct Abgleichsproblem: Equatable, Sendable, Identifiable {
     public var id: String { betrifft + meldung }
     /// Datei oder Gerät, das betroffen ist; leer = der Abgleich als Ganzes.
@@ -89,13 +89,13 @@ public struct Abgleichsproblem: Equatable, Sendable, Identifiable {
 @Observable
 public final class Abgleich {
     public let bestand: Bestand
-    /// Transport; `nil` = Abgleich ausgeschaltet (A-55).
+    /// Transport; `nil` = Abgleich ausgeschaltet (A-68).
     public private(set) var ablage: (any Abgleichsablage)?
     public private(set) var laeuft = false
     /// Wann zuletzt erfolgreich abgeglichen wurde (FA-ABG-05).
     public private(set) var zuletzt: Date?
     public private(set) var probleme: [Abgleichsproblem] = []
-    /// Verzögerung nach einer eigenen Änderung, bevor abgeglichen wird (A-52).
+    /// Verzögerung nach einer eigenen Änderung, bevor abgeglichen wird (A-65).
     @ObservationIgnored public var verzoegerung: Duration = .seconds(3)
     @ObservationIgnored private var angestossen: Task<Void, Never>?
     @ObservationIgnored private var nochmal = false
@@ -113,7 +113,7 @@ public final class Abgleich {
 
     public var eingeschaltet: Bool { ablage != nil }
 
-    /// UC-16.4 und \*a: Abgleich einschalten, Ordner wechseln oder ausschalten (`nil`). Die Daten auf dem Gerät bleiben (A-55).
+    /// UC-16.4 und \*a: Abgleich einschalten, Ordner wechseln oder ausschalten (`nil`). Die Daten auf dem Gerät bleiben (A-68).
     public func ablageSetzen(_ neu: (any Abgleichsablage)?) {
         angestossen?.cancel()
         ablage = neu
@@ -121,7 +121,7 @@ public final class Abgleich {
         zuletzt = nil
     }
 
-    /// Nach einer eigenen Änderung: kurz warten, dann abgleichen (A-52). Mehrere Änderungen ergeben einen Abgleich.
+    /// Nach einer eigenen Änderung: kurz warten, dann abgleichen (A-65). Mehrere Änderungen ergeben einen Abgleich.
     public func anstossen() {
         guard ablage != nil else { return }
         angestossen?.cancel()

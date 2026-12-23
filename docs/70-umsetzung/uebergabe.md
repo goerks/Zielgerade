@@ -123,7 +123,7 @@ git tag baseline/uc-01-v1.0 a966dab && git tag baseline/uc-02-v1.0 a966dab && gi
 
 ## Nächstes Paket
 
-**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84): Weg 4 gewählt (Q-INT-01-91), [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.0 freigegeben (Q-INT-01-93) und **umgesetzt**, siehe [Umsetzung](abgleich.md). Offen: Ausprobieren auf den eigenen Geräten durch den Auftraggeber; danach allfällige Korrekturen.
+**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84): Weg 4 gewählt (Q-INT-01-100), [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.0 freigegeben (Q-INT-01-102) und **umgesetzt**, siehe [Umsetzung](abgleich.md). Offen: Ausprobieren auf den eigenen Geräten durch den Auftraggeber; danach allfällige Korrekturen.
 
 ## Offene Fragen an den Auftraggeber
 

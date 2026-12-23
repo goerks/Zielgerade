@@ -1,6 +1,6 @@
 // SPIKE 02 – WEGWERF-CODE (CLAUDE.md Regel 1). Nicht weiterentwickeln, nicht in die App übernehmen.
 //
-// Frage (ADR-0011): Lässt sich ohne bezahltes Apple-Konto über einen selbst gewählten Ordner in
+// Frage (ADR-0012): Lässt sich ohne bezahltes Apple-Konto über einen selbst gewählten Ordner in
 // iCloud Drive abgleichen? Jedes Gerät schreibt nur seine eigene Datei («Gerätebuch») und liest
 // die der anderen. Gemessen wird, ob und wie schnell die Dateien der anderen Geräte ankommen.
 
@@ -242,7 +242,7 @@ final class Spike: ObservableObject {
         let url = ordner.appendingPathComponent(name)
         var eintrag = FremdesBuch(datei: name, zustand: platzhalter ? "Platzhalter (.icloud)" : "unbekannt")
 
-        // Laden ausdrücklich anfordern: Seit iOS 18.4 lädt iOS die neuste Fassung nicht mehr von selbst (ADR-0011).
+        // Laden ausdrücklich anfordern: Seit iOS 18.4 lädt iOS die neuste Fassung nicht mehr von selbst (ADR-0012).
         do {
             try FileManager.default.startDownloadingUbiquitousItem(at: url)
         } catch {

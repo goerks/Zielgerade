@@ -4,7 +4,7 @@ import ZielgeradeKern
 import UIKit
 #endif
 
-/// Transport «Ordner» (UC-16, ADR-0011): ein vom Nutzer gewählter Ordner in iCloud Drive.
+/// Transport «Ordner» (UC-16, ADR-0012): ein vom Nutzer gewählter Ordner in iCloud Drive.
 /// Zugriff über ein dauerhaftes Lesezeichen, Lesen und Schreiben über Dateikoordination; nicht geladene Dateien
 /// werden ausdrücklich zum Laden angefordert (seit iOS 18.4 nötig) und blockieren den Abgleich nicht (UC-16.6a).
 struct OrdnerAblage: Abgleichsablage {
@@ -98,7 +98,7 @@ struct OrdnerAblage: Abgleichsablage {
     /// Eine Datei lesen, wenn sie auf dem Gerät liegt; sonst das Laden anfordern und «noch nicht geladen» melden.
     static func lesen(_ url: URL) -> AbgelegteDatei {
         let name = url.lastPathComponent
-        // Seit iOS 18.4 lädt iOS die neuste Fassung nicht mehr von selbst (ADR-0011): immer anfordern.
+        // Seit iOS 18.4 lädt iOS die neuste Fassung nicht mehr von selbst (ADR-0012): immer anfordern.
         try? FileManager.default.startDownloadingUbiquitousItem(at: url)
         let status = (try? url.resourceValues(forKeys: [.ubiquitousItemDownloadingStatusKey]))?.ubiquitousItemDownloadingStatus
         guard FileManager.default.fileExists(atPath: url.path), status != .notDownloaded else {

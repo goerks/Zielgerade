@@ -55,7 +55,7 @@ Zeilen: Use Cases UC-01 bis UC-16. Spalten: Entitäten des Datenmodells. Zeilen 
 6. UC-14: Das Vorhaben wird geändert, weil die Kennung der gelösten Erinnerung dort vermerkt wird (*geloesteErinnerungen*, Erweiterung 1a2).
 7. UC-14 und UC-15: C durch «Rückgängig» (die Aufgabe bzw. der Termin wird mit allen Angaben wiederhergestellt).
 8. UC-16: Beim Zusammenführen übernimmt das System Einträge anderer Geräte (C), ändert Angaben (U) und entfernt Einträge mit Löschvermerk (D); R durch das Schreiben des Gerätebuchs. Frist, Arbeitsblock und die übrigen Entitäten folgen, sobald sie umgesetzt sind.
-9. UC-16: Das eigene Gerät wird beim Einrichten angelegt (C), die anderen Geräte werden aus ihren Gerätebüchern übernommen (C) und ihr letzter Abgleich nachgeführt (U). Gerät entfernen ist offen (F-32).
+9. UC-16: Das eigene Gerät wird beim Einrichten angelegt (C), die anderen Geräte werden aus ihren Gerätebüchern übernommen (C) und ihr letzter Abgleich nachgeführt (U). Gerät entfernen ist offen (F-40).
 
 ## Prüfungen
 

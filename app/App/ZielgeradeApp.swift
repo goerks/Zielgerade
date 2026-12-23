@@ -3,13 +3,13 @@ import SwiftUI
 import ZielgeradeKern
 
 /// Zielgerade – Inkrement 3: Bearbeiten und Bedienung (UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13, UC-14; ADR-0009);
-/// Abgleich zwischen Geräten (UC-16 v1.0, ADR-0011).
+/// Abgleich zwischen Geräten (UC-16 v1.0, ADR-0012).
 @main
 struct ZielgeradeApp: App {
     @State private var bestand: Bestand
     @State private var abgleich: Abgleich
     @Environment(\.scenePhase) private var phase
-    /// UC-16, A-52: regelmässig abgleichen, solange die App offen ist.
+    /// UC-16, A-65: regelmässig abgleichen, solange die App offen ist.
     private let takt = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 
     init() {
@@ -26,7 +26,7 @@ struct ZielgeradeApp: App {
                 .environment(\.locale, Locale(identifier: "de_CH"))
                 .tint(.alpenAkzent)
                 // UC-12*a–*c: Stand aus Erinnerungen beim Start, beim Wechsel in den Vordergrund und bei Änderungen (ADR-0008, Punkt 5).
-                // UC-16, A-52: Abgleich zwischen Geräten beim Start, beim Wechsel in den Vordergrund und regelmässig.
+                // UC-16, A-65: Abgleich zwischen Geräten beim Start, beim Wechsel in den Vordergrund und regelmässig.
                 .task {
                     await Start.vorbereiten(bestand)
                     await bestand.abgleichen()
