@@ -19,6 +19,7 @@ version: 0.3
 | BL-08 | Arbeitszeit einplanen | UC-03 | in BL-06 enthalten | Arbeitsblöcke sind Teil der Terminverwaltung (Q-INT-01-81). |
 | BL-09 | Verteilung: TestFlight, App Store, In-App-Käufe | F-23, RB-ORG-04 | vorgeschlagen | |
 | BL-10 | **Personen-Übersicht** über alle Vorhaben (Idee aus dem Mockup «Variante C»): wer ist wo in welcher Rolle beteiligt. | Q-INT-01-91, F-32 | Idee | Jetzt nicht vorgesehen. |
+| BL-11 | **Siri-Vorschläge für Kontakte:** Fremde Apps können die Vorschläge von Siri (z. B. aus Mails) nach heutigem Wissen nicht lesen; bestätigte Vorschläge stehen im Adressbuch und erscheinen schon in der Suche (UC-05). Idee: Hinweis in der Suche «Siri-Vorschläge zuerst in Kontakte bestätigen». | Q-INT-01-98, FA-KON-05 | Idee | Vor Umsetzung spezifizieren und freigeben; Schnittstelle bei neuen Betriebssystem-Versionen erneut prüfen. |
 
 ## BL-03: Abgleich zwischen Geräten
 

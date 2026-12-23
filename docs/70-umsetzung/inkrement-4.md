@@ -5,7 +5,7 @@ version: 0.2
 
 # Inkrement 4: Kontakte
 
-> **Status: Freigegeben 2026-12-22 (B-81, Q-INT-01-97), Umsetzung läuft** · Version 0.2 (Entwurf: Stand der Umsetzung nachgeführt) · Freigabe-Paket zu Q-INT-01-90 und Q-INT-01-91. Kern, Anbindung, Oberfläche und UI-Tests sind gebaut (siehe «Stand der Umsetzung»); die Prüfung auf Mac, iPhone und iPad macht die CI.
+> **Status: Freigegeben 2026-12-22 (B-81, Q-INT-01-97), umgesetzt 2026-12-22** · Version 0.3 (Entwurf: CI-Ergebnis nachgeführt) · Freigabe-Paket zu Q-INT-01-90 und Q-INT-01-91. Kern, Anbindung, Oberfläche und UI-Tests sind gebaut (siehe «Stand der Umsetzung»); CI auf Commit 2b37938 grün auf Mac, iPhone und iPad (Lauf 51035814632); mit dem echten Adressbuch auf den Geräten des Auftraggebers noch zu prüfen.
 
 ## Umfang
 

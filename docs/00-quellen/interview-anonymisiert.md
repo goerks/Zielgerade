@@ -374,3 +374,11 @@ Zu F-35: Antippen öffnet eine Kontaktkarte mit den Einzelheiten; weitere Angabe
 ## B-81 · Auftraggeber · Freigabe Kontakte
 
 UC-05 und alle Annahmen (A-15, A-49 bis A-61) sind freigegeben; die Umsetzung soll starten.
+
+## B-82 · Auftraggeber · Siri-Vorschläge, Merge
+
+Im echten Adressbuch schlägt Siri Kontakte vor, z. B. aus Mails. Frage, ob die App das auch kann. Danach: PR #8 übernehmen.
+
+## B-83 · Agent (gekürzt)
+
+Für fremde Apps ist keine öffentliche Schnittstelle zu den Siri-Vorschlägen bekannt; bestätigte Vorschläge stehen im Adressbuch und sind damit schon heute in der Suche. Ein Hinweis in der Suche ist als Backlog-Idee BL-11 vorgemerkt. Inkrement 4 wird übernommen.
