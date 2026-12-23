@@ -3,7 +3,7 @@
 
 Gemeinsame Grundlage für tools/trace.py (Prüfung) und tools/website.py (Website). Status: Entwurf (Werkzeug).
 
-Bildschirmfotos (⚠️ A-49):
+Bildschirmfotos (⚠️ A-62):
 - Die UI-Tests in app/UITests rufen foto("<Name>") auf; die CI legt das Bild als
   <plattform>-<Name>_….png im Branch «ci-ergebnisse» ab (plattform: mac, ipad, ios = iPhone).
 - Der Name beginnt mit der Kennung: UC12-1b-suche → UC-12, Schritt UC-12.1b; ADR0009-geruest → ADR-0009.

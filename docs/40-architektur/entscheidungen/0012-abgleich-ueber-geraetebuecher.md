@@ -55,7 +55,7 @@ Ausgelöst wird bei Start, Rückkehr in den Vordergrund, kurz nach Änderungen u
 | Baustein | Ort | Testbar |
 |---|---|---|
 | Stempel, Löschvermerke, Zusammenführen, Gerätebuch lesen und schreiben (als Daten) | Kern (`ZielgeradeKern`) | unter Linux, vollständig |
-| Speicherformat 4 mit Migration v3 → v4 (Stempel für bestehende Angaben, `erfasstAm` aus der bisherigen Reihenfolge, A-69) | Kern | unter Linux, mit Beispieldatei `format-v3.json` (NFA-DAT-03) |
+| Speicherformat 5 mit Migration aus v1–v4 (Stempel für bestehende Angaben, `erfasstAm` aus der bisherigen Reihenfolge, A-69) | Kern | unter Linux, mit Beispieldatei `format-v3.json` (NFA-DAT-03) |
 | Schnittstelle «Abgleich» (Transport: Bücher schreiben, auflisten, laden, lesen) | Kern (Protokoll) | mit Ersatz-Transport im Speicher, unter Linux |
 | Umsetzung «Ordner» (Lesezeichen, Dateikoordination, Laden anfordern) | App (iOS, macOS) | Spike und eigene Geräte; teilweise CI auf macOS |
 | Ordnerwahl, Stand des Abgleichs, «Jetzt abgleichen» | App | UI-Tests in der CI, Prüfung auf eigenen Geräten |
@@ -82,7 +82,7 @@ Bei der Umstellung liest die App den Ordner ein letztes Mal, führt zusammen und
 
 ## Konsequenzen
 
-- Speicherformat 4 mit Migration; Kern und Tests wachsen um das Zusammenführen.
+- Speicherformat 5 mit Migration (Version 4 hat main für die Kontakte vergeben); Kern und Tests wachsen um das Zusammenführen. Kontakte (UC-05) werden mit abgeglichen; ob ein verlinkter Kontakt im Adressbuch fehlt, gilt nur je Gerät, weil die Kennung im Adressbuch je Gerät verschieden sein kann.
 - Die Mac-App braucht Lese- und Schreibzugriff auf vom Nutzer gewählte Dateien statt nur Lesezugriff.
 - Der Abgleich ist nicht sofort: auf iPhone und iPad nur, solange die App offen ist (A-65).
 - **Spike** ([Spike 02](../../../spikes/02-icloud-ordner/README.md), Wegwerf-Code): vom Auftraggeber **nicht getestet**; er lässt direkt umsetzen und prüft beim Ausprobieren (Q-INT-01-102). Der Spike bleibt als Werkzeug zur Fehlersuche. Zu prüfen sind: Ordner wählen, Lesezeichen nach Neustart und nach Neuinstallation nach 7 Tagen, Datei auf einem Gerät schreiben und auf den anderen nachladen, inklusive iOS 18.4 und neuer.

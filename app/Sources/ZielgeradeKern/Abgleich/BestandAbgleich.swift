@@ -17,8 +17,8 @@ extension Bestand {
     /// damit die Kennung des Geräts über Neustarts gleich bleibt.
     public func geraetebuch(jetzt: Date = .now) throws -> Geraetebuch {
         if ladefehler != nil { throw Speicherfehler.schreibschutz }
-        if stempelUngesichert { try sichern(vorhaben, stempel) }
-        return Geraetebuch(geraet: stempel.geraet, geschriebenAm: jetzt, stand: try stempel.stand(fuer: vorhaben))
+        if stempelUngesichert { try sichern(daten, stempel) }
+        return Geraetebuch(geraet: stempel.geraet, geschriebenAm: jetzt, stand: try stempel.stand(fuer: daten))
     }
 
     /// UC-16.7–8: Gerätebücher anderer Geräte mit dem eigenen Stand zusammenführen und speichern, falls sich etwas ändert.
@@ -27,21 +27,21 @@ extension Bestand {
     public func zusammenfuehren(mit buecher: [Geraetebuch]) throws -> Zusammenfuehrung {
         if ladefehler != nil { throw Speicherfehler.schreibschutz }
         let andere = buecher.filter { $0.geraet.kennung != stempel.geraet.kennung }
-        var stand = try stempel.stand(fuer: vorhaben)
+        var stand = try stempel.stand(fuer: daten)
         for buch in andere { stand = stand.zusammengefuehrt(mit: buch.stand) }
-        let neu = Projektion.vorhaben(aus: stand)
+        let neu = Projektion.daten(aus: stand, bisher: daten)
         var buch = stempel
         buch.uebernehmen(stand)
         for b in andere where (buch.andereGeraete[b.geraet.kennung]?.zuletztGeschrieben ?? .distantPast) <= b.geschriebenAm {
             buch.andereGeraete[b.geraet.kennung] = BekanntesGeraet(geraet: b.geraet, zuletztGeschrieben: b.geschriebenAm)
         }
         var wechsel: [(Vorhaben.ID, String, String)] = []
-        for v in neu {
+        for v in neu.vorhaben {
             if let alt = vorhaben(v.id)?.erinnerungsliste, let liste = v.erinnerungsliste, alt != liste {
                 wechsel.append((v.id, alt, liste))
             }
         }
-        let geaendert = neu != vorhaben
+        let geaendert = neu != daten
         if geaendert || buch != stempel {
             try sichern(neu, buch)
         }
@@ -55,7 +55,7 @@ extension Bestand {
         if ladefehler != nil { throw Speicherfehler.schreibschutz }
         var buch = stempel
         buch.geraet.name = bereinigt
-        try sichern(vorhaben, buch)
+        try sichern(daten, buch)
     }
 
     /// UC-16.4a, A-67: Vorhaben, deren Bezeichnung nach dem Abgleich mehrfach vorkommt. Beim nächsten Bearbeiten

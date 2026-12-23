@@ -5,7 +5,7 @@ Liest die Spezifikation unter docs/ und schreibt eine statische Website nach <zi
 index.html (Vorlage website/index.html), daten.js (aus der Spezifikation) und bilder/.
 
 Screens (tools/screens.py): Bildschirmfotos werden über die UI-Tests der Spezifikation zugeordnet
-(Kennung im Fotonamen, Kennungen im Test; ⚠️ A-49), Stellen in den Prototypen über ihre Spec-Hinweise.
+(Kennung im Fotonamen, Kennungen im Test; ⚠️ A-62), Stellen in den Prototypen über ihre Spec-Hinweise.
 
 Datenschutz (Q-INT-01-87, Q-INT-01-88, A-48):
 - Ein wortgetreues Interview gibt es nicht mehr; das sinngemässe, anonymisierte Interview

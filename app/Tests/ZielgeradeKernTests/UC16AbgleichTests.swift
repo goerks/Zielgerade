@@ -23,11 +23,11 @@ struct UC16AbgleichTests {
         let erinnerungen: NachgebildeteErinnerungen
 
         init(_ name: String, ablage: ArbeitsspeicherAblage, zeit: Zeitgeber = Zeitgeber(), speicher: ArbeitsspeicherSpeicher = ArbeitsspeicherSpeicher(),
-             erinnerungen: NachgebildeteErinnerungen = NachgebildeteErinnerungen()) {
+             erinnerungen: NachgebildeteErinnerungen = NachgebildeteErinnerungen(), adressbuch: AdressbuchFake? = nil) {
             self.zeit = zeit
             self.speicher = speicher
             self.erinnerungen = erinnerungen
-            bestand = Bestand(speicher: speicher, erinnerungen: erinnerungen, geraetename: name, uhrzeit: { zeit.jetzt })
+            bestand = Bestand(speicher: speicher, erinnerungen: erinnerungen, adressbuch: adressbuch, geraetename: name, uhrzeit: { zeit.jetzt })
             abgleich = Abgleich(bestand: bestand, ablage: ablage)
             abgleich.verzoegerung = .seconds(3600)  // in Tests nur ausdrücklich abgleichen
         }
@@ -396,16 +396,18 @@ struct UC16AbgleichTests {
         #expect(iphone.bestand.vorhaben == vorher)
     }
 
-    @Test("NFA-DAT-03: Formatversion 4 wird vollständig gelesen (Beispieldatei)")
-    func formatV4() throws {
-        let url = try #require(Bundle.module.url(forResource: "format-v4", withExtension: "json", subdirectory: "Formate"))
+    @Test("NFA-DAT-03: Formatversion 5 wird vollständig gelesen (Beispieldatei)")
+    func formatV5() throws {
+        let url = try #require(Bundle.module.url(forResource: "format-v5", withExtension: "json", subdirectory: "Formate"))
         let gelesen = try Speicherformat.lesenMitStempeln(try Data(contentsOf: url), neuesGeraet: Geraet(kennung: "neu", name: "Neu"))
         #expect(!gelesen.migriert)
         #expect(gelesen.stempel.geraet == Geraet(kennung: "beispielmac01", name: "Mac"))
-        #expect(gelesen.vorhaben.first?.bezeichnung == "Beispielvorhaben Abgleich")
-        #expect(gelesen.vorhaben.first?.aufgaben.first?.bezeichnung == "Beispielaufgabe")
+        #expect(gelesen.daten.vorhaben.first?.bezeichnung == "Beispielvorhaben Abgleich")
+        #expect(gelesen.daten.vorhaben.first?.aufgaben.first?.bezeichnung == "Beispielaufgabe")
+        #expect(gelesen.daten.kontakte.first?.vorname == "Lea")
+        #expect(gelesen.daten.vorhaben.first?.beteiligungen.first?.rolle == "Anbieterin")
         #expect(gelesen.stempel.loeschvermerke.count == 1)
-        #expect(try Speicherformat.lesenMitStempeln(Speicherformat.schreiben(gelesen.vorhaben, stempel: gelesen.stempel),
+        #expect(try Speicherformat.lesenMitStempeln(Speicherformat.schreiben(gelesen.daten.vorhaben, kontakte: gelesen.daten.kontakte, stempel: gelesen.stempel),
                                                     neuesGeraet: Geraet(kennung: "neu", name: "Neu")).stempel == gelesen.stempel)
     }
 
@@ -428,4 +430,85 @@ struct UC16AbgleichTests {
         }
         #expect(ablage.namen == [Geraetebuch.dateiname(mac.bestand.stempel.geraet.kennung)])
     }
+
+    // MARK: Kontakte (UC-05 mit UC-16)
+
+    @Test("UC-16.7 mit UC-05: Kontakte und Beteiligungen kommen auf das andere Gerät")
+    func kontakteAbgleichen() async throws {
+        let (_, mac, iphone) = zweiGeraete()
+        let v = try mac.vorhaben("Beispielvorhaben Kontakte")
+        mac.zeit.weiter()
+        let lea = try await mac.bestand.kontaktAnlegen(KontaktAngaben(vorname: "Lea", firma: "Beispiel AG"), rolle: "Anbieterin", zu: v.id)
+        await mac.abgleichen()
+        await iphone.abgleichen()
+        #expect(iphone.bestand.kontakte == mac.bestand.kontakte)
+        #expect(iphone.bestand.beteiligte(in: v.id).map(\.kontakt.id) == [lea.id])
+        #expect(try iphone.v(v.id).beteiligungen.first?.rolle == "Anbieterin")
+    }
+
+    @Test("FA-ABG-03 mit UC-05: verschiedene Angaben desselben Kontakts auf zwei Geräten werden beide übernommen")
+    func kontaktProAngabe() async throws {
+        let (_, mac, iphone) = zweiGeraete()
+        let v = try mac.vorhaben("Beispielvorhaben Kontakte")
+        let lea = try await mac.bestand.kontaktAnlegen(KontaktAngaben(vorname: "Lea"), zu: v.id)
+        await mac.abgleichen()
+        await iphone.abgleichen()
+        mac.zeit.weiter()
+        try mac.bestand.kontaktAendern(lea.id, KontaktAngaben(vorname: "Lea", telefon: "000 000 00 01"))
+        iphone.zeit.weiter()
+        try iphone.bestand.kontaktAendern(lea.id, KontaktAngaben(vorname: "Lea", email: "lea@example.org"))
+        await mac.abgleichen()
+        await iphone.abgleichen()
+        await mac.abgleichen()
+        let erwartet = (telefon: "000 000 00 01", email: "lea@example.org")
+        for geraet in [mac, iphone] {
+            let k = try #require(geraet.bestand.kontakt(lea.id))
+            #expect(k.telefon == erwartet.telefon && k.email == erwartet.email)
+        }
+    }
+
+    @Test("FA-ABG-04 mit UC-05: ein gelöschter Kontakt verschwindet auch auf dem anderen Gerät")
+    func kontaktLoeschen() async throws {
+        let (_, mac, iphone) = zweiGeraete()
+        let v = try mac.vorhaben("Beispielvorhaben Kontakte")
+        let lea = try await mac.bestand.kontaktAnlegen(KontaktAngaben(vorname: "Lea"), zu: v.id)
+        await mac.abgleichen()
+        await iphone.abgleichen()
+        iphone.zeit.weiter()
+        try iphone.bestand.kontaktLoeschen(lea.id)
+        await iphone.abgleichen()
+        await mac.abgleichen()
+        #expect(mac.bestand.kontakte.isEmpty)
+        #expect(try mac.v(v.id).beteiligungen.isEmpty)
+    }
+
+    @Test("FA-KON-13 mit UC-16: «nicht mehr im Adressbuch» gilt nur auf dem Gerät, das es feststellt")
+    func nichtImAdressbuchBleibtLokal() async throws {
+        let ablage = ArbeitsspeicherAblage()
+        let eintrag = Adressbucheintrag(kennung: "mac-1", vorname: "Beispiel", nachname: "Kontakt")
+        let mac = Endgeraet("Mac", ablage: ablage, adressbuch: AdressbuchFake(eintraege: [eintrag]))
+        // Auf dem iPhone hat derselbe Eintrag eine andere Kennung (Kennungen gelten je Gerät).
+        let iphone = Endgeraet("iPhone", ablage: ablage, adressbuch: AdressbuchFake(eintraege: [Adressbucheintrag(kennung: "iphone-1", vorname: "Beispiel", nachname: "Kontakt")]))
+        let v = try mac.vorhaben("Beispielvorhaben Kontakte")
+        let k = try mac.bestand.verlinken(eintrag, mit: v.id)
+        await mac.abgleichen()
+        await iphone.abgleichen()
+        await iphone.bestand.kontakteAbgleichen()
+        #expect(iphone.bestand.kontakt(k.id)?.nichtImAdressbuch == true)
+        await iphone.abgleichen()
+        await mac.abgleichen()
+        #expect(mac.bestand.kontakt(k.id)?.nichtImAdressbuch == false)
+        #expect(mac.bestand.kontakt(k.id)?.anzeigename == iphone.bestand.kontakt(k.id)?.anzeigename)
+    }
+
+    @Test("NFA-DAT-03: Formatversion 4 (Kontakte) wird auf Version 5 migriert, ohne Daten zu verlieren")
+    func migrationV4nachV5() throws {
+        let url = try #require(Bundle.module.url(forResource: "format-v4", withExtension: "json", subdirectory: "Formate"))
+        let gelesen = try Speicherformat.lesenMitStempeln(try Data(contentsOf: url), neuesGeraet: Geraet(kennung: "neu", name: "Neu"))
+        #expect(gelesen.migriert)
+        #expect(gelesen.daten.kontakte.count == 2)
+        for k in gelesen.daten.kontakte { #expect(gelesen.stempel.eintraege[k.id.uuidString]?.art == .kontakt) }
+        #expect(try Projektion.daten(aus: gelesen.stempel.stand(fuer: gelesen.daten), bisher: gelesen.daten) == gelesen.daten)
+    }
+
 }

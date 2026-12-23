@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.7
+version: 0.8
 ---
 
 # Anforderungen
 
-> **Status: Entwurf** · Version 0.7 (gegenüber v0.6: FA-ABG-01 bis FA-ABG-06, NFA-DAT-02 und NFA-DAT-05 bis NFA-DAT-07 freigegeben mit UC-16 v1.0, B-90 / Q-INT-01-102) · Version 0.6 (gegenüber v0.5: Abgleich zwischen Geräten FA-ABG-01 bis FA-ABG-06, NFA-DAT-05 bis NFA-DAT-07; NFA-DAT-02 mit Quelle statt Annahme; FA-ABG-04 mit Regel aus F-38; B-84, B-86, B-88) · Version 0.5 (gegenüber v0.4: Bearbeiten und Bedienung FA-VOR-17, FA-VOR-18, FA-AUF-12 bis FA-AUF-14, NFA-BEN-05 bis NFA-BEN-07; FA-VOR-14, FA-AUF-03 ergänzt; FA-AUF-11 geändert, wieder Entwurf; B-48) · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) bzw. UC-02 v1.1 und UC-12 v1.0 (B-42, 20.12.2026) bzw. UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 (B-50, 20.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
+> **Status: Entwurf** · Version 0.8 (gegenüber v0.7: FA-ABG-01 bis FA-ABG-06, NFA-DAT-02 und NFA-DAT-05 bis NFA-DAT-07 freigegeben mit UC-16 v1.0, B-90 / Q-INT-01-102) · Version 0.7 (gegenüber v0.6: Abgleich zwischen Geräten FA-ABG-01 bis FA-ABG-06, NFA-DAT-05 bis NFA-DAT-07; NFA-DAT-02 mit Quelle statt Annahme; FA-ABG-04 mit Regel aus F-38; B-84, B-86, B-88) · Version 0.6 (gegenüber v0.5: Kontakte: FA-KON-01 bis FA-KON-04 präzisiert, FA-KON-05 bis FA-KON-14 neu; Q-INT-01-91) · Version 0.5 (gegenüber v0.4: Bearbeiten und Bedienung FA-VOR-17, FA-VOR-18, FA-AUF-12 bis FA-AUF-14, NFA-BEN-05 bis NFA-BEN-07; FA-VOR-14, FA-AUF-03 ergänzt; FA-AUF-11 geändert, wieder Entwurf; B-48) · Version 0.4 (gegenüber v0.3: Aufgaben und Apple Erinnerungen FA-AUF-05 bis FA-AUF-11, FA-INT-04, FA-INT-05, NFA-DAT-04, RB-ORG-04, RB-PRO-07; B-31 bis B-40) · Version 0.3: FA-VOR-03 «kann», FA-VOR-15/16, NFA-DAT-03; Freigaben gemäss B-29 · Einzelne Anforderungen mit Status **Freigegeben** gehören zum freigegebenen Ablauf von UC-01 und UC-02 v1.0 (B-29, 19.12.2026) bzw. UC-02 v1.1 und UC-12 v1.0 (B-42, 20.12.2026) bzw. UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13 und UC-14 (B-50, 20.12.2026) · Abgeleitet aus dem [Interview](../00-quellen/interview-verdichtet.md). Nichts davon ist zur Umsetzung freigegeben.
 >
 > Satzschablone, Verbindlichkeit (muss/soll/kann) und IDs: siehe [Konventionen](../90-vorgehen/konventionen.md). «Ich» bezeichnet den Nutzer (= Auftraggeber). Begriffe in **Fettschrift** sind im [Datenmodell](../30-datenmodell/datenmodell.md) bzw. [Glossar](../30-datenmodell/glossar.md) erklärt.
 > Annahmen (⚠️ `A-nn`) und offene Fragen (`F-nn`): [Annahmen und offene Fragen](annahmen-und-fragen.md).
@@ -77,10 +77,23 @@ version: 0.7
 
 | ID | Anforderung | Quelle | Status |
 |---|---|---|---|
-| FA-KON-01 | Die App muss mir die Möglichkeit bieten, einem Vorhaben **Kontakte** zuzuordnen. | Q-INT-01-06 | Entwurf |
-| FA-KON-02 | Die App muss mir die Möglichkeit bieten, einen bestehenden Kontakt aus dem **Adressbuch** zu verknüpfen. | Q-INT-01-06 | Entwurf |
-| FA-KON-03 | Die App muss mir die Möglichkeit bieten, einen Kontakt **nur in der App** zu führen, ohne ihn ins Adressbuch aufzunehmen. | Q-INT-01-06 | Entwurf |
-| FA-KON-04 | Die App soll mir die Möglichkeit bieten, einen nur in der App geführten Kontakt ins Adressbuch zu übernehmen. | Q-INT-01-06 | Entwurf |
+| FA-KON-01 | Die App muss mir die Möglichkeit bieten, einem Vorhaben **Kontakte** zuzuordnen und sie beim Vorhaben anzuzeigen. | Q-INT-01-06, Q-INT-01-90 | Freigegeben |
+| FA-KON-02 | Die App muss mir die Möglichkeit bieten, einen bestehenden Kontakt aus dem **Adressbuch** zu suchen und mit einem Vorhaben zu **verlinken**. ⚠️ A-49 | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-49 | Freigegeben |
+| FA-KON-03 | Die App muss mir die Möglichkeit bieten, einen Kontakt **nur in der App** zu führen, ohne ihn ins Adressbuch aufzunehmen. Pflicht ist **Vorname oder Spitzname oder Firma**; bei einer Firma ohne Person weist die App darauf hin, dass eine Kontaktperson hilfreich wäre. Nachname, Telefon und E-Mail sind freiwillig. ⚠️ A-50, A-58 | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, Q-INT-01-93, A-50, A-58 | Freigegeben |
+| FA-KON-04 | Die App muss mir die Möglichkeit bieten, einen nur in der App geführten Kontakt **ins Adressbuch zu übernehmen**. Vorher fragt sie nach. Der Weg zurück ist nicht möglich. Der Kontakt ist danach in allen Vorhaben, in denen er vorkommt, verlinkt. ⚠️ A-51 (bisher «soll») | Q-INT-01-06, Q-INT-01-80, Q-INT-01-90, A-51 | Freigegeben |
+| FA-KON-05 | Die App muss mir beim Hinzufügen **eine Suche** bieten, die Kontakte aus Zielgerade (andere Vorhaben) und aus dem Adressbuch getrennt gruppiert zeigt; bereits zugeordnete erscheinen nicht. Nicht Gefundenes kann ich von dort aus neu anlegen. ⚠️ A-56 | Q-INT-01-91, A-56 | Freigegeben |
+| FA-KON-06 | Die App muss mir die Möglichkeit bieten, **denselben Kontakt in mehreren Vorhaben** zu führen, ohne ihn erneut zu erfassen. | Q-INT-01-91 | Freigegeben |
+| FA-KON-07 | Die App muss mir die Möglichkeit bieten, je Kontakt und Vorhaben eine **Rolle** zu erfassen und zu ändern. Die Rolle ist freiwillig. ⚠️ A-15, A-57 | Q-INT-01-91, A-15, A-57 | Freigegeben |
+| FA-KON-08 | Die App muss mir beim Neu-Erfassen die Wahl **«Gleich ins Adressbuch»** bieten, Anfangswert aus. | Q-INT-01-91 | Freigegeben |
+| FA-KON-09 | Die App muss bei jedem Kontakt eines Vorhabens **erkennbar machen**, ob er mit dem Adressbuch verlinkt oder nur in der App ist. ⚠️ A-50 | Q-INT-01-91, A-50 | Freigegeben |
+| FA-KON-10 | Die App muss mir die Möglichkeit bieten, einen Kontakt **aus einem Vorhaben zu entfernen**, ohne den Kontakt selbst zu löschen. ⚠️ A-52 | Q-INT-01-91, A-50, A-52 | Freigegeben |
+| FA-KON-11 | Die App soll mir die Möglichkeit bieten, einen verlinkten Kontakt **im Adressbuch zu öffnen**. ⚠️ A-50 | Q-INT-01-91, A-50 | Freigegeben |
+| FA-KON-12 | Die App muss auch **ohne Zugriff auf das Adressbuch** Kontakte in der App führen lassen, auf den fehlenden Zugriff hinweisen und die Funktionen sperren, die ihn brauchen, mit Erklärung. ⚠️ A-53 | Q-INT-01-91, A-53 | Freigegeben |
+| FA-KON-13 | Die App darf einen verlinkten Kontakt, der im Adressbuch gelöscht wurde, **nicht stillschweigend entfernen**; sie zeigt den letzten Namen mit dem Hinweis «nicht mehr im Adressbuch». ⚠️ A-54 | Q-INT-01-91, A-54 | Freigegeben |
+| FA-KON-14 | Die App soll beim Neu-Anlegen **darauf hinweisen**, wenn schon ein Kontakt mit diesem Namen besteht, und ihn zur Verwendung anbieten. ⚠️ A-55 | Q-INT-01-91, A-55 | Freigegeben |
+| FA-KON-15 | Die App muss beim Antippen eines Kontakts eine **Kontaktkarte** mit allen Angaben zeigen und bei lokalen Kontakten das **Ergänzen und Ändern** über eine Schaltfläche erlauben; sie nutzt dafür möglichst die **Kontaktansicht des Systems**. ⚠️ A-59 | Q-INT-01-92, A-59 | Freigegeben |
+| FA-KON-16 | Die App muss mir die Möglichkeit bieten, einen **lokalen** Kontakt über ein Menü **endgültig zu löschen**, nach einer **Bestätigung**. Verlinkte Kontakte löscht sie nicht; dafür verweist sie aufs Adressbuch. ⚠️ A-60 | Q-INT-01-95, A-60 | Freigegeben |
+| FA-KON-17 | Die App muss vor dem Anlegen im Adressbuch **darauf hinweisen**, wenn das Standardkonto **nicht iCloud** ist, und sagen, was das bedeutet. ⚠️ A-61 | Q-INT-01-96, A-61 | Freigegeben |
 
 ### 1.6 Dokumente und Mails (DOK)
 

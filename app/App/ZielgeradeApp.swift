@@ -1,8 +1,9 @@
+import Contacts
 import EventKit
 import SwiftUI
 import ZielgeradeKern
 
-/// Zielgerade – Inkrement 3: Bearbeiten und Bedienung (UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13, UC-14; ADR-0009);
+/// Zielgerade – Inkrement 4: Kontakte (UC-05 v1.0, ADR-0011) auf Inkrement 3 (UC-01 v1.2, UC-04, UC-08, UC-12 v1.1, UC-13, UC-14; ADR-0009);
 /// Abgleich zwischen Geräten (UC-16 v1.0, ADR-0012).
 @main
 struct ZielgeradeApp: App {
@@ -30,12 +31,14 @@ struct ZielgeradeApp: App {
                 .task {
                     await Start.vorbereiten(bestand)
                     await bestand.abgleichen()
+                    await bestand.kontakteAbgleichen()
                     await abgleich.abgleichen()
                 }
                 .onChange(of: phase) { _, neu in
                     if neu == .active {
                         Task {
                             await bestand.abgleichen()
+                            await bestand.kontakteAbgleichen()
                             await abgleich.abgleichen()
                         }
                     }
@@ -47,6 +50,10 @@ struct ZielgeradeApp: App {
                 .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in
                     Task { await bestand.abgleichen() }
                 }
+                // UC-05*e, *f: Stand des Adressbuchs beim Start, im Vordergrund und bei Änderungen (ADR-0011, Punkt 5).
+                .onReceive(NotificationCenter.default.publisher(for: .CNContactStoreDidChange)) { _ in
+                    Task { await bestand.kontakteAbgleichen() }
+                }
         }
         #if os(macOS)
         .defaultSize(width: 960, height: 720)
@@ -56,7 +63,7 @@ struct ZielgeradeApp: App {
 
 /// Startoptionen. Im Debug-Build lassen sich Beispieldaten und eine Startansicht wählen,
 /// damit die CI Bildschirmfotos erzeugen kann (`-demo`, `-ansicht liste|neu|detail|aufgabe|termin`)
-/// und UI-Tests mit leerem Bestand ausführen können (`-uitest`).
+/// und UI-Tests mit leerem Bestand und nachgebildetem Adressbuch ausführen können (`-uitest`).
 @MainActor
 enum Start {
     static var argumente: [String] { ProcessInfo.processInfo.arguments }
@@ -70,6 +77,7 @@ enum Start {
     /// damit UC-12.1b (suchen und verlinken) mit echten Erinnerungen geprüft werden kann. Nur im Debug-Build.
     static func vorbereiten(_ bestand: Bestand) async {
         #if DEBUG
+        if argumente.contains("-demo") { await Demo.kontakte(bestand) }
         guard argumente.contains("-uitest-erinnerung"), let quelle = bestand.erinnerungen, await quelle.zugriffErbitten(),
               let liste = try? quelle.liste(kennung: nil, name: "UI-Test"),
               let markierung = URL(string: "zielgerade-test://vorbereitet") else { return }
@@ -83,10 +91,13 @@ enum Start {
         // UI-Tests: echter Dateispeicher (durch die Sandbox), aber jedes Mal leer in einem eigenen temporären Ordner.
         if argumente.contains("-uitest") {
             let ordner = FileManager.default.temporaryDirectory.appendingPathComponent("uitest-\(UUID().uuidString)")
-            return Bestand(speicher: DateiSpeicher(url: ordner.appendingPathComponent("zielgerade.json")), erinnerungen: EventKitErinnerungen())
+            // Adressbuch: Nachbildung mit erfundenen Einträgen, nie das echte Adressbuch (UC-05, keine echten Daten).
+            return Bestand(speicher: DateiSpeicher(url: ordner.appendingPathComponent("zielgerade.json")), erinnerungen: EventKitErinnerungen(),
+                           adressbuch: Demo.adressbuch())
         }
         #endif
-        return Bestand(speicher: DateiSpeicher.standard(), erinnerungen: EventKitErinnerungen(), geraetename: Abgleichsordner.geraetename)
+        return Bestand(speicher: DateiSpeicher.standard(), erinnerungen: EventKitErinnerungen(), adressbuch: ContactsAdressbuch(),
+                       geraetename: Abgleichsordner.geraetename)
     }
 
     /// UC-16: der gewählte Abgleichsordner dieses Geräts. Demo und UI-Tests gleichen nie ab.

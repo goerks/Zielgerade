@@ -64,22 +64,23 @@ public struct Stempelbuch: Codable, Equatable, Sendable {
         self.andereGeraete = andereGeraete
     }
 
-    /// Stempel für einen Bestand ohne Abgleich (Migration v3 → v4, NFA-DAT-03): Zeit 0, damit jede echte Änderung später ist;
+    /// Stempel für einen Bestand ohne Abgleich (Migration auf Version 5, NFA-DAT-03): Zeit 0, damit jede echte Änderung später ist;
     /// der Zähler hält die bisherige Reihenfolge fest (Vorhaben neueste zuerst, untergeordnete wie gespeichert, A-69).
-    public static func migriert(_ vorhaben: [Vorhaben], geraet: Geraet) -> Stempelbuch {
+    public static func migriert(_ daten: Bestandsdaten, geraet: Geraet) -> Stempelbuch {
         var buch = Stempelbuch(geraet: geraet)
         var zaehler = 0
         func stempel() -> Stempel {
             zaehler += 1
             return Stempel(zeit: 0, zaehler: zaehler, geraet: geraet.kennung)
         }
-        let werte = (try? Projektion.werte(aus: vorhaben)) ?? [:]
+        let werte = (try? Projektion.werte(aus: daten)) ?? [:]
         func eintragen(_ id: UUID) {
             guard let w = werte[id.uuidString] else { return }
             let s = stempel()
             buch.eintraege[id.uuidString] = Eintragsstempel(art: w.art, angelegt: s, felder: w.felder.mapValues { _ in s })
         }
-        for v in vorhaben.reversed() {
+        daten.kontakte.forEach { eintragen($0.id) }
+        for v in daten.vorhaben.reversed() {
             eintragen(v.id)
             v.abschlusskriterien.forEach { eintragen($0.id) }
             v.aufgaben.forEach { eintragen($0.id) }
@@ -90,7 +91,7 @@ public struct Stempelbuch: Codable, Equatable, Sendable {
 
     /// Eine Änderung am eigenen Bestand stempeln: geänderte Attribute erhalten einen neuen Stempel,
     /// entfernte Einträge einen Löschvermerk (FA-ABG-03, FA-ABG-04).
-    public mutating func erfassen(alt: [Vorhaben], neu: [Vorhaben], jetzt: Date) throws {
+    public mutating func erfassen(alt: Bestandsdaten, neu: Bestandsdaten, jetzt: Date) throws {
         let vorher = try Projektion.werte(aus: alt)
         let nachher = try Projektion.werte(aus: neu)
         guard vorher != nachher else { return }
@@ -115,10 +116,10 @@ public struct Stempelbuch: Codable, Equatable, Sendable {
     }
 
     /// Der abgleichbare Stand aus Werten und Stempeln. Fehlt ein Stempel, gilt der früheste mögliche.
-    public func stand(fuer vorhaben: [Vorhaben]) throws -> Abgleichsstand {
+    public func stand(fuer daten: Bestandsdaten) throws -> Abgleichsstand {
         let ersatz = Stempel(zeit: 0, zaehler: 0, geraet: geraet.kennung)
         var stand = Abgleichsstand(loeschvermerke: loeschvermerke)
-        for (id, w) in try Projektion.werte(aus: vorhaben) {
+        for (id, w) in try Projektion.werte(aus: daten) {
             let meta = eintraege[id]
             var felder: [String: Feld] = [:]
             for name in Set(w.felder.keys).union(meta.map { Array($0.felder.keys) } ?? []) {

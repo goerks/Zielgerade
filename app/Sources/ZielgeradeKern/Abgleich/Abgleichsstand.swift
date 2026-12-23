@@ -56,7 +56,7 @@ public struct Uhr: Codable, Equatable, Sendable {
 
 /// Art eines abgeglichenen Eintrags (heute abgeglichene Entitäten, Datenmodell «Angaben für den Abgleich»).
 public enum Eintragsart: String, Codable, Sendable, CaseIterable {
-    case vorhaben, abschlusskriterium, aufgabe, termin
+    case vorhaben, abschlusskriterium, aufgabe, termin, kontakt
 }
 
 /// Ein Attribut mit seinem Wert und dem Stempel seiner letzten Änderung (A-64).

@@ -355,6 +355,34 @@ Vorschlag: Kennungen B-nn und Q-INT bleiben, der Wortlaut wird sinngemäss und a
 
 Der Vorschlag ist in Ordnung und soll vollständig umgesetzt werden. Das Repository wird nicht auf privat umgestellt. Welcher Weg für die Git-Geschichte gilt, ist in der Spracheingabe nicht eindeutig erkennbar (Rückfrage gestellt).
 
+## B-77 · Auftraggeber · Kontakte umsetzen, Varianten
+
+Nach dem Merge sollen Kontakte für ein Vorhaben umgesetzt werden: direkt ein lokaler Kontakt oder ein globaler über das Adressbuch. Umwandeln geht nur in Richtung Adressbuch. Globale Kontakte sollen auch gesucht und verlinkt werden können. Zuerst zwei bis drei Mockups als Varianten zur Auswahl.
+
+## B-78 · Agent (gekürzt)
+
+B-77 als Q-INT-01-90 aufgenommen. Drei klickbare Mockups (Artifact «Zielgerade – Kontakte: Varianten»): A Plus-Menü wie bei Erinnerungen, B eine Suche für alles, C Personen über alle Vorhaben. Offene Fragen F-30 bis F-32.
+
+## B-79 · Auftraggeber · Wahl Kontakte
+
+Variante B (eine Suche für alles) soll umgesetzt werden, ergänzt um den Schalter «Gleich ins Adressbuch» beim Neu-Erfassen aus Variante A.
+
+## B-80 · Auftraggeber · Antworten zu den Kontakten
+
+Zu F-35: Antippen öffnet eine Kontaktkarte mit den Einzelheiten; weitere Angaben lassen sich über eine zusätzliche Schaltfläche ergänzen. Dafür möglichst nutzen, was das Betriebssystem schon bereitstellt. Zu F-36: Bei einer Firma genügt der Firmenname, eine Kontaktperson wäre aber sehr hilfreich, weil man meist mit bestimmten Personen zu tun hat. Zu F-33: Kontakte an Aufgaben und Terminen kommen später. Zu F-34: Lokale Kontakte lassen sich über ein Menü löschen, mit Bestätigung; globale lassen sich in Zielgerade nicht löschen, sie werden im Adressbuch gelöscht. Zu F-37: Ist das Standardkonto nicht iCloud, soll die App einen Hinweis geben, was dann geschieht; für den Auftraggeber selbst muss es mit iCloud funktionieren. Die Annahmen sollen nochmals aufgelistet werden.
+
+## B-81 · Auftraggeber · Freigabe Kontakte
+
+UC-05 und alle Annahmen (A-15, A-49 bis A-61) sind freigegeben; die Umsetzung soll starten.
+
+## B-82 · Auftraggeber · Siri-Vorschläge, Merge
+
+Im echten Adressbuch schlägt Siri Kontakte vor, z. B. aus Mails. Frage, ob die App das auch kann. Danach: PR #8 übernehmen.
+
+## B-83 · Agent (gekürzt)
+
+Für fremde Apps ist keine öffentliche Schnittstelle zu den Siri-Vorschlägen bekannt; bestätigte Vorschläge stehen im Adressbuch und sind damit schon heute in der Suche. Ein Hinweis in der Suche ist als Backlog-Idee BL-11 vorgemerkt. Inkrement 4 wird übernommen.
+
 ## B-84 · Auftraggeber · Abgleich, Wege zusammenfassen
 
 Der Auftraggeber möchte die Wege für den Abgleich über iCloud zwischen den drei Geräten noch einmal datentechnisch zusammengefasst haben. Der Abgleich soll **ohne bezahltes Konto** funktionieren, **möglichst feingranular** und **möglichst stabil** sein. Später plant er, das bezahlte Konto zu kaufen; dann soll sich **einfach umstellen** lassen. Gefragt ist der am besten geeignete Weg.

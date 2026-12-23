@@ -1,7 +1,7 @@
 import Foundation
 
-// Entitäten gemäss docs/30-datenmodell/datenmodell.md (v0.5), Umfang Inkrement 3.
-// Noch nicht enthalten (spätere Inkremente): Frist, Arbeitsblock, Kontakt, Dokument- und Mailverweis.
+// Entitäten gemäss docs/30-datenmodell/datenmodell.md, Umfang Inkrement 4.
+// Noch nicht enthalten (spätere Inkremente): Frist, Arbeitsblock, Dokument- und Mailverweis.
 
 /// Kritikalität eines Vorhabens (FA-VOR-13, A-26). Anfangswert *hoch* (Q-INT-01-43, UC-01.3a).
 public enum Kritikalitaet: String, Codable, CaseIterable, Sendable {
@@ -35,11 +35,13 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
     public var erinnerungsliste: String?
     /// Erinnerungen, deren Verknüpfung der Nutzer gelöst hat; sie werden nicht wieder hereingeholt (UC-14.1a2, A-41).
     public var geloesteErinnerungen: [ErinnerungsKennung]
+    /// Beteiligte Kontakte mit ihrer Rolle in diesem Vorhaben (DM-Beteiligung); je Kontakt höchstens eine (A-56).
+    public var beteiligungen: [Beteiligung]
 
     public init(id: UUID = UUID(), bezeichnung: String, ziel: String? = nil, beschreibung: String? = nil, startdatum: Kalendertag? = nil, geplantesEnde: Kalendertag? = nil,
                 kritikalitaet: Kritikalitaet = .anfangswert, abschlusskriterien: [Abschlusskriterium] = [],
                 aufgaben: [Aufgabe] = [], termine: [Termin] = [], abgeschlossenAm: Kalendertag? = nil, erstelltAm: Date = .now,
-                erinnerungsliste: String? = nil, geloesteErinnerungen: [ErinnerungsKennung] = []) {
+                erinnerungsliste: String? = nil, geloesteErinnerungen: [ErinnerungsKennung] = [], beteiligungen: [Beteiligung] = []) {
         self.id = id
         self.bezeichnung = bezeichnung
         self.ziel = ziel
@@ -54,6 +56,7 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
         self.erstelltAm = erstelltAm
         self.erinnerungsliste = erinnerungsliste
         self.geloesteErinnerungen = geloesteErinnerungen
+        self.beteiligungen = beteiligungen
     }
 
     /// *geplant* ohne oder vor dem Startdatum, *laufend* ab dem Startdatum (Q-INT-01-44, FA-VOR-15).
@@ -187,5 +190,66 @@ public struct Termin: Identifiable, Codable, Equatable, Sendable {
         self.id = id
         self.bezeichnung = bezeichnung
         self.beginn = beginn
+    }
+}
+
+/// Herkunft eines Kontakts (DM-Kontakt.herkunft, FA-KON-09). Wechsel nur von *lokal* zu *verlinkt* (FA-KON-04).
+public enum Kontaktherkunft: String, Codable, Sendable {
+    /// Nur in Zielgerade geführt.
+    case lokal
+    /// Mit einem Eintrag im Adressbuch verlinkt (ADR-0011).
+    case verlinkt
+}
+
+/// DM-Kontakt. Gehört dem Bestand, nicht einem Vorhaben; er kann in mehreren vorkommen (FA-KON-06).
+public struct Kontakt: Identifiable, Codable, Equatable, Sendable {
+    public let id: UUID
+    public var herkunft: Kontaktherkunft
+    /// Vorname oder Spitzname (A-58). Die folgenden fünf Angaben gibt es nur bei lokalen Kontakten (A-49).
+    public var vorname: String?
+    public var nachname: String?
+    public var firma: String?
+    public var telefon: String?
+    public var email: String?
+    /// Kennung des Eintrags im Adressbuch, nur bei verlinkten.
+    public var adressbuchKennung: String?
+    /// Zuletzt gelesener Name, nur bei verlinkten; Rückfall ohne Zugriff oder nach dem Löschen (A-54).
+    public var anzeigename: String?
+    /// Im Adressbuch gelöscht; der Kontakt wird nicht stillschweigend entfernt (FA-KON-13).
+    public var nichtImAdressbuch: Bool
+
+    public init(id: UUID = UUID(), herkunft: Kontaktherkunft = .lokal, vorname: String? = nil, nachname: String? = nil, firma: String? = nil,
+                telefon: String? = nil, email: String? = nil, adressbuchKennung: String? = nil, anzeigename: String? = nil,
+                nichtImAdressbuch: Bool = false) {
+        self.id = id
+        self.herkunft = herkunft
+        self.vorname = vorname
+        self.nachname = nachname
+        self.firma = firma
+        self.telefon = telefon
+        self.email = email
+        self.adressbuchKennung = adressbuchKennung
+        self.anzeigename = anzeigename
+        self.nichtImAdressbuch = nichtImAdressbuch
+    }
+
+    public var istVerlinkt: Bool { herkunft == .verlinkt }
+
+    /// Anzeigename: verlinkt der zuletzt gelesene, lokal «Vorname Nachname», sonst die Firma.
+    public var name: String {
+        if istVerlinkt { return anzeigename ?? "" }
+        return KontaktAngaben(self).name
+    }
+}
+
+/// DM-Beteiligung: verbindet einen Kontakt mit einem Vorhaben.
+public struct Beteiligung: Codable, Equatable, Sendable {
+    public var kontaktID: Kontakt.ID
+    /// Freier Text, freiwillig (FA-KON-07, A-57).
+    public var rolle: String?
+
+    public init(kontaktID: Kontakt.ID, rolle: String? = nil) {
+        self.kontaktID = kontaktID
+        self.rolle = rolle
     }
 }

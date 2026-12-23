@@ -26,7 +26,7 @@ spec_mod = importlib.util.spec_from_file_location("ps", ROOT / "tools" / "protot
 ps = importlib.util.module_from_spec(spec_mod)
 spec_mod.loader.exec_module(ps)
 
-ID_RE = re.compile(r"(?<![\w-])((?:FA|NFA|RB)-[A-Z]{2,3}-\d{2}|A-\d{2}|F-\d{2}|Q-INT-\d{2}-\d{2}|UC-\d{2}(?:\.[0-9]+[a-z]?\d*|\*a\d?)?)(?![\w-])")
+ID_RE = re.compile(r"(?<![\w-])((?:FA|NFA|RB)-[A-Z]{2,3}-\d{2}|A-\d{2}|F-\d{2}|Q-INT-\d{2}-\d{2,3}|UC-\d{2}(?:\.[0-9]+[a-z]?\d*|\*a\d?)?)(?![\w-])")
 
 
 def link_ids(fragment: str, spec: dict) -> str:

@@ -29,7 +29,7 @@ F_CRUD = DOCS / "30-datenmodell" / "crud-matrix.md"
 D_ADR = DOCS / "40-architektur" / "entscheidungen"
 
 ID_PATTERNS = {
-    "Quelle": r"Q-INT-\d{2}-\d{2}",
+    "Quelle": r"Q-INT-\d{2}-\d{2,3}",
     "Beitrag": r"B-\d{2}",
     "Anforderung": r"(?:FA|NFA|RB)-[A-Z]{2,3}-\d{2}",
     "Annahme": r"A-\d{2}",
@@ -41,7 +41,7 @@ ID_PATTERNS = {
 ANY_ID = re.compile(r"(?<![\w-])(" + "|".join(ID_PATTERNS.values()) + r")(?![\w-])")
 REQ = re.compile(r"(?<![\w-])(?:FA|NFA|RB)-[A-Z]{2,3}-\d{2}(?![\w-])")
 FA = re.compile(r"(?<![\w-])FA-[A-Z]{2,3}-\d{2}(?![\w-])")
-SRC = re.compile(r"(?<![\w-])(?:Q-INT-\d{2}-\d{2}|A-\d{2})(?![\w-])")
+SRC = re.compile(r"(?<![\w-])(?:Q-INT-\d{2}-\d{2,3}|A-\d{2})(?![\w-])")
 DM = re.compile(r"(?<![\w-])DM-[A-ZÄÖÜ][A-Za-zäöüÄÖÜ]+(?![\w-])")
 UC = re.compile(r"(?<![\w-])UC-\d{2}(?![\w-])")
 
@@ -184,7 +184,7 @@ def pruefe_screens(befunde: Befunde, anforderungen: dict, use_cases: dict, fa_zu
     for f in scr.fotos_aus_tests():
         wo = f"app/UITests/{f['datei']}:{f['zeile']}"
         if not f["ref"]:
-            befunde.add("Fehler", wo, f"Foto «{f['name']}» beginnt nicht mit einer Kennung (UCnn-… oder ADRnnnn-…, A-49)")
+            befunde.add("Fehler", wo, f"Foto «{f['name']}» beginnt nicht mit einer Kennung (UCnn-… oder ADRnnnn-…, A-62)")
             continue
         for i in [f["ref"], f["schritt"]] + f["ids"]:
             if i and i not in bekannt:

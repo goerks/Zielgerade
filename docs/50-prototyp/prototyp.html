@@ -560,26 +560,104 @@ const SPEC = {
 },
 "FA-KON-01": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, einem Vorhaben Kontakte zuzuordnen.",
-"s": "Entwurf",
+"x": "Die App muss mir die Möglichkeit bieten, einem Vorhaben Kontakte zuzuordnen und sie beim Vorhaben anzuzeigen.",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
 },
 "FA-KON-02": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, einen bestehenden Kontakt aus dem Adressbuch zu verknüpfen.",
-"s": "Entwurf",
+"x": "Die App muss mir die Möglichkeit bieten, einen bestehenden Kontakt aus dem Adressbuch zu suchen und mit einem Vorhaben zu verlinken. ⚠️ A-49",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
 },
 "FA-KON-03": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, einen Kontakt nur in der App zu führen, ohne ihn ins Adressbuch aufzunehmen.",
-"s": "Entwurf",
+"x": "Die App muss mir die Möglichkeit bieten, einen Kontakt nur in der App zu führen, ohne ihn ins Adressbuch aufzunehmen. Pflicht ist Vorname oder Spitzname oder Firma; bei einer Firma ohne Person weist die App darauf hin, dass eine Kontaktperson hilfreich wäre. Nachname, Telefon und E-Mail sind freiwillig. ⚠️ A-50, A-58",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
 },
 "FA-KON-04": {
 "k": "Anforderung",
-"x": "Die App soll mir die Möglichkeit bieten, einen nur in der App geführten Kontakt ins Adressbuch zu übernehmen.",
-"s": "Entwurf",
+"x": "Die App muss mir die Möglichkeit bieten, einen nur in der App geführten Kontakt ins Adressbuch zu übernehmen. Vorher fragt sie nach. Der Weg zurück ist nicht möglich. Der Kontakt ist danach in allen Vorhaben, in denen er vorkommt, verlinkt. ⚠️ A-51 (bisher «soll»)",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-05": {
+"k": "Anforderung",
+"x": "Die App muss mir beim Hinzufügen eine Suche bieten, die Kontakte aus Zielgerade (andere Vorhaben) und aus dem Adressbuch getrennt gruppiert zeigt; bereits zugeordnete erscheinen nicht. Nicht Gefundenes kann ich von dort aus neu anlegen. ⚠️ A-56",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-06": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, denselben Kontakt in mehreren Vorhaben zu führen, ohne ihn erneut zu erfassen.",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-07": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, je Kontakt und Vorhaben eine Rolle zu erfassen und zu ändern. Die Rolle ist freiwillig. ⚠️ A-15, A-57",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-08": {
+"k": "Anforderung",
+"x": "Die App muss mir beim Neu-Erfassen die Wahl «Gleich ins Adressbuch» bieten, Anfangswert aus.",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-09": {
+"k": "Anforderung",
+"x": "Die App muss bei jedem Kontakt eines Vorhabens erkennbar machen, ob er mit dem Adressbuch verlinkt oder nur in der App ist. ⚠️ A-50",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-10": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen Kontakt aus einem Vorhaben zu entfernen, ohne den Kontakt selbst zu löschen. ⚠️ A-52",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-11": {
+"k": "Anforderung",
+"x": "Die App soll mir die Möglichkeit bieten, einen verlinkten Kontakt im Adressbuch zu öffnen. ⚠️ A-50",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-12": {
+"k": "Anforderung",
+"x": "Die App muss auch ohne Zugriff auf das Adressbuch Kontakte in der App führen lassen, auf den fehlenden Zugriff hinweisen und die Funktionen sperren, die ihn brauchen, mit Erklärung. ⚠️ A-53",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-13": {
+"k": "Anforderung",
+"x": "Die App darf einen verlinkten Kontakt, der im Adressbuch gelöscht wurde, nicht stillschweigend entfernen; sie zeigt den letzten Namen mit dem Hinweis «nicht mehr im Adressbuch». ⚠️ A-54",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-14": {
+"k": "Anforderung",
+"x": "Die App soll beim Neu-Anlegen darauf hinweisen, wenn schon ein Kontakt mit diesem Namen besteht, und ihn zur Verwendung anbieten. ⚠️ A-55",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-15": {
+"k": "Anforderung",
+"x": "Die App muss beim Antippen eines Kontakts eine Kontaktkarte mit allen Angaben zeigen und bei lokalen Kontakten das Ergänzen und Ändern über eine Schaltfläche erlauben; sie nutzt dafür möglichst die Kontaktansicht des Systems. ⚠️ A-59",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-16": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen lokalen Kontakt über ein Menü endgültig zu löschen, nach einer Bestätigung. Verlinkte Kontakte löscht sie nicht; dafür verweist sie aufs Adressbuch. ⚠️ A-60",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
+},
+"FA-KON-17": {
+"k": "Anforderung",
+"x": "Die App muss vor dem Anlegen im Adressbuch darauf hinweisen, wenn das Standardkonto nicht iCloud ist, und sagen, was das bedeutet. ⚠️ A-61",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
 },
 "FA-DOK-01": {
@@ -885,7 +963,7 @@ const SPEC = {
 "A-15": {
 "k": "Annahme",
 "x": "Ein Kontakt hat je Vorhaben eine Rolle (z. B. «Anbieter»).",
-"s": "offen",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "A-16": {
@@ -932,7 +1010,7 @@ const SPEC = {
 },
 "A-23": {
 "k": "Annahme",
-"x": "Das Datenmodell ergänzt Attribute, die für die genannten Funktionen nötig scheinen, aber nicht genannt wurden: erfüllt beim Abschlusskriterium (Anfangswert nein), abgeschlossen am beim Vorhaben, Kontaktangaben bei Kontakten nur in der App, Anfangsstatus beim Vorhaben (seit B-29: geplant, siehe Q-INT-01-44).",
+"x": "Das Datenmodell ergänzt Attribute, die für die genannten Funktionen nötig scheinen, aber nicht genannt wurden: erfüllt beim Abschlusskriterium (Anfangswert nein), abgeschlossen am beim Vorhaben, Kontaktangaben bei Kontakten nur in der App (seit UC-05 als einzelne Felder, A-50), Anfangsstatus beim Vorhaben (seit B-29: geplant, siehe Q-INT-01-44).",
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
@@ -1084,6 +1162,90 @@ const SPEC = {
 "k": "Annahme",
 "x": "Öffentliche Website ohne Interview-Beiträge: Nicht auf der Website stehen die Beiträge B-nn (`interview-anonymisiert.md`; das wortgetreue Protokoll ist seit Q-INT-01-89 entfernt). Die verdichteten Quellen (Q-INT, `interview-verdichtet.md`) sind Teil der Website, weil die Rückverfolgbarkeit bei ihnen beginnt. Kennungen B-nn erscheinen nur als Text, ohne Link.",
 "s": "bestätigt (Q-INT-01-88)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-49": {
+"k": "Annahme",
+"x": "Bei einem verlinkten Kontakt speichert Zielgerade nur die Kennung des Adressbucheintrags und die Rolle je Vorhaben (dazu den Namen als Rückfall, A-54) und zeigt die Angaben aus dem Adressbuch. Geändert wird der Kontakt im Adressbuch.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-50": {
+"k": "Annahme",
+"x": "Mit Variante B sind auch die Einzelheiten des Mockups gewählt: Abschnitt «Kontakte» im Vorhaben; Zeile mit Name, Rolle und Buch-Zeichen für verlinkte; Aktionen «Ins Adressbuch übernehmen», «Im Adressbuch öffnen», «Rolle ändern», «Aus Vorhaben entfernen»; neuer Kontakt mit Nachname, Firma, Rolle, einer Telefonnummer und einer E-Mail-Adresse.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-51": {
+"k": "Annahme",
+"x": "Vor dem Übernehmen ins Adressbuch fragt die App nach und sagt, dass es sich nicht rückgängig machen lässt. Die Wahl «Gleich ins Adressbuch» braucht keine zusätzliche Rückfrage.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-52": {
+"k": "Annahme",
+"x": "Entfernen aus dem Vorhaben geschieht ohne Rückfrage. Der Kontakt bleibt gespeichert, auch wenn er in keinem Vorhaben mehr vorkommt; ein nur in der App geführter erscheint weiterhin unter «In Zielgerade». Endgültig löschen ist ein eigener Schritt (FA-KON-16).",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-53": {
+"k": "Annahme",
+"x": "Ohne Zugriff auf das Adressbuch: Die App bittet beim ersten Öffnen der Suche darum; bei Ablehnung bleiben lokale Kontakte nutzbar, die Gruppe «Adressbuch» zeigt einen Hinweis, «Gleich ins Adressbuch» und «Übernehmen» sind gesperrt mit Erklärung; verlinkte zeigen den gespeicherten Namen. Bei eingeschränktem Zugriff nur die freigegebenen Kontakte.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-54": {
+"k": "Annahme",
+"x": "Wird ein verlinkter Kontakt im Adressbuch gelöscht, bleibt die Zeile mit dem zuletzt gelesenen Namen und dem Hinweis «nicht mehr im Adressbuch». Dafür speichert Zielgerade den Anzeigenamen.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-55": {
+"k": "Annahme",
+"x": "Beim Neu-Anlegen weist die App auf einen bestehenden Kontakt mit demselben Namen (Vorname, Nachname; ohne Gross-/Kleinschreibung) hin; neu anlegen bleibt möglich.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-56": {
+"k": "Annahme",
+"x": "Suche: Ein Stichwort trifft Vorname, Nachname und Firma; ohne Stichwort erscheinen alle. Ein Kontakt, den Zielgerade aus einem anderen Vorhaben kennt, erscheint nur unter «In Zielgerade», auch wenn er verlinkt ist. Je Vorhaben kommt ein Kontakt höchstens einmal vor.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-57": {
+"k": "Annahme",
+"x": "Die Rolle ist freier Text und freiwillig; beim Hinzufügen eines bestehenden Kontakts ist sie leer. Die übrigen Angaben eines Kontakts gelten in allen Vorhaben gleich.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-58": {
+"k": "Annahme",
+"x": "«Vorname oder Spitzname» ist ein Feld; beim Übernehmen wird es als Vorname ins Adressbuch geschrieben. Pflicht ist dieses Feld oder die Firma (Q-INT-01-93); fehlt bei einer Firma die Person, weist die App freundlich darauf hin, dass eine Kontaktperson hilfreich wäre, speichert aber trotzdem.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-59": {
+"k": "Annahme",
+"x": "Die Kontaktkarte ist die Kontaktansicht des Systems (ContactsUI): Verlinkte zeigt sie mit den Angaben aus dem Adressbuch; für lokale baut Zielgerade die Karte aus den eigenen Angaben und speichert Änderungen in Zielgerade. Weitere Angaben (z. B. zweite Nummer, Adresse) ergänzt der Nutzer über «Bearbeiten» in der Karte. Geht das mit lokalen Kontakten nicht sauber, zeigt Zielgerade eine eigene, gleich aufgebaute Karte (Spike vor der Umsetzung).",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-60": {
+"k": "Annahme",
+"x": "Löschen eines lokalen Kontakts entfernt ihn aus allen Vorhaben; die Rückfrage nennt, in wie vielen Vorhaben er vorkommt. Bei verlinkten bietet das Menü kein Löschen, sondern den Hinweis, ihn im Adressbuch zu löschen (danach gilt A-54).",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-61": {
+"k": "Annahme",
+"x": "Ist das Standardkonto nicht iCloud, nennt die App vor dem Übernehmen bzw. beim Schalter «Gleich ins Adressbuch» das Konto, in dem der Kontakt landet, und dass er dann nicht über iCloud auf die anderen Geräte kommt; der Nutzer kann trotzdem übernehmen oder abbrechen.",
+"s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-62": {
+"k": "Annahme",
+"x": "Zuordnung der Bildschirmfotos: Ein Foto der UI-Tests heisst `<Kennung>-<Schritt>-<Beschreibung>` (z. B. `UC12-1b-suche` → UC-12, Schritt 1b; `UC01-a-abgebrochen` → Schritt *a). Reine Ziffern (`UC01-1-leer`) sind nur die Reihenfolge der Fotos im Test, kein Schritt. Zum Foto gehören zusätzlich die Kennungen, die sein UI-Test im Kommentar und in den Prüfmeldungen nennt, und die Kennungen in der Zeile seines Schritts.",
+"s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "F-01": {
@@ -1250,14 +1412,62 @@ const SPEC = {
 },
 "F-28": {
 "k": "Offene Frage",
-"x": "Kontakte (B-53): Was heisst bei einem verlinkten Kontakt aus dem Adressbuch «nur schreibend mit Link»? Vorschlag: Zielgerade speichert nur den Link und zeigt die Angaben aus dem Adressbuch an; geändert wird der Kontakt im Adressbuch (wie bei Erinnerungen massgebend), nicht in Zielgerade.",
-"s": "offen",
+"x": "Kontakte (B-53): Was heisst bei einem verlinkten Kontakt aus dem Adressbuch «nur schreibend mit Link»? Vorschlag: Zielgerade speichert nur den Link und zeigt die Angaben aus dem Adressbuch an; geändert wird der Kontakt im Adressbuch (wie bei Erinnerungen massgebend), nicht in Zielgerade. Bis zur Antwort gilt A-49.",
+"s": "beantwortet (Q-INT-01-97): A-49 bestätigt",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "F-29": {
 "k": "Offene Frage",
 "x": "Das Repository ist öffentlich, damit auch das wortgetreue Interview-Protokoll samt Git-Geschichte (Q-INT-01-88: «nicht öffentlich»). Wie soll es aus der Öffentlichkeit? (a) Repository privat stellen; GitHub Pages aus einem privaten Repository braucht ein kostenpflichtiges GitHub-Konto. (b) Protokoll in ein privates Repository verschieben und aus der Geschichte dieses Repositorys entfernen; das schreibt die Geschichte um und braucht einen erzwungenen Push. Kopien in Forks, Caches und alten Pull-Requests bleiben ohne Hilfe von GitHub bestehen. (c) Code-Repository privat, Website in einem eigenen öffentlichen Repository.",
 "s": "teilweise beantwortet (Q-INT-01-89): Repository bleibt öffentlich, Interview und konkrete Projekte werden entfernt; offen: Bereinigung der Git-Geschichte",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-30": {
+"k": "Offene Frage",
+"x": "Kontakte: Kann ein lokaler Kontakt in mehreren Vorhaben vorkommen (einmal erfasst, mehrfach zugeordnet), oder gehört er immer genau einem Vorhaben? Variante B und C setzen «mehrfach» voraus, A «genau eines».",
+"s": "beantwortet: in mehreren, die Suche zeigt Kontakte aus anderen Vorhaben (Q-INT-01-91)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-31": {
+"k": "Offene Frage",
+"x": "Kontakte: Soll beim Neu-Erfassen gleich gewählt werden können, ob der Kontakt ins Adressbuch kommt (wie «Gleich als Erinnerung» bei Aufgaben)?",
+"s": "beantwortet: ja, Schalter «Gleich ins Adressbuch» (Q-INT-01-91)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-32": {
+"k": "Offene Frage",
+"x": "Kontakte: Braucht es eine eigene Übersicht aller Personen über alle Vorhaben (Variante C) oder genügt der Abschnitt im Vorhaben?",
+"s": "beantwortet: jetzt keine eigene Übersicht, gewählt ist Variante B (Q-INT-01-91); als Idee im Backlog (BL-10)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-33": {
+"k": "Offene Frage",
+"x": "Kontakte: Sollen sich Kontakte schon in diesem Paket auch mit Aufgaben und Terminen verknüpfen lassen? Die Mockups zeigen nur das Vorhaben. Vorschlag: später, mit eigenem Mockup.",
+"s": "beantwortet (Q-INT-01-94): später, nicht in Inkrement 4",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-34": {
+"k": "Offene Frage",
+"x": "Wie soll ein nur in Zielgerade geführter Kontakt endgültig gelöscht werden (z. B. aus Datenschutzgründen)? Heute bleibt er gespeichert (A-52).",
+"s": "beantwortet (Q-INT-01-95): lokale über ein Menü löschen, mit Bestätigung; verlinkte nur im Adressbuch (FA-KON-16)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-35": {
+"k": "Offene Frage",
+"x": "Wo will ich Telefon und E-Mail eines nur in Zielgerade geführten Kontakts wieder ansehen und ändern? Das gewählte Mockup zeigt es nicht. Vorschlag: Antippen der Zeile öffnet die Angaben, dort auch ändern.",
+"s": "beantwortet (Q-INT-01-92): Antippen öffnet eine Kontaktkarte, Ergänzen über eine Schaltfläche, Systembausteine nutzen (FA-KON-15, A-59)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-36": {
+"k": "Offene Frage",
+"x": "Eine Firma ohne Ansprechperson: Soll dann die Firma als Pflichtangabe genügen? Q-INT-01-80 verlangt mindestens Vorname oder Spitzname.",
+"s": "beantwortet (Q-INT-01-93): Firmenname genügt, Kontaktperson wird empfohlen (FA-KON-03)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-37": {
+"k": "Offene Frage",
+"x": "Falls das Standardkonto des Adressbuchs nicht iCloud ist: Darf ein übernommener Kontakt dort landen (NFA-DAT-01)? Vorschlag: Standardkonto des Geräts verwenden.",
+"s": "beantwortet (Q-INT-01-96): Hinweis, was geschieht; mit iCloud muss es funktionieren (FA-KON-17)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "Q-INT-01-01": {
@@ -1794,6 +2004,60 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
 },
+"Q-INT-01-90": {
+"k": "Aussage aus dem Interview (B-77)",
+"x": "Kontakte werden als nächstes umgesetzt: ein lokaler Kontakt direkt im Vorhaben oder ein globaler über das Adressbuch; globale lassen sich suchen und verlinken; umwandeln nur Richtung Adressbuch. Vorher zwei bis drei Mockups zur Auswahl.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-91": {
+"k": "Aussage aus dem Interview (B-79)",
+"x": "Für Kontakte gilt Variante B: eine Suche über Kontakte aus Zielgerade (auch aus anderen Vorhaben) und aus dem Adressbuch; nicht gefunden → neu anlegen. Dazu beim Neu-Erfassen der Schalter «Gleich ins Adressbuch» (aus Variante A).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-92": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Antippen eines Kontakts öffnet eine Kontaktkarte mit den Einzelheiten; weitere Angaben lassen sich über eine zusätzliche Schaltfläche ergänzen. Dafür möglichst die Bausteine des Betriebssystems nutzen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-93": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Bei einer Firma genügt der Firmenname; eine Kontaktperson ist aber sehr hilfreich, weil man meist mit bestimmten Personen zu tun hat.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-94": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Kontakte an Aufgaben und Terminen kommen später.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-95": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Lokale Kontakte lassen sich über ein Menü löschen, mit Bestätigung. Globale lassen sich in Zielgerade nicht löschen; sie werden im Adressbuch gelöscht.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-96": {
+"k": "Aussage aus dem Interview (B-80)",
+"x": "Ist das Standardkonto des Adressbuchs nicht iCloud, gibt die App einen Hinweis, was dann geschieht. Für den Auftraggeber muss es mit iCloud funktionieren.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-97": {
+"k": "Aussage aus dem Interview (B-81)",
+"x": "Freigabe von UC-05 (v0.2) und allen Annahmen dazu (A-15, A-49 bis A-61); die Umsetzung (Inkrement 4) startet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-98": {
+"k": "Aussage aus dem Interview (B-82)",
+"x": "Wunsch: Kontakt-Vorschläge von Siri (z. B. aus Mails) auch in der App nutzen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
 "UC-01": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben aufsetzen",
@@ -1819,10 +2083,10 @@ const SPEC = {
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md"
 },
 "UC-05": {
-"k": "Use Case, identifiziert",
+"k": "Use Case, ★ ausgearbeitet",
 "x": "Kontakt einem Vorhaben zuordnen",
-"s": "Entwurf",
-"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/index.md#liste"
+"s": "Freigegeben (v1.0)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md"
 },
 "UC-06": {
 "k": "Use Case, identifiziert",
@@ -2106,6 +2370,372 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
 },
+"UC-05.1": {
+"k": "UC-05 Hauptszenario, Schritt 1",
+"x": "Der Nutzer will dem Vorhaben einen Kontakt hinzufügen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.2": {
+"k": "UC-05 Hauptszenario, Schritt 2",
+"x": "Das System zeigt eine Suche über zwei Gruppen: «In Zielgerade (andere Vorhaben)» und «Adressbuch». Kontakte, die dem Vorhaben schon zugeordnet sind, erscheinen nicht (FA-KON-05).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.3": {
+"k": "UC-05 Hauptszenario, Schritt 3",
+"x": "Der Nutzer gibt ein Stichwort ein.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.4": {
+"k": "UC-05 Hauptszenario, Schritt 4",
+"x": "Das System zeigt in beiden Gruppen nur die passenden Kontakte und bietet an, die Eingabe als neuen Kontakt anzulegen. ⚠️ Annahme A-56: Verhalten der Suche.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.5": {
+"k": "UC-05 Hauptszenario, Schritt 5",
+"x": "Der Nutzer wählt einen Kontakt der Gruppe «Adressbuch».",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.6": {
+"k": "UC-05 Hauptszenario, Schritt 6",
+"x": "Das System verlinkt den Kontakt und ordnet ihn dem Vorhaben zu; die Rolle ist noch leer (FA-KON-02, ⚠️ Annahme A-57). Vom Adressbuch merkt es sich nur die Kennung und den Anzeigenamen (⚠️ Annahmen A-49, A-54).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.7": {
+"k": "UC-05 Hauptszenario, Schritt 7",
+"x": "Das System zeigt den Kontakt unter «Kontakte» des Vorhabens, als verlinkt gekennzeichnet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.2a": {
+"k": "UC-05 Erweiterung 2a",
+"x": "Das System darf noch nicht auf das Adressbuch zugreifen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.2a1": {
+"k": "UC-05 Erweiterung, Schritt 2a1",
+"x": "Das System erklärt, wofür es den Zugriff braucht, und bittet darum.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.2a2": {
+"k": "UC-05 Erweiterung, Schritt 2a2",
+"x": "Erlaubt der Nutzer den Zugriff nicht, zeigt die Gruppe «Adressbuch» einen Hinweis, wo er sich später erlauben lässt. Die Gruppe «In Zielgerade» und das Neu-Anlegen gehen weiter; die Wahl «Gleich ins Adressbuch» ist gesperrt, mit Erklärung. Weiter bei 3.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.2a3": {
+"k": "UC-05 Erweiterung, Schritt 2a3",
+"x": "Erlaubt der Nutzer nur den Zugriff auf ausgewählte Kontakte, sucht das System nur in diesen und sagt das in der Gruppe «Adressbuch».",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.3a": {
+"k": "UC-05 Erweiterung 3a",
+"x": "Der Nutzer gibt kein Stichwort ein",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.3a1": {
+"k": "UC-05 Erweiterung, Schritt 3a1",
+"x": "Das System zeigt alle noch nicht zugeordneten Kontakte beider Gruppen. ⚠️ A-56. Weiter bei 5.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5a": {
+"k": "UC-05 Erweiterung 5a",
+"x": "Der Nutzer wählt einen Kontakt der Gruppe «In Zielgerade»",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5a1": {
+"k": "UC-05 Erweiterung, Schritt 5a1",
+"x": "Das System ordnet denselben Kontakt auch diesem Vorhaben zu, mit eigener, noch leerer Rolle (⚠️ A-57). Weiter bei 7, mit seiner Herkunft.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b": {
+"k": "UC-05 Erweiterung 5b",
+"x": "Der Nutzer legt einen neuen Kontakt an",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b1": {
+"k": "UC-05 Erweiterung, Schritt 5b1",
+"x": "Das System fragt Vorname oder Spitzname oder Firma (eines davon Pflicht, Q-INT-01-80, Q-INT-01-93, ⚠️ A-58), Nachname, Firma, Rolle in diesem Vorhaben, Telefon und E-Mail ab und bietet die Wahl «Gleich ins Adressbuch» an, Anfangswert aus (FA-KON-08, ⚠️ A-50). Die Eingabe aus der Suche ist vorausgefüllt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2": {
+"k": "UC-05 Erweiterung, Schritt 5b2",
+"x": "Der Nutzer erfasst die Angaben und sichert.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b3": {
+"k": "UC-05 Erweiterung, Schritt 5b3",
+"x": "Das System legt den Kontakt nur in Zielgerade an und ordnet ihn dem Vorhaben zu. Weiter bei 7, als «nur in Zielgerade» gekennzeichnet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2a": {
+"k": "UC-05 Erweiterung 5b2a",
+"x": "Weder Vorname/Spitzname noch Firma ist erfasst",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2a1": {
+"k": "UC-05 Erweiterung, Schritt 5b2a1",
+"x": "Das System zeigt das beim Feld und speichert nicht. Weiter bei 5b2.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2d": {
+"k": "UC-05 Erweiterung 5b2d",
+"x": "Nur die Firma ist erfasst",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2d1": {
+"k": "UC-05 Erweiterung, Schritt 5b2d1",
+"x": "Das System weist darauf hin, dass eine Kontaktperson hilfreich wäre, und speichert auf Wunsch trotzdem.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2b": {
+"k": "UC-05 Erweiterung 5b2b",
+"x": "Es gibt schon einen Kontakt mit diesem Namen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2b1": {
+"k": "UC-05 Erweiterung, Schritt 5b2b1",
+"x": "Das System weist darauf hin und bietet an, den bestehenden zu verwenden.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2b2": {
+"k": "UC-05 Erweiterung, Schritt 5b2b2",
+"x": "Der Nutzer verwendet den bestehenden (weiter bei 5a bzw. 6) oder legt trotzdem einen neuen an (weiter bei 5b3 bzw. 5b2c).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2b3": {
+"k": "UC-05 Erweiterung, Schritt 5b2b3",
+"x": "Ist der bestehende schon diesem Vorhaben zugeordnet, sagt das System das; ein Verwenden entfällt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2c": {
+"k": "UC-05 Erweiterung 5b2c",
+"x": "Die Wahl «Gleich ins Adressbuch» ist eingeschaltet",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2c1": {
+"k": "UC-05 Erweiterung, Schritt 5b2c1",
+"x": "Das System legt den Kontakt im Adressbuch an, verlinkt ihn und ordnet ihn dem Vorhaben zu, ohne zusätzliche Rückfrage (⚠️ Annahme A-51). Weiter bei 7, als verlinkt gekennzeichnet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05.5b2c2": {
+"k": "UC-05 Erweiterung, Schritt 5b2c2",
+"x": "Schlägt das Anlegen im Adressbuch fehl, meldet das System es; die Eingaben bleiben erhalten, nichts wird gespeichert. Weiter bei 5b2.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*a": {
+"k": "UC-05 Erweiterung *a",
+"x": "Der Nutzer übernimmt einen Kontakt, der nur in Zielgerade ist, ins Adressbuch",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*a1": {
+"k": "UC-05 Erweiterung, Schritt *a1",
+"x": "Das System weist darauf hin, dass sich der Schritt nicht rückgängig machen lässt, und fragt nach (⚠️ A-51).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*a2": {
+"k": "UC-05 Erweiterung, Schritt *a2",
+"x": "Der Nutzer bestätigt. (Lehnt er ab, bleibt alles unverändert.)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*a3": {
+"k": "UC-05 Erweiterung, Schritt *a3",
+"x": "Das System legt den Kontakt mit seinen Angaben im Adressbuch an und verlinkt ihn erst danach. Er ist damit in allen Vorhaben, in denen er vorkommt, verlinkt; die Rollen bleiben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*a4": {
+"k": "UC-05 Erweiterung, Schritt *a4",
+"x": "Schlägt das Anlegen fehl, meldet das System es; der Kontakt bleibt wie vorher.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*a5": {
+"k": "UC-05 Erweiterung, Schritt *a5",
+"x": "Ohne Zugriff auf das Adressbuch ist das Übernehmen gesperrt, mit Erklärung (⚠️ A-53).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*a6": {
+"k": "UC-05 Erweiterung, Schritt *a6",
+"x": "Ist das Standardkonto des Adressbuchs nicht iCloud, nennt das System in der Rückfrage das Konto und dass der Kontakt dann nicht über iCloud abgeglichen wird (FA-KON-17, ⚠️ A-61). Dasselbe gilt bei 5b2c.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*b": {
+"k": "UC-05 Erweiterung *b",
+"x": "Der Nutzer will einen verlinkten Kontakt im Adressbuch öffnen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*b1": {
+"k": "UC-05 Erweiterung, Schritt *b1",
+"x": "Das System zeigt den Kontakt mit den Angaben aus dem Adressbuch; geändert wird er dort (⚠️ A-49, F-28).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*c": {
+"k": "UC-05 Erweiterung *c",
+"x": "Der Nutzer ändert die Rolle eines Kontakts",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*c1": {
+"k": "UC-05 Erweiterung, Schritt *c1",
+"x": "Der Nutzer gibt eine neue Rolle ein oder leert sie.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*c2": {
+"k": "UC-05 Erweiterung, Schritt *c2",
+"x": "Das System speichert die Rolle für dieses Vorhaben; in anderen Vorhaben bleibt sie unverändert.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*d": {
+"k": "UC-05 Erweiterung *d",
+"x": "Der Nutzer entfernt einen Kontakt aus dem Vorhaben",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*d1": {
+"k": "UC-05 Erweiterung, Schritt *d1",
+"x": "Das System löst die Zuordnung zu diesem Vorhaben, ohne Rückfrage (⚠️ Annahme A-52). Der Kontakt selbst bleibt: in Zielgerade, in anderen Vorhaben und gegebenenfalls im Adressbuch.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*e": {
+"k": "UC-05 Erweiterung *e",
+"x": "Ein verlinkter Kontakt wurde im Adressbuch gelöscht",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*e1": {
+"k": "UC-05 Erweiterung, Schritt *e1",
+"x": "Das System entfernt die Zeile nicht, sondern zeigt den zuletzt gelesenen Namen mit dem Hinweis «nicht mehr im Adressbuch».",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*e2": {
+"k": "UC-05 Erweiterung, Schritt *e2",
+"x": "Der Nutzer kann die Rolle ändern oder den Kontakt aus dem Vorhaben entfernen. Zurück zu «nur in Zielgerade» geht nicht (Q-INT-01-90).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*f": {
+"k": "UC-05 Erweiterung *f",
+"x": "Ein verlinkter Kontakt wurde im Adressbuch geändert",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*f1": {
+"k": "UC-05 Erweiterung, Schritt *f1",
+"x": "Das System zeigt beim nächsten Lesen den Stand des Adressbuchs (⚠️ A-49).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h": {
+"k": "UC-05 Erweiterung *h",
+"x": "Der Nutzer tippt einen Kontakt an",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h1": {
+"k": "UC-05 Erweiterung, Schritt *h1",
+"x": "Das System zeigt die Kontaktkarte mit allen Angaben, möglichst als Kontaktansicht des Systems (⚠️ A-59).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h2": {
+"k": "UC-05 Erweiterung, Schritt *h2",
+"x": "Bei einem lokalen Kontakt kann der Nutzer über eine Schaltfläche Angaben ergänzen oder ändern; das System speichert sie in Zielgerade, für alle Vorhaben gleich (⚠️ A-57).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*h3": {
+"k": "UC-05 Erweiterung, Schritt *h3",
+"x": "Bei einem verlinkten Kontakt zeigt die Karte die Angaben aus dem Adressbuch; geändert wird dort (⚠️ A-49).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i": {
+"k": "UC-05 Erweiterung *i",
+"x": "Der Nutzer löscht einen lokalen Kontakt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i1": {
+"k": "UC-05 Erweiterung, Schritt *i1",
+"x": "Der Nutzer wählt im Menü «Kontakt löschen».",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i2": {
+"k": "UC-05 Erweiterung, Schritt *i2",
+"x": "Das System fragt nach und nennt, in wie vielen Vorhaben der Kontakt vorkommt (⚠️ A-60).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i3": {
+"k": "UC-05 Erweiterung, Schritt *i3",
+"x": "Der Nutzer bestätigt. Das System löscht den Kontakt und entfernt ihn aus allen Vorhaben. (Lehnt er ab, bleibt alles unverändert.)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*j": {
+"k": "UC-05 Erweiterung *j",
+"x": "Der Nutzer will einen verlinkten Kontakt löschen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*j1": {
+"k": "UC-05 Erweiterung, Schritt *j1",
+"x": "Das Menü bietet kein Löschen an, sondern den Hinweis, den Kontakt im Adressbuch zu löschen (Q-INT-01-95, ⚠️ A-60). Danach gilt *e.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*g": {
+"k": "UC-05 Erweiterung *g",
+"x": "Der Nutzer bricht die Suche oder die Erfassung ab",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*g1": {
+"k": "UC-05 Erweiterung, Schritt *g1",
+"x": "Das System führt ohne Rückfrage zum Vorhaben zurück; nichts wird gespeichert (Q-INT-01-66).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
 "UC-08.1": {
 "k": "UC-08 Hauptszenario, Schritt 1",
 "x": "Der Nutzer wählt ein Vorhaben. Das System zeigt alle Angaben an einem Ort (FA-VOR-09).",
@@ -2231,6 +2861,30 @@ const SPEC = {
 "x": "Das System verwirft die Änderungen ohne Rückfrage, wie UC-01 *a (Q-INT-01-66).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
+},
+"UC-12.1": {
+"k": "UC-12 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt bei einer lokalen Aufgabe, sie in Apple Erinnerungen zu führen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
+},
+"UC-12.2": {
+"k": "UC-12 Hauptszenario, Schritt 2",
+"x": "Das System legt in der Liste des Vorhabens in Erinnerungen eine Erinnerung mit allen Angaben der Aufgabe an (siehe Datenvariationen) und vermerkt darin einen Rückverweis auf die Aufgabe. Gibt es die Liste noch nicht, legt das System sie an. ⚠️ Annahme A-33: Name der Liste und Zeitpunkt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
+},
+"UC-12.3": {
+"k": "UC-12 Hauptszenario, Schritt 3",
+"x": "Erst wenn die Erinnerung gespeichert ist, ersetzt das System die lokale Aufgabe durch die Verknüpfung, am selben Platz in der Liste (NFA-DAT-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
+},
+"UC-12.4": {
+"k": "UC-12 Hauptszenario, Schritt 4",
+"x": "Das System zeigt die Aufgabe als Erinnerung gekennzeichnet an, mit dem Namen der Liste (FA-AUF-08).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
 },
 "UC-12.1a": {
 "k": "UC-12 Erweiterung 1a",
@@ -2490,6 +3144,18 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
 },
+"UC-14.1": {
+"k": "UC-14 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt bei einer lokalen Aufgabe, sie zu entfernen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#hauptszenario-lokale-aufgabe-entfernen"
+},
+"UC-14.2": {
+"k": "UC-14 Hauptszenario, Schritt 2",
+"x": "Das System entfernt die Aufgabe ohne Rückfrage (FA-AUF-13) und bietet kurz an, das Entfernen rückgängig zu machen. ⚠️ Annahme A-42.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#hauptszenario-lokale-aufgabe-entfernen"
+},
 "UC-14.1a": {
 "k": "UC-14 Erweiterung 1a",
 "x": "Die Aufgabe ist eine Erinnerung",
@@ -2555,6 +3221,30 @@ const SPEC = {
 "x": "Das System stellt die Aufgabe mit allen Angaben am selben Platz wieder her.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-15.1": {
+"k": "UC-15 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt einen Termin zum Bearbeiten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
+},
+"UC-15.2": {
+"k": "UC-15 Hauptszenario, Schritt 2",
+"x": "Das System zeigt Bezeichnung und Beginn (Datum und Zeit) mit ihren aktuellen Werten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
+},
+"UC-15.3": {
+"k": "UC-15 Hauptszenario, Schritt 3",
+"x": "Der Nutzer ändert eine oder beide Angaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
+},
+"UC-15.4": {
+"k": "UC-15 Hauptszenario, Schritt 4",
+"x": "Das System prüft, dass Bezeichnung und Beginn vorhanden sind (A-13), speichert und ordnet den Termin zeitlich ein (UC-02.6).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
 },
 "UC-15.1a": {
 "k": "UC-15 Erweiterung 1a",

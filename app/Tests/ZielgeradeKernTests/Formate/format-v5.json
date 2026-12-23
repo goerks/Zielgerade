@@ -1,0 +1,159 @@
+{
+  "abgleich": {
+    "andereGeraete": {
+      "beispielphone1": {
+        "geraet": {
+          "kennung": "beispielphone1",
+          "name": "iPhone"
+        },
+        "zuletztGeschrieben": "2027-02-01T09:00:00Z"
+      }
+    },
+    "eintraege": {
+      "7D2F3E20-0000-4000-8000-000000000010": {
+        "angelegt": {
+          "geraet": "beispielmac01",
+          "zaehler": 0,
+          "zeit": 1801036800000
+        },
+        "art": "vorhaben",
+        "felder": {
+          "beteiligungen": {
+            "geraet": "beispielmac01",
+            "zaehler": 3,
+            "zeit": 1801040400000
+          },
+          "bezeichnung": {
+            "geraet": "beispielmac01",
+            "zaehler": 0,
+            "zeit": 1801036800000
+          },
+          "erstelltAm": {
+            "geraet": "beispielmac01",
+            "zaehler": 0,
+            "zeit": 1801036800000
+          },
+          "geloesteErinnerungen": {
+            "geraet": "beispielmac01",
+            "zaehler": 0,
+            "zeit": 1801036800000
+          },
+          "kritikalitaet": {
+            "geraet": "beispielphone1",
+            "zaehler": 2,
+            "zeit": 1801040400000
+          }
+        }
+      },
+      "7D2F3E20-0000-4000-8000-000000000011": {
+        "angelegt": {
+          "geraet": "beispielmac01",
+          "zaehler": 1,
+          "zeit": 1801036800000
+        },
+        "art": "aufgabe",
+        "felder": {
+          "bezeichnung": {
+            "geraet": "beispielmac01",
+            "zaehler": 1,
+            "zeit": 1801036800000
+          },
+          "prioritaet": {
+            "geraet": "beispielmac01",
+            "zaehler": 1,
+            "zeit": 1801036800000
+          },
+          "stand": {
+            "geraet": "beispielmac01",
+            "zaehler": 1,
+            "zeit": 1801036800000
+          },
+          "vorhaben": {
+            "geraet": "beispielmac01",
+            "zaehler": 1,
+            "zeit": 1801036800000
+          }
+        }
+      },
+      "7D2F3E20-0000-4000-8000-000000000020": {
+        "angelegt": {
+          "geraet": "beispielmac01",
+          "zaehler": 3,
+          "zeit": 1801040400000
+        },
+        "art": "kontakt",
+        "felder": {
+          "firma": {
+            "geraet": "beispielmac01",
+            "zaehler": 3,
+            "zeit": 1801040400000
+          },
+          "herkunft": {
+            "geraet": "beispielmac01",
+            "zaehler": 3,
+            "zeit": 1801040400000
+          },
+          "vorname": {
+            "geraet": "beispielmac01",
+            "zaehler": 3,
+            "zeit": 1801040400000
+          }
+        }
+      }
+    },
+    "geraet": {
+      "kennung": "beispielmac01",
+      "name": "Mac"
+    },
+    "loeschvermerke": {
+      "7D2F3E20-0000-4000-8000-000000000012": {
+        "geraet": "beispielmac01",
+        "zaehler": 0,
+        "zeit": 1801044000000
+      }
+    },
+    "uhr": {
+      "geraet": "beispielmac01",
+      "letzter": {
+        "geraet": "beispielmac01",
+        "zaehler": 0,
+        "zeit": 1801044000000
+      }
+    }
+  },
+  "formatVersion": 5,
+  "kontakte": [
+    {
+      "firma": "Beispiel AG",
+      "herkunft": "lokal",
+      "id": "7D2F3E20-0000-4000-8000-000000000020",
+      "nichtImAdressbuch": false,
+      "vorname": "Lea"
+    }
+  ],
+  "vorhaben": [
+    {
+      "abschlusskriterien": [],
+      "aufgaben": [
+        {
+          "bezeichnung": "Beispielaufgabe",
+          "id": "7D2F3E20-0000-4000-8000-000000000011",
+          "prioritaet": "keine",
+          "stand": "offen"
+        }
+      ],
+      "beteiligungen": [
+        {
+          "kontaktID": "7D2F3E20-0000-4000-8000-000000000020",
+          "rolle": "Anbieterin"
+        }
+      ],
+      "bezeichnung": "Beispielvorhaben Abgleich",
+      "erstelltAm": "2027-01-28T08:00:00Z",
+      "geloesteErinnerungen": [],
+      "id": "7D2F3E20-0000-4000-8000-000000000010",
+      "kritikalitaet": "tief",
+      "termine": []
+    }
+  ]
+}

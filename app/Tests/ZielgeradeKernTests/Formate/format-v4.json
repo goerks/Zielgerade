@@ -1,113 +1,41 @@
 {
-  "abgleich": {
-    "andereGeraete": {
-      "beispielphone1": {
-        "geraet": {
-          "kennung": "beispielphone1",
-          "name": "iPhone"
-        },
-        "zuletztGeschrieben": "2027-02-01T09:00:00Z"
-      }
-    },
-    "eintraege": {
-      "7D2F3E20-0000-4000-8000-000000000010": {
-        "angelegt": {
-          "geraet": "beispielmac01",
-          "zaehler": 0,
-          "zeit": 1801036800000
-        },
-        "art": "vorhaben",
-        "felder": {
-          "bezeichnung": {
-            "geraet": "beispielmac01",
-            "zaehler": 0,
-            "zeit": 1801036800000
-          },
-          "erstelltAm": {
-            "geraet": "beispielmac01",
-            "zaehler": 0,
-            "zeit": 1801036800000
-          },
-          "geloesteErinnerungen": {
-            "geraet": "beispielmac01",
-            "zaehler": 0,
-            "zeit": 1801036800000
-          },
-          "kritikalitaet": {
-            "geraet": "beispielphone1",
-            "zaehler": 2,
-            "zeit": 1801040400000
-          }
-        }
-      },
-      "7D2F3E20-0000-4000-8000-000000000011": {
-        "angelegt": {
-          "geraet": "beispielmac01",
-          "zaehler": 1,
-          "zeit": 1801036800000
-        },
-        "art": "aufgabe",
-        "felder": {
-          "bezeichnung": {
-            "geraet": "beispielmac01",
-            "zaehler": 1,
-            "zeit": 1801036800000
-          },
-          "prioritaet": {
-            "geraet": "beispielmac01",
-            "zaehler": 1,
-            "zeit": 1801036800000
-          },
-          "stand": {
-            "geraet": "beispielmac01",
-            "zaehler": 1,
-            "zeit": 1801036800000
-          },
-          "vorhaben": {
-            "geraet": "beispielmac01",
-            "zaehler": 1,
-            "zeit": 1801036800000
-          }
-        }
-      }
-    },
-    "geraet": {
-      "kennung": "beispielmac01",
-      "name": "Mac"
-    },
-    "loeschvermerke": {
-      "7D2F3E20-0000-4000-8000-000000000012": {
-        "geraet": "beispielmac01",
-        "zaehler": 0,
-        "zeit": 1801044000000
-      }
-    },
-    "uhr": {
-      "geraet": "beispielmac01",
-      "letzter": {
-        "geraet": "beispielmac01",
-        "zaehler": 0,
-        "zeit": 1801044000000
-      }
-    }
-  },
   "formatVersion": 4,
+  "kontakte": [
+    {
+      "email": "lea@example.org",
+      "herkunft": "lokal",
+      "id": "7D2F3E20-0000-4000-8000-000000000010",
+      "nachname": "Muster",
+      "nichtImAdressbuch": false,
+      "telefon": "000 000 00 00",
+      "vorname": "Lea"
+    },
+    {
+      "adressbuchKennung": "adr-1",
+      "anzeigename": "Beispiel Bau",
+      "herkunft": "verlinkt",
+      "id": "7D2F3E20-0000-4000-8000-000000000011",
+      "nichtImAdressbuch": true
+    }
+  ],
   "vorhaben": [
     {
       "abschlusskriterien": [],
-      "aufgaben": [
+      "aufgaben": [],
+      "beteiligungen": [
         {
-          "bezeichnung": "Beispielaufgabe",
-          "id": "7D2F3E20-0000-4000-8000-000000000011",
-          "prioritaet": "keine",
-          "stand": "offen"
+          "kontaktID": "7D2F3E20-0000-4000-8000-000000000010",
+          "rolle": "Architektin"
+        },
+        {
+          "kontaktID": "7D2F3E20-0000-4000-8000-000000000011"
         }
       ],
-      "bezeichnung": "Beispielvorhaben Abgleich",
-      "erstelltAm": "2027-01-28T08:00:00Z",
+      "bezeichnung": "Beispielvorhaben",
+      "erstelltAm": "2027-01-01T10:00:00Z",
       "geloesteErinnerungen": [],
-      "id": "7D2F3E20-0000-4000-8000-000000000010",
-      "kritikalitaet": "tief",
+      "id": "7D2F3E20-0000-4000-8000-000000000000",
+      "kritikalitaet": "mittel",
       "termine": []
     }
   ]

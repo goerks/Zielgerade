@@ -6,7 +6,7 @@ version: 0.3
 # Use Cases – Übersicht
 
 > **Status: Entwurf** · Notation nach Alistair Cockburn, *Writing Effective Use Cases* ([Vorlage](vorlage.md)).
-> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07) und für Inkrement 2 UC-12 (Q-INT-01-60). UC-16 (Abgleich) ist ausgearbeitet und freigegeben (Q-INT-01-102). Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
+> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07), für Inkrement 2 UC-12 (Q-INT-01-60) und für Kontakte UC-05 (Q-INT-01-90, Q-INT-01-91, Entwurf). UC-16 (Abgleich) ist ausgearbeitet; v1.0 freigegeben (Q-INT-01-102), v1.1 (Kontakte) als Entwurf. Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
 
 ## Diagramm
 
@@ -19,7 +19,7 @@ flowchart LR
         uc02(["★ UC-02 Eckpunkte eines Vorhabens erfassen"])
         uc03(["UC-03 Arbeitszeit einplanen"])
         uc04(["★ UC-04 Aufgabe erledigen"])
-        uc05(["UC-05 Kontakt zuordnen"])
+        uc05(["★ UC-05 Kontakt zuordnen"])
         uc06(["UC-06 Dokument oder Mail verlinken"])
         uc07(["UC-07 Projektordner verwalten"])
         uc08(["★ UC-08 Vorhaben einsehen und bearbeiten"])
@@ -55,7 +55,7 @@ flowchart LR
     uc16 --- abgleich
 
     classDef wichtig fill:#fff4d6,stroke:#d08a00,stroke-width:2px
-    class uc01,uc02,uc04,uc08,uc12,uc13,uc14 wichtig
+    class uc01,uc02,uc04,uc05,uc08,uc12,uc13,uc14 wichtig
 ```
 
 Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme beruhen.
@@ -68,7 +68,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | UC-02 | [Eckpunkte eines Vorhabens erfassen](UC-02-eckpunkte-erfassen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | Entwurf (v1.3, redaktionell; v1.2 freigegeben) |
 | UC-03 | Arbeitszeit für ein Vorhaben einplanen | 🌊 Benutzerziel | identifiziert | FA-ZEI-01, FA-ZEI-02 | Entwurf |
 | UC-04 | [Aufgabe erledigen](UC-04-aufgabe-erledigen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-03, FA-AUF-05, FA-AUF-08 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
-| UC-05 | Kontakt einem Vorhaben zuordnen | 🌊 Benutzerziel | identifiziert | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-AUF-04, FA-TER-04 | Entwurf |
+| UC-05 | [Kontakt einem Vorhaben zuordnen](UC-05-kontakt-zuordnen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-KON-15, FA-KON-16, FA-KON-17, FA-AUF-04, FA-TER-04 | Freigegeben (v1.0) |
 | UC-06 | Dokument oder Mail verlinken | 🌊 Benutzerziel | identifiziert | FA-DOK-01, FA-DOK-03, FA-DOK-04 | Entwurf |
 | UC-07 | Projektordner verwalten | 🌊 Benutzerziel | identifiziert | FA-DOK-02 | Entwurf |
 | UC-08 | [Vorhaben einsehen, bearbeiten und starten](UC-08-vorhaben-bearbeiten.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-VOR-03, FA-VOR-09, FA-VOR-14, FA-VOR-16, FA-VOR-17, FA-VOR-18, FA-INT-04 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
@@ -79,7 +79,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | UC-13 | [Aufgabe bearbeiten](UC-13-aufgabe-bearbeiten.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-12 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
 | UC-14 | [Aufgabe entfernen](UC-14-aufgabe-entfernen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-05, FA-AUF-13, FA-AUF-14 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
 | UC-15 | [Termin bearbeiten oder entfernen](UC-15-termin-bearbeiten-entfernen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-TER-01, FA-TER-06 | Entwurf |
-| UC-16 | [Datenstand zwischen Geräten abgleichen](UC-16-datenstand-abgleichen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | Freigegeben (v1.0) |
+| UC-16 | [Datenstand zwischen Geräten abgleichen](UC-16-datenstand-abgleichen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | Entwurf (v1.1; v1.0 freigegeben) |
 
 Nicht-funktionale Anforderungen und Randbedingungen gelten für alle Use Cases und sind in den ausgearbeiteten Use Cases unter *Rückverfolgbarkeit* aufgeführt.
 

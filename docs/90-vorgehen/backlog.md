@@ -1,16 +1,16 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Backlog
 
-> **Status: Entwurf** · Version 0.2 · Wünsche des Auftraggebers, die **später** umgesetzt werden, und mögliche Pakete. Ein Eintrag wird erst nach Spezifikation und Freigabe gebaut (CLAUDE.md, Regel 1). Die Pakete aus [Inkrement 3](../70-umsetzung/inkrement-3.md#mogliche-weitere-pakete) gehören ebenfalls hierher.
+> **Status: Entwurf** · Version 0.3 · Wünsche des Auftraggebers, die **später** umgesetzt werden, und mögliche Pakete. Ein Eintrag wird erst nach Spezifikation und Freigabe gebaut (CLAUDE.md, Regel 1). Die Pakete aus [Inkrement 3](../70-umsetzung/inkrement-3.md#mogliche-weitere-pakete) gehören ebenfalls hierher.
 
 | Nr. | Eintrag | Quelle | Stand | Bemerkung |
 |---|---|---|---|---|
-| BL-01 | **Website zur Rückverfolgbarkeit auf GitHub Pages:** Anforderungen, Use Cases, CRUD-Matrix und Rückverfolgbarkeit samt den **interaktiven Prototypen** auf einer eigenen, öffentlich erreichbaren Website; zeigt die Idee des Tracings. | Q-INT-01-79, Q-INT-01-85, Q-INT-01-86, Q-INT-01-87, Q-INT-01-88, A-48, ADR-0010 | **umgesetzt** | Variante D, erzeugt mit `tools/website.py`, bereitgestellt über `.github/workflows/website.yml` (ADR-0010). Ohne wortgetreues Interview-Protokoll, Aussagen anonymisiert, Datenschutzprüfung vor jeder Bereitstellung. Offen: F-29 (Repository öffentlich). Ergänzt: Bildschirmfotos und Prototyp-Stellen automatisch der Spur zugeordnet, Prüfung in `trace.py`, Navigation für iPhone, iPad und Mac (ADR-0010 Punkte 4–7, ⚠️ A-49); offen: Prototypen selbst auf die Website. |
-| BL-02 | **Kontakte führen:** lokaler Kontakt im Vorhaben; bestehenden Kontakt aus dem Adressbuch **verlinken**; lokalen Kontakt **ins Adressbuch überführen** (nur in diese Richtung). Pflichtangabe mindestens Vorname oder Spitzname (wie Apple Kontakte). Vorhabenübergreifende und wichtige Kontakte. Analog zu den Erinnerungen (UC-12, ADR-0008), aber nicht gleich. | Q-INT-01-80, FA-KON-01 bis FA-KON-04 | später | Wird zu UC-05 «Kontakt einem Vorhaben zuordnen» ausgearbeitet; offen F-28. |
+| BL-01 | **Website zur Rückverfolgbarkeit auf GitHub Pages:** Anforderungen, Use Cases, CRUD-Matrix und Rückverfolgbarkeit samt den **interaktiven Prototypen** auf einer eigenen, öffentlich erreichbaren Website; zeigt die Idee des Tracings. | Q-INT-01-79, Q-INT-01-85, Q-INT-01-86, Q-INT-01-87, Q-INT-01-88, A-48, ADR-0010 | **umgesetzt** | Variante D, erzeugt mit `tools/website.py`, bereitgestellt über `.github/workflows/website.yml` (ADR-0010). Ohne wortgetreues Interview-Protokoll, Aussagen anonymisiert, Datenschutzprüfung vor jeder Bereitstellung. Offen: F-29 (Repository öffentlich). Ergänzt: Bildschirmfotos und Prototyp-Stellen automatisch der Spur zugeordnet, Prüfung in `trace.py`, Navigation für iPhone, iPad und Mac (ADR-0010 Punkte 4–7, ⚠️ A-62); offen: Prototypen selbst auf die Website. |
+| BL-02 | **Kontakte führen:** lokaler Kontakt im Vorhaben; bestehenden Kontakt aus dem Adressbuch **verlinken**; lokalen Kontakt **ins Adressbuch überführen** (nur in diese Richtung). Pflichtangabe mindestens Vorname oder Spitzname (wie Apple Kontakte). Vorhabenübergreifende und wichtige Kontakte. Analog zu den Erinnerungen (UC-12, ADR-0008), aber nicht gleich. | Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, FA-KON-01 bis FA-KON-14 | **spezifiziert (Entwurf)** | [UC-05](../20-use-cases/UC-05-kontakt-zuordnen.md), [ADR-0011](../40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md), [Inkrement 4](../70-umsetzung/inkrement-4.md); wartet auf Freigabe. Variante B mit Schalter gewählt ([Mockups](https://claude.ai/artifact/FM8B46rNTCNM63TaCYQRYu)). Offen F-28, F-33 bis F-37. |
 | BL-03 | **Abgleich zwischen Geräten** (Mac, iPad, iPhone): jetzt ohne bezahltes Apple-Konto über einen gemeinsamen Ordner in iCloud Drive, später auf CloudKit überführbar. [Details unten](#bl-03-abgleich-zwischen-geraten). | Q-INT-01-82 bis Q-INT-01-84, Q-INT-01-99, Q-INT-01-100, NFA-DAT-01, NFA-DAT-02 | **umgesetzt** | Weg 4 gewählt (Q-INT-01-100), UC-16 v1.0 freigegeben und umgesetzt (Q-INT-01-102); Test auf den eigenen Geräten offen. [Umsetzung](../70-umsetzung/abgleich.md) |
 | BL-04 | Überblick: Zustand, Fortschritt, Sortierung, Sammelansichten | UC-11 | vorgeschlagen | |
 | BL-05 | Abschliessen und Archiv | UC-09, F-22 | vorgeschlagen | |
@@ -18,6 +18,8 @@ version: 0.2
 | BL-07 | Dokumente, Mail, Projektordner | UC-06, UC-07 | vorgeschlagen | |
 | BL-08 | Arbeitszeit einplanen | UC-03 | in BL-06 enthalten | Arbeitsblöcke sind Teil der Terminverwaltung (Q-INT-01-81). |
 | BL-09 | Verteilung: TestFlight, App Store, In-App-Käufe | F-23, RB-ORG-04 | vorgeschlagen | |
+| BL-10 | **Personen-Übersicht** über alle Vorhaben (Idee aus dem Mockup «Variante C»): wer ist wo in welcher Rolle beteiligt. | Q-INT-01-91, F-32 | Idee | Jetzt nicht vorgesehen. |
+| BL-11 | **Siri-Vorschläge für Kontakte:** Fremde Apps können die Vorschläge von Siri (z. B. aus Mails) nach heutigem Wissen nicht lesen; bestätigte Vorschläge stehen im Adressbuch und erscheinen schon in der Suche (UC-05). Idee: Hinweis in der Suche «Siri-Vorschläge zuerst in Kontakte bestätigen». | Q-INT-01-98, FA-KON-05 | Idee | Vor Umsetzung spezifizieren und freigeben; Schnittstelle bei neuen Betriebssystem-Versionen erneut prüfen. |
 
 ## BL-03: Abgleich zwischen Geräten
 
@@ -71,7 +73,7 @@ Bei der Umstellung liest die App den Ordner ein letztes Mal, führt zusammen und
 
 ### Vorgehen, sobald entschieden
 
-1. ✅ Spezifikation als Entwurf (22.12.2026): UC-16, Regeln für Konflikte (A-63, A-64, F-38), ADR-0012, A-05 bestätigt, Speicherformat 4 mit Migration (im ADR beschrieben). F-38 bis F-40 beantwortet (Q-INT-01-101).
+1. ✅ Spezifikation als Entwurf (22.12.2026): UC-16, Regeln für Konflikte (A-63, A-64, F-38), ADR-0012, A-05 bestätigt, Speicherformat mit Migration (im ADR beschrieben; nach dem Zusammenführen mit den Kontakten Version 5). F-38 bis F-40 beantwortet (Q-INT-01-101).
 2. ~~Spike~~ zum iCloud-Drive-Ordner ([Spike 02](../../spikes/02-icloud-ordner/README.md)): vom Auftraggeber ausgelassen (Q-INT-01-102).
 3. ✅ Gebaut (22.12.2026): Kern mit Tests, App mit Ordnerwahl ([Umsetzung](../70-umsetzung/abgleich.md)). **← Ausprobieren durch den Auftraggeber**
 4. Später mit Abo: Umsetzung «CloudKit» ergänzen und einmal übernehmen.

@@ -1,11 +1,11 @@
 ---
-status: Freigegeben
-version: 1.0
+status: Entwurf
+version: 1.1
 ---
 
 # UC-16: Datenstand zwischen Geräten abgleichen
 
-> **Status: Freigegeben 2026-12-22, v1.0** (Freigabe zur Umsetzung durch den Auftraggeber, B-90 / Q-INT-01-102; ohne Test des Spikes) · v0.2: Erweiterungen 7c und 7d nach Q-INT-01-101 · Notation nach Cockburn (Fully Dressed) · Grundlage: Q-INT-01-100 (Weg 4 gewählt), Q-INT-01-99 (ohne Abo, feingranular, stabil, später umstellbar) · Technischer Weg: [ADR-0012](../40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md)
+> **Status: Entwurf, v1.1** (Änderung von v1.0: Kontakte und Beteiligungen werden mit abgeglichen, folgt aus NFA-DAT-02 nach dem Zusammenführen mit UC-05; «nicht mehr im Adressbuch» gilt je Gerät; wartet auf Freigabe) · v1.0 freigegeben 2026-12-22 (B-90 / Q-INT-01-102; ohne Test des Spikes) · v0.2: Erweiterungen 7c und 7d nach Q-INT-01-101 · Notation nach Cockburn (Fully Dressed) · Grundlage: Q-INT-01-100 (Weg 4 gewählt), Q-INT-01-99 (ohne Abo, feingranular, stabil, später umstellbar) · Technischer Weg: [ADR-0012](../40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md)
 
 | | |
 |---|---|
@@ -113,5 +113,5 @@ version: 1.0
 |---|---|
 | Quellen | Q-INT-01-99, Q-INT-01-100, Q-INT-01-101, Q-INT-01-102 |
 | Anforderungen | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06, NFA-DAT-01, NFA-DAT-02, NFA-DAT-03, NFA-DAT-04, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 |
-| Datenmodell | DM-Gerät, DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin |
+| Datenmodell | DM-Gerät, DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin, DM-Kontakt, DM-Beteiligung |
 | Annahmen | A-63, A-64, A-65, A-66, A-67, A-68, A-70 |

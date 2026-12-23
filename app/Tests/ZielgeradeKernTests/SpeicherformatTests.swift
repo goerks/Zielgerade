@@ -66,6 +66,27 @@ struct SpeicherformatTests {
         #expect(try Speicherformat.lesen(Speicherformat.schreiben(vorhaben)) == vorhaben)
     }
 
+    @Test("NFA-DAT-03: Formatversion 3 wird auf Version 4 migriert – keine Kontakte, keine Beteiligungen (UC-05)")
+    func migrationV3nachV4() throws {
+        let stand = try Speicherformat.lesenMitKontakten(beispiel("format-v3"))
+        #expect(stand.kontakte.isEmpty)
+        #expect(stand.vorhaben.allSatisfy { $0.beteiligungen.isEmpty })
+        let neu = try Speicherformat.schreiben(stand.vorhaben, kontakte: stand.kontakte)
+        #expect(try JSONDecoder().decode(Speicherformat.Kopf.self, from: neu).formatVersion == Speicherformat.aktuelleVersion)
+        #expect(try Speicherformat.lesen(neu) == stand.vorhaben)
+    }
+
+    @Test("NFA-DAT-03: Formatversion 4 mit Kontakten und Beteiligungen, Rundlauf (UC-05, FA-KON-06)")
+    func formatV4() throws {
+        let stand = try Speicherformat.lesenMitKontakten(beispiel("format-v4"))
+        #expect(stand.kontakte.map(\.herkunft) == [.lokal, .verlinkt])
+        #expect(stand.kontakte.map(\.name) == ["Lea Muster", "Beispiel Bau"])
+        #expect(stand.kontakte[1].adressbuchKennung == "adr-1" && stand.kontakte[1].nichtImAdressbuch)
+        #expect(stand.vorhaben[0].beteiligungen.map(\.rolle) == ["Architektin", nil])
+        let wieder = try Speicherformat.lesenMitKontakten(Speicherformat.schreiben(stand.vorhaben, kontakte: stand.kontakte))
+        #expect(wieder.vorhaben == stand.vorhaben && wieder.kontakte == stand.kontakte)
+    }
+
     @Test("NFA-DAT-03: Schreiben und wieder Lesen ergibt denselben Bestand")
     func rundlauf() throws {
         let original = try Speicherformat.lesen(beispiel("format-v1"))

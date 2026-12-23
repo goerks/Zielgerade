@@ -70,6 +70,10 @@ Jeder Vorschlag wird erst nach Ihrer Auswahl zur Anforderung.
 | P-8 | Auf Mac und iPad **zweispaltig**: Liste links, Vorhaben rechts | Bessere Nutzung grosser Bildschirme |
 | P-9 | **Archiv** abgeschlossener Vorhaben mit kurzem Rückblick (UC-09) | Lernen für das nächste Vorhaben |
 
+## Kontakte: drei Varianten (Q-INT-01-90)
+
+Klickbare Mockups im Artifact [Zielgerade – Kontakte: Varianten](https://claude.ai/artifact/FM8B46rNTCNM63TaCYQRYu) (Wegwerf-Prototyp, nicht im Repository): A Plus-Menü wie bei Erinnerungen, B eine Suche für alles, C Personen über alle Vorhaben. Offene Fragen F-28, F-30 bis F-32.
+
 ## Styling-Varianten
 
 | Variante | Farbwelt | App-Symbol | Wirkung |

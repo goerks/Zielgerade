@@ -8,10 +8,12 @@ import Observation
 public final class Bestand {
     /// Neueste zuerst. Sortieren nach Kritikalität usw. folgt mit UC-11 (nicht in Inkrement 1).
     public private(set) var vorhaben: [Vorhaben] = []
+    /// Alle Kontakte, unabhängig von den Vorhaben (FA-KON-06); nur in Zielgerade geführte und verlinkte.
+    public private(set) var kontakte: [Kontakt] = []
     /// Gesetzt, wenn der gespeicherte Bestand nicht gelesen werden konnte. Dann wird nichts überschrieben.
     public private(set) var ladefehler: Speicherfehler?
 
-    /// Buchhaltung des Abgleichs: Gerät, Stempel, Löschvermerke (UC-16, Speicherformat 4).
+    /// Buchhaltung des Abgleichs: Gerät, Stempel, Löschvermerke (UC-16, Speicherformat 5).
     public private(set) var stempel: Stempelbuch
     /// Das Stempelbuch ist neu (erster Start oder Migration) und noch nicht gespeichert.
     var stempelUngesichert = false
@@ -24,18 +26,23 @@ public final class Bestand {
     /// Wird nach jeder eigenen Änderung aufgerufen, z. B. um den Abgleich anzustossen (A-65). Nicht nach dem Zusammenführen.
     @ObservationIgnored public var nachAenderung: (@MainActor () -> Void)?
 
+    /// Zugang zum Adressbuch (UC-05, ADR-0011); `nil`, wo es keines gibt.
+    public let adressbuch: (any Adressbuch)?
+
     /// - Parameter geraetename: Name dieses Geräts, falls es zum ersten Mal am Abgleich teilnimmt (z. B. «iPhone»).
-    public init(speicher: any Speicher, erinnerungen: (any Erinnerungsquelle)? = nil, geraetename: String = "Gerät",
-                uhrzeit: @escaping @Sendable () -> Date = { Date() }) {
+    public init(speicher: any Speicher, erinnerungen: (any Erinnerungsquelle)? = nil, adressbuch: (any Adressbuch)? = nil,
+                geraetename: String = "Gerät", uhrzeit: @escaping @Sendable () -> Date = { Date() }) {
         self.speicher = speicher
         self.erinnerungen = erinnerungen
+        self.adressbuch = adressbuch
         self.uhrzeit = uhrzeit
         let neuesGeraet = Geraet(kennung: Geraet.neueKennung(), name: geraetename)
         stempel = Stempelbuch(geraet: neuesGeraet)
         do {
             if let daten = try speicher.laden() {
                 let gelesen = try Speicherformat.lesenMitStempeln(daten, neuesGeraet: neuesGeraet)
-                vorhaben = gelesen.vorhaben
+                vorhaben = gelesen.daten.vorhaben
+                kontakte = gelesen.daten.kontakte
                 stempel = gelesen.stempel
                 stempelUngesichert = gelesen.migriert
             } else {
@@ -81,21 +88,28 @@ public final class Bestand {
         try uebernehmen(neu)
     }
 
-    func uebernehmen(_ neu: [Vorhaben]) throws {
+    /// Vorhaben und Kontakte liegen in einem Dokument und werden in einem Schritt gesichert.
+    func uebernehmen(_ neu: [Vorhaben], kontakte neueKontakte: [Kontakt]? = nil) throws {
         if ladefehler != nil { throw Speicherfehler.schreibschutz }
+        let alleKontakte = neueKontakte ?? kontakte
+        let neueDaten = Bestandsdaten(vorhaben: neu, kontakte: alleKontakte)
         var buch = stempel
         do {
-            try buch.erfassen(alt: vorhaben, neu: neu, jetzt: uhrzeit())  // UC-16: geänderte Attribute stempeln
+            try buch.erfassen(alt: daten, neu: neueDaten, jetzt: uhrzeit())  // UC-16: geänderte Attribute stempeln
         } catch {
             throw Speicherfehler.schreiben(String(describing: error))
         }
-        try sichern(neu, buch)
+        try sichern(neueDaten, buch)
         nachAenderung?()
     }
 
-    func sichern(_ neu: [Vorhaben], _ buch: Stempelbuch) throws(Speicherfehler) {
-        try speicher.sichern(Speicherformat.schreiben(neu, stempel: buch))
-        vorhaben = neu
+    /// Vorhaben und Kontakte zusammen, wie sie abgeglichen werden (UC-16).
+    var daten: Bestandsdaten { Bestandsdaten(vorhaben: vorhaben, kontakte: kontakte) }
+
+    func sichern(_ neu: Bestandsdaten, _ buch: Stempelbuch) throws(Speicherfehler) {
+        try speicher.sichern(Speicherformat.schreiben(neu.vorhaben, kontakte: neu.kontakte, stempel: buch))
+        vorhaben = neu.vorhaben
+        kontakte = neu.kontakte
         stempel = buch
         stempelUngesichert = false
     }

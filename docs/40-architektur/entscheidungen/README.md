@@ -17,6 +17,7 @@ Nummern werden nie wiederverwendet. Wird eine Entscheidung abgelöst, erhält si
 | [0008](0008-verknuepfung-mit-erinnerungen.md) | Verknüpfung von Aufgaben mit Apple Erinnerungen | Entwurf (vorgeschlagen) |
 | [0009](0009-navigation-und-bearbeiten-je-geraet.md) | Navigation und Bearbeiten je Gerät | Entwurf (vorgeschlagen) |
 | [0010](0010-oeffentliche-website.md) | Öffentliche Projekt-Website aus der Spezifikation | Entwurf (vorgeschlagen) |
-| [0011](0012-abgleich-ueber-geraetebuecher.md) | Abgleich über Gerätebücher in einem selbst gewählten iCloud-Drive-Ordner, später CloudKit | Entwurf (vorgeschlagen) |
+| [0011](0011-verknuepfung-mit-kontakten.md) | Verknüpfung von Kontakten mit dem Adressbuch | Entwurf (vorgeschlagen) |
+| [0012](0012-abgleich-ueber-geraetebuecher.md) | Abgleich über Gerätebücher in einem selbst gewählten iCloud-Drive-Ordner, später CloudKit | Entwurf (vorgeschlagen) |
 
 Vorlage: [vorlage.md](vorlage.md)
