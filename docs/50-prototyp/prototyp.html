@@ -1242,6 +1242,12 @@ const SPEC = {
 "s": "bestätigt (Freigabe Inkrement 4, Q-INT-01-97)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
+"A-62": {
+"k": "Annahme",
+"x": "Zuordnung der Bildschirmfotos: Ein Foto der UI-Tests heisst `<Kennung>-<Schritt>-<Beschreibung>` (z. B. `UC12-1b-suche` → UC-12, Schritt 1b; `UC01-a-abgebrochen` → Schritt *a). Reine Ziffern (`UC01-1-leer`) sind nur die Reihenfolge der Fotos im Test, kein Schritt. Zum Foto gehören zusätzlich die Kennungen, die sein UI-Test im Kommentar und in den Prüfmeldungen nennt, und die Kennungen in der Zeile seines Schritts.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
 "F-01": {
 "k": "Offene Frage",
 "x": "Wie soll die Unterstützung beim Beschreiben des Ziels aussehen: Leitfragen, Beispiele, eine Vorlage, Apple-KI auf dem Gerät?",
@@ -2364,6 +2370,48 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-04-aufgabe-erledigen.md#erweiterungen"
 },
+"UC-05.1": {
+"k": "UC-05 Hauptszenario, Schritt 1",
+"x": "Der Nutzer will dem Vorhaben einen Kontakt hinzufügen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.2": {
+"k": "UC-05 Hauptszenario, Schritt 2",
+"x": "Das System zeigt eine Suche über zwei Gruppen: «In Zielgerade (andere Vorhaben)» und «Adressbuch». Kontakte, die dem Vorhaben schon zugeordnet sind, erscheinen nicht (FA-KON-05).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.3": {
+"k": "UC-05 Hauptszenario, Schritt 3",
+"x": "Der Nutzer gibt ein Stichwort ein.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.4": {
+"k": "UC-05 Hauptszenario, Schritt 4",
+"x": "Das System zeigt in beiden Gruppen nur die passenden Kontakte und bietet an, die Eingabe als neuen Kontakt anzulegen. ⚠️ Annahme A-56: Verhalten der Suche.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.5": {
+"k": "UC-05 Hauptszenario, Schritt 5",
+"x": "Der Nutzer wählt einen Kontakt der Gruppe «Adressbuch».",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.6": {
+"k": "UC-05 Hauptszenario, Schritt 6",
+"x": "Das System verlinkt den Kontakt und ordnet ihn dem Vorhaben zu; die Rolle ist noch leer (FA-KON-02, ⚠️ Annahme A-57). Vom Adressbuch merkt es sich nur die Kennung und den Anzeigenamen (⚠️ Annahmen A-49, A-54).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
+"UC-05.7": {
+"k": "UC-05 Hauptszenario, Schritt 7",
+"x": "Das System zeigt den Kontakt unter «Kontakte» des Vorhabens, als verlinkt gekennzeichnet.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#hauptszenario-kontakt-aus-dem-adressbuch-verlinken"
+},
 "UC-05.2a": {
 "k": "UC-05 Erweiterung 2a",
 "x": "Das System darf noch nicht auf das Adressbuch zugreifen",
@@ -2814,6 +2862,30 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-08-vorhaben-bearbeiten.md#erweiterungen"
 },
+"UC-12.1": {
+"k": "UC-12 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt bei einer lokalen Aufgabe, sie in Apple Erinnerungen zu führen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
+},
+"UC-12.2": {
+"k": "UC-12 Hauptszenario, Schritt 2",
+"x": "Das System legt in der Liste des Vorhabens in Erinnerungen eine Erinnerung mit allen Angaben der Aufgabe an (siehe Datenvariationen) und vermerkt darin einen Rückverweis auf die Aufgabe. Gibt es die Liste noch nicht, legt das System sie an. ⚠️ Annahme A-33: Name der Liste und Zeitpunkt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
+},
+"UC-12.3": {
+"k": "UC-12 Hauptszenario, Schritt 3",
+"x": "Erst wenn die Erinnerung gespeichert ist, ersetzt das System die lokale Aufgabe durch die Verknüpfung, am selben Platz in der Liste (NFA-DAT-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
+},
+"UC-12.4": {
+"k": "UC-12 Hauptszenario, Schritt 4",
+"x": "Das System zeigt die Aufgabe als Erinnerung gekennzeichnet an, mit dem Namen der Liste (FA-AUF-08).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md#hauptszenario-lokale-aufgabe-zur-erinnerung-machen"
+},
 "UC-12.1a": {
 "k": "UC-12 Erweiterung 1a",
 "x": "Der Nutzer wählt bei einer Erinnerung, sie nur im Vorhaben zu führen",
@@ -3072,6 +3144,18 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-13-aufgabe-bearbeiten.md#erweiterungen"
 },
+"UC-14.1": {
+"k": "UC-14 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt bei einer lokalen Aufgabe, sie zu entfernen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#hauptszenario-lokale-aufgabe-entfernen"
+},
+"UC-14.2": {
+"k": "UC-14 Hauptszenario, Schritt 2",
+"x": "Das System entfernt die Aufgabe ohne Rückfrage (FA-AUF-13) und bietet kurz an, das Entfernen rückgängig zu machen. ⚠️ Annahme A-42.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#hauptszenario-lokale-aufgabe-entfernen"
+},
 "UC-14.1a": {
 "k": "UC-14 Erweiterung 1a",
 "x": "Die Aufgabe ist eine Erinnerung",
@@ -3137,6 +3221,30 @@ const SPEC = {
 "x": "Das System stellt die Aufgabe mit allen Angaben am selben Platz wieder her.",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-14-aufgabe-entfernen.md#erweiterungen"
+},
+"UC-15.1": {
+"k": "UC-15 Hauptszenario, Schritt 1",
+"x": "Der Nutzer wählt einen Termin zum Bearbeiten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
+},
+"UC-15.2": {
+"k": "UC-15 Hauptszenario, Schritt 2",
+"x": "Das System zeigt Bezeichnung und Beginn (Datum und Zeit) mit ihren aktuellen Werten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
+},
+"UC-15.3": {
+"k": "UC-15 Hauptszenario, Schritt 3",
+"x": "Der Nutzer ändert eine oder beide Angaben.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
+},
+"UC-15.4": {
+"k": "UC-15 Hauptszenario, Schritt 4",
+"x": "Das System prüft, dass Bezeichnung und Beginn vorhanden sind (A-13), speichert und ordnet den Termin zeitlich ein (UC-02.6).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#hauptszenario-termin-bearbeiten"
 },
 "UC-15.1a": {
 "k": "UC-15 Erweiterung 1a",
