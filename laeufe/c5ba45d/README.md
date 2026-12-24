@@ -2,8 +2,16 @@
 
 Branch: claude/zealous-volta-0ds9rn · Lauf: https://github.com/goerks/Zielgerade/actions/runs/51665528212
 
+- iphone: cancelled
 - mac: failure
 
+![iphone-1-leer.png](iphone-1-leer.png)
+![iphone-2-aufgabe.png](iphone-2-aufgabe.png)
+![iphone-2-detail.png](iphone-2-detail.png)
+![iphone-2-liste.png](iphone-2-liste.png)
+![iphone-2-neu.png](iphone-2-neu.png)
+![iphone-2-termin.png](iphone-2-termin.png)
+![iphone-3-detail-dunkel.png](iphone-3-detail-dunkel.png)
 ![mac-ui/mac-ADR0009-geruest_0_4E2BBC9F-72F7-4AF3-BF10-BE75EE85F5E7.png](mac-ui/mac-ADR0009-geruest_0_4E2BBC9F-72F7-4AF3-BF10-BE75EE85F5E7.png)
 ![mac-ui/mac-ADR0009-seitenleiste-gewaehlt_0_E926748F-55CE-4B51-AD4E-F81650932FF3.png](mac-ui/mac-ADR0009-seitenleiste-gewaehlt_0_E926748F-55CE-4B51-AD4E-F81650932FF3.png)
 ![mac-ui/mac-UC01-1-leer_0_0CF48743-49AD-4514-B835-BDDBC3823C9C.png](mac-ui/mac-UC01-1-leer_0_0CF48743-49AD-4514-B835-BDDBC3823C9C.png)
