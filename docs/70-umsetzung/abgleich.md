@@ -5,7 +5,7 @@ version: 0.2
 
 # Abgleich zwischen Geräten (UC-16)
 
-> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: mit main zusammengeführt; Kontakte werden mit abgeglichen; Speicherformat 5) · Umsetzung von [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.1 (Entwurf: Kontakte) auf v1.0 (freigegeben 2026-12-22, Q-INT-01-102) nach [ADR-0012](../40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md). Gebaut für iPhone, iPad und Mac; **Test auf den eigenen Geräten durch den Auftraggeber offen.**
+> **Status: Entwurf** · Version 0.2 (gegenüber v0.1: mit main zusammengeführt; Kontakte werden mit abgeglichen; Speicherformat 5) · Umsetzung von [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.1 (freigegeben 2026-12-24, Q-INT-01-103; v1.0 freigegeben 2026-12-22, Q-INT-01-102) nach [ADR-0012](../40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md). Gebaut für iPhone, iPad und Mac; **Test auf den eigenen Geräten durch den Auftraggeber offen.**
 
 ## Umfang
 

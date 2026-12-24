@@ -414,3 +414,11 @@ Der Auftraggeber will den Spike nicht testen. Der Agent soll den Abgleich für a
 ## B-91 · Agent (gekürzt)
 
 B-90 als Q-INT-01-102 aufgenommen und als Freigabe von UC-16 v1.0 zur Umsetzung gewertet (mit FA-ABG-01 bis FA-ABG-06, NFA-DAT-02, NFA-DAT-05 bis NFA-DAT-07, A-63 bis A-70). Der Spike entfällt; das Risiko beim Nachladen unter iOS wird beim Ausprobieren auf den eigenen Geräten geprüft. Umsetzung im Kern (Zusammenführen pro Attribut, Speicherformat 4) mit Tests unter Linux, in der App die Ordnerwahl, die Ansicht «Abgleich» und die Auslöser.
+
+## B-92 · Auftraggeber · Offene Branches, Merge
+
+Der Auftraggeber fragt nach den offenen Branches und welche sich ohne Risiko mergen lassen. Der veraltete Prototyp-PR soll geschlossen werden. UC-16 v1.1 (Kontakte im Abgleich) ist freigegeben; umsetzen und den Abgleich direkt mergen. Prüfen will er es später auf den eigenen Geräten.
+
+## B-93 · Agent (gekürzt)
+
+PR zum Spec-Explorer geschlossen (überholt durch die Website). B-92 als Q-INT-01-103 aufgenommen: UC-16 v1.1 freigegeben, Abgleich nach main gemergt.

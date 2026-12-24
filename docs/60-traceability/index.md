@@ -12,9 +12,9 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 102 | – |
+| Quellen (Interview) | 103 | – |
 | Anforderungen | 103 | 37 Entwurf, 66 Freigegeben |
-| Use Cases | 16 | 14 Entwurf, 2 Freigegeben |
+| Use Cases | 16 | 13 Entwurf, 3 Freigegeben |
 | Entitäten | 12 | – |
 | Annahmen | 70 | 44 bestätigt, 1 bestätigt,, 25 offen |
 | Offene Fragen | 40 | 7 beantwortet, 13 beantwortet:, 18 offen, 2 teilweise |
@@ -234,7 +234,8 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-99 | FA-ABG-03, FA-ABG-05, FA-ABG-06, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
 | Q-INT-01-100 | FA-ABG-01, FA-ABG-02, FA-ABG-04, NFA-DAT-02 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md, 90-vorgehen/konventionen.md |
 | Q-INT-01-101 | FA-ABG-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 90-vorgehen/backlog.md |
-| Q-INT-01-102 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 20-use-cases/index.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-102 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
+| Q-INT-01-103 | – | 20-use-cases/UC-16-datenstand-abgleichen.md, 20-use-cases/index.md, 70-umsetzung/abgleich.md, 70-umsetzung/uebergabe.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 

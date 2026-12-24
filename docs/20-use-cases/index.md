@@ -6,7 +6,7 @@ version: 0.3
 # Use Cases – Übersicht
 
 > **Status: Entwurf** · Notation nach Alistair Cockburn, *Writing Effective Use Cases* ([Vorlage](vorlage.md)).
-> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07), für Inkrement 2 UC-12 (Q-INT-01-60) und für Kontakte UC-05 (Q-INT-01-90, Q-INT-01-91, Entwurf). UC-16 (Abgleich) ist ausgearbeitet; v1.0 freigegeben (Q-INT-01-102), v1.1 (Kontakte) als Entwurf. Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
+> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07), für Inkrement 2 UC-12 (Q-INT-01-60) und für Kontakte UC-05 (Q-INT-01-90, Q-INT-01-91, Entwurf). UC-16 (Abgleich) ist ausgearbeitet und in v1.1 freigegeben (Q-INT-01-103). Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
 
 ## Diagramm
 
@@ -79,7 +79,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | UC-13 | [Aufgabe bearbeiten](UC-13-aufgabe-bearbeiten.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-12 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
 | UC-14 | [Aufgabe entfernen](UC-14-aufgabe-entfernen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-05, FA-AUF-13, FA-AUF-14 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
 | UC-15 | [Termin bearbeiten oder entfernen](UC-15-termin-bearbeiten-entfernen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-TER-01, FA-TER-06 | Entwurf |
-| UC-16 | [Datenstand zwischen Geräten abgleichen](UC-16-datenstand-abgleichen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | Entwurf (v1.1; v1.0 freigegeben) |
+| UC-16 | [Datenstand zwischen Geräten abgleichen](UC-16-datenstand-abgleichen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | Freigegeben (v1.1) |
 
 Nicht-funktionale Anforderungen und Randbedingungen gelten für alle Use Cases und sind in den ausgearbeiteten Use Cases unter *Rückverfolgbarkeit* aufgeführt.
 
