@@ -5,7 +5,7 @@ version: 0.6
 
 # Datenmodell (fachlich) – zugleich Glossar
 
-> **Status: Entwurf** · Version 0.6 (gegenüber v0.5: Kontakt mit einzelnen Angaben und Kennung im Adressbuch; Beteiligung je Vorhaben; UC-05, Q-INT-01-91) · Version 0.5 (gegenüber v0.4: Vorhaben mit Beschreibung und Regel für die Bezeichnung; gelöste Verknüpfungen; B-48) · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> **Status: Entwurf** · Version 0.7 (gegenüber v0.6: Gerät, Angaben für den Abgleich mit Änderungsstempel und Löschvermerk, auch für Kontakte; Aufgabe mit Erfassungszeitpunkt; B-86) · Version 0.6 (gegenüber v0.5: Kontakt mit einzelnen Angaben und Kennung im Adressbuch; Beteiligung je Vorhaben; UC-05, Q-INT-01-91) · Version 0.5 (gegenüber v0.4: Vorhaben mit Beschreibung und Regel für die Bezeichnung; gelöste Verknüpfungen; B-48) · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
 > Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
 > Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
 
@@ -82,6 +82,11 @@ classDiagram
         Aufzählung speicherort
         Link pfad
     }
+    class Geraet["Gerät"] {
+        Kennung kennung
+        Text name
+        DatumZeit zuletztAbgeglichen ?
+    }
 
     Vorhaben "1" *-- "0..*" Abschlusskriterium : wird abgeschlossen, wenn
     Vorhaben "1" *-- "0..*" Aufgabe : umfasst
@@ -95,6 +100,7 @@ classDiagram
     Vorhaben "1" *-- "0..*" Dokumentverweis
     Vorhaben "1" *-- "0..*" Mailverweis
     Vorhaben "1" *-- "0..1" Projektordner
+    Geraet "1" --> "0..*" Vorhaben : gleicht ab
 ```
 
 Eckpunkte (Oberbegriff im Glossar) sind **Aufgabe**, **Frist** und **Termin**.
@@ -248,3 +254,30 @@ Ein Ordner für die Dokumente eines Vorhabens, den die App verwalten kann.
 | pfad | Link | Ort des Ordners. | FA-DOK-02 |
 
 Verwendet in: UC-07.
+
+### DM-Gerät
+
+Ein Gerät (iPhone, iPad, Mac), auf dem Zielgerade installiert ist und das am Abgleich teilnimmt (UC-16). Jedes Gerät führt im Abgleichsordner eine eigene Datei, sein **Gerätebuch**.
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| kennung | Kennung | Eindeutige Kennung der Installation; wird beim ersten Abgleich erzeugt und bleibt beim Neuinstallieren nach sieben Tagen erhalten, solange die App nicht gelöscht wird. Teil jedes Änderungsstempels. | FA-ABG-01, ⚠️ A-63 |
+| name | Text | Name, unter dem das Gerät im Stand des Abgleichs erscheint, z. B. «iPhone». | FA-ABG-05 |
+| zuletztAbgeglichen | DatumZeit? | Wann das Gerät zuletzt sein Gerätebuch geschrieben hat. | FA-ABG-05, ⚠️ A-66 |
+
+Nur auf dem eigenen Gerät gespeichert (nicht abgeglichen): der gewählte Abgleichsordner (dauerhafter Zugriff) und welche Gerätebücher zuletzt gelesen wurden.
+
+Verwendet in: UC-16.
+
+## Angaben für den Abgleich
+
+Diese Angaben sind Buchhaltung für den Abgleich (UC-16, ADR-0012). Der Nutzer sieht sie nicht; sie gelten für alle abgeglichenen Entitäten (heute DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin und DM-Kontakt; DM-Beteiligung als Attribut des Vorhabens). Ob ein verlinkter Kontakt im Adressbuch fehlt (DM-Kontakt.nichtImAdressbuch), wird nicht abgeglichen: Die Kennung im Adressbuch kann je Gerät verschieden sein.
+
+| Angabe | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| Kennung | Kennung | Jeder Eintrag hat schon heute eine eindeutige Kennung. Über sie werden Einträge verschiedener Geräte einander zugeordnet; später wird sie der Name des CloudKit-Datensatzes. | FA-ABG-03, NFA-DAT-07 |
+| Änderungsstempel | Stempel (Zeit, Zähler, Gerät) | Pro **Attribut**: wann und auf welchem Gerät die Angabe zuletzt geändert wurde. Beim Zusammenführen gilt pro Attribut der spätere Stempel. | FA-ABG-03, ⚠️ A-63, A-64 |
+| Löschvermerk | Kennung, Art, Stempel | Bleibt nach dem Entfernen eines Eintrags stehen, damit er nicht von einem anderen Gerät zurückkommt. Löschvermerke werden aufbewahrt (bei wenigen Vorhaben pro Jahr unkritisch, NFA-MEN-01). | FA-ABG-04 |
+| angelegt (alle) | Stempel | Stempel der Erfassung; ordnet Aufgaben ohne Fälligkeitsdatum und die übrigen untergeordneten Einträge (ersetzt die Position in der gespeicherten Liste), Vorhaben neueste zuerst. | FA-ABG-03, ⚠️ A-69 |
+
+Zusammenführen: Ein Eintrag, den nur ein Gerät kennt, wird übernommen. Kennen ihn beide, wird jedes Attribut einzeln verglichen. Mehrfachwerte (gelöste Erinnerungen) werden vereinigt. Die abgeleiteten Grössen (Stand, Zustand, Fortschritt) werden nach dem Zusammenführen neu berechnet und nie abgeglichen.

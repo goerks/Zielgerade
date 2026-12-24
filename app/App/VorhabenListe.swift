@@ -5,7 +5,9 @@ import ZielgeradeKern
 /// auf dem iPhone ordnet SwiftUI daraus einen Stapel (Liste → Vorhaben) an (A-46).
 struct VorhabenListe: View {
     @Environment(Bestand.self) private var bestand
+    @Environment(Abgleich.self) private var abgleich
     @Environment(\.horizontalSizeClass) private var groesse
+    @State private var abgleichZeigen = false
     @State private var auswahl: Vorhaben.ID?
     @State private var neuesVorhaben = false
     @State private var startAngewandt = false
@@ -28,6 +30,15 @@ struct VorhabenListe: View {
                         .keyboardShortcut("n", modifiers: [.command, .shift])  // A-47: ⇧⌘N
                         .accessibilityIdentifier("neuesVorhaben")
                     }
+                    // UC-16: Abgleich einrichten und Stand sehen (FA-ABG-05).
+                    ToolbarItem(placement: abgleichPlatz) {
+                        Button {
+                            abgleichZeigen = true
+                        } label: {
+                            AbgleichSymbol(abgleich: abgleich)
+                        }
+                        .accessibilityIdentifier("abgleich")
+                    }
                 }
                 #if os(macOS)
                 .navigationSplitViewColumnWidth(min: 220, ideal: 270, max: 360)
@@ -46,6 +57,10 @@ struct VorhabenListe: View {
                 ContentUnavailableView("Kein Vorhaben gewählt", systemImage: "sidebar.left",
                                        description: Text(bestand.vorhaben.isEmpty ? "Legen Sie Ihr erstes Vorhaben an." : "Wählen Sie ein Vorhaben in der Seitenleiste."))
             }
+        }
+        .sheet(isPresented: $abgleichZeigen) {
+            AbgleichAnsicht(abgleich: abgleich)
+                .blattUmgebung(bestand)
         }
         .sheet(isPresented: $neuesVorhaben) {
             // UC-01.5: nach dem Speichern zeigt das System das Vorhaben an.
@@ -93,7 +108,7 @@ struct VorhabenListe: View {
                     Section(gruppe.titel) {
                         ForEach(gruppe.vorhaben) { vorhaben in
                             NavigationLink(value: vorhaben.id) {
-                                VorhabenZeile(vorhaben: vorhaben)
+                                VorhabenZeile(vorhaben: vorhaben, doppelt: doppelt.contains(vorhaben.id))
                             }
                             .accessibilityIdentifier("vorhaben.\(vorhaben.bezeichnung)")
                         }
@@ -104,6 +119,17 @@ struct VorhabenListe: View {
             .listStyle(.sidebar)
             #endif
         }
+    }
+
+    /// UC-16.4a, A-67: nach dem Abgleich mehrfach vorkommende Bezeichnungen.
+    private var doppelt: Set<Vorhaben.ID> { bestand.doppelteBezeichnungen }
+
+    private var abgleichPlatz: ToolbarItemPlacement {
+        #if os(iOS)
+        .topBarLeading
+        #else
+        .automatic
+        #endif
     }
 
     private func startansichtAnwenden() {
@@ -121,6 +147,8 @@ struct VorhabenListe: View {
 
 struct VorhabenZeile: View {
     let vorhaben: Vorhaben
+    /// Bezeichnung kommt nach dem Abgleich mehrfach vor (UC-16.4a, A-67).
+    var doppelt = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -131,6 +159,9 @@ struct VorhabenZeile: View {
                 vorhaben.kritikalitaet.chip
                 if vorhaben.zielOffen {
                     Chip(text: "Ziel noch offen", farbe: .alpenAkzent)
+                }
+                if doppelt {
+                    Chip(text: "Bezeichnung doppelt", symbol: "exclamationmark.triangle", farbe: .orange)
                 }
             }
             if let ziel = vorhaben.ziel {

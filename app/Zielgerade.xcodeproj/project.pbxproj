@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		042FAF421BB094C4219F01C1 /* KontaktKarte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639CAEECCB9E1A0DB2B1578D /* KontaktKarte.swift */; };
+		0B196836487D01A6D5ADFD3F /* AbgleichAnsicht.swift in Sources */ = {isa = PBXBuildFile; fileRef = 626C517E988AF30312886217 /* AbgleichAnsicht.swift */; };
 		0BA9C60F941D62F8FDCA0D8A /* KontakteAbschnitt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9008B9CD0ECCF9E20E1FBE53 /* KontakteAbschnitt.swift */; };
 		14DDDEFE0C56939F888F4DD6 /* VorhabenDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E274FC643E3EC9585D07365 /* VorhabenDetail.swift */; };
 		2A1D4AC49EE6C6EA28CD1A77 /* ErinnerungVerlinken.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2EFDD9261A15645E1E255F9 /* ErinnerungVerlinken.swift */; };
@@ -21,9 +22,13 @@
 		4CB922201B1A1A2EF5752A2B /* UITestBasis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FD75E7C59E6CCB43F68F61 /* UITestBasis.swift */; };
 		5345946A2F6351AF4720EE8B /* KontaktFormular.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6DC363329A0B851811BACB2 /* KontaktFormular.swift */; };
 		5A62CC967C99B3EE976200A8 /* AppUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137832EF457527416902CEBD /* AppUITests.swift */; };
+		645F04D56D5C16AABB0CF468 /* AbgleichUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8D8F6CB865EE2A1FCED44DB /* AbgleichUITests.swift */; };
+		663C57CC47794752477D3BDF /* OrdnerAblage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBDF9404935C54F9D9EA34B /* OrdnerAblage.swift */; };
 		6868CF5828798BF2192425A9 /* ZielgeradeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 193C0EED71AF1F8F0B3FE144 /* ZielgeradeApp.swift */; };
+		68AE486041F8DF97F492D001 /* AbgleichUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8D8F6CB865EE2A1FCED44DB /* AbgleichUITests.swift */; };
 		6943B19BA51607E4B748FF5F /* UITestBasis.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36FD75E7C59E6CCB43F68F61 /* UITestBasis.swift */; };
 		6A847DFD7A00C86C6B18BCD5 /* NeuesVorhabenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29801E1BA1368A2BAF861609 /* NeuesVorhabenView.swift */; };
+		6D66D3B33934AF8F00D2833E /* OrdnerAblage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBDF9404935C54F9D9EA34B /* OrdnerAblage.swift */; };
 		6E7128DC98D648B07D6D5563 /* KontaktFormular.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6DC363329A0B851811BACB2 /* KontaktFormular.swift */; };
 		70829E92C35AF47A2B80C359 /* EckpunktErfassen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A396D7C4302206CA2707710C /* EckpunktErfassen.swift */; };
 		75B213311D9C2711290B6D26 /* EckpunktErfassen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A396D7C4302206CA2707710C /* EckpunktErfassen.swift */; };
@@ -44,6 +49,7 @@
 		C160C8FA7F540FFC6C327D9C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 41376CB0597576DD14E27070 /* Assets.xcassets */; };
 		C1B71F8119E9A50069CF8A8A /* KontaktKarte.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639CAEECCB9E1A0DB2B1578D /* KontaktKarte.swift */; };
 		C549B3B7271E2BC151ED64C8 /* EventKitErinnerungen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 341CA7F6D3315F311138F699 /* EventKitErinnerungen.swift */; };
+		D1C0DC76B187D3BD93E645A1 /* AbgleichAnsicht.swift in Sources */ = {isa = PBXBuildFile; fileRef = 626C517E988AF30312886217 /* AbgleichAnsicht.swift */; };
 		D3BFDAA3FA1E750BFF2FB599 /* ErinnerungenUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF51304B8F19797F518F575F /* ErinnerungenUITests.swift */; };
 		DC83708F4283EA93318AC966 /* Inspektor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D66637A36BDDF24FDBFA15 /* Inspektor.swift */; };
 		EA9F8A6D48E8C252531212B6 /* VorhabenListe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1109BAF2A638C83CC0FC616B /* VorhabenListe.swift */; };
@@ -85,6 +91,7 @@
 		36FD75E7C59E6CCB43F68F61 /* UITestBasis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestBasis.swift; sourceTree = "<group>"; };
 		41376CB0597576DD14E27070 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		57821A05D02AFBEE5365E699 /* Inkrement3UITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inkrement3UITests.swift; sourceTree = "<group>"; };
+		626C517E988AF30312886217 /* AbgleichAnsicht.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AbgleichAnsicht.swift; sourceTree = "<group>"; };
 		639CAEECCB9E1A0DB2B1578D /* KontaktKarte.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KontaktKarte.swift; sourceTree = "<group>"; };
 		70A13E2004515CC60901CAC6 /* Gestaltung.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gestaltung.swift; sourceTree = "<group>"; };
 		9008B9CD0ECCF9E20E1FBE53 /* KontakteAbschnitt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KontakteAbschnitt.swift; sourceTree = "<group>"; };
@@ -92,11 +99,13 @@
 		A396D7C4302206CA2707710C /* EckpunktErfassen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EckpunktErfassen.swift; sourceTree = "<group>"; };
 		A4430F67A92B24E87C325F79 /* Inkrement4KontakteUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inkrement4KontakteUITests.swift; sourceTree = "<group>"; };
 		ADC3E34DA5961607A34C1ED9 /* ZielgeradeMacUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZielgeradeMacUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AEBDF9404935C54F9D9EA34B /* OrdnerAblage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdnerAblage.swift; sourceTree = "<group>"; };
 		BF51304B8F19797F518F575F /* ErinnerungenUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErinnerungenUITests.swift; sourceTree = "<group>"; };
 		CFE64DDE834682FC8169D312 /* ContactsAdressbuch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactsAdressbuch.swift; sourceTree = "<group>"; };
 		D5D66637A36BDDF24FDBFA15 /* Inspektor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inspektor.swift; sourceTree = "<group>"; };
 		D6DC363329A0B851811BACB2 /* KontaktFormular.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KontaktFormular.swift; sourceTree = "<group>"; };
 		E5C969D57C72396722E5489C /* ZielgeradeIOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ZielgeradeIOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E8D8F6CB865EE2A1FCED44DB /* AbgleichUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AbgleichUITests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -133,6 +142,7 @@
 		8F8387C651449C4C7C8043E7 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				626C517E988AF30312886217 /* AbgleichAnsicht.swift */,
 				41376CB0597576DD14E27070 /* Assets.xcassets */,
 				CFE64DDE834682FC8169D312 /* ContactsAdressbuch.swift */,
 				1663A0FEB8B5D808EBEE12DC /* Demo.swift */,
@@ -146,6 +156,7 @@
 				639CAEECCB9E1A0DB2B1578D /* KontaktKarte.swift */,
 				1A9F68702D170532D358DFDC /* KontaktSuche.swift */,
 				29801E1BA1368A2BAF861609 /* NeuesVorhabenView.swift */,
+				AEBDF9404935C54F9D9EA34B /* OrdnerAblage.swift */,
 				2E274FC643E3EC9585D07365 /* VorhabenDetail.swift */,
 				1109BAF2A638C83CC0FC616B /* VorhabenListe.swift */,
 				193C0EED71AF1F8F0B3FE144 /* ZielgeradeApp.swift */,
@@ -174,6 +185,7 @@
 		F2E33080CE7213021FB0C009 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
+				E8D8F6CB865EE2A1FCED44DB /* AbgleichUITests.swift */,
 				137832EF457527416902CEBD /* AppUITests.swift */,
 				BF51304B8F19797F518F575F /* ErinnerungenUITests.swift */,
 				57821A05D02AFBEE5365E699 /* Inkrement3UITests.swift */,
@@ -340,6 +352,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0B196836487D01A6D5ADFD3F /* AbgleichAnsicht.swift in Sources */,
 				30E1701FC33734188F674AB5 /* ContactsAdressbuch.swift in Sources */,
 				351C0D8FD1BD8B26802E4D78 /* Demo.swift in Sources */,
 				70829E92C35AF47A2B80C359 /* EckpunktErfassen.swift in Sources */,
@@ -352,6 +365,7 @@
 				EFCFDB1F6D2872E14C25F9C7 /* KontaktSuche.swift in Sources */,
 				BA0CE0160E3A9091B234DD44 /* KontakteAbschnitt.swift in Sources */,
 				91A1B24806833FC41038F4B3 /* NeuesVorhabenView.swift in Sources */,
+				6D66D3B33934AF8F00D2833E /* OrdnerAblage.swift in Sources */,
 				14DDDEFE0C56939F888F4DD6 /* VorhabenDetail.swift in Sources */,
 				33F658D58EAA0F294BD2C002 /* VorhabenListe.swift in Sources */,
 				6868CF5828798BF2192425A9 /* ZielgeradeApp.swift in Sources */,
@@ -362,6 +376,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				645F04D56D5C16AABB0CF468 /* AbgleichUITests.swift in Sources */,
 				5A62CC967C99B3EE976200A8 /* AppUITests.swift in Sources */,
 				995948DCC6C9701C2DB07681 /* ErinnerungenUITests.swift in Sources */,
 				9A01B27FAD2938A0044D3B01 /* Inkrement3UITests.swift in Sources */,
@@ -374,6 +389,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				68AE486041F8DF97F492D001 /* AbgleichUITests.swift in Sources */,
 				FA1861ED613D52D854B25EF7 /* AppUITests.swift in Sources */,
 				D3BFDAA3FA1E750BFF2FB599 /* ErinnerungenUITests.swift in Sources */,
 				B46B5ECAFAA9D5A437027795 /* Inkrement3UITests.swift in Sources */,
@@ -386,6 +402,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D1C0DC76B187D3BD93E645A1 /* AbgleichAnsicht.swift in Sources */,
 				A799ABD7BD19E3C2B29E27B2 /* ContactsAdressbuch.swift in Sources */,
 				BE04E35A049F1EB088BC45EF /* Demo.swift in Sources */,
 				75B213311D9C2711290B6D26 /* EckpunktErfassen.swift in Sources */,
@@ -398,6 +415,7 @@
 				F5B4239AD82935926AE48885 /* KontaktSuche.swift in Sources */,
 				0BA9C60F941D62F8FDCA0D8A /* KontakteAbschnitt.swift in Sources */,
 				6A847DFD7A00C86C6B18BCD5 /* NeuesVorhabenView.swift in Sources */,
+				663C57CC47794752477D3BDF /* OrdnerAblage.swift in Sources */,
 				82C0C682BA8BD70AE3A12F43 /* VorhabenDetail.swift in Sources */,
 				EA9F8A6D48E8C252531212B6 /* VorhabenListe.swift in Sources */,
 				465FE8CA89ABAFCF91013596 /* ZielgeradeApp.swift in Sources */,
@@ -514,11 +532,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/Zielgerade.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = YES;
 				ENABLE_RESOURCE_ACCESS_CONTACTS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				INFOPLIST_FILE = "App/Info-Mac.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -650,11 +669,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/Zielgerade.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_RESOURCE_ACCESS_CALENDARS = YES;
 				ENABLE_RESOURCE_ACCESS_CONTACTS = YES;
-				ENABLE_USER_SELECTED_FILES = readonly;
+				ENABLE_USER_SELECTED_FILES = readwrite;
 				INFOPLIST_FILE = "App/Info-Mac.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				LD_RUNPATH_SEARCH_PATHS = (

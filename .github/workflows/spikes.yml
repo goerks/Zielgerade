@@ -1,0 +1,42 @@
+# Baut Spikes mit App-Teil auf macOS, damit sie sich auf den eigenen Geräten ohne Fehler öffnen und starten lassen.
+# Spike-Code ist Wegwerf-Code (CLAUDE.md Regel 1); geprüft wird nur, dass er kompiliert.
+name: Spikes
+
+on:
+  pull_request:
+    paths:
+      - "spikes/02-icloud-ordner/**"
+      - ".github/workflows/spikes.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  spike-02:
+    name: Spike 02 bauen (${{ matrix.ziel }})
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        ziel: [mac, ios]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projekt passt zu project.yml?
+        if: matrix.ziel == 'mac'
+        run: |
+          brew install xcodegen >/dev/null
+          cd spikes/02-icloud-ordner
+          xcodegen generate --quiet
+          git diff --stat --exit-code -- SpikeICloudOrdner.xcodeproj Mac || echo "::warning::Projekt weicht von project.yml ab (andere XcodeGen-Version?)"
+      - name: Bauen
+        run: |
+          cd spikes/02-icloud-ordner
+          if [ "${{ matrix.ziel }}" = mac ]; then
+            xcodebuild build -project SpikeICloudOrdner.xcodeproj -scheme SpikeOrdnerMac -destination "platform=macOS" CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= | tail -20
+          else
+            xcodebuild build -project SpikeICloudOrdner.xcodeproj -scheme SpikeOrdnerIOS -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO | tail -20
+          fi
+          exit ${PIPESTATUS[0]}

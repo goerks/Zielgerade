@@ -6,7 +6,7 @@ version: 0.3
 # Use Cases – Übersicht
 
 > **Status: Entwurf** · Notation nach Alistair Cockburn, *Writing Effective Use Cases* ([Vorlage](vorlage.md)).
-> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07), für Inkrement 2 UC-12 (Q-INT-01-60) und für Kontakte UC-05 (Q-INT-01-90, Q-INT-01-91, Entwurf). Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
+> Ausgearbeitet sind die zwei wichtigsten Use Cases (★, Auswahl siehe ⚠️ A-07), für Inkrement 2 UC-12 (Q-INT-01-60) und für Kontakte UC-05 (Q-INT-01-90, Q-INT-01-91, Entwurf). UC-16 (Abgleich) ist ausgearbeitet und in v1.1 freigegeben (Q-INT-01-103). Die übrigen sind **identifiziert**, aber noch nicht ausgearbeitet.
 
 ## Diagramm
 
@@ -30,6 +30,7 @@ flowchart LR
         uc13(["★ UC-13 Aufgabe bearbeiten"])
         uc14(["★ UC-14 Aufgabe entfernen"])
         uc15(["★ UC-15 Termin bearbeiten oder entfernen"])
+        uc16(["★ UC-16 Datenstand zwischen Geräten abgleichen"])
     end
 
     kalender["🗓 Apple Kalender"]
@@ -37,8 +38,9 @@ flowchart LR
     adressbuch["📇 Adressbuch"]
     mail["✉️ Apple Mail"]
     ablage["📁 iCloud Drive / OneDrive"]
+    abgleich["☁️ Abgleichsordner in iCloud Drive"]
 
-    nutzer --- uc01 & uc02 & uc03 & uc04 & uc05 & uc06 & uc07 & uc08 & uc09 & uc10 & uc11 & uc12 & uc13 & uc14 & uc15
+    nutzer --- uc01 & uc02 & uc03 & uc04 & uc05 & uc06 & uc07 & uc08 & uc09 & uc10 & uc11 & uc12 & uc13 & uc14 & uc15 & uc16
     uc01 -. "danach" .-> uc02
     uc10 -. "⚠️ A-02" .- erinnerungen
     uc12 --- erinnerungen
@@ -50,6 +52,7 @@ flowchart LR
     uc10 -. "F-19" .- mail
     uc06 --- ablage
     uc07 --- ablage
+    uc16 --- abgleich
 
     classDef wichtig fill:#fff4d6,stroke:#d08a00,stroke-width:2px
     class uc01,uc02,uc04,uc05,uc08,uc12,uc13,uc14 wichtig
@@ -76,6 +79,7 @@ Gestrichelte Linien mit ⚠️ stehen für Anbindungen, die auf einer Annahme be
 | UC-13 | [Aufgabe bearbeiten](UC-13-aufgabe-bearbeiten.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-12 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
 | UC-14 | [Aufgabe entfernen](UC-14-aufgabe-entfernen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-AUF-05, FA-AUF-13, FA-AUF-14 | Entwurf (v1.1, redaktionell; v1.0 freigegeben) |
 | UC-15 | [Termin bearbeiten oder entfernen](UC-15-termin-bearbeiten-entfernen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-TER-01, FA-TER-06 | Entwurf |
+| UC-16 | [Datenstand zwischen Geräten abgleichen](UC-16-datenstand-abgleichen.md) | 🌊 Benutzerziel | ★ ausgearbeitet | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | Freigegeben (v1.1) |
 
 Nicht-funktionale Anforderungen und Randbedingungen gelten für alle Use Cases und sind in den ausgearbeiteten Use Cases unter *Rückverfolgbarkeit* aufgeführt.
 

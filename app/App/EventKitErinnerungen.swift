@@ -26,6 +26,11 @@ final class EventKitErinnerungen: Erinnerungsquelle {
         if let kennung, let vorhanden = store.calendar(withIdentifier: kennung) {
             return (vorhanden.calendarIdentifier, vorhanden.title)
         }
+        // Die Kennung einer Liste kann auf einem anderen Gerät anders lauten (Abgleich, UC-16): bekannte Liste mit gleichem
+        // Namen verwenden, statt eine zweite anzulegen.
+        if kennung != nil, let gleichnamig = store.calendars(for: .reminder).first(where: { $0.title == name && $0.allowsContentModifications }) {
+            return (gleichnamig.calendarIdentifier, gleichnamig.title)
+        }
         let neu = EKCalendar(for: .reminder, eventStore: store)
         neu.title = name
         // Dieselbe Quelle wie die Standardliste (iCloud oder «Auf meinem Gerät»), sonst die erste passende.
@@ -113,6 +118,37 @@ final class EventKitErinnerungen: Erinnerungsquelle {
     }
 
     /// UC-08.7a (A-45)
+    func listeZusammenlegen(von: String, nach: String) async throws(Erinnerungsfehler) {
+        guard hatZugriff else { throw .keinZugriff }
+        guard von != nach, let quelle = store.calendar(withIdentifier: von), let ziel = store.calendar(withIdentifier: nach) else { return }
+        let inQuelle = await kennungen(in: quelle)
+        do {
+            for kennung in inQuelle {
+                guard let erinnerung = store.calendarItem(withIdentifier: kennung) as? EKReminder else { continue }
+                erinnerung.calendar = ziel
+                try store.save(erinnerung, commit: false)
+            }
+            try store.commit()
+            // Nur löschen, wenn wirklich nichts mehr darin liegt (UC-16.7d3).
+            if await kennungen(in: quelle).isEmpty {
+                try store.removeCalendar(quelle, commit: true)
+            }
+        } catch {
+            store.reset()
+            throw .erinnerungen(error.localizedDescription)
+        }
+    }
+
+    /// Kennungen aller Erinnerungen einer Liste.
+    private func kennungen(in liste: EKCalendar) async -> [String] {
+        let praedikat = store.predicateForReminders(in: [liste])
+        return await withCheckedContinuation { (fortsetzung: CheckedContinuation<[String], Never>) in
+            store.fetchReminders(matching: praedikat) { @Sendable erinnerungen in
+                fortsetzung.resume(returning: (erinnerungen ?? []).map(\.calendarItemIdentifier))
+            }
+        }
+    }
+
     func listeUmbenennen(kennung: String, name: String) throws(Erinnerungsfehler) {
         guard hatZugriff else { throw .keinZugriff }
         guard let liste = store.calendar(withIdentifier: kennung) else { throw .nichtGefunden }

@@ -73,7 +73,7 @@ def collect(base: str) -> dict:
 
     rel = "docs/00-quellen/interview-verdichtet.md"
     for h, c in table_rows(DOCS / "00-quellen" / "interview-verdichtet.md"):
-        if re.fullmatch(r"Q-INT-\d{2}-\d{2}", c[0]):
+        if re.fullmatch(r"Q-INT-\d{2}-\d{2,3}", c[0]):
             put(c[0], f"Aussage aus dem Interview ({c[2]})", c[1], rel, h)
 
     rel = "docs/20-use-cases/index.md"

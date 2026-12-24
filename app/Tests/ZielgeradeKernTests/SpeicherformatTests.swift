@@ -72,7 +72,7 @@ struct SpeicherformatTests {
         #expect(stand.kontakte.isEmpty)
         #expect(stand.vorhaben.allSatisfy { $0.beteiligungen.isEmpty })
         let neu = try Speicherformat.schreiben(stand.vorhaben, kontakte: stand.kontakte)
-        #expect(try JSONDecoder().decode(Speicherformat.Kopf.self, from: neu).formatVersion == 4)
+        #expect(try JSONDecoder().decode(Speicherformat.Kopf.self, from: neu).formatVersion == Speicherformat.aktuelleVersion)
         #expect(try Speicherformat.lesen(neu) == stand.vorhaben)
     }
 
