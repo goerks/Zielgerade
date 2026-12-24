@@ -157,3 +157,4 @@ version: 0.2
 | Q-INT-01-107 | Das Logbuch **verbindet die bestehenden Artefakte** so, dass es bei der Ausarbeitung hilft. Wie Erwähnung und Verlinkung aussehen, ist offen; dazu **zwei bis vier Varianten** als interaktiver Prototyp. | B-94 |
 | Q-INT-01-108 | **Lokale Kontakte**, die noch in **anderen Vorhaben** erwähnt oder verlinkt sind, lassen sich **nicht löschen**, ausser nach einer **ausdrücklichen Bestätigung**. | B-94 |
 | Q-INT-01-109 | Für das Logbuch gilt **Variante A** (Formular mit Feldern) als Grundlage, **ergänzt um die Vorschläge** aus Variante C (erkannte Kontakte und Aufgaben, nur als Angebot). Das soll **umgesetzt** werden. | B-96 |
+| Q-INT-01-110 | **Freigabe Inkrement 5 (Logbuch):** UC-17, UC-05 v1.1, FA-LOG-01 bis FA-LOG-11, die geänderte FA-KON-16 und die Annahmen A-71 bis A-79; die **Umsetzung** startet. | B-98 |

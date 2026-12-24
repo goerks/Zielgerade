@@ -67,7 +67,7 @@ nav:
       - UC-13 Aufgabe bearbeiten: 20-use-cases/UC-13-aufgabe-bearbeiten.md
       - UC-14 Aufgabe entfernen: 20-use-cases/UC-14-aufgabe-entfernen.md
       - UC-15 Termin bearbeiten oder entfernen: 20-use-cases/UC-15-termin-bearbeiten-entfernen.md
-      - UC-17 Logbuch führen (Entwurf): 20-use-cases/UC-17-logbuch-fuehren.md
+      - UC-17 Logbuch führen: 20-use-cases/UC-17-logbuch-fuehren.md
       - Vorlage: 20-use-cases/vorlage.md
   - Datenmodell:
       - Datenmodell: 30-datenmodell/datenmodell.md

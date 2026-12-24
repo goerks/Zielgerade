@@ -12,14 +12,14 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 109 | – |
-| Anforderungen | 114 | 49 Entwurf, 65 Freigegeben |
-| Use Cases | 17 | 15 Entwurf, 2 Freigegeben |
+| Quellen (Interview) | 110 | – |
+| Anforderungen | 114 | 37 Entwurf, 77 Freigegeben |
+| Use Cases | 17 | 13 Entwurf, 4 Freigegeben |
 | Entitäten | 13 | – |
-| Annahmen | 79 | 44 bestätigt, 1 bestätigt,, 34 offen |
-| Offene Fragen | 49 | 8 beantwortet, 13 beantwortet:, 18 offen, 8 offen;, 2 teilweise |
+| Annahmen | 79 | 53 bestätigt, 1 bestätigt,, 25 offen |
+| Offene Fragen | 49 | 14 beantwortet, 13 beantwortet:, 18 offen, 2 offen;, 2 teilweise |
 
-**Prüfung:** 0 Fehler · 1 Warnungen · 1 Hinweise
+**Prüfung:** 0 Fehler · 12 Warnungen · 1 Hinweise
 
 ## Anforderung → Quelle → Use Case → Datenmodell
 
@@ -81,7 +81,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-KON-13 | Freigegeben | Q-INT-01-91, A-54 | UC-05 | DM-Kontakt |
 | FA-KON-14 | Freigegeben | Q-INT-01-91, A-55 | UC-05 | – |
 | FA-KON-15 | Freigegeben | Q-INT-01-92, A-59 | UC-05 | – |
-| FA-KON-16 | Entwurf (Änderung der freigegebenen Fassung, Q-INT-01-108) | Q-INT-01-95, Q-INT-01-108, A-60, A-79 | UC-05 | DM-Logbucheintrag |
+| FA-KON-16 | Freigegeben | Q-INT-01-95, Q-INT-01-108, A-60, A-79 | UC-05 | DM-Logbucheintrag |
 | FA-KON-17 | Freigegeben | Q-INT-01-96, A-61 | UC-05 | – |
 | FA-DOK-01 | Entwurf | Q-INT-01-02, Q-INT-01-07 | UC-06 | DM-Dokumentverweis |
 | FA-DOK-02 | Entwurf | Q-INT-01-07 | UC-07 | DM-Projektordner |
@@ -98,17 +98,17 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-ABG-04 | Freigegeben | Q-INT-01-100, Q-INT-01-101 | UC-16 | DM-Gerät |
 | FA-ABG-05 | Freigegeben | Q-INT-01-99, A-66 | UC-16 | DM-Gerät |
 | FA-ABG-06 | Freigegeben | Q-INT-01-99, A-66 | UC-16 | – |
-| FA-LOG-01 | Entwurf | Q-INT-01-104, A-71 | UC-17 | DM-Logbucheintrag |
-| FA-LOG-02 | Entwurf | Q-INT-01-104, A-72 | UC-17 | DM-Logbucheintrag |
-| FA-LOG-03 | Entwurf | Q-INT-01-105, A-73 | UC-17 | DM-Logbucheintrag |
-| FA-LOG-04 | Entwurf | Q-INT-01-106 | UC-17 | DM-Logbucheintrag |
-| FA-LOG-05 | Entwurf | Q-INT-01-106, A-74 | UC-17 | DM-Logbucheintrag |
-| FA-LOG-06 | Entwurf | Q-INT-01-107, A-75 | UC-17 | DM-Logbucheintrag |
-| FA-LOG-07 | Entwurf | Q-INT-01-106, Q-INT-01-107 | UC-17 | – |
-| FA-LOG-08 | Entwurf | A-76 | UC-17 | – |
-| FA-LOG-09 | Entwurf | Q-INT-01-109, A-77 | UC-17 | – |
-| FA-LOG-10 | Entwurf | Q-INT-01-109, A-77 | UC-17 | – |
-| FA-LOG-11 | Entwurf | Q-INT-01-100, A-78 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-01 | Freigegeben | Q-INT-01-104, A-71 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-02 | Freigegeben | Q-INT-01-104, A-72 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-03 | Freigegeben | Q-INT-01-105, A-73 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-04 | Freigegeben | Q-INT-01-106 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-05 | Freigegeben | Q-INT-01-106, A-74 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-06 | Freigegeben | Q-INT-01-107, A-75 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-07 | Freigegeben | Q-INT-01-106, Q-INT-01-107 | UC-17 | – |
+| FA-LOG-08 | Freigegeben | A-76 | UC-17 | – |
+| FA-LOG-09 | Freigegeben | Q-INT-01-109, A-77 | UC-17 | – |
+| FA-LOG-10 | Freigegeben | Q-INT-01-109, A-77 | UC-17 | – |
+| FA-LOG-11 | Freigegeben | Q-INT-01-100, A-78 | UC-17 | DM-Logbucheintrag |
 | NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-05, UC-12, UC-17 | – |
 | NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12, UC-17 | – |
 | NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12, UC-17 | – |
@@ -253,6 +253,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-107 | FA-LOG-06, FA-LOG-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md, 90-vorgehen/backlog.md |
 | Q-INT-01-108 | FA-KON-16 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 50-prototyp/index.md, 70-umsetzung/inkrement-5.md |
 | Q-INT-01-109 | FA-LOG-09, FA-LOG-10 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md, 70-umsetzung/inkrement-5.md, 90-vorgehen/backlog.md |
+| Q-INT-01-110 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -350,15 +351,15 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-68 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 70-umsetzung/abgleich.md |
 | A-69 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
 | A-70 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 00-quellen/interview-anonymisiert.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
-| A-71 | offen | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
-| A-72 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
-| A-73 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
-| A-74 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md |
-| A-75 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/glossar.md, 70-umsetzung/inkrement-5.md |
-| A-76 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
-| A-77 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 70-umsetzung/inkrement-5.md |
-| A-78 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/crud-matrix.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
-| A-79 | offen | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/crud-matrix.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-71 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 00-quellen/interview-anonymisiert.md, 00-quellen/interview-verdichtet.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-72 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-73 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-74 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md |
+| A-75 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/glossar.md, 70-umsetzung/inkrement-5.md |
+| A-76 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-77 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 70-umsetzung/inkrement-5.md |
+| A-78 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/crud-matrix.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-79 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 00-quellen/interview-anonymisiert.md, 00-quellen/interview-verdichtet.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/crud-matrix.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
 
 ## Anforderung → Screens (Bildschirmfotos der UI-Tests, Prototyp-Stellen)
 
@@ -366,7 +367,7 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 
 | | direkt | nur über Use Case | ohne Screen |
 |---|---|---|---|
-| Freigegebene FA (50) | 25 | 25 | 0 |
+| Freigegebene FA (62) | 26 | 25 | 11 |
 | Alle FA (84) | 33 | 32 | 19 |
 
 | Anforderung | Status | direkt | über Use Case |
@@ -427,7 +428,7 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-KON-13 | Freigegeben | – | 16 Screens |
 | FA-KON-14 | Freigegeben | – | 16 Screens |
 | FA-KON-15 | Freigegeben | Foto UC05-h-ergaenzt, Foto UC05-h-karte | 14 Screens |
-| FA-KON-16 | Entwurf (Änderung der freigegebenen Fassung, Q-INT-01-108) | Foto UC05-i-rueckfrage | 15 Screens |
+| FA-KON-16 | Freigegeben | Foto UC05-i-rueckfrage | 15 Screens |
 | FA-KON-17 | Freigegeben | – | 16 Screens |
 | FA-DOK-01 | Entwurf | – | – |
 | FA-DOK-02 | Entwurf | – | – |
@@ -444,17 +445,17 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-ABG-04 | Freigegeben | – | 1 Screens |
 | FA-ABG-05 | Freigegeben | – | 1 Screens |
 | FA-ABG-06 | Freigegeben | – | 1 Screens |
-| FA-LOG-01 | Entwurf | – | – |
-| FA-LOG-02 | Entwurf | – | – |
-| FA-LOG-03 | Entwurf | – | – |
-| FA-LOG-04 | Entwurf | – | – |
-| FA-LOG-05 | Entwurf | – | – |
-| FA-LOG-06 | Entwurf | – | – |
-| FA-LOG-07 | Entwurf | – | – |
-| FA-LOG-08 | Entwurf | – | – |
-| FA-LOG-09 | Entwurf | – | – |
-| FA-LOG-10 | Entwurf | – | – |
-| FA-LOG-11 | Entwurf | – | – |
+| FA-LOG-01 | Freigegeben | – | – |
+| FA-LOG-02 | Freigegeben | – | – |
+| FA-LOG-03 | Freigegeben | – | – |
+| FA-LOG-04 | Freigegeben | – | – |
+| FA-LOG-05 | Freigegeben | – | – |
+| FA-LOG-06 | Freigegeben | – | – |
+| FA-LOG-07 | Freigegeben | – | – |
+| FA-LOG-08 | Freigegeben | – | – |
+| FA-LOG-09 | Freigegeben | – | – |
+| FA-LOG-10 | Freigegeben | – | – |
+| FA-LOG-11 | Freigegeben | – | – |
 | NFA-BEN-01 | Freigegeben | – | – |
 | NFA-BEN-02 | Freigegeben | – | – |
 | NFA-BEN-03 | Freigegeben | – | – |
@@ -491,4 +492,15 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | Stufe | Ort | Befund |
 |---|---|---|
 | Warnung | Prototyp prototyp | Spec-Hinweise auf Schritte, die es nicht mehr gibt: UC-01.4a, UC-01.4a2, UC-01.6, UC-01.6a, UC-01.7, UC-01.7a, UC-01.8, UC-02.5a2, UC-02.5b1, UC-02.5b2, UC-02.7 |
+| Warnung | FA-LOG-01 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-02 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-03 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-04 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-05 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-06 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-07 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-08 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-09 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-10 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
+| Warnung | FA-LOG-11 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
 | Hinweis | Sperrliste | keine Sperrliste gesetzt (SPERRLISTE oder .sperrliste), Prüfung übersprungen |

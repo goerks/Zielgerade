@@ -438,3 +438,11 @@ Auf die Frage nach dem Favoriten empfiehlt der Agent Variante A (Formular mit Fe
 ## B-97 · Agent (gekürzt)
 
 B-96 als Q-INT-01-109 aufgenommen. Freigabe-Paket Inkrement 5 als Entwurf: UC-17, FA-LOG-01 bis FA-LOG-11, FA-KON-16 geändert (UC-05 v1.1), DM-Logbucheintrag, A-71 bis A-79. Produktcode folgt nach der Freigabe.
+
+## B-98 · Auftraggeber · Freigabe Logbuch
+
+Das Freigabe-Paket Inkrement 5 ist freigegeben: UC-17 v0.1, UC-05 v1.1, FA-LOG-01 bis FA-LOG-11, die geänderte FA-KON-16 und die Annahmen A-71 bis A-79.
+
+## B-99 · Agent (gekürzt)
+
+B-98 als Q-INT-01-110 aufgenommen: UC-17 v1.0 und UC-05 v1.1 freigegeben, Annahmen bestätigt. Die Umsetzung von Inkrement 5 startet.

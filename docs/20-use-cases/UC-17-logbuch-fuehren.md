@@ -1,11 +1,11 @@
 ---
-status: Entwurf
-version: 0.1
+status: Freigegeben
+version: 1.0
 ---
 
 # UC-17: Logbuch eines Vorhabens führen
 
-> **Status: Entwurf** · Version 0.1 · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante A (Formular mit Feldern), ergänzt um die Vorschläge aus Variante C (Q-INT-01-109), sowie Q-INT-01-104 bis Q-INT-01-108 · Mockup: [Logbuch-Varianten](../50-prototyp/index.md)
+> **Status: Freigegeben 2026-12-24, v1.0** (B-98 / Q-INT-01-110; inhaltlich gleich v0.1) · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante A (Formular mit Feldern), ergänzt um die Vorschläge aus Variante C (Q-INT-01-109), sowie Q-INT-01-104 bis Q-INT-01-108 · Mockup: [Logbuch-Varianten](../50-prototyp/index.md)
 
 | | |
 |---|---|
@@ -116,7 +116,7 @@ Der Nutzer will etwas Geschehenes festhalten, z. B. «Rückruf Elektriker» im V
 
 **Beispiele** (erfunden): Telefonat «Rückruf Elektriker» mit «Luca Beispiel», daraus die Erinnerung «Offerte Elektro prüfen», verknüpft mit dem Termin «Begehung vor Ort».
 
-## Umfang Inkrement 5 (Vorschlag)
+## Umfang Inkrement 5
 
 Eine Freigabe, zwei Schritte beim Bauen:
 
@@ -127,13 +127,13 @@ Eine Freigabe, zwei Schritte beim Bauen:
 
 ## Offene Punkte
 
-- F-42 bis F-49: Bis zur Antwort gelten die Annahmen A-71 bis A-79.
+- F-46 (Ereignisse im Verlauf) und F-47 (Mail- und Dokumentverweise) sind offen und nicht im Umfang. Die übrigen Fragen sind mit der Freigabe beantwortet (Q-INT-01-110).
 
 ## Rückverfolgbarkeit
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-104, Q-INT-01-105, Q-INT-01-106, Q-INT-01-107, Q-INT-01-108, Q-INT-01-109, Q-INT-01-66 |
+| Quellen | Q-INT-01-110, Q-INT-01-104, Q-INT-01-105, Q-INT-01-106, Q-INT-01-107, Q-INT-01-108, Q-INT-01-109, Q-INT-01-66 |
 | Anforderungen | FA-LOG-01, FA-LOG-02, FA-LOG-03, FA-LOG-04, FA-LOG-05, FA-LOG-06, FA-LOG-07, FA-LOG-08, FA-LOG-09, FA-LOG-10, FA-LOG-11, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01, NFA-DAT-02, NFA-DAT-04, RB-KI-01 |
 | Datenmodell | DM-Vorhaben, DM-Logbucheintrag, DM-Aufgabe, DM-Termin, DM-Kontakt, DM-Beteiligung |
 | Annahmen | A-71, A-72, A-73, A-74, A-75, A-76, A-77, A-78, A-79 |
