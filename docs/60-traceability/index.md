@@ -12,14 +12,14 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 98 | – |
+| Quellen (Interview) | 99 | – |
 | Anforderungen | 94 | 38 Entwurf, 56 Freigegeben |
 | Use Cases | 15 | 13 Entwurf, 2 Freigegeben |
 | Entitäten | 11 | – |
 | Annahmen | 62 | 35 bestätigt, 1 bestätigt,, 26 offen |
-| Offene Fragen | 37 | 7 beantwortet, 10 beantwortet:, 18 offen, 2 teilweise |
+| Offene Fragen | 46 | 7 beantwortet, 10 beantwortet:, 27 offen, 2 teilweise |
 
-**Prüfung:** 0 Fehler · 1 Warnungen · 0 Hinweise
+**Prüfung:** 0 Fehler · 1 Warnungen · 1 Hinweise
 
 ## Anforderung → Quelle → Use Case → Datenmodell
 
@@ -222,6 +222,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-96 | FA-KON-17 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md |
 | Q-INT-01-97 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md |
 | Q-INT-01-98 | – | 90-vorgehen/backlog.md |
+| Q-INT-01-99 | – | 10-anforderungen/annahmen-und-fragen.md, 50-prototyp/index.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -421,3 +422,4 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | Stufe | Ort | Befund |
 |---|---|---|
 | Warnung | Prototyp prototyp | Spec-Hinweise auf Schritte, die es nicht mehr gibt: UC-01.4a, UC-01.4a2, UC-01.6, UC-01.6a, UC-01.7, UC-01.7a, UC-01.8, UC-02.5a2, UC-02.5b1, UC-02.5b2, UC-02.7 |
+| Hinweis | Sperrliste | keine Sperrliste gesetzt (SPERRLISTE oder .sperrliste), Prüfung übersprungen |

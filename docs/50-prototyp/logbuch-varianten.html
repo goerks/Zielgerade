@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zielgerade – Logbuch: Varianten (Entwurf)</title>
+<meta name="claude:search" content="Klickbarer Wegwerf-Prototyp der App Zielgerade für ein Logbuch je Vorhaben in drei Varianten: A Formular mit Feldern, B Schreiben mit @ und #, C erst notieren und dann verknüpfen mit Vorschlägen. Einträge mit Titel und Beschreibung, erwähnte Kontakte, verknüpfte Aufgaben, Erinnerungen, Fristen und Termine, Aufgaben direkt aus dem Eintrag anlegen, Rückverweise bei Aufgaben und Kontakten, Schutz beim Löschen noch verwendeter Kontakte. UI-Prototyp, Mock-up, Variantenvergleich in einer iPhone-Ansicht mit fiktiven Daten.">
+<style>
+:root{
+  --accent:#D9542B; --orange:#F39A4A; --violet:#8E3B8A;
+  --grad:linear-gradient(135deg,#F39A4A,#D9542B 50%,#8E3B8A);
+  --bg:#FBF5F0; --surface:#FFFFFF; --surface-2:#F6EBE3; --text:#2A1D24; --text-2:#76616A; --line:#EFE1D7;
+  --danger:#D12F2F; --ok:#2E9B57; --sel:#FBE6DB; --link:#3B3A8F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;background:#E7E2DE;color:var(--text);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+button:disabled{cursor:default;opacity:.4}
+[hidden]{display:none!important}
+
+/* Steuerleiste */
+.ctrl{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px;background:#fff;border-bottom:1px solid #d9d2cc;font-size:12.5px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.brand .logo{width:22px;height:22px;border-radius:6px;background:var(--grad)}
+.draft{font-size:11.5px;font-weight:600;color:#8a4b00;background:#FFF1D6;border:1px solid #F1CF8F;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.seg{display:inline-flex;background:#F1ECE8;border-radius:8px;padding:2px}
+.seg button{padding:5px 11px;border-radius:6px;color:#4a3b42;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);color:var(--text);font-weight:600}
+.cbtn{border:1px solid #d9d2cc;border-radius:7px;padding:4px 10px;background:#fff;white-space:nowrap}
+.vinfo{flex:none;padding:6px 14px;font-size:12.5px;color:#5d4f56;background:#F7F3F0;border-bottom:1px solid #e4ddd8;line-height:1.4}
+.vinfo b{color:var(--text)}
+#stage{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:22px;padding:16px}
+.phone{flex:none;width:414px;max-height:860px;align-self:center;height:100%;border:11px solid #1c1a1d;border-radius:50px;background:#1c1a1d;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;border-radius:39px;font-size:16px}
+#side{flex:none;width:330px;align-self:center;max-height:100%;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:14px 16px;font-size:13px;line-height:1.45}
+#side h3{margin:0 0 6px;font-size:14px}
+#side h4{margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-2)}
+#side ol,#side ul{margin:0;padding-left:20px}
+#side li{margin:3px 0}
+#side table{border-collapse:collapse;width:100%;font-size:12px}
+#side td,#side th{padding:4px 6px 4px 0;border-top:1px solid #f0e8e2;vertical-align:top;text-align:left}
+#side code{background:#F1ECE8;border-radius:4px;padding:0 4px;font-size:12px}
+#sidebtn{display:none}
+@media (max-width:800px){
+  #stage{padding:0;gap:0}
+  .phone{width:100%;max-height:none;border:0;border-radius:0;box-shadow:none}
+  .screen{border-radius:0}
+  #side{position:fixed;inset:0;z-index:200;width:auto;border-radius:0;align-self:auto;padding-top:50px}
+  #side:not(.open){display:none}
+  #sidebtn{display:inline-block}
+  .ctrl{padding:6px 10px;gap:6px 8px}
+  .brand span.t{display:none}
+  .vinfo{font-size:12px;padding:5px 10px}
+}
+#sideclose{position:absolute;top:10px;right:12px;display:none}
+#side.open #sideclose{display:block}
+
+/* App */
+.nav{flex:none;display:flex;align-items:center;gap:8px;padding:12px 14px 6px;min-height:48px}
+.nav .back{color:var(--accent);font-size:16px;padding:6px 2px}
+.nav .ttl{flex:1;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .plus{width:34px;height:34px;border-radius:17px;background:var(--grad);color:#fff;font-size:24px;line-height:32px;text-align:center;font-weight:400}
+.h1{font-size:28px;font-weight:800;padding:2px 16px 8px;letter-spacing:-.01em}
+.tabs{flex:none;display:flex;margin:0 14px 8px;background:var(--surface-2);border-radius:10px;padding:2px}
+.tabs button{flex:1;text-align:center;padding:7px 4px;border-radius:8px;font-size:14px;color:var(--text-2)}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:2px 14px 24px;-webkit-overflow-scrolling:touch}
+.sec{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2);margin:16px 4px 6px;display:flex;align-items:center;gap:6px}
+.card{background:var(--surface);border-radius:14px;box-shadow:0 1px 2px rgba(60,30,20,.06);overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid var(--line);width:100%;min-height:46px}
+.row:first-child{border-top:0}
+.row .main{flex:1;min-width:0}
+.row .t{display:block;overflow:hidden;text-overflow:ellipsis}
+.row .s{display:block;font-size:12.5px;color:var(--text-2);margin-top:1px}
+.row .chev{color:#c9b9ae;font-size:18px}
+.cb{flex:none;width:23px;height:23px;border-radius:12px;border:2px solid #cdbcb1;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.cb.on{background:var(--ok);border-color:var(--ok)}
+.done .t{text-decoration:line-through;color:var(--text-2)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:1px 6px;background:var(--surface-2);color:var(--text-2);white-space:nowrap}
+.tag.rem{background:#E9E8FA;color:var(--link)}
+.tag.log{background:var(--sel);color:var(--accent)}
+.tag.new{background:var(--grad);color:#fff}
+.over{color:var(--danger)}
+.ava{flex:none;width:36px;height:36px;border-radius:18px;background:var(--grad);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.empty{color:var(--text-2);text-align:center;padding:26px 10px;font-size:14px}
+
+/* Logbuch */
+.entry{background:var(--surface);border-radius:14px;box-shadow:0 1px 2px rgba(60,30,20,.06);padding:12px 13px;margin-bottom:10px;position:relative}
+.entry.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%,40%{box-shadow:0 0 0 3px var(--orange)}100%{box-shadow:0 1px 2px rgba(60,30,20,.06)}}
+.entry .meta{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
+.entry .meta .edit{margin-left:auto;color:var(--accent);font-size:13px;padding:2px 0 2px 10px}
+.entry h4{margin:4px 0 3px;font-size:16px}
+.entry .txt{font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;border-radius:14px;padding:3px 9px;background:var(--surface-2);max-width:100%}
+.chip.k{background:#FBE6DB;color:#8a3515}
+.chip.i{background:#E9E8FA;color:var(--link)}
+.chip.gone{background:#eee;color:#777}
+.chip .x{margin-left:2px;opacity:.6;font-weight:700}
+.txt .chip{padding:0 7px;font-size:13.5px;vertical-align:baseline}
+.links{margin-top:9px;border-top:1px solid var(--line);padding-top:4px}
+.lrow{display:flex;align-items:center;gap:8px;padding:6px 0;width:100%;font-size:14px}
+.lrow .main{flex:1;min-width:0}
+.lrow .s{font-size:12px;color:var(--text-2);display:block}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.act{font-size:13px;border:1px solid var(--line);border-radius:14px;padding:4px 10px;color:var(--accent);background:#fff}
+.sugg{margin-top:9px;background:#FFF8EC;border:1px dashed #EBC98B;border-radius:10px;padding:7px 9px;font-size:13px}
+.sugg .hd{font-size:11.5px;font-weight:700;color:#8a4b00;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.sugg .srow{display:flex;align-items:center;gap:6px;padding:3px 0}
+.sugg .srow button.go{flex:1;min-width:0;color:var(--text);text-align:left}
+.sugg .srow button.go b{color:var(--accent)}
+.sugg .srow .no{color:var(--text-2);padding:0 4px;font-size:15px}
+.ev{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2);padding:2px 6px 10px 6px}
+.ev::before{content:"";width:7px;height:7px;border-radius:4px;background:#d8c7bb;flex:none}
+.ev button{color:var(--link);text-decoration:underline}
+.daysep{font-size:12px;font-weight:700;color:var(--text-2);margin:10px 4px 6px}
+.composer{flex:none;border-top:1px solid var(--line);background:#fff;padding:8px 10px 14px}
+.composer input,.composer textarea{width:100%;border:0;outline:0;background:var(--surface-2);border-radius:10px;padding:8px 10px;resize:none;display:block}
+.composer input{font-weight:600;margin-bottom:5px}
+.composer .cr{display:flex;align-items:flex-end;gap:8px}
+.composer .send{flex:none;width:38px;height:38px;border-radius:19px;background:var(--grad);color:#fff;font-size:19px;text-align:center}
+.arts{display:flex;gap:5px;margin-bottom:6px;overflow-x:auto}
+.arts button{font-size:12.5px;border-radius:13px;padding:3px 9px;background:var(--surface-2);white-space:nowrap;color:var(--text-2)}
+.arts button[aria-pressed="true"]{background:var(--text);color:#fff}
+.tgl{margin-left:auto;font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--accent)}
+
+/* Blätter */
+.veil{position:absolute;inset:0;background:rgba(30,15,20,.38);z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.sheet{background:var(--bg);border-radius:18px 18px 0 0;max-height:93%;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet.full{height:93%}
+.shd{flex:none;display:flex;align-items:center;padding:14px 14px 8px;gap:8px}
+.shd .ttl{flex:1;text-align:center;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shd button{color:var(--accent);min-width:74px}
+.shd button.pri{font-weight:700;text-align:right}
+.sbody{flex:1;min-height:0;overflow-y:auto;padding:4px 14px 22px}
+.fld{background:#fff;border-radius:12px;padding:9px 12px;margin-bottom:10px}
+.fld label{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:3px}
+.fld input[type=text],.fld input[type=date],.fld textarea,.fld select{width:100%;border:0;outline:0;background:transparent;padding:2px 0;resize:none}
+.fld textarea{min-height:92px;line-height:1.4}
+.fld .add{color:var(--accent);font-size:14px;padding:4px 0;display:inline-block;margin-right:14px}
+.hint{font-size:12.5px;color:var(--text-2);margin:-4px 4px 10px;line-height:1.4}
+.tb{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tb button{font-size:13px;border-radius:8px;padding:5px 10px;background:var(--surface-2);font-weight:600}
+.sug{margin-top:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sug .row{min-height:40px;padding:8px 10px;font-size:14.5px}
+.sug .types{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 9px}
+.sug .types button{font-size:13px;border-radius:8px;padding:5px 9px;background:var(--grad);color:#fff;font-weight:600}
+.newrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.newrow:first-of-type{border-top:0}
+.newrow .main{flex:1;min-width:0}
+.typsel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.typsel button{background:#fff;border:2px solid transparent;border-radius:12px;padding:9px 10px;font-size:14px}
+.typsel button small{display:block;color:var(--text-2);font-size:11.5px;margin-top:1px}
+.typsel button[aria-pressed="true"]{border-color:var(--accent);background:var(--sel)}
+.big{display:block;width:100%;text-align:center;border-radius:12px;padding:12px;font-weight:600;margin-top:8px;background:#fff;color:var(--accent)}
+.big.danger{color:var(--danger)}
+.big.fill{background:var(--danger);color:#fff}
+.khead{text-align:center;padding:6px 0 12px}
+.khead .ava{width:64px;height:64px;border-radius:32px;font-size:22px;margin:0 auto 8px}
+.khead .n{font-size:20px;font-weight:700}
+.warn{background:#FDECEC;border:1px solid #F3BDBD;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin-bottom:10px}
+.warn ul{margin:6px 0 0;padding-left:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:11px 12px;font-size:14px;line-height:1.4}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--danger);flex:none}
+.toast{position:absolute;left:14px;right:14px;bottom:22px;z-index:60;background:#2A1D24;color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center}
+.toast button{color:var(--orange);font-weight:700;margin-left:auto;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="ctrl">
+  <div class="brand"><span class="logo"></span><span class="t">Zielgerade · Logbuch</span></div>
+  <span class="draft">Entwurf · Wegwerf-Prototyp</span>
+  <div class="seg" id="vseg">
+    <button data-act="variant" data-v="A">A Formular</button>
+    <button data-act="variant" data-v="B">B @ und #</button>
+    <button data-act="variant" data-v="C">C Notieren, dann verknüpfen</button>
+  </div>
+  <button class="cbtn" data-act="reset">Zurücksetzen</button>
+  <button class="cbtn" id="sidebtn" data-act="side">Anleitung</button>
+</div>
+<div class="vinfo" id="vinfo"></div>
+<div id="stage">
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <aside id="side"></aside>
+</div>
+
+<script>
+'use strict';
+/* Wegwerf-Prototyp (kein Produktcode). Quelle: Q-INT-01-99 bis Q-INT-01-102. Fiktive Daten, speichert nichts. */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOW=Date.now(), H=3600e3, D=24*H;
+const iso=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const day=n=>iso(NOW+n*D);
+const WT=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function fmtD(s){if(!s)return'';const d=new Date(s+'T12:00');return WT[d.getDay()]+'., '+d.getDate()+'.'+(d.getMonth()+1)+'.'}
+function fmtZ(ms){const d=new Date(ms),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const i=iso(ms);return (i===iso(NOW)?'Heute':i===iso(NOW-D)?'Gestern':fmtD(i))+', '+t}
+const ART={telefon:['📞','Telefonat'],mail:['✉️','E-Mail'],gespraech:['👥','Gespräch'],notiz:['📝','Notiz']};
+const TYP={aufgabe:['Aufgabe','nur im Vorhaben'],erinnerung:['Erinnerung','in Apple Erinnerungen'],frist:['Frist','fester Stichtag'],termin:['Termin','mit Datum']};
+
+function seed(){return{
+  n:100,
+  vorhaben:[{id:'v1',name:'Renovation Gemeinschaftsraum'},{id:'v2',name:'Weiterbildung Projektleitung'}],
+  kontakte:[
+    {id:'k1',name:'Lea Muster',firma:'Verwaltung Beispiel',lokal:false},
+    {id:'k2',name:'Luca Beispiel',firma:'Elektro Funke AG',lokal:true},
+    {id:'k3',name:'Nora Probst',firma:'',lokal:true},
+    {id:'k4',name:'Malerei Pinsel GmbH',firma:'',lokal:true}],
+  bet:[{v:'v1',k:'k1',rolle:'Verwaltung'},{v:'v1',k:'k2',rolle:'Elektriker'},{v:'v1',k:'k3',rolle:'Architektin'},{v:'v1',k:'k4',rolle:'Maler'},
+       {v:'v2',k:'k3',rolle:'Mentorin'}],
+  items:[
+    {id:'i1',v:'v1',typ:'aufgabe',titel:'Raum ausmessen',datum:day(-6),done:true},
+    {id:'i2',v:'v1',typ:'erinnerung',titel:'Offerte Elektro prüfen',datum:day(2),done:false},
+    {id:'i3',v:'v1',typ:'aufgabe',titel:'Farbmuster bestellen',datum:'',done:false},
+    {id:'i4',v:'v1',typ:'frist',titel:'Eingabe Baugesuch',datum:day(20),done:false},
+    {id:'i5',v:'v1',typ:'termin',titel:'Begehung vor Ort',datum:day(5),done:false},
+    {id:'i6',v:'v2',typ:'aufgabe',titel:'Lernplan erstellen',datum:day(9),done:false},
+    {id:'i7',v:'v2',typ:'termin',titel:'Standortgespräch',datum:day(12),done:false}],
+  logs:[
+    {id:'l1',v:'v1',art:'telefon',zeit:NOW-2*D-3*H,titel:'Rückruf Elektriker',
+     parts:[{k:'k2',n:'Luca Beispiel'},{s:' kann erst ab Mitte Januar beginnen. Die Offerte schickt er diese Woche. Details klären wir an der '},{i:'i5'},{s:'.'}],
+     kontakte:['k2'],items:['i5'],erstellt:['i2'],weg:[],nein:[]},
+    {id:'l2',v:'v1',art:'mail',zeit:NOW-1*D-5*H,titel:'Farbkonzept erhalten',
+     parts:[{s:'Nora Probst hat zwei Vorschläge für die Farben geschickt. Variante 2 gefällt besser. Ich muss bis '+fmtD(day(3)).slice(5)+' Rückmeldung geben.'}],
+     kontakte:[],items:[],erstellt:[],weg:[],nein:[]},
+    {id:'l3',v:'v2',art:'gespraech',zeit:NOW-4*D,titel:'Einstieg mit Mentorin',
+     parts:[{s:'Ziele für das erste Quartal besprochen.'}],kontakte:['k3'],items:['i7'],erstellt:[],weg:[],nein:[]}],
+  events:[
+    {v:'v1',zeit:NOW-6*D,text:'Aufgabe «Raum ausmessen» erledigt',item:'i1'},
+    {v:'v1',zeit:NOW-3*D,text:'Termin «Begehung vor Ort» angelegt',item:'i5'}]
+}}
+let S=seed();
+let ui={variant:'A',v:'v1',tab:'log',sheets:[],comp:{art:'notiz',titel:'',text:''},ev:true,toast:null,flash:null,fresh:[]};
+
+/* ---------- Abfragen ---------- */
+const K=id=>S.kontakte.find(k=>k.id===id), I=id=>S.items.find(i=>i.id===id), V=id=>S.vorhaben.find(v=>v.id===id), L=id=>S.logs.find(l=>l.id===id);
+const ini=n=>n.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const plain=l=>l.parts.map(p=>p.s!==undefined?p.s:p.k?(p.n):(I(p.i)?I(p.i).titel:'')).join('');
+const logsOfK=id=>S.logs.filter(l=>l.kontakte.includes(id));
+const logsOfI=id=>S.logs.filter(l=>l.items.includes(id)||l.erstellt.includes(id));
+const topS=()=>ui.sheets[ui.sheets.length-1];
+function itemSub(i){const a=[];if(i.datum)a.push((i.typ==='termin'?'am ':i.typ==='frist'?'bis ':'fällig ')+fmtD(i.datum));return a.join(' · ')}
+function overdue(i){return !i.done&&i.datum&&i.datum<iso(NOW)}
+
+/* ---------- Änderungen ---------- */
+function newItem(v,typ,titel,datum,log){const id='i'+(S.n++);S.items.push({id,v,typ,titel:titel.trim(),datum:datum||'',done:false});
+  S.events.push({v,zeit:Date.now(),text:TYP[typ][0]+' «'+titel.trim()+'» aus dem Logbuch angelegt',item:id});ui.fresh.push(id);return id}
+function ensureBet(v,k){if(!S.bet.some(b=>b.v===v&&b.k===k)){S.bet.push({v,k,rolle:''});return true}return false}
+function toast(text,act){ui.toast={text,act};clearTimeout(toast.t);toast.t=setTimeout(()=>{ui.toast=null;render()},4200)}
+function emptyDraft(){return{id:null,art:'telefon',titel:'',text:'',kontakte:[],items:[],erstellt:[],neu:[]}}
+
+/* Text mit @ und # in Teile zerlegen (Variante B) */
+function parseB(text,d){
+  const c=[];S.kontakte.forEach(k=>c.push(['@'+k.name,{k:k.id,n:k.name}]));
+  S.items.filter(i=>i.v===ui.v).forEach(i=>c.push(['#'+i.titel,{i:i.id}]));
+  d.neu.forEach((n,x)=>c.push(['#'+n.titel,{neu:x}]));
+  c.sort((a,b)=>b[0].length-a[0].length);
+  const parts=[];let buf='';
+  for(let p=0;p<text.length;){
+    const ch=text[p];let hit=null;
+    if(ch==='@'||ch==='#')hit=c.find(x=>text.startsWith(x[0],p));
+    if(hit){if(buf){parts.push({s:buf});buf=''}parts.push({...hit[1]});p+=hit[0].length}else{buf+=ch;p++}
+  }
+  if(buf)parts.push({s:buf});return parts}
+const detok=l=>l.parts.map(p=>p.s!==undefined?p.s:p.k?'@'+(K(p.k)?K(p.k).name:p.n):'#'+(I(p.i)?I(p.i).titel:'')).join('');
+
+/* Erkennung (Variante C): nur auf dem Gerät gedacht, keine externe KI */
+function parseDate(t){let m=t.match(/\b(\d{1,2})\.\s?(\d{1,2})\.?/);
+  if(m){const d=new Date(NOW);let y=d.getFullYear();let c=new Date(y,+m[2]-1,+m[1],12);if(c<NOW-D)c=new Date(y+1,+m[2]-1,+m[1],12);return iso(c.getTime())}
+  if(/\bübermorgen\b/i.test(t))return day(2);if(/\bmorgen\b/i.test(t))return day(1);
+  m=t.match(/\b(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i);
+  if(m){const w=['sonntag','montag','dienstag','mittwoch','donnerstag','freitag','samstag'].indexOf(m[1].toLowerCase());let n=(w-new Date(NOW).getDay()+7)%7||7;return day(n)}
+  if(/\bdiese Woche\b/i.test(t)){const n=(5-new Date(NOW).getDay()+7)%7;return day(n)}
+  return''}
+const TRIG=/\b(bis|muss|müssen|soll|sollen|sollte|nachfassen|anrufen|zurückrufen|bestellen|klären|schickt|schicken|prüfen|vereinbaren|organisieren|abklären|rückmeldung|erledigen)\b/i;
+function guessTyp(t){return /\b(termin|treffen|sitzung|besichtigung|begehung)\b/i.test(t)?'termin':/\b(frist|spätestens|stichtag)\b/i.test(t)?'frist':'aufgabe'}
+function cleanTitle(s){
+  const c=s.split(/,|;| und dann /).map(x=>x.trim()).filter(Boolean),hit=c.find(x=>TRIG.test(x))||s;
+  const datum=parseDate(hit);
+  let t=splitNew(hit).titel.replace(/^(ich|wir|man)\s+(muss|müssen|soll|sollen|sollte|sollten)\s+/i,'').replace(/\s+/g,' ').trim();
+  return{titel:t?t[0].toUpperCase()+t.slice(1):s,datum}}
+function suggest(l){
+  const txt=l.titel+'\n'+plain(l), low=txt.toLowerCase(), out={k:[],t:[]};
+  S.kontakte.forEach(k=>{if(!l.kontakte.includes(k.id)&&!l.nein.includes(k.id)&&low.includes(k.name.toLowerCase()))out.k.push(k)});
+  l.parts.filter(p=>p.s!==undefined).forEach(p=>(p.s.match(/[^.!?\n]+/g)||[]).forEach(s=>{s=s.trim();
+    if(s.length>7&&TRIG.test(s)&&!l.nein.includes(s))out.t.push(s)}));
+  return out}
+
+/* ---------- Ansichten ---------- */
+function chipK(id,fallback,x){const k=K(id);if(!k)return`<span class="chip gone" title="Kontakt gelöscht">${esc(fallback||'Kontakt')}</span>`;
+  return`<button class="chip k" data-act="${x?'':'kontakt'}" data-id="${id}">👤 ${esc(k.name)}${x?` <span class="x" data-act="${x}" data-id="${id}">×</span>`:''}</button>`}
+function chipI(id,x){const i=I(id);if(!i)return'<span class="chip gone">entfernt</span>';
+  return`<button class="chip i" data-act="${x?'':'item'}" data-id="${id}">${i.done?'✓':i.typ==='termin'?'📅':i.typ==='frist'?'⚑':'☐'} ${esc(i.titel)}${x?` <span class="x" data-act="${x}" data-id="${id}">×</span>`:''}</button>`}
+function partsHTML(l){return l.parts.map(p=>p.s!==undefined?esc(p.s):p.k?chipK(p.k,p.n):chipI(p.i)).join('')}
+
+function entryHTML(l){
+  const inl=new Set(l.parts.filter(p=>p.k).map(p=>p.k));
+  const ks=l.kontakte.filter(k=>!inl.has(k)).map(k=>chipK(k)).concat(l.weg.map(n=>chipK('-',n)));
+  const its=[...l.erstellt.map(i=>[i,1]),...l.items.map(i=>[i,0])].filter(x=>I(x[0]));
+  let h=`<div class="entry${ui.flash===l.id?' flash':''}" id="e-${l.id}">
+    <div class="meta"><span>${ART[l.art][0]} ${ART[l.art][1]}</span><span>·</span><span>${fmtZ(l.zeit)}</span>
+    ${ui.variant!=='C'?`<button class="edit" data-act="editLog" data-id="${l.id}">Bearbeiten</button>`:''}</div>
+    <h4>${esc(l.titel||'Ohne Titel')}</h4><div class="txt">${partsHTML(l)}</div>`;
+  if(ks.length)h+=`<div class="chips">${ks.join('')}</div>`;
+  if(its.length)h+=`<div class="links">${its.map(([id,neu])=>{const i=I(id);return`<div class="lrow${i.done?' done':''}">
+      <button class="cb${i.done?' on':''}" data-act="toggle" data-id="${id}" aria-label="erledigt">${i.done?'✓':''}</button>
+      <button class="main" data-act="item" data-id="${id}"><span class="t">${esc(i.titel)}</span>
+      <span class="s">${TYP[i.typ][0]}${itemSub(i)?' · '+itemSub(i):''}${neu?' · hier entstanden':' · verknüpft'}</span></button><span class="chev">›</span></div>`}).join('')}</div>`;
+  if(ui.variant==='C'){
+    const sg=suggest(l);
+    if(sg.k.length||sg.t.length)h+=`<div class="sugg"><div class="hd">Vorschläge</div>
+      ${sg.k.map(k=>`<div class="srow"><button class="go" data-act="sgK" data-id="${l.id}" data-k="${k.id}">👤 <b>${esc(k.name)}</b> als beteiligt verlinken</button><button class="no" data-act="sgNo" data-id="${l.id}" data-x="${k.id}" aria-label="verwerfen">×</button></div>`).join('')}
+      ${sg.t.map((s,x)=>`<div class="srow"><button class="go" data-act="sgT" data-id="${l.id}" data-x="${x}">＋ <b>${TYP[guessTyp(s)][0]}</b>: «${esc(cleanTitle(s).titel)}»${cleanTitle(s).datum?' · '+fmtD(cleanTitle(s).datum):''}</button><button class="no" data-act="sgNo" data-id="${l.id}" data-s="${x}" aria-label="verwerfen">×</button></div>`).join('')}</div>`;
+    h+=`<div class="acts"><button class="act" data-act="addK" data-id="${l.id}">＋ Person</button><button class="act" data-act="addNew" data-id="${l.id}">＋ Aufgabe</button><button class="act" data-act="addI" data-id="${l.id}">＋ Verknüpfen</button></div>`;
+  }
+  return h+'</div>'}
+
+function logTab(){
+  const logs=S.logs.filter(l=>l.v===ui.v).map(l=>({z:l.zeit,l}));
+  let all=logs;
+  if(ui.variant==='C'&&ui.ev)all=all.concat(S.events.filter(e=>e.v===ui.v).map(e=>({z:e.zeit,e})));
+  all.sort((a,b)=>b.z-a.z);
+  let h='';
+  if(ui.variant==='C')h+=`<div class="sec">Verlauf<button class="tgl" data-act="ev">${ui.ev?'Ereignisse ausblenden':'Ereignisse einblenden'}</button></div>`;
+  if(!all.length)h+='<div class="empty">Noch keine Einträge.</div>';
+  all.forEach(x=>{h+=x.l?entryHTML(x.l):`<div class="ev"><span>${fmtZ(x.e.zeit)} · ${esc(x.e.text)}</span>${I(x.e.item)?`<button data-act="item" data-id="${x.e.item}">öffnen</button>`:''}</div>`});
+  return h}
+
+function itemRow(i){return`<div class="row${i.done?' done':''}">
+  ${i.typ==='aufgabe'||i.typ==='erinnerung'?`<button class="cb${i.done?' on':''}" data-act="toggle" data-id="${i.id}" aria-label="erledigt">${i.done?'✓':''}</button>`:`<span style="width:23px;text-align:center">${i.typ==='termin'?'📅':'⚑'}</span>`}
+  <button class="main" data-act="item" data-id="${i.id}"><span class="t">${esc(i.titel)}</span>
+  <span class="s"><span class="${overdue(i)?'over':''}">${itemSub(i)||'ohne Datum'}</span>
+  ${i.typ==='erinnerung'?' <span class="tag rem">Erinnerung</span>':''}${logsOfI(i.id).length?` <span class="tag log">📓 Logbuch ${logsOfI(i.id).length}</span>`:''}${ui.fresh.includes(i.id)?' <span class="tag new">neu</span>':''}</span></button>
+  <span class="chev">›</span></div>`}
+function eckTab(){
+  const it=S.items.filter(i=>i.v===ui.v), grp=(t,f)=>{const a=it.filter(f);return`<div class="sec">${t}</div><div class="card">${a.length?a.map(itemRow).join(''):'<div class="empty">Nichts erfasst.</div>'}</div>`};
+  return grp('Aufgaben',i=>i.typ==='aufgabe'||i.typ==='erinnerung')+grp('Fristen',i=>i.typ==='frist')+grp('Termine',i=>i.typ==='termin')}
+function konTab(){
+  const b=S.bet.filter(b=>b.v===ui.v);
+  return`<div class="sec">Kontakte</div><div class="card">${b.map(b=>{const k=K(b.k),n=logsOfK(k.id).filter(l=>l.v===ui.v).length;return`<button class="row" data-act="kontakt" data-id="${k.id}">
+    <span class="ava">${esc(ini(k.name))}</span><span class="main"><span class="t">${esc(k.name)}</span>
+    <span class="s">${esc(b.rolle||'ohne Rolle')} · ${k.lokal?'nur hier':'Adressbuch'}${n?` · 📓 ${n}`:''}</span></span><span class="chev">›</span></button>`}).join('')||'<div class="empty">Keine Kontakte.</div>'}</div>`}
+
+function viewHTML(){
+  if(!ui.v)return`<div class="nav"><span class="ttl"></span></div><div class="h1">Vorhaben</div><div class="scroll"><div class="card">${S.vorhaben.map(v=>`<button class="row" data-act="openV" data-id="${v.id}"><span class="main"><span class="t"><b>${esc(v.name)}</b></span>
+    <span class="s">${S.items.filter(i=>i.v===v.id&&!i.done).length} offen · ${S.logs.filter(l=>l.v===v.id).length} Logbuch-Einträge</span></span><span class="chev">›</span></button>`).join('')}</div></div>`;
+  const v=V(ui.v), plus=ui.tab==='log'&&ui.variant!=='C';
+  return`<div class="nav"><button class="back" data-act="openV" data-id="">‹ Vorhaben</button><span class="ttl"></span>${plus?'<button class="plus" data-act="newLog" aria-label="Neuer Eintrag">+</button>':''}</div>
+    <div class="h1" style="font-size:22px">${esc(v.name)}</div>
+    <div class="tabs">${[['eck','Eckpunkte'],['log','Logbuch'],['kon','Kontakte']].map(t=>`<button data-act="tab" data-id="${t[0]}" aria-pressed="${ui.tab===t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="scroll" id="main">${ui.tab==='log'?logTab():ui.tab==='eck'?eckTab():konTab()}</div>
+    ${ui.tab==='log'&&ui.variant==='C'?`<div class="composer"><div class="arts">${artBtns(ui.comp.art,'compArt')}</div>
+      <input type="text" id="ctitel" placeholder="Titel, z. B. Telefonat mit …" value="${esc(ui.comp.titel)}">
+      <div class="cr"><textarea id="ctext" rows="2" placeholder="Was wurde besprochen?">${esc(ui.comp.text)}</textarea><button class="send" data-act="compSend" aria-label="Eintragen">↑</button></div></div>`:''}`}
+const artBtns=(cur,act)=>Object.keys(ART).map(a=>`<button data-act="${act}" data-id="${a}" aria-pressed="${cur===a}">${ART[a][0]} ${ART[a][1]}</button>`).join('');
+
+/* ---------- Blätter ---------- */
+function sheetHTML(s,idx){
+  const wrap=(ttl,body,o={})=>`<div class="veil" data-veil="${idx}"><div class="sheet${o.full?' full':''}"><div class="shd"><button data-act="close">${o.cancel||'Abbrechen'}</button><span class="ttl">${ttl}</span>${o.pri?`<button class="pri" data-act="${o.pri[1]}">${o.pri[0]}</button>`:'<button disabled style="visibility:hidden">–</button>'}</div><div class="sbody" id="sb${idx}">${body}</div></div></div>`;
+  if(s.t==='entry'){const d=s.d, B=ui.variant==='B';
+    let b=`<div class="arts">${artBtns(d.art,'dArt')}</div>
+      <div class="fld"><label for="dtitel">Titel</label><input type="text" id="dtitel" value="${esc(d.titel)}" placeholder="z. B. Rückruf Elektriker"></div>`;
+    if(B){b+=`<div class="fld"><label for="btext">Beschreibung</label><textarea id="btext" placeholder="Schreiben, dabei @ für Personen, # für Bestehendes, + für eine neue Aufgabe">${esc(d.text)}</textarea>
+        <div class="tb"><button data-act="bIns" data-id="@">@ Person</button><button data-act="bIns" data-id="#"># Verknüpfen</button><button data-act="bIns" data-id="+">＋ Neue Aufgabe</button></div>
+        <div id="bsug"></div></div><div id="bsum"></div>
+        <div class="hint">Beispiel: «<code>@Lea</code> bestätigt die <code>#Begehung</code>. <code>+Schlüssel abholen bis 12.1.</code>»</div>`}
+    else{b+=`<div class="fld"><label for="dtext">Beschreibung</label><textarea id="dtext" placeholder="Was wurde besprochen?">${esc(d.text)}</textarea></div>
+      <div class="fld"><label>Beteiligte</label><div class="chips" style="margin:2px 0 4px">${d.kontakte.map(k=>chipK(k,'','dRmK')).join('')}</div><button class="add" data-act="dAddK">＋ Person</button></div>
+      <div class="fld"><label>Verknüpft mit</label><div class="chips" style="margin:2px 0 4px">${d.items.map(i=>chipI(i,'dRmI')).join('')}</div>
+        ${d.erstellt.map(id=>I(id)?`<div class="newrow"><span class="main">${esc(I(id).titel)}<span class="s" style="display:block;font-size:12px;color:var(--text-2)">${TYP[I(id).typ][0]} · hier entstanden</span></span></div>`:'').join('')}
+        ${d.neu.map((n,x)=>`<div class="newrow"><span class="tag new">neu</span><span class="main">${esc(n.titel)}<span class="s" style="display:block;font-size:12px;color:var(--text-2)">${TYP[n.typ][0]}${n.datum?' · '+fmtD(n.datum):''}</span></span><button data-act="dRmNeu" data-id="${x}" style="color:var(--text-2)">×</button></div>`).join('')}
+        <button class="add" data-act="dAddI">＋ Bestehendes</button><button class="add" data-act="dAddNew">＋ Neue Aufgabe</button></div>`}
+    return wrap(d.id?'Eintrag bearbeiten':'Neuer Eintrag',b,{full:1,pri:['Sichern','dSave']})}
+  if(s.t==='pickK')return wrap('Person wählen',`<div class="fld"><input type="text" id="pkq" placeholder="Suchen oder neu anlegen" autocomplete="off"></div><div id="pkl">${pickKList(s,'')}</div>`,{full:1});
+  if(s.t==='pickI'){const ex=s.exclude||[],it=S.items.filter(i=>i.v===ui.v&&!ex.includes(i.id));
+    return wrap('Verknüpfen mit',`<div class="card">${it.map(i=>`<button class="row" data-act="pickIGo" data-id="${i.id}"><span class="main"><span class="t">${esc(i.titel)}</span><span class="s">${TYP[i.typ][0]}${itemSub(i)?' · '+itemSub(i):''}${i.done?' · erledigt':''}</span></span></button>`).join('')||'<div class="empty">Nichts mehr zu verknüpfen.</div>'}</div>`,{full:1})}
+  if(s.t==='newI')return wrap('Neu aus dem Logbuch',`
+      <div class="fld"><label for="ntitel">Bezeichnung</label><input type="text" id="ntitel" value="${esc(s.titel)}" placeholder="Was ist zu tun?"></div>
+      <div class="fld"><label for="ndatum">${s.typ==='termin'?'Datum':s.typ==='frist'?'Stichtag':'Fällig (freiwillig)'}</label><input type="date" id="ndatum" value="${esc(s.datum)}"></div>
+      <div class="sec" style="margin-top:6px">Landet unter</div>
+      <div class="typsel">${Object.keys(TYP).map(t=>`<button data-act="nTyp" data-id="${t}" aria-pressed="${s.typ===t}">${TYP[t][0]}<small>${TYP[t][1]}</small></button>`).join('')}</div>
+      <div class="hint" style="margin-top:10px">Der Eintrag erscheint bei den ${s.typ==='termin'?'Terminen':s.typ==='frist'?'Fristen':'Aufgaben'} des Vorhabens${s.typ==='erinnerung'?' und in der Liste des Vorhabens in Apple Erinnerungen':''} und bleibt mit diesem Logbuch-Eintrag verknüpft.</div>`,{pri:['Anlegen','nSave']});
+  if(s.t==='item'){const i=I(s.id);if(!i)return'';const ls=logsOfI(i.id);
+    return wrap(TYP[i.typ][0],`<div class="fld"><label>Bezeichnung</label>${esc(i.titel)}</div>
+      <div class="fld"><label>Art</label>${TYP[i.typ][0]} <span class="muted" style="color:var(--text-2)">(${TYP[i.typ][1]})</span></div>
+      <div class="fld"><label>${i.typ==='termin'?'Datum':'Fällig'}</label>${i.datum?fmtD(i.datum):'ohne Datum'}${i.typ==='aufgabe'||i.typ==='erinnerung'?` · ${i.done?'erledigt':'offen'}`:''}</div>
+      <div class="sec">Im Logbuch</div>
+      <div class="card">${ls.map(l=>`<button class="row" data-act="gotoLog" data-id="${l.id}"><span>${ART[l.art][0]}</span><span class="main"><span class="t">${esc(l.titel)}</span><span class="s">${fmtZ(l.zeit)} · ${l.erstellt.includes(i.id)?'hier entstanden':'erwähnt'}</span></span><span class="chev">›</span></button>`).join('')||'<div class="empty">Noch nie im Logbuch erwähnt.</div>'}</div>`,{cancel:'Fertig'})}
+  if(s.t==='kontakt'){const k=K(s.id);if(!k)return'';const bs=S.bet.filter(b=>b.k===k.id),ls=logsOfK(k.id);
+    return wrap('Kontakt',`<div class="khead"><div class="ava">${esc(ini(k.name))}</div><div class="n">${esc(k.name)}</div><div style="color:var(--text-2);font-size:14px">${esc(k.firma||'')}${k.firma?' · ':''}${k.lokal?'nur in Zielgerade':'aus dem Adressbuch'}</div></div>
+      <div class="sec">In Vorhaben</div><div class="card">${bs.map(b=>`<div class="row"><span class="main"><span class="t">${esc(V(b.v).name)}</span><span class="s">${esc(b.rolle||'ohne Rolle')}</span></span></div>`).join('')||'<div class="empty">Keinem Vorhaben zugeordnet.</div>'}</div>
+      <div class="sec">Im Logbuch erwähnt</div><div class="card">${ls.map(l=>`<button class="row" data-act="gotoLog" data-id="${l.id}"><span>${ART[l.art][0]}</span><span class="main"><span class="t">${esc(l.titel)}</span><span class="s">${fmtZ(l.zeit)} · ${esc(V(l.v).name)}</span></span><span class="chev">›</span></button>`).join('')||'<div class="empty">Noch nie erwähnt.</div>'}</div>
+      ${k.lokal?`<button class="big danger" data-act="delAsk" data-id="${k.id}">Kontakt löschen …</button>`:'<div class="hint" style="margin-top:12px;text-align:center">Verlinkte Kontakte werden im Adressbuch gelöscht, nicht hier.</div>'}`,{cancel:'Fertig',full:1})}
+  if(s.t==='del'){const k=K(s.id);if(!k)return'';
+    const bs=S.bet.filter(b=>b.k===k.id&&b.v!==ui.v),ls=logsOfK(k.id),used=bs.length||ls.length;
+    if(!used)return wrap('Kontakt löschen?',`<div class="hint" style="margin:6px 4px 12px;font-size:14px">«${esc(k.name)}» wird endgültig aus Zielgerade gelöscht. Der Kontakt wird sonst nirgends verwendet.</div><button class="big fill" data-act="delGo">Endgültig löschen</button>`);
+    return wrap('Noch verwendet',`<div class="warn"><b>«${esc(k.name)}» lässt sich nicht einfach löschen.</b> Der Kontakt ist noch verknüpft:
+      <ul>${bs.map(b=>`<li>Vorhaben <b>${esc(V(b.v).name)}</b>${b.rolle?' ('+esc(b.rolle)+')':''}</li>`).join('')}
+      ${ls.map(l=>`<li>Logbuch «${esc(l.titel)}» · ${esc(V(l.v).name)}</li>`).join('')}</ul></div>
+      <label class="chk"><input type="checkbox" id="delok" ${s.ok?'checked':''}><span>Ich will den Kontakt <b>trotzdem überall löschen</b>. In den Logbuch-Einträgen bleibt nur der Name als Text stehen.</span></label>
+      <button class="big fill" data-act="delGo" id="delbtn" ${s.ok?'':'disabled'}>Überall löschen</button>
+      <button class="big" data-act="delOnlyV">Nur aus diesem Vorhaben entfernen</button>`)}
+  return''}
+function pickKList(s,q){q=q.trim().toLowerCase();const ex=s.exclude||[];
+  const all=S.kontakte.filter(k=>!ex.includes(k.id)&&(!q||k.name.toLowerCase().includes(q)||(k.firma||'').toLowerCase().includes(q)));
+  const here=all.filter(k=>S.bet.some(b=>b.v===ui.v&&b.k===k.id)),other=all.filter(k=>!here.includes(k));
+  const row=k=>`<button class="row" data-act="pickKGo" data-id="${k.id}"><span class="ava">${esc(ini(k.name))}</span><span class="main"><span class="t">${esc(k.name)}</span><span class="s">${esc(k.firma||(k.lokal?'nur in Zielgerade':'Adressbuch'))}</span></span></button>`;
+  let h='';if(here.length)h+=`<div class="sec">In diesem Vorhaben</div><div class="card">${here.map(row).join('')}</div>`;
+  if(other.length)h+=`<div class="sec">Aus anderen Vorhaben</div><div class="card">${other.map(row).join('')}</div>`;
+  if(q&&!S.kontakte.some(k=>k.name.toLowerCase()===q))h+=`<button class="big" data-act="pickKNew">«${esc($('#pkq')?$('#pkq').value.trim():q)}» neu anlegen (nur in Zielgerade)</button>`;
+  if(!q)h+='<div class="hint" style="margin-top:10px">Die Suche im Adressbuch ist hier nicht nachgebildet (wie in UC-05).</div>';
+  return h}
+
+/* ---------- Variante B: Vorschläge beim Schreiben ---------- */
+function bCtx(){const ta=$('#btext');if(!ta)return null;const pos=ta.selectionStart,pre=ta.value.slice(0,pos);
+  let m=pre.match(/(^|\s)([@#])([^\n@#]{0,30})$/);if(m)return{ch:m[2],q:m[3],start:pos-m[3].length-1,pos};
+  m=pre.match(/(^|\s)\+([^\n]{0,90})$/);if(m)return{ch:'+',q:m[2],start:pos-m[2].length-1,pos};return null}
+function splitNew(q){const datum=parseDate(q);let titel=q.replace(/\s*\b(bis|am|bis zum)?\s*(\d{1,2}\.\s?\d{1,2}\.?|morgen|übermorgen|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b\.?/i,'').trim();return{titel,datum}}
+function bUpdate(){const box=$('#bsug'),sum=$('#bsum');if(!box)return;const d=topS().d,c=bCtx();let h='';
+  if(c&&c.ch==='@'){const q=c.q.toLowerCase(),a=S.kontakte.filter(k=>k.name.toLowerCase().includes(q)).slice(0,5);
+    if(a.length)h=`<div class="sug">${a.map(k=>`<button class="row" data-act="bPick" data-id="${k.id}" data-k="1"><span>👤</span><span class="main">${esc(k.name)} <span style="color:var(--text-2);font-size:12.5px">${esc(k.firma||'')}</span></span></button>`).join('')}</div>`}
+  else if(c&&c.ch==='#'){const q=c.q.toLowerCase(),a=S.items.filter(i=>i.v===ui.v&&i.titel.toLowerCase().includes(q)).slice(0,5);
+    if(a.length)h=`<div class="sug">${a.map(i=>`<button class="row" data-act="bPick" data-id="${i.id}"><span class="main">${esc(i.titel)} <span style="color:var(--text-2);font-size:12.5px">${TYP[i.typ][0]}${itemSub(i)?' · '+itemSub(i):''}</span></span></button>`).join('')}</div>`}
+  else if(c&&c.ch==='+'){const n=splitNew(c.q);
+    h=`<div class="sug"><div class="row"><span class="main">${n.titel?`Neu anlegen: <b>«${esc(n.titel)}»</b>${n.datum?' · '+fmtD(n.datum):''}`:'Bezeichnung schreiben, z. B. «Schlüssel abholen bis 12.1.»'}</span></div>
+      ${n.titel?`<div class="types">${Object.keys(TYP).map(t=>`<button data-act="bNew" data-id="${t}">als ${TYP[t][0]}</button>`).join('')}</div>`:''}</div>`}
+  box.innerHTML=h;
+  const ta=$('#btext'),parts=parseB(ta.value,d),ks=[...new Set(parts.filter(p=>p.k).map(p=>p.k))],is=[...new Set(parts.filter(p=>p.i).map(p=>p.i))],ns=[...new Set(parts.filter(p=>p.neu!==undefined).map(p=>p.neu))];
+  sum.innerHTML=(ks.length||is.length||ns.length)?`<div class="fld"><label>Erkannt</label><div class="chips">${ks.map(k=>chipK(k)).join('')}${is.map(i=>chipI(i)).join('')}${ns.map(x=>`<span class="chip i"><span class="tag new">neu</span> ${esc(d.neu[x].titel)} · ${TYP[d.neu[x].typ][0]}</span>`).join('')}</div></div>`:''}
+function bReplace(c,text){const ta=$('#btext');ta.value=ta.value.slice(0,c.start)+text+' '+ta.value.slice(c.pos);const p=c.start+text.length+1;ta.focus();ta.setSelectionRange(p,p);topS().d.text=ta.value;bUpdate()}
+
+/* ---------- Zeichnen ---------- */
+const VINFO={
+ A:'<b>A · Formular mit Feldern.</b> Alles hat sein Feld: Art, Titel, Beschreibung, Beteiligte, Verknüpfungen, neue Aufgaben. Klar und vollständig, aber mehr Tippen.',
+ B:'<b>B · Schreiben mit @ und #.</b> Nur Titel und Text. <code>@</code> erwähnt eine Person, <code>#</code> verknüpft Bestehendes, <code>+</code> legt eine Aufgabe an. Schnell für Geübte; die Verknüpfungen stehen im Satz.',
+ C:'<b>C · Erst notieren, dann verknüpfen.</b> Unten wie in einem Chat eintragen. Die App schlägt danach Personen und Aufgaben aus dem Text vor; der Verlauf zeigt auch, was sonst im Vorhaben geschah.'};
+const TRY={
+ A:['Im Logbuch auf <b>+</b> tippen, Titel und Beschreibung schreiben.','<b>＋ Person</b>: Kontakt aus dem Vorhaben oder aus einem anderen Vorhaben wählen.','<b>＋ Neue Aufgabe</b>: Bezeichnung, Datum und wählen, wo sie landet (Aufgabe, Erinnerung, Frist, Termin). <b>Sichern</b>.'],
+ B:['Im Logbuch auf <b>+</b> tippen und im Text <code>@</code> schreiben, dann eine Person wählen.','<code>#</code> schreiben und z. B. die Begehung verknüpfen.','<code>+Schlüssel abholen bis 12.1.</code> schreiben und «als Erinnerung» wählen. <b>Sichern</b>.'],
+ C:['Beim Eintrag «Farbkonzept erhalten» die <b>Vorschläge</b> annehmen (Person, Aufgabe).','Unten einen eigenen Eintrag schreiben, z. B. «Lea Muster ruft morgen zurück, ich muss die Pläne schicken.»','Über <b>＋ Person</b>, <b>＋ Aufgabe</b>, <b>＋ Verknüpfen</b> von Hand ergänzen.']};
+function sideHTML(){return`<button class="cbtn" id="sideclose" data-act="side">Schliessen</button><h3>Variante ${ui.variant} ausprobieren</h3><ol>${TRY[ui.variant].map(t=>`<li>${t}</li>`).join('')}</ol>
+ <h4>In allen Varianten</h4><ul>
+ <li>Reiter <b>Eckpunkte</b>: Die neue Aufgabe steht in der richtigen Gruppe, mit Marke «📓 Logbuch».</li>
+ <li>Aufgabe antippen: <b>Im Logbuch</b> zeigt, woraus sie entstand; von dort zurück zum Eintrag.</li>
+ <li>Reiter <b>Kontakte</b> → Person: alle Erwähnungen über alle Vorhaben.</li>
+ <li><b>Kontakt löschen</b>: «Nora Probst» ist noch in einem anderen Vorhaben und im Logbuch → nur mit ausdrücklicher Bestätigung. «Malerei Pinsel GmbH» ist frei → einfache Rückfrage.</li></ul>
+ <h4>Vergleich</h4><table>
+ <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+ <tr><td>Erfassen</td><td>Formular</td><td>Text mit Zeichen</td><td>Chat-Zeile</td></tr>
+ <tr><td>Tempo</td><td>mittel</td><td>hoch (geübt)</td><td>hoch</td></tr>
+ <tr><td>Aufgabe anlegen</td><td>direkt, Feld</td><td>direkt, <code>+</code></td><td>indirekt, Vorschlag</td></tr>
+ <tr><td>Verknüpfung sichtbar</td><td>unter dem Text</td><td>im Satz</td><td>unter dem Text</td></tr>
+ <tr><td>Lernaufwand</td><td>keiner</td><td>Zeichen merken</td><td>keiner</td></tr>
+ <tr><td>Aufwand Bau</td><td>klein</td><td>mittel</td><td>gross (Erkennung)</td></tr></table>
+ <h4>Hinweis</h4><div style="color:var(--text-2);font-size:12px">Fiktive Daten, nichts wird gespeichert. Die Varianten lassen sich mischen, z. B. A als Grundlage mit den Vorschlägen aus C.</div>`}
+function render(){
+  const sc=$('#screen'),m=$('#main'),st=m?m.scrollTop:0,sb=ui.sheets.map((_,x)=>{const e=$('#sb'+x);return e?e.scrollTop:0});
+  sc.innerHTML=viewHTML()+ui.sheets.map(sheetHTML).join('')+(ui.toast?`<div class="toast"><span>${esc(ui.toast.text)}</span>${ui.toast.act?`<button data-act="toastGo">${esc(ui.toast.act[0])}</button>`:''}</div>`:'');
+  if($('#main'))$('#main').scrollTop=st;sb.forEach((v,x)=>{const e=$('#sb'+x);if(e)e.scrollTop=v});
+  document.querySelectorAll('#vseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ui.variant));
+  $('#vinfo').innerHTML=VINFO[ui.variant];const side=$('#side'),o=side.classList.contains('open');side.innerHTML=sideHTML();side.classList.toggle('open',o);
+  if(topS()&&topS().t==='entry'&&ui.variant==='B')bUpdate();
+  if(ui.flash){const e=$('#e-'+ui.flash);if(e)e.scrollIntoView({block:'center'});ui.flash=null}
+}
+function syncDraft(){const s=topS();if(!s)return;
+  if(s.t==='entry'){const a=$('#dtitel'),b=$('#dtext')||$('#btext');if(a)s.d.titel=a.value;if(b)s.d.text=b.value}
+  if(s.t==='newI'){const a=$('#ntitel'),b=$('#ndatum');if(a)s.titel=a.value;if(b)s.datum=b.value}}
+function gotoLog(id){const l=L(id);ui.v=l.v;ui.tab='log';ui.sheets=[];ui.flash=id}
+
+/* Ziel einer Auswahl: Entwurf im Formular (A) oder bestehender Eintrag (C) */
+function tgt(s){return s.target.log?L(s.target.log):ui.sheets.find(x=>x.t==='entry').d}
+function addKTo(s,kid){const o=tgt(s);if(!o.kontakte.includes(kid))o.kontakte.push(kid);
+  if(ensureBet(ui.v,kid))toast('«'+K(kid).name+'» ist jetzt auch Kontakt dieses Vorhabens.')}
+
+const ACT={
+  variant(e){ui.variant=e.dataset.v;ui.sheets=[]},
+  reset(){S=seed();ui.sheets=[];ui.v='v1';ui.tab='log';ui.fresh=[];ui.comp={art:'notiz',titel:'',text:''}},
+  side(){$('#side').classList.toggle('open')},
+  openV(e){ui.v=e.dataset.id||null;ui.tab='log'},
+  tab(e){ui.tab=e.dataset.id},
+  ev(){ui.ev=!ui.ev},
+  close(){ui.sheets.pop()},
+  toggle(e){const i=I(e.dataset.id);i.done=!i.done;S.events.push({v:i.v,zeit:Date.now(),text:TYP[i.typ][0]+' «'+i.titel+'» '+(i.done?'erledigt':'wieder offen'),item:i.id})},
+  item(e){ui.sheets.push({t:'item',id:e.dataset.id})},
+  kontakt(e){ui.sheets.push({t:'kontakt',id:e.dataset.id})},
+  gotoLog(e){gotoLog(e.dataset.id)},
+  toastGo(){const a=ui.toast.act;ui.toast=null;if(a[1]==='eck'){ui.tab='eck';ui.sheets=[]}},
+  /* Formular A/B */
+  newLog(){ui.sheets.push({t:'entry',d:emptyDraft()})},
+  editLog(e){const l=L(e.dataset.id);ui.sheets.push({t:'entry',d:{id:l.id,art:l.art,titel:l.titel,text:ui.variant==='B'?detok(l):plain(l),kontakte:[...l.kontakte],items:[...l.items],erstellt:[...l.erstellt],neu:[]}})},
+  dArt(e){topS().d.art=e.dataset.id},
+  dAddK(){ui.sheets.push({t:'pickK',target:{},exclude:topS().d.kontakte})},
+  dAddI(){ui.sheets.push({t:'pickI',target:{},exclude:[...topS().d.items,...topS().d.erstellt]})},
+  dAddNew(){ui.sheets.push({t:'newI',target:{},titel:'',datum:'',typ:'aufgabe'})},
+  dRmK(e){const d=topS().d;d.kontakte=d.kontakte.filter(k=>k!==e.dataset.id)},
+  dRmI(e){const d=topS().d;d.items=d.items.filter(k=>k!==e.dataset.id)},
+  dRmNeu(e){topS().d.neu.splice(+e.dataset.id,1)},
+  dSave(){const d=topS().d;if(!d.titel.trim()&&!d.text.trim()){toast('Bitte Titel oder Beschreibung schreiben.');return}
+    let l=d.id?L(d.id):null;if(!l){l={id:'l'+(S.n++),v:ui.v,zeit:Date.now(),weg:[],nein:[],erstellt:[]};S.logs.push(l)}
+    l.art=d.art;l.titel=d.titel.trim()||d.text.trim().split('\n')[0].slice(0,40);
+    let made=[];
+    if(ui.variant==='B'){const parts=parseB(d.text,d),map={};
+      parts.forEach(p=>{if(p.neu!==undefined){const n=d.neu[p.neu];if(!(p.neu in map)){map[p.neu]=newItem(ui.v,n.typ,n.titel,n.datum,l.id);made.push(map[p.neu])}p.i=map[p.neu];delete p.neu}});
+      l.parts=parts;l.kontakte=[...new Set(parts.filter(p=>p.k).map(p=>p.k))];
+      l.erstellt=[...new Set([...d.erstellt,...made])];l.items=[...new Set(parts.filter(p=>p.i&&!l.erstellt.includes(p.i)).map(p=>p.i))];
+      l.kontakte.forEach(k=>ensureBet(ui.v,k))}
+    else{l.parts=[{s:d.text}];l.kontakte=[...d.kontakte];l.items=[...d.items];made=d.neu.map(n=>newItem(ui.v,n.typ,n.titel,n.datum,l.id));l.erstellt=[...d.erstellt,...made]}
+    ui.sheets.pop();ui.flash=l.id;
+    if(made.length)toast(made.length===1?TYP[I(made[0]).typ][0]+' «'+I(made[0]).titel+'» angelegt und verknüpft.':made.length+' Einträge angelegt und verknüpft.',['Anzeigen','eck'])},
+  /* Auswahl-Blätter */
+  pickKGo(e){const s=ui.sheets.pop();addKTo(s,e.dataset.id)},
+  pickKNew(){const s=ui.sheets.pop(),name=$('#pkq').value.trim();if(!name)return;const id='k'+(S.n++);S.kontakte.push({id,name,firma:'',lokal:true});S.bet.push({v:ui.v,k:id,rolle:''});tgt(s).kontakte.push(id);toast('«'+name+'» angelegt (nur in Zielgerade).')},
+  pickIGo(e){const s=ui.sheets.pop(),o=tgt(s);if(!o.items.includes(e.dataset.id))o.items.push(e.dataset.id)},
+  nTyp(e){topS().typ=e.dataset.id},
+  nSave(){const s=topS();if(!s.titel.trim()){toast('Bitte eine Bezeichnung schreiben.');return}
+    if((s.typ==='termin'||s.typ==='frist')&&!s.datum){toast(TYP[s.typ][0]+' braucht ein Datum.');return}
+    ui.sheets.pop();
+    if(s.target.log){const l=L(s.target.log),id=newItem(ui.v,s.typ,s.titel,s.datum,l.id);l.erstellt.push(id);if(s.target.satz)l.nein.push(s.target.satz);
+      toast(TYP[s.typ][0]+' «'+s.titel.trim()+'» angelegt und verknüpft.',['Anzeigen','eck'])}
+    else topS().d.neu.push({titel:s.titel.trim(),datum:s.datum,typ:s.typ})},
+  /* Variante B */
+  bIns(e){const ta=$('#btext'),p=ta.selectionStart,pre=ta.value.slice(0,p),ins=(pre&&!/\s$/.test(pre)?' ':'')+e.dataset.id;
+    ta.value=pre+ins+ta.value.slice(p);ta.focus();ta.setSelectionRange(p+ins.length,p+ins.length);topS().d.text=ta.value;bUpdate();return false},
+  bPick(e){const c=bCtx();if(!c)return false;bReplace(c,e.dataset.k?'@'+K(e.dataset.id).name:'#'+I(e.dataset.id).titel);return false},
+  bNew(e){const c=bCtx();if(!c)return false;const n=splitNew(c.q),d=topS().d;
+    if((e.dataset.id==='termin'||e.dataset.id==='frist')&&!n.datum){toast(TYP[e.dataset.id][0]+' braucht ein Datum, z. B. «bis 12.1.».');return}
+    d.neu.push({titel:n.titel,datum:n.datum,typ:e.dataset.id});bReplace(c,'#'+n.titel);return false},
+  /* Variante C */
+  compArt(e){ui.comp.art=e.dataset.id},
+  compSend(){const c=ui.comp;if(!c.titel.trim()&&!c.text.trim()){toast('Bitte Titel oder Text schreiben.');return}
+    const l={id:'l'+(S.n++),v:ui.v,art:c.art,zeit:Date.now(),titel:c.titel.trim()||c.text.trim().split('\n')[0].slice(0,40),parts:[{s:c.text.trim()}],kontakte:[],items:[],erstellt:[],weg:[],nein:[]};
+    S.logs.push(l);ui.comp={art:c.art,titel:'',text:''};ui.flash=l.id},
+  sgK(e){const l=L(e.dataset.id);l.kontakte.push(e.dataset.k);ensureBet(l.v,e.dataset.k)},
+  sgT(e){const l=L(e.dataset.id),s=suggest(l).t[+e.dataset.x],n=cleanTitle(s);ui.sheets.push({t:'newI',target:{log:l.id,satz:s},titel:n.titel,datum:n.datum,typ:guessTyp(s)})},
+  sgNo(e){const l=L(e.dataset.id);l.nein.push(e.dataset.x||suggest(l).t[+e.dataset.s])},
+  addK(e){ui.sheets.push({t:'pickK',target:{log:e.dataset.id},exclude:L(e.dataset.id).kontakte})},
+  addI(e){const l=L(e.dataset.id);ui.sheets.push({t:'pickI',target:{log:l.id},exclude:[...l.items,...l.erstellt]})},
+  addNew(e){ui.sheets.push({t:'newI',target:{log:e.dataset.id},titel:'',datum:'',typ:'aufgabe'})},
+  /* Kontakt löschen */
+  delAsk(e){ui.sheets.push({t:'del',id:e.dataset.id,ok:false})},
+  delOnlyV(){const s=topS();S.bet=S.bet.filter(b=>!(b.k===s.id&&b.v===ui.v));ui.sheets=[];ui.tab='kon';toast('Aus diesem Vorhaben entfernt. Der Kontakt bleibt bestehen.')},
+  delGo(){const s=topS(),k=K(s.id);
+    S.logs.forEach(l=>{if(l.kontakte.includes(k.id)){l.kontakte=l.kontakte.filter(x=>x!==k.id);if(!l.parts.some(p=>p.k===k.id))l.weg.push(k.name)}});
+    S.bet=S.bet.filter(b=>b.k!==k.id);S.kontakte=S.kontakte.filter(x=>x.id!==k.id);ui.sheets=[];ui.tab='kon';toast('«'+k.name+'» gelöscht.')}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el){const v=e.target.dataset&&e.target.dataset.veil;if(v!==undefined&&e.target.classList.contains('veil')){syncDraft();ui.sheets.pop();render()}return}
+  const a=el.dataset.act;if(!a||!ACT[a])return;
+  if(el.closest('label.chk'))return;
+  syncDraft();if(a!=='toastGo'){ui.toast=null;clearTimeout(toast.t)}
+  if(ACT[a](el)===false)return;
+  render()});
+document.addEventListener('input',e=>{const id=e.target.id;
+  if(id==='ctitel')ui.comp.titel=e.target.value;else if(id==='ctext')ui.comp.text=e.target.value;
+  else if(id==='pkq')$('#pkl').innerHTML=pickKList(topS(),e.target.value);
+  else if(id==='btext'){topS().d.text=e.target.value;bUpdate()}
+  else if(id==='delok'){topS().ok=e.target.checked;$('#delbtn').disabled=!e.target.checked}
+  else syncDraft()});
+document.addEventListener('keyup',e=>{if(e.target.id==='btext'&&/Arrow|Home|End/.test(e.key))bUpdate()});
+
+const hot=window.claude&&window.claude.hot;
+function start(d){if(d&&d.S){S=d.S;ui=Object.assign(ui,d.ui||{},{toast:null,flash:null})}render()}
+if(hot&&hot.snapshot)hot.snapshot(()=>{syncDraft();return{S,ui}});
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+</script>
+</body>
+</html>

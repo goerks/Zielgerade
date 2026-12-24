@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.8
+version: 0.9
 ---
 
 # Annahmen und offene Fragen
 
-> **Status: Entwurf** · Version 0.8 (gegenüber v0.7: Kontakte: A-49 bis A-58, F-33 bis F-37; F-30 bis F-32 beantwortet; Q-INT-01-91) · Version 0.7 (gegenüber v0.6: A-01, A-31, A-36 bis A-47 bestätigt; F-21, F-25 bis F-27 beantwortet; B-50) · Version 0.6 (gegenüber v0.5: A-36 bis A-47, F-25 bis F-27, Vorschlag zu F-21; B-48) · Version 0.5 (gegenüber v0.4: A-10 geändert, ohne Rückfrage beim Abbrechen; F-24 gestellt und beantwortet) · Version 0.4 (gegenüber v0.3: A-02 bestätigt, A-32 bis A-35, F-02 beantwortet, F-20 teilweise, F-21 bis F-23) · Version 0.3: Bestätigungen aus B-29, A-31 · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
+> **Status: Entwurf** · Version 0.9 (gegenüber v0.8: Logbuch: F-38 bis F-46; Q-INT-01-99 bis Q-INT-01-103) · Version 0.8 (gegenüber v0.7: Kontakte: A-49 bis A-58, F-33 bis F-37; F-30 bis F-32 beantwortet; Q-INT-01-91) · Version 0.7 (gegenüber v0.6: A-01, A-31, A-36 bis A-47 bestätigt; F-21, F-25 bis F-27 beantwortet; B-50) · Version 0.6 (gegenüber v0.5: A-36 bis A-47, F-25 bis F-27, Vorschlag zu F-21; B-48) · Version 0.5 (gegenüber v0.4: A-10 geändert, ohne Rückfrage beim Abbrechen; F-24 gestellt und beantwortet) · Version 0.4 (gegenüber v0.3: A-02 bestätigt, A-32 bis A-35, F-02 beantwortet, F-20 teilweise, F-21 bis F-23) · Version 0.3: Bestätigungen aus B-29, A-31 · Alles, was **nicht** direkt aus dem [Interview](../00-quellen/interview-verdichtet.md) folgt, steht hier.
 > Wird eine Annahme bestätigt, wird die Bestätigung als neuer Beitrag im [Interview (anonymisiert)](../00-quellen/interview-anonymisiert.md) erfasst. Die betroffenen Artefakte verweisen dann auf diese Quelle statt auf die Annahme.
 
 ## Annahmen
@@ -118,3 +118,12 @@ version: 0.8
 | F-35 | Wo will ich Telefon und E-Mail eines **nur in Zielgerade** geführten Kontakts **wieder ansehen und ändern**? Das gewählte Mockup zeigt es nicht. Vorschlag: Antippen der Zeile öffnet die Angaben, dort auch ändern. | FA-KON-03, UC-05 | beantwortet (Q-INT-01-92): Antippen öffnet eine Kontaktkarte, Ergänzen über eine Schaltfläche, Systembausteine nutzen (FA-KON-15, A-59) |
 | F-36 | Eine **Firma ohne Ansprechperson**: Soll dann die Firma als Pflichtangabe genügen? Q-INT-01-80 verlangt mindestens Vorname oder Spitzname. | FA-KON-03, UC-05, DM-Kontakt | beantwortet (Q-INT-01-93): Firmenname genügt, Kontaktperson wird empfohlen (FA-KON-03) |
 | F-37 | Falls das **Standardkonto des Adressbuchs** nicht iCloud ist: Darf ein übernommener Kontakt dort landen (NFA-DAT-01)? Vorschlag: Standardkonto des Geräts verwenden. | FA-KON-04, ADR-0011 | beantwortet (Q-INT-01-96): Hinweis, was geschieht; mit iCloud muss es funktionieren (FA-KON-17) |
+| F-38 | Logbuch: Welche **Variante** soll gelten (A Formular, B Schreiben mit @ und #, C erst notieren, dann verknüpfen), oder eine Mischung? | Q-INT-01-102 | offen |
+| F-39 | Logbuch: Gehört ein Eintrag immer zu **genau einem Vorhaben** (so im Prototyp), oder braucht es auch Einträge ohne Vorhaben bzw. eine Sicht über alle Vorhaben? | Q-INT-01-99 | offen |
+| F-40 | Logbuch: Was ist mit **«richtige Kategorie»** gemeint? Der Prototyp lässt wählen zwischen lokaler Aufgabe, Erinnerung (Apple Erinnerungen), Frist und Termin. | Q-INT-01-101 | offen |
+| F-41 | Logbuch: Soll ein Eintrag eine **Art** tragen (Telefonat, E-Mail, Gespräch, Notiz) und einen **änderbaren Zeitpunkt**? Der Prototyp zeigt die Art und setzt den Zeitpunkt auf «jetzt». | Q-INT-01-99 | offen |
+| F-42 | Logbuch: Wird ein in einem Eintrag erwähnter Kontakt aus einem anderen Vorhaben **automatisch Kontakt dieses Vorhabens** (so im Prototyp)? Und lassen sich auch Kontakte direkt aus dem **Adressbuch** erwähnen? | Q-INT-01-100, FA-KON-05 | offen |
+| F-43 | Logbuch: Soll der Verlauf auch **automatische Ereignisse** zeigen (Aufgabe erledigt, Termin angelegt), wie in Variante C? | Q-INT-01-102 | offen |
+| F-44 | Logbuch: Sollen sich auch **Dokument- und Mailverweise** an einen Eintrag hängen lassen (z. B. die erhaltene E-Mail)? Im Prototyp nicht gezeigt. | Q-INT-01-102, FA-DOK-03 | offen |
+| F-45 | Kontakt löschen: Zählt als «noch verwendet» auch die Erwähnung im Logbuch **desselben Vorhabens** (so im Prototyp), oder nur die Verwendung in **anderen** Vorhaben? Und was bleibt nach dem Löschen im Eintrag stehen? Vorschlag: der Name als Text. | Q-INT-01-103, FA-KON-16 | offen |
+| F-46 | Logbuch: Lassen sich Einträge **nachträglich ändern und löschen**? Was geschieht beim Löschen mit daraus entstandenen Aufgaben? Vorschlag: Sie bleiben bestehen. | Q-INT-01-99, Q-INT-01-101 | offen |

@@ -146,3 +146,8 @@ version: 0.2
 | Q-INT-01-96 | Ist das **Standardkonto** des Adressbuchs **nicht iCloud**, gibt die App einen **Hinweis**, was dann geschieht. Für den Auftraggeber muss es mit **iCloud** funktionieren. | B-80 |
 | Q-INT-01-97 | **Freigabe** von UC-05 (v0.2) und **allen Annahmen** dazu (A-15, A-49 bis A-61); die **Umsetzung** (Inkrement 4) startet. | B-81 |
 | Q-INT-01-98 | Wunsch: Kontakt-**Vorschläge von Siri** (z. B. aus Mails) auch in der App nutzen. | B-82 |
+| Q-INT-01-99 | Es soll ein **Logbuch** geben: einzelne **Einträge** mit **Titel** und **Beschreibung**, z. B. nach einem Telefonat oder dem Erhalt einer E-Mail. | B-84 |
+| Q-INT-01-100 | In einem Logbuch-Eintrag lassen sich die **beteiligten Personen** aus den **Kontakten** verlinken oder erwähnen. | B-84 |
+| Q-INT-01-101 | Aus einem Logbuch-Eintrag lassen sich **Aufgaben direkt oder indirekt erstellen**; sie landen in der **richtigen Kategorie** und sind mit dem Eintrag **sauber verlinkt**. Bestehende **Aufgaben und Erinnerungen** lassen sich verlinken. | B-84 |
+| Q-INT-01-102 | Das Logbuch **verbindet die bestehenden Artefakte** so, dass es bei der Ausarbeitung hilft. Wie Erwähnung und Verlinkung aussehen, ist offen; dazu **zwei bis vier Varianten** als interaktiver Prototyp. | B-84 |
+| Q-INT-01-103 | **Lokale Kontakte**, die noch in **anderen Vorhaben** erwähnt oder verlinkt sind, lassen sich **nicht löschen**, ausser nach einer **ausdrücklichen Bestätigung**. | B-84 |

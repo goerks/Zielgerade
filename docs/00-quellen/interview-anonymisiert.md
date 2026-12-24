@@ -382,3 +382,11 @@ Im echten Adressbuch schlägt Siri Kontakte vor, z. B. aus Mails. Frage, ob die 
 ## B-83 · Agent (gekürzt)
 
 Für fremde Apps ist keine öffentliche Schnittstelle zu den Siri-Vorschlägen bekannt; bestätigte Vorschläge stehen im Adressbuch und sind damit schon heute in der Suche. Ein Hinweis in der Suche ist als Backlog-Idee BL-11 vorgemerkt. Inkrement 4 wird übernommen.
+
+## B-84 · Auftraggeber · Logbuch, Varianten, Kontakte löschen
+
+Neu soll es eine Art Logbuch geben. Darin lassen sich einzelne Einträge erfassen, z. B. nach einem Telefonat oder dem Erhalt einer E-Mail. Die beteiligten Personen sollen aus den Kontakten verlinkt oder erwähnt werden können. Ein Eintrag hat einen Titel und eine Beschreibung. Wie die Erwähnung und die Verlinkung zu Aufgaben oder Erinnerungen aussieht, ist dem Agenten überlassen; dazu zwei bis vier Varianten als interaktiver Prototyp. Aufgaben sollen sich direkt oder indirekt aus einem Eintrag erstellen lassen, in der richtigen Kategorie landen und sauber verlinkt sein. Das Logbuch verbindet die bestehenden Artefakte so, dass es bei der Ausarbeitung hilft. Zudem: Lokale Kontakte, die noch in anderen Vorhaben erwähnt oder verlinkt sind, sollen sich nicht löschen lassen, ausser nach einer ausdrücklichen Bestätigung.
+
+## B-85 · Agent (gekürzt)
+
+B-84 als Q-INT-01-99 bis Q-INT-01-103 aufgenommen. Drei klickbare Mockups (`docs/50-prototyp/logbuch-varianten.html`, auch als Artifact «Zielgerade – Logbuch: Varianten»): A Formular mit Feldern, B Schreiben mit @ und #, C erst notieren, dann verknüpfen. Offene Fragen F-38 bis F-46. Anforderungen, Use Case und Datenmodell folgen nach der Wahl der Variante.
