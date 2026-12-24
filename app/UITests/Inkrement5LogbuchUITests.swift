@@ -46,7 +46,7 @@ final class Inkrement5LogbuchUITests: UITestBasis {
         // UC-17*c1: von der Aufgabe zurück zum Eintrag.
         nachOben()
         let marke = element("logbuchmarke.Offerte prüfen")
-        XCTAssertTrue(marke.waitForExistence(timeout: 5), "Aufgabe aus dem Logbuch fehlt bei den Aufgaben oder trägt keine Marke (FA-LOG-05, FA-LOG-07)")
+        XCTAssertTrue(sichtbar(marke), "Aufgabe aus dem Logbuch fehlt bei den Aufgaben oder trägt keine Marke (FA-LOG-05, FA-LOG-07)")
         foto("UC17-c-marke")
         marke.druecken()
         XCTAssertTrue(element("eintrag.titel").waitForExistence(timeout: 5), "Die Marke führt nicht zum Eintrag (UC-17*c1)")
@@ -219,7 +219,15 @@ final class Inkrement5LogbuchUITests: UITestBasis {
     /// (der Abschnitt «Logbuch» steht am Ende des Vorhabens).
     private func sichtbar(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
         #if os(macOS)
-        return element.waitForExistence(timeout: timeout)
+        // Auf dem Mac blättert ein Klick nicht von selbst: Liegt das Element unterhalb des sichtbaren Teils eines Blatts,
+        // träfe der Klick, was dort gerade liegt (CI-Lauf f5f4758). Deshalb vorher im Blatt bzw. Fenster blättern.
+        guard element.waitForExistence(timeout: timeout) else { return false }
+        let flaeche = app.sheets.firstMatch.exists ? app.sheets.firstMatch : app.windows.firstMatch
+        // Zuerst nach unten, dann nach oben suchen.
+        for schritt in 0..<24 where !element.isHittable {
+            flaeche.scroll(byDeltaX: 0, deltaY: schritt < 8 ? -160 : 160)
+        }
+        return element.exists
         #else
         if element.waitForExistence(timeout: timeout), element.isHittable { return true }
         for _ in 0..<6 {
