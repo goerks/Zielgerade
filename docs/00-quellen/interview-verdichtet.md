@@ -156,3 +156,4 @@ version: 0.2
 | Q-INT-01-106 | Aus einem Logbuch-Eintrag lassen sich **Aufgaben direkt oder indirekt erstellen**; sie landen in der **richtigen Kategorie** und sind mit dem Eintrag **sauber verlinkt**. Bestehende **Aufgaben und Erinnerungen** lassen sich verlinken. | B-94 |
 | Q-INT-01-107 | Das Logbuch **verbindet die bestehenden Artefakte** so, dass es bei der Ausarbeitung hilft. Wie Erwähnung und Verlinkung aussehen, ist offen; dazu **zwei bis vier Varianten** als interaktiver Prototyp. | B-94 |
 | Q-INT-01-108 | **Lokale Kontakte**, die noch in **anderen Vorhaben** erwähnt oder verlinkt sind, lassen sich **nicht löschen**, ausser nach einer **ausdrücklichen Bestätigung**. | B-94 |
+| Q-INT-01-109 | Für das Logbuch gilt **Variante A** (Formular mit Feldern) als Grundlage, **ergänzt um die Vorschläge** aus Variante C (erkannte Kontakte und Aufgaben, nur als Angebot). Das soll **umgesetzt** werden. | B-96 |

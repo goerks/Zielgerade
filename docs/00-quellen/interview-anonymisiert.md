@@ -430,3 +430,11 @@ Neu soll es eine Art Logbuch geben. Darin lassen sich einzelne Einträge erfasse
 ## B-95 · Agent (gekürzt)
 
 B-94 als Q-INT-01-104 bis Q-INT-01-108 aufgenommen. Drei klickbare Mockups (`docs/50-prototyp/logbuch-varianten.html`, auch als Artifact «Zielgerade – Logbuch: Varianten»): A Formular mit Feldern, B Schreiben mit @ und #, C erst notieren, dann verknüpfen. Offene Fragen F-41 bis F-49. Anforderungen, Use Case und Datenmodell folgen nach der Wahl der Variante.
+
+## B-96 · Auftraggeber · Wahl Logbuch
+
+Auf die Frage nach dem Favoriten empfiehlt der Agent Variante A (Formular mit Feldern) als Grundlage, ergänzt um die Vorschläge aus Variante C. Der Auftraggeber will, dass diese Empfehlung umgesetzt wird.
+
+## B-97 · Agent (gekürzt)
+
+B-96 als Q-INT-01-109 aufgenommen. Freigabe-Paket Inkrement 5 als Entwurf: UC-17, FA-LOG-01 bis FA-LOG-11, FA-KON-16 geändert (UC-05 v1.1), DM-Logbucheintrag, A-71 bis A-79. Produktcode folgt nach der Freigabe.

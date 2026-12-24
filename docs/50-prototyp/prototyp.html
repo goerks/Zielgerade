@@ -650,8 +650,8 @@ const SPEC = {
 },
 "FA-KON-16": {
 "k": "Anforderung",
-"x": "Die App muss mir die Möglichkeit bieten, einen lokalen Kontakt über ein Menü endgültig zu löschen, nach einer Bestätigung. Verlinkte Kontakte löscht sie nicht; dafür verweist sie aufs Adressbuch. ⚠️ A-60",
-"s": "Freigegeben",
+"x": "Die App muss mir die Möglichkeit bieten, einen lokalen Kontakt über ein Menü endgültig zu löschen, nach einer Bestätigung. Ist der Kontakt noch anderswo verwendet (einem anderen Vorhaben zugeordnet oder an einem Logbuch-Eintrag beteiligt), nennt die App, wo, und löscht erst nach einer ausdrücklichen zusätzlichen Bestätigung; sie bietet stattdessen an, ihn nur aus dem Vorhaben zu entfernen. Verlinkte Kontakte löscht sie nicht; dafür verweist sie aufs Adressbuch. ⚠️ A-60, A-79",
+"s": "Entwurf (Änderung der freigegebenen Fassung, Q-INT-01-108)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#15-kontakte-kon"
 },
 "FA-KON-17": {
@@ -714,6 +714,108 @@ const SPEC = {
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#17-zusammenführen-mit-anderen-apps-int"
 },
+"FA-ABG-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, auf jedem Gerät einen Abgleichsordner in iCloud Drive zu wählen, zu wechseln und den Abgleich wieder auszuschalten. Ohne gewählten Ordner arbeitet die App nur mit den Daten auf dem Gerät. ⚠️ A-68",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#18-abgleich-zwischen-geräten-abg"
+},
+"FA-ABG-02": {
+"k": "Anforderung",
+"x": "Die App muss den Datenstand selbsttätig mit den anderen Geräten abgleichen, ohne dass ich etwas auslöse. ⚠️ A-65",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#18-abgleich-zwischen-geräten-abg"
+},
+"FA-ABG-03": {
+"k": "Anforderung",
+"x": "Die App muss Änderungen, die auf verschiedenen Geräten an verschiedenen Angaben gemacht wurden, beide übernehmen (Zusammenführen pro Angabe). Nur wenn dieselbe Angabe auf zwei Geräten geändert wurde, gilt die spätere Änderung. ⚠️ A-63, A-64",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#18-abgleich-zwischen-geräten-abg"
+},
+"FA-ABG-04": {
+"k": "Anforderung",
+"x": "Die App muss Entferntes auf allen Geräten entfernen; ein entfernter Eintrag darf nicht von einem anderen Gerät zurückkommen. Hat ein anderes Gerät denselben Eintrag nach dem Entfernen geändert, gilt die spätere Handlung: Der Eintrag bleibt mit der Änderung erhalten.",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#18-abgleich-zwischen-geräten-abg"
+},
+"FA-ABG-05": {
+"k": "Anforderung",
+"x": "Die App muss mir den Stand des Abgleichs zeigen: wann zuletzt abgeglichen wurde, mit welchen Geräten, und ob etwas nicht abgeglichen werden konnte. ⚠️ A-66",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#18-abgleich-zwischen-geräten-abg"
+},
+"FA-ABG-06": {
+"k": "Anforderung",
+"x": "Die App kann mir die Möglichkeit bieten, den Abgleich sofort auszulösen. ⚠️ A-66",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#18-abgleich-zwischen-geräten-abg"
+},
+"FA-LOG-01": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, je Vorhaben ein Logbuch zu führen und darin Einträge mit Titel und Beschreibung zu erfassen. Der Titel ist Pflicht. ⚠️ A-71",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-02": {
+"k": "Anforderung",
+"x": "Die App muss zu jedem Logbuch-Eintrag Art (Telefonat, E-Mail, Gespräch, Notiz) und Zeitpunkt führen; der Zeitpunkt ist mit «jetzt» vorbelegt und änderbar. ⚠️ A-72",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-03": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, an einem Logbuch-Eintrag die beteiligten Kontakte zu verlinken, über dieselbe Suche wie beim Zuordnen (FA-KON-05). Ein Kontakt, der dem Vorhaben noch nicht zugeordnet ist, wird dabei zugeordnet. ⚠️ A-73",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-04": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen Logbuch-Eintrag mit bestehenden Aufgaben (lokalen und Erinnerungen) und Terminen desselben Vorhabens zu verknüpfen.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-05": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, aus einem Logbuch-Eintrag eine neue Aufgabe anzulegen und zu wählen, wo sie landet (lokale Aufgabe, Erinnerung, Termin). Sie erscheint im Vorhaben an der entsprechenden Stelle und ist mit dem Eintrag verknüpft. ⚠️ A-74",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-06": {
+"k": "Anforderung",
+"x": "Die App muss die Einträge eines Logbuchs nach Zeitpunkt, neueste zuerst, zeigen, je Eintrag mit den beteiligten Kontakten und den verknüpften Aufgaben und Terminen samt ihrem Stand. ⚠️ A-75",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-07": {
+"k": "Anforderung",
+"x": "Die App muss bei einer Aufgabe, einem Termin und einem Kontakt die Logbuch-Einträge zeigen, in denen sie vorkommen (beim Kontakt über alle Vorhaben), und von dort zum Eintrag führen. Bei Aufgaben und Terminen ist erkennbar, ob sie aus dem Eintrag entstanden sind.",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-08": {
+"k": "Anforderung",
+"x": "Die App muss mir die Möglichkeit bieten, einen Logbuch-Eintrag nachträglich zu ändern und, nach einer Rückfrage, zu löschen. Daraus entstandene Aufgaben und Termine bleiben bestehen. ⚠️ A-76",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-09": {
+"k": "Anforderung",
+"x": "Die App soll mir vorschlagen, einen Kontakt als beteiligt zu verlinken, wenn sein Name im Eintrag vorkommt. Sie verlinkt nie von sich aus. ⚠️ A-77",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-10": {
+"k": "Anforderung",
+"x": "Die App soll mir vorschlagen, aus einem Satz des Eintrags eine Aufgabe anzulegen, wenn er nach etwas zu Erledigendem klingt. Sie legt nie von sich aus etwas an; vor dem Anlegen kann ich Bezeichnung, Datum und Ziel ändern. Externe KI ist ausgeschlossen (RB-KI-01). ⚠️ A-77",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
+"FA-LOG-11": {
+"k": "Anforderung",
+"x": "Die App muss Logbuch-Einträge mit ihren Beteiligten und Verknüpfungen zwischen den Geräten abgleichen wie die übrigen Daten (NFA-DAT-02). ⚠️ A-78",
+"s": "Entwurf",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#19-logbuch-log"
+},
 "NFA-BEN-01": {
 "k": "Anforderung",
 "x": "Die App muss auf dem iPhone (Hauptgerät neben dem Mac) nutzbar sein, und zwar für alle Funktionen, auch das Erfassen. ⚠️ A-04",
@@ -764,8 +866,8 @@ const SPEC = {
 },
 "NFA-DAT-02": {
 "k": "Anforderung",
-"x": "Die App soll auf iPhone, iPad und Mac denselben Datenstand zeigen (Abgleich). ⚠️ A-05",
-"s": "Entwurf",
+"x": "Die App muss auf iPhone, iPad und Mac denselben Datenstand zeigen (Abgleich), sobald die Geräte abgeglichen haben. Änderung: Quelle Q-INT-01-100 statt Annahme A-05, «muss» statt «soll».",
+"s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
 },
 "NFA-DAT-03": {
@@ -777,6 +879,24 @@ const SPEC = {
 "NFA-DAT-04": {
 "k": "Anforderung",
 "x": "Die Verknüpfung zwischen einer Aufgabe und ihrer Erinnerung muss sauber sein: Beim Umwandeln entsteht zuerst das Neue und erst danach wird das Alte ersetzt; schlägt ein Schritt fehl, bleibt alles unverändert. Eine in Erinnerungen gelöschte Erinnerung entfernt die App nicht stillschweigend.",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
+},
+"NFA-DAT-05": {
+"k": "Anforderung",
+"x": "Der Abgleich muss ohne bezahltes Apple-Developer-Konto funktionieren, also ohne iCloud-Berechtigung der App (kein CloudKit, kein eigener iCloud-Ordner der App).",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
+},
+"NFA-DAT-06": {
+"k": "Anforderung",
+"x": "Der Abgleich muss stabil sein: Er darf keine Konfliktkopien erzeugen und keine Daten verlieren, auch wenn er unterbrochen wird, ein Gerät länger nicht abgleicht oder zwei Geräte gleichzeitig ändern. Prüfbar: Tests im Kern für gleichzeitige Änderungen, Unterbrechung und lange Pausen.",
+"s": "Freigegeben",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
+},
+"NFA-DAT-07": {
+"k": "Anforderung",
+"x": "Der Abgleich muss sich später ohne Datenverlust auf den Abgleich von Apple mit bezahltem Konto (CloudKit) umstellen lassen; die Regeln zum Zusammenführen bleiben dabei gleich.",
 "s": "Freigegeben",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/anforderungen.md#22-datenschutz-und-datenhaltung-dat"
 },
@@ -903,7 +1023,7 @@ const SPEC = {
 "A-05": {
 "k": "Annahme",
 "x": "Die Daten werden zwischen iPhone, iPad und Mac abgeglichen.",
-"s": "offen",
+"s": "bestätigt (Weg 4 gewählt, Q-INT-01-100)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
 "A-06": {
@@ -1248,6 +1368,108 @@ const SPEC = {
 "s": "offen",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
 },
+"A-63": {
+"k": "Annahme",
+"x": "Welche Änderung ist die spätere? Jede Angabe trägt einen Änderungsstempel aus Uhrzeit des Geräts, einem Zähler und der Kennung des Geräts. Der Zähler sorgt dafür, dass eine Änderung nie älter wirkt als eine, die das Gerät schon gesehen hat, auch wenn die Uhr eines Geräts etwas falsch geht; bei gleicher Zeit entscheidet die Kennung des Geräts, damit alle Geräte zum gleichen Ergebnis kommen.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-64": {
+"k": "Annahme",
+"x": "Feingranular heisst pro Angabe: Zusammengeführt wird pro Attribut eines Eintrags (z. B. Fälligkeitsdatum und Bezeichnung derselben Aufgabe getrennt), nicht pro ganzem Eintrag. Mehrfachwerte wie die gelösten Erinnerungen eines Vorhabens werden vereinigt.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-65": {
+"k": "Annahme",
+"x": "Wann abgeglichen wird: beim Öffnen der App, beim Zurückkehren in den Vordergrund, kurz nach jeder Änderung und, solange die App offen ist, regelmässig (z. B. jede Minute). Auf iPhone und iPad gleicht die App nicht im Hintergrund ab; auf dem Mac, solange sie läuft.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-66": {
+"k": "Annahme",
+"x": "Stand sichtbar, Abgleich auslösbar: Die App zeigt unaufdringlich, wann zuletzt abgeglichen wurde, und bietet «Jetzt abgleichen» an. Probleme (Ordner nicht erreichbar, Datei eines anderen Geräts noch nicht geladen, neueres Format) zeigt sie mit Hinweis, ohne die Arbeit zu blockieren.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-67": {
+"k": "Annahme",
+"x": "Doppelte Bezeichnung nach dem Abgleich: Haben zwei Geräte unabhängig ein Vorhaben mit derselben Bezeichnung angelegt, behält das System beide, kennzeichnet sie und verlangt beim nächsten Bearbeiten eine eindeutige Bezeichnung (FA-VOR-18). Es führt Vorhaben nie selbständig zusammen.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-68": {
+"k": "Annahme",
+"x": "Abgleich ist freiwillig: Ohne gewählten Ordner arbeitet die App wie bisher nur auf dem Gerät. Beim ersten Abgleich werden die Daten des Geräts mit denen im Ordner vereinigt, nichts wird überschrieben. Wird der Abgleich ausgeschaltet, bleiben die Daten auf dem Gerät.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-69": {
+"k": "Annahme",
+"x": "Reihenfolge ohne Datum: Aufgaben ohne Fälligkeitsdatum stehen nach dem Zeitpunkt der Erfassung statt nach ihrer Position in der gespeicherten Liste; diese Position ist zwischen Geräten nicht eindeutig. Für bestehende Aufgaben wird der Zeitpunkt beim Umstellen aus der bisherigen Reihenfolge abgeleitet, sodass sich nichts verschiebt.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-70": {
+"k": "Annahme",
+"x": "Ältere App-Version auf einem Gerät: Findet ein Gerät die Datei eines Geräts mit neuerem Speicherformat, übernimmt es daraus nichts und weist darauf hin, die App zu aktualisieren. Seine eigene Datei schreibt es weiter; nichts geht verloren.",
+"s": "bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-71": {
+"k": "Annahme",
+"x": "Bei einem Logbuch-Eintrag ist der Titel Pflicht, die Beschreibung freiwillig.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-72": {
+"k": "Annahme",
+"x": "Ein Eintrag trägt eine Art (Telefonat, E-Mail, Gespräch, Notiz; Anfangswert Notiz) und einen Zeitpunkt, vorbelegt mit «jetzt» und änderbar.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-73": {
+"k": "Annahme",
+"x": "Ein Eintrag gehört zu genau einem Vorhaben. Wird ein Kontakt beteiligt, der dem Vorhaben noch nicht zugeordnet ist, wird er ihm zugeordnet (leere Rolle), mit Hinweis. Kontakte aus dem Adressbuch lassen sich über dieselbe Suche wählen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-74": {
+"k": "Annahme",
+"x": "«Richtige Kategorie» heisst: Beim Anlegen aus dem Eintrag wählt man zwischen lokaler Aufgabe, Erinnerung und Termin; Anfangswert lokale Aufgabe. Frist kommt dazu, sobald Fristen umgesetzt sind.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-75": {
+"k": "Annahme",
+"x": "Das Logbuch ist ein eigener Bereich im Vorhaben und zeigt die Einträge neueste zuerst, geordnet nach dem Zeitpunkt des Eintrags.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-76": {
+"k": "Annahme",
+"x": "Einträge lassen sich ändern und mit Rückfrage löschen. Beim Löschen bleiben daraus entstandene Aufgaben und Termine bestehen; beim Entfernen einer Aufgabe bleibt der Eintrag.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-77": {
+"k": "Annahme",
+"x": "Die Vorschläge entstehen nur auf dem Gerät: Kontakte durch Vergleich mit den Namen der Kontakte in Zielgerade, Aufgaben durch einfache Muster und die Datenerkennung des Geräts. Ein verworfener Vorschlag erscheint für diesen Eintrag nicht mehr.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-78": {
+"k": "Annahme",
+"x": "Logbuch-Einträge werden wie die übrigen Daten abgeglichen (UC-16), pro Angabe; Beteiligte und Verknüpfungen sind Angaben des Eintrags. Dafür wird das Speicherformat erweitert; UC-16 selbst ändert sich nicht.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
+"A-79": {
+"k": "Annahme",
+"x": "Als «noch verwendet» gilt ein lokaler Kontakt, wenn er einem anderen Vorhaben zugeordnet oder an irgendeinem Logbuch-Eintrag beteiligt ist (auch im selben Vorhaben). Nach dem Löschen bleibt im Eintrag der Name als Text stehen.",
+"s": "offen",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#annahmen"
+},
 "F-01": {
 "k": "Offene Frage",
 "x": "Wie soll die Unterstützung beim Beschreiben des Ziels aussehen: Leitfragen, Beispiele, eine Vorlage, Apple-KI auf dem Gerät?",
@@ -1468,6 +1690,78 @@ const SPEC = {
 "k": "Offene Frage",
 "x": "Falls das Standardkonto des Adressbuchs nicht iCloud ist: Darf ein übernommener Kontakt dort landen (NFA-DAT-01)? Vorschlag: Standardkonto des Geräts verwenden.",
 "s": "beantwortet (Q-INT-01-96): Hinweis, was geschieht; mit iCloud muss es funktionieren (FA-KON-17)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-38": {
+"k": "Offene Frage",
+"x": "Entfernt und gleichzeitig geändert: Ein Gerät entfernt eine Aufgabe, ein anderes ändert sie, bevor es abgeglichen hat. Was soll gelten? (a) Entfernen gewinnt immer (einfach und vorhersehbar; die Änderung geht verloren). (b) Die spätere Handlung gewinnt (eine spätere Änderung holt den Eintrag zurück). Vorschlag: (b), weil dabei keine bewusst gemachte Änderung verloren geht.",
+"s": "beantwortet: (b), die spätere Handlung gewinnt (Q-INT-01-101)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-39": {
+"k": "Offene Frage",
+"x": "Liste in Apple Erinnerungen doppelt: Machen zwei Geräte, bevor sie abgeglichen haben, im selben Vorhaben die erste Aufgabe zur Erinnerung, legen beide eine Liste des Vorhabens an (FA-INT-04). Vorschlag: Das System behält die Liste mit dem früheren Stempel, verschiebt die Erinnerungen der anderen Liste dorthin und löscht die leere Liste. Einverstanden?",
+"s": "beantwortet: Vorschlag übernommen (Q-INT-01-101)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-40": {
+"k": "Offene Frage",
+"x": "Soll man im Abgleich ein Gerät entfernen können (z. B. ein altes iPad), sodass seine Datei aus dem Ordner verschwindet? Vorschlag: später; bis dahin bleibt die Datei liegen und stört nicht.",
+"s": "beantwortet: später (Q-INT-01-101)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-41": {
+"k": "Offene Frage",
+"x": "Logbuch: Welche Variante soll gelten (A Formular, B Schreiben mit @ und #, C erst notieren, dann verknüpfen), oder eine Mischung?",
+"s": "beantwortet (Q-INT-01-109): Variante A, ergänzt um die Vorschläge aus C",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-42": {
+"k": "Offene Frage",
+"x": "Logbuch: Gehört ein Eintrag immer zu genau einem Vorhaben (so im Prototyp), oder braucht es auch Einträge ohne Vorhaben bzw. eine Sicht über alle Vorhaben?",
+"s": "offen; bis zur Antwort gilt A-73",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-43": {
+"k": "Offene Frage",
+"x": "Logbuch: Was ist mit «richtige Kategorie» gemeint? Der Prototyp lässt wählen zwischen lokaler Aufgabe, Erinnerung (Apple Erinnerungen), Frist und Termin.",
+"s": "offen; bis zur Antwort gilt A-74",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-44": {
+"k": "Offene Frage",
+"x": "Logbuch: Soll ein Eintrag eine Art tragen (Telefonat, E-Mail, Gespräch, Notiz) und einen änderbaren Zeitpunkt? Der Prototyp zeigt die Art und setzt den Zeitpunkt auf «jetzt».",
+"s": "offen; bis zur Antwort gilt A-72",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-45": {
+"k": "Offene Frage",
+"x": "Logbuch: Wird ein in einem Eintrag erwähnter Kontakt aus einem anderen Vorhaben automatisch Kontakt dieses Vorhabens (so im Prototyp)? Und lassen sich auch Kontakte direkt aus dem Adressbuch erwähnen?",
+"s": "offen; bis zur Antwort gilt A-73",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-46": {
+"k": "Offene Frage",
+"x": "Logbuch: Soll der Verlauf auch automatische Ereignisse zeigen (Aufgabe erledigt, Termin angelegt), wie in Variante C?",
+"s": "offen; nicht in Inkrement 5 (BL-12)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-47": {
+"k": "Offene Frage",
+"x": "Logbuch: Sollen sich auch Dokument- und Mailverweise an einen Eintrag hängen lassen (z. B. die erhaltene E-Mail)? Im Prototyp nicht gezeigt.",
+"s": "offen; nicht in Inkrement 5",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-48": {
+"k": "Offene Frage",
+"x": "Kontakt löschen: Zählt als «noch verwendet» auch die Erwähnung im Logbuch desselben Vorhabens (so im Prototyp), oder nur die Verwendung in anderen Vorhaben? Und was bleibt nach dem Löschen im Eintrag stehen? Vorschlag: der Name als Text.",
+"s": "offen; bis zur Antwort gilt A-79",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
+},
+"F-49": {
+"k": "Offene Frage",
+"x": "Logbuch: Lassen sich Einträge nachträglich ändern und löschen? Was geschieht beim Löschen mit daraus entstandenen Aufgaben? Vorschlag: Sie bleiben bestehen.",
+"s": "offen; bis zur Antwort gilt A-76",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/10-anforderungen/annahmen-und-fragen.md#offene-fragen"
 },
 "Q-INT-01-01": {
@@ -2058,6 +2352,72 @@ const SPEC = {
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
 },
+"Q-INT-01-99": {
+"k": "Aussage aus dem Interview (B-84)",
+"x": "Der Abgleich zwischen den Geräten soll ohne bezahltes Konto funktionieren, möglichst feingranular und möglichst stabil sein und sich später einfach auf den bezahlten Weg (Apple-Abgleich mit Abo) umstellen lassen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-100": {
+"k": "Aussage aus dem Interview (B-86)",
+"x": "Weg 4 gewählt: Abgleich über einen selbst gewählten Ordner in iCloud Drive. Bestätigt damit, dass die Daten zwischen iPhone, iPad und Mac abgeglichen werden (A-05). Vorher ist die Machbarkeit zu prüfen, danach das Konzept zu erarbeiten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-101": {
+"k": "Aussage aus dem Interview (B-88)",
+"x": "Empfehlung zum Abgleich umsetzen: Entfernt ein Gerät einen Eintrag, den ein anderes später ändert, gewinnt die spätere Handlung (F-38). Legen zwei Geräte für dasselbe Vorhaben je eine Liste in Erinnerungen an, bleibt die ältere Liste; die Erinnerungen der anderen werden dorthin verschoben und die leere Liste gelöscht (F-39). Ein Gerät aus dem Abgleich entfernen: später (F-40). Als Nächstes der Spike zum iCloud-Drive-Ordner.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-102": {
+"k": "Aussage aus dem Interview (B-90)",
+"x": "Abgleich umsetzen, ohne den Spike zu testen: für iPhone, iPad und Mac. Der Auftraggeber baut und probiert die App danach selbst aus. Gilt als Freigabe von UC-16 zur Umsetzung.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-103": {
+"k": "Aussage aus dem Interview (B-92)",
+"x": "Freigabe UC-16 v1.1: Kontakte und Beteiligungen werden mit abgeglichen; «nicht mehr im Adressbuch» gilt nur auf dem jeweiligen Gerät. Den Abgleich direkt mergen; geprüft wird später auf den eigenen Geräten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-104": {
+"k": "Aussage aus dem Interview (B-94)",
+"x": "Es soll ein Logbuch geben: einzelne Einträge mit Titel und Beschreibung, z. B. nach einem Telefonat oder dem Erhalt einer E-Mail.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-105": {
+"k": "Aussage aus dem Interview (B-94)",
+"x": "In einem Logbuch-Eintrag lassen sich die beteiligten Personen aus den Kontakten verlinken oder erwähnen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-106": {
+"k": "Aussage aus dem Interview (B-94)",
+"x": "Aus einem Logbuch-Eintrag lassen sich Aufgaben direkt oder indirekt erstellen; sie landen in der richtigen Kategorie und sind mit dem Eintrag sauber verlinkt. Bestehende Aufgaben und Erinnerungen lassen sich verlinken.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-107": {
+"k": "Aussage aus dem Interview (B-94)",
+"x": "Das Logbuch verbindet die bestehenden Artefakte so, dass es bei der Ausarbeitung hilft. Wie Erwähnung und Verlinkung aussehen, ist offen; dazu zwei bis vier Varianten als interaktiver Prototyp.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-108": {
+"k": "Aussage aus dem Interview (B-94)",
+"x": "Lokale Kontakte, die noch in anderen Vorhaben erwähnt oder verlinkt sind, lassen sich nicht löschen, ausser nach einer ausdrücklichen Bestätigung.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
+"Q-INT-01-109": {
+"k": "Aussage aus dem Interview (B-96)",
+"x": "Für das Logbuch gilt Variante A (Formular mit Feldern) als Grundlage, ergänzt um die Vorschläge aus Variante C (erkannte Kontakte und Aufgaben, nur als Angebot). Das soll umgesetzt werden.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/00-quellen/interview-verdichtet.md#testen-geschäftsmodell-aufgaben-und-erinnerungen-19122026"
+},
 "UC-01": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Vorhaben aufsetzen",
@@ -2085,7 +2445,7 @@ const SPEC = {
 "UC-05": {
 "k": "Use Case, ★ ausgearbeitet",
 "x": "Kontakt einem Vorhaben zuordnen",
-"s": "Freigegeben (v1.0)",
+"s": "Entwurf (v1.1, Änderung von v1.0: \\*i)",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md"
 },
 "UC-06": {
@@ -2147,6 +2507,18 @@ const SPEC = {
 "x": "Termin bearbeiten oder entfernen",
 "s": "Entwurf",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md"
+},
+"UC-16": {
+"k": "Use Case, ★ ausgearbeitet",
+"x": "Datenstand zwischen Geräten abgleichen",
+"s": "Freigegeben (v1.1)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md"
+},
+"UC-17": {
+"k": "Use Case, ★ ausgearbeitet",
+"x": "Logbuch eines Vorhabens führen",
+"s": "Entwurf (v0.1)",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md"
 },
 "UC-01.1": {
 "k": "UC-01 Hauptszenario, Schritt 1",
@@ -2702,13 +3074,37 @@ const SPEC = {
 },
 "UC-05*i2": {
 "k": "UC-05 Erweiterung, Schritt *i2",
-"x": "Das System fragt nach und nennt, in wie vielen Vorhaben der Kontakt vorkommt (⚠️ A-60).",
+"x": "Das System fragt nach (⚠️ A-60).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
 },
 "UC-05*i3": {
 "k": "UC-05 Erweiterung, Schritt *i3",
-"x": "Der Nutzer bestätigt. Das System löscht den Kontakt und entfernt ihn aus allen Vorhaben. (Lehnt er ab, bleibt alles unverändert.)",
+"x": "Der Nutzer bestätigt. Das System löscht den Kontakt. (Lehnt er ab, bleibt alles unverändert.)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i2a": {
+"k": "UC-05 Erweiterung *i2a",
+"x": "Der Kontakt ist noch anderswo verwendet",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i2a1": {
+"k": "UC-05 Erweiterung, Schritt *i2a1",
+"x": "Das System nennt die Vorhaben und Logbuch-Einträge, in denen er vorkommt, und bietet an, ihn nur aus diesem Vorhaben zu entfernen (*d).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i2a2": {
+"k": "UC-05 Erweiterung, Schritt *i2a2",
+"x": "Löschen ist erst möglich, nachdem der Nutzer ausdrücklich bestätigt hat, dass der Kontakt trotzdem überall gelöscht werden soll.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
+},
+"UC-05*i2a3": {
+"k": "UC-05 Erweiterung, Schritt *i2a3",
+"x": "Das System löscht den Kontakt und entfernt ihn aus allen Vorhaben. In den Logbuch-Einträgen bleibt sein Name als Text stehen (UC-17 *f).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-05-kontakt-zuordnen.md#erweiterungen"
 },
@@ -3281,6 +3677,498 @@ const SPEC = {
 "x": "Das System verwirft die Änderungen ohne Rückfrage (Q-INT-01-66).",
 "s": "",
 "u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-15-termin-bearbeiten-entfernen.md#erweiterungen"
+},
+"UC-16.1": {
+"k": "UC-16 Hauptszenario, Schritt 1",
+"x": "Der Nutzer will den Abgleich einschalten.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleich-einrichten"
+},
+"UC-16.2": {
+"k": "UC-16 Hauptszenario, Schritt 2",
+"x": "Das System lässt ihn einen Ordner in iCloud Drive wählen (z. B. «Zielgerade») und schlägt für das Gerät einen Namen vor (z. B. «iPhone»).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleich-einrichten"
+},
+"UC-16.3": {
+"k": "UC-16 Hauptszenario, Schritt 3",
+"x": "Der Nutzer bestätigt Ordner und Namen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleich-einrichten"
+},
+"UC-16.4": {
+"k": "UC-16 Hauptszenario, Schritt 4",
+"x": "Das System merkt sich den Zugriff auf den Ordner dauerhaft und führt den ersten Abgleich aus (Schritte 5–9). Dabei vereinigt es die Daten des Geräts mit denen im Ordner; nichts wird überschrieben (A-68).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleich-einrichten"
+},
+"UC-16.5": {
+"k": "UC-16 Hauptszenario, Schritt 5",
+"x": "Das System schreibt den eigenen Datenstand samt Änderungsstempeln und Löschvermerken in die Datei des Geräts im Ordner (Gerätebuch).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleichen-vom-system-ausgelöst"
+},
+"UC-16.6": {
+"k": "UC-16 Hauptszenario, Schritt 6",
+"x": "Das System findet die Gerätebücher der anderen Geräte im Ordner und fordert bei iCloud an, dass sie auf das Gerät geladen werden.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleichen-vom-system-ausgelöst"
+},
+"UC-16.7": {
+"k": "UC-16 Hauptszenario, Schritt 7",
+"x": "Das System liest jedes geladene Gerätebuch und führt es mit dem eigenen Stand zusammen: pro Angabe gilt die Änderung mit dem späteren Stempel (A-63, A-64); Einträge mit Löschvermerk werden entfernt (FA-ABG-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleichen-vom-system-ausgelöst"
+},
+"UC-16.8": {
+"k": "UC-16 Hauptszenario, Schritt 8",
+"x": "Hat das Zusammenführen etwas am eigenen Stand geändert, speichert das System ihn auf dem Gerät und schreibt sein Gerätebuch neu (wie Schritt 5).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleichen-vom-system-ausgelöst"
+},
+"UC-16.9": {
+"k": "UC-16 Hauptszenario, Schritt 9",
+"x": "Das System zeigt den neuen Stand an und führt den Stand des Abgleichs nach: Zeitpunkt, beteiligte Geräte, allfällige Probleme (FA-ABG-05, A-66).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#hauptszenario-abgleichen-vom-system-ausgelöst"
+},
+"UC-16.2a": {
+"k": "UC-16 Erweiterung 2a",
+"x": "Im gewählten Ordner liegen schon Gerätebücher",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.2a1": {
+"k": "UC-16 Erweiterung, Schritt 2a1",
+"x": "Das System zeigt, welche Geräte schon abgleichen, und fährt fort. Der vorgeschlagene Name darf keinem dieser Geräte entsprechen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.2b": {
+"k": "UC-16 Erweiterung 2b",
+"x": "Der Nutzer wählt keinen Ordner (bricht ab)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.2b1": {
+"k": "UC-16 Erweiterung, Schritt 2b1",
+"x": "Das System arbeitet weiter nur mit den Daten auf dem Gerät (A-68).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.4a": {
+"k": "UC-16 Erweiterung 4a",
+"x": "Nach dem ersten Abgleich gibt es zwei Vorhaben mit derselben Bezeichnung",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.4a1": {
+"k": "UC-16 Erweiterung, Schritt 4a1",
+"x": "Das System behält beide, kennzeichnet sie und verlangt beim nächsten Bearbeiten eine eindeutige Bezeichnung (A-67).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.6a": {
+"k": "UC-16 Erweiterung 6a",
+"x": "Ein Gerätebuch ist noch nicht geladen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.6a1": {
+"k": "UC-16 Erweiterung, Schritt 6a1",
+"x": "Das System führt mit den übrigen zusammen, merkt sich das fehlende und holt es beim nächsten Abgleich nach. Der Stand des Abgleichs nennt das Gerät (A-66).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.6b": {
+"k": "UC-16 Erweiterung 6b",
+"x": "Der Ordner ist nicht erreichbar (iCloud aus, Zugriff verloren, Ordner gelöscht)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.6b1": {
+"k": "UC-16 Erweiterung, Schritt 6b1",
+"x": "Das System arbeitet mit den Daten auf dem Gerät weiter, zeigt den Hinweis im Stand des Abgleichs und bietet an, den Ordner neu zu wählen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7a": {
+"k": "UC-16 Erweiterung 7a",
+"x": "Ein Gerätebuch hat ein neueres Speicherformat",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7a1": {
+"k": "UC-16 Erweiterung, Schritt 7a1",
+"x": "Das System übernimmt daraus nichts und weist darauf hin, die App auf diesem Gerät zu aktualisieren (A-70).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7b": {
+"k": "UC-16 Erweiterung 7b",
+"x": "Ein Gerätebuch ist beschädigt oder unlesbar",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7b1": {
+"k": "UC-16 Erweiterung, Schritt 7b1",
+"x": "Das System übergeht es, verändert es nicht und zeigt den Hinweis im Stand des Abgleichs.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7c": {
+"k": "UC-16 Erweiterung 7c",
+"x": "Ein Eintrag wurde auf einem Gerät entfernt und auf einem anderen danach geändert",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7c1": {
+"k": "UC-16 Erweiterung, Schritt 7c1",
+"x": "Die spätere Handlung gewinnt (Q-INT-01-101): Ist die Änderung später als das Entfernen, bleibt der Eintrag mit allen Angaben und der Änderung erhalten; sonst wird er entfernt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7d": {
+"k": "UC-16 Erweiterung 7d",
+"x": "Zwei Geräte haben im selben Vorhaben je eine eigene Liste in Apple Erinnerungen angelegt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7d1": {
+"k": "UC-16 Erweiterung, Schritt 7d1",
+"x": "Das System behält die Liste mit dem früheren Stempel als Liste des Vorhabens (Q-INT-01-101).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7d2": {
+"k": "UC-16 Erweiterung, Schritt 7d2",
+"x": "Das System verschiebt die Erinnerungen der anderen Liste in diese Liste; die Verknüpfungen der Aufgaben bleiben bestehen (NFA-DAT-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16.7d3": {
+"k": "UC-16 Erweiterung, Schritt 7d3",
+"x": "Ist die andere Liste danach leer, löscht das System sie. Enthält sie noch Erinnerungen, die nicht zum Vorhaben gehören, lässt es sie stehen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16*a": {
+"k": "UC-16 Erweiterung *a",
+"x": "Der Nutzer will den Abgleich ausschalten oder den Ordner wechseln",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16*a1": {
+"k": "UC-16 Erweiterung, Schritt *a1",
+"x": "Das System gibt den Zugriff auf den bisherigen Ordner auf. Die Daten auf dem Gerät bleiben (A-68). Beim Wechsel geht es weiter mit Schritt 2.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16*b": {
+"k": "UC-16 Erweiterung *b",
+"x": "Der Nutzer will sofort abgleichen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16*b1": {
+"k": "UC-16 Erweiterung, Schritt *b1",
+"x": "Das System führt die Schritte 5–9 sofort aus (FA-ABG-06).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16*c": {
+"k": "UC-16 Erweiterung *c",
+"x": "Der Nutzer will den Stand des Abgleichs sehen",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-16*c1": {
+"k": "UC-16 Erweiterung, Schritt *c1",
+"x": "Das System zeigt Zeitpunkt des letzten Abgleichs, die beteiligten Geräte mit ihrem letzten Abgleich und offene Probleme (FA-ABG-05).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-16-datenstand-abgleichen.md#erweiterungen"
+},
+"UC-17.1": {
+"k": "UC-17 Hauptszenario, Schritt 1",
+"x": "Der Nutzer will im Logbuch des Vorhabens einen Eintrag erfassen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.2": {
+"k": "UC-17 Hauptszenario, Schritt 2",
+"x": "Das System fragt Art (Telefonat, E-Mail, Gespräch, Notiz), Titel, Beschreibung und Zeitpunkt ab; der Zeitpunkt ist mit «jetzt» vorbelegt (FA-LOG-01, FA-LOG-02, ⚠️ Annahmen A-71, A-72).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.3": {
+"k": "UC-17 Hauptszenario, Schritt 3",
+"x": "Der Nutzer erfasst Titel und Beschreibung.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.4": {
+"k": "UC-17 Hauptszenario, Schritt 4",
+"x": "Der Nutzer fügt die beteiligten Kontakte hinzu. Das System bietet dafür dieselbe Suche wie beim Zuordnen von Kontakten (UC-05.2 bis UC-05.5), mit den Kontakten des Vorhabens zuerst (FA-LOG-03, ⚠️ Annahme A-73).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.5": {
+"k": "UC-17 Hauptszenario, Schritt 5",
+"x": "Der Nutzer legt aus dem Eintrag eine neue Aufgabe an: Bezeichnung, Fälligkeitsdatum (freiwillig) und wo sie landet: als lokale Aufgabe, als Erinnerung oder als Termin (FA-LOG-05, ⚠️ Annahme A-74).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.6": {
+"k": "UC-17 Hauptszenario, Schritt 6",
+"x": "Der Nutzer sichert.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.7": {
+"k": "UC-17 Hauptszenario, Schritt 7",
+"x": "Das System speichert den Eintrag, legt die neuen Aufgaben bzw. Termine im Vorhaben an und verknüpft sie mit dem Eintrag.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.8": {
+"k": "UC-17 Hauptszenario, Schritt 8",
+"x": "Das System zeigt den Eintrag im Logbuch, neueste zuerst, mit den beteiligten Kontakten und den verknüpften Aufgaben und Terminen samt ihrem Stand (FA-LOG-06, ⚠️ Annahme A-75).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#hauptszenario-eintrag-erfassen"
+},
+"UC-17.3a": {
+"k": "UC-17 Erweiterung 3a",
+"x": "Der Nutzer erfasst keinen Titel",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.3a1": {
+"k": "UC-17 Erweiterung, Schritt 3a1",
+"x": "Beim Sichern zeigt das System das beim Feld und speichert nicht. Weiter bei 3.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.4a": {
+"k": "UC-17 Erweiterung 4a",
+"x": "Der gewählte Kontakt ist dem Vorhaben noch nicht zugeordnet",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.4a1": {
+"k": "UC-17 Erweiterung, Schritt 4a1",
+"x": "Das System ordnet ihn beim Sichern auch dem Vorhaben zu, mit leerer Rolle (wie UC-05.5a bzw. UC-05.6), und weist darauf hin.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.4b": {
+"k": "UC-17 Erweiterung 4b",
+"x": "Der Nutzer legt in der Suche einen neuen Kontakt an",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.4b1": {
+"k": "UC-17 Erweiterung, Schritt 4b1",
+"x": "Es gilt UC-05.5b. Danach ist der neue Kontakt am Eintrag beteiligt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.4c": {
+"k": "UC-17 Erweiterung 4c",
+"x": "Der Nutzer fügt keinen Kontakt hinzu",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5a": {
+"k": "UC-17 Erweiterung 5a",
+"x": "Der Nutzer verknüpft etwas Bestehendes",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5a1": {
+"k": "UC-17 Erweiterung, Schritt 5a1",
+"x": "Das System zeigt die Aufgaben (lokale und Erinnerungen) und Termine des Vorhabens, die noch nicht mit dem Eintrag verknüpft sind.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5a2": {
+"k": "UC-17 Erweiterung, Schritt 5a2",
+"x": "Der Nutzer wählt eine oder mehrere. Weiter bei 5 oder 6.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5b": {
+"k": "UC-17 Erweiterung 5b",
+"x": "Die neue Aufgabe soll eine Erinnerung sein",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5b1": {
+"k": "UC-17 Erweiterung, Schritt 5b1",
+"x": "Beim Sichern legt das System sie nach UC-12 in der Liste des Vorhabens an. Schlägt das fehl, meldet das System es und legt sie als lokale Aufgabe an; die Verknüpfung mit dem Eintrag bleibt (NFA-DAT-04).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5c": {
+"k": "UC-17 Erweiterung 5c",
+"x": "Der Nutzer wählt «Termin»",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5c1": {
+"k": "UC-17 Erweiterung, Schritt 5c1",
+"x": "Das System verlangt Datum und Zeit (wie UC-02). Ohne Datum speichert es den Termin nicht und zeigt das beim Feld.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.5d": {
+"k": "UC-17 Erweiterung 5d",
+"x": "Der Nutzer legt nichts an und verknüpft nichts",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.7a": {
+"k": "UC-17 Erweiterung 7a",
+"x": "Das System erkennt im Titel oder in der Beschreibung den Namen eines Kontakts, der noch nicht beteiligt ist",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.7a1": {
+"k": "UC-17 Erweiterung, Schritt 7a1",
+"x": "Das System schlägt beim Eintrag vor, den Kontakt als beteiligt zu verlinken.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.7a2": {
+"k": "UC-17 Erweiterung, Schritt 7a2",
+"x": "Der Nutzer nimmt den Vorschlag an (der Kontakt ist beteiligt; es gilt 4a) oder verwirft ihn (der Vorschlag erscheint für diesen Eintrag nicht mehr).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.7b": {
+"k": "UC-17 Erweiterung 7b",
+"x": "Das System erkennt in der Beschreibung einen Satz, der nach etwas zu Erledigendem klingt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.7b1": {
+"k": "UC-17 Erweiterung, Schritt 7b1",
+"x": "Das System schlägt beim Eintrag vor, daraus eine Aufgabe anzulegen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.7b2": {
+"k": "UC-17 Erweiterung, Schritt 7b2",
+"x": "Nimmt der Nutzer an, zeigt das System Bezeichnung und ein erkanntes Datum zum Ändern und fragt, wo sie landet (wie 5). Nach dem Bestätigen gilt 7.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17.7b3": {
+"k": "UC-17 Erweiterung, Schritt 7b3",
+"x": "Verwirft der Nutzer, erscheint der Vorschlag für diesen Eintrag nicht mehr.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*a": {
+"k": "UC-17 Erweiterung *a",
+"x": "Der Nutzer ändert einen Eintrag",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*a1": {
+"k": "UC-17 Erweiterung, Schritt *a1",
+"x": "Das System zeigt alle Angaben zum Ändern, auch Zeitpunkt, Beteiligte und Verknüpfungen.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*a2": {
+"k": "UC-17 Erweiterung, Schritt *a2",
+"x": "Entfernt der Nutzer eine Verknüpfung, bleibt die Aufgabe bzw. der Termin bestehen; nur der Verweis entfällt.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*a3": {
+"k": "UC-17 Erweiterung, Schritt *a3",
+"x": "Nach dem Sichern gelten 7 und 8.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*b": {
+"k": "UC-17 Erweiterung *b",
+"x": "Der Nutzer löscht einen Eintrag",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*b1": {
+"k": "UC-17 Erweiterung, Schritt *b1",
+"x": "Das System fragt nach.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*b2": {
+"k": "UC-17 Erweiterung, Schritt *b2",
+"x": "Der Nutzer bestätigt. Das System löscht den Eintrag. Daraus entstandene Aufgaben und Termine bleiben im Vorhaben; die Kontakte bleiben. (Lehnt er ab, bleibt alles unverändert.)",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*c": {
+"k": "UC-17 Erweiterung *c",
+"x": "Der Nutzer öffnet eine Aufgabe oder einen Termin",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*c1": {
+"k": "UC-17 Erweiterung, Schritt *c1",
+"x": "Das System zeigt dort die Logbuch-Einträge, aus denen sie entstand oder in denen sie verknüpft ist, und führt auf Wunsch zum Eintrag.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*d": {
+"k": "UC-17 Erweiterung *d",
+"x": "Der Nutzer öffnet einen Kontakt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*d1": {
+"k": "UC-17 Erweiterung, Schritt *d1",
+"x": "Das System zeigt auf der Kontaktkarte die Logbuch-Einträge aller Vorhaben, an denen der Kontakt beteiligt ist, und führt auf Wunsch zum Eintrag.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*e": {
+"k": "UC-17 Erweiterung *e",
+"x": "Eine verknüpfte Aufgabe oder ein verknüpfter Termin wird entfernt",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*e1": {
+"k": "UC-17 Erweiterung, Schritt *e1",
+"x": "Der Eintrag bleibt; der Verweis entfällt. Wird das Entfernen rückgängig gemacht, ist auch der Verweis wieder da.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*f": {
+"k": "UC-17 Erweiterung *f",
+"x": "Ein beteiligter Kontakt wird gelöscht",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*f1": {
+"k": "UC-17 Erweiterung, Schritt *f1",
+"x": "Der Eintrag bleibt; statt der Verlinkung steht der Name des Kontakts als Text.",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*g": {
+"k": "UC-17 Erweiterung *g",
+"x": "Der Nutzer bricht die Erfassung oder das Ändern ab",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
+},
+"UC-17*g1": {
+"k": "UC-17 Erweiterung, Schritt *g1",
+"x": "Das System führt ohne Rückfrage zum Logbuch zurück; nichts wird gespeichert (Q-INT-01-66).",
+"s": "",
+"u": "https://github.com/goerks/Zielgerade/blob/spec/uc01-uc02/docs/20-use-cases/UC-17-logbuch-fuehren.md#erweiterungen"
 }
 };
 /* SPEC-END */

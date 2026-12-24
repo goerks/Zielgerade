@@ -92,6 +92,8 @@ In allen Varianten gleich:
 - **Rückverweise:** Die Aufgabe zeigt «Im Logbuch», woraus sie entstand; der Kontakt zeigt alle Erwähnungen über alle Vorhaben.
 - **Kontakt löschen** (Q-INT-01-108): Ist ein lokaler Kontakt noch in einem anderen Vorhaben oder im Logbuch verwendet, zeigt die App, wo, und löscht erst nach einem ausdrücklichen Häkchen; angeboten wird auch «Nur aus diesem Vorhaben entfernen». Unbenutzte Kontakte: einfache Rückfrage wie bisher (FA-KON-16).
 
+**Gewählt** (Q-INT-01-109): Variante A als Grundlage, ergänzt um die Vorschläge aus C; ausgearbeitet in [UC-17](../20-use-cases/UC-17-logbuch-fuehren.md) (Entwurf).
+
 Im Prototyp angenommen und als Fragen geführt: F-41 bis F-49. Die Erkennung in Variante C ist nur nachgebildet (einfache Wortmuster); gedacht ist eine Erkennung auf dem Gerät, ohne externe KI.
 
 ## Styling-Varianten

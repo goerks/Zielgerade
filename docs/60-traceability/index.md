@@ -12,12 +12,12 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 
 | Artefakt | Anzahl | Status |
 |---|---|---|
-| Quellen (Interview) | 108 | – |
-| Anforderungen | 103 | 37 Entwurf, 66 Freigegeben |
-| Use Cases | 16 | 13 Entwurf, 3 Freigegeben |
-| Entitäten | 12 | – |
-| Annahmen | 70 | 44 bestätigt, 1 bestätigt,, 25 offen |
-| Offene Fragen | 49 | 7 beantwortet, 13 beantwortet:, 27 offen, 2 teilweise |
+| Quellen (Interview) | 109 | – |
+| Anforderungen | 114 | 49 Entwurf, 65 Freigegeben |
+| Use Cases | 17 | 15 Entwurf, 2 Freigegeben |
+| Entitäten | 13 | – |
+| Annahmen | 79 | 44 bestätigt, 1 bestätigt,, 34 offen |
+| Offene Fragen | 49 | 8 beantwortet, 13 beantwortet:, 18 offen, 8 offen;, 2 teilweise |
 
 **Prüfung:** 0 Fehler · 1 Warnungen · 1 Hinweise
 
@@ -81,7 +81,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-KON-13 | Freigegeben | Q-INT-01-91, A-54 | UC-05 | DM-Kontakt |
 | FA-KON-14 | Freigegeben | Q-INT-01-91, A-55 | UC-05 | – |
 | FA-KON-15 | Freigegeben | Q-INT-01-92, A-59 | UC-05 | – |
-| FA-KON-16 | Freigegeben | Q-INT-01-95, A-60 | UC-05 | – |
+| FA-KON-16 | Entwurf (Änderung der freigegebenen Fassung, Q-INT-01-108) | Q-INT-01-95, Q-INT-01-108, A-60, A-79 | UC-05 | DM-Logbucheintrag |
 | FA-KON-17 | Freigegeben | Q-INT-01-96, A-61 | UC-05 | – |
 | FA-DOK-01 | Entwurf | Q-INT-01-02, Q-INT-01-07 | UC-06 | DM-Dokumentverweis |
 | FA-DOK-02 | Entwurf | Q-INT-01-07 | UC-07 | DM-Projektordner |
@@ -98,17 +98,28 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | FA-ABG-04 | Freigegeben | Q-INT-01-100, Q-INT-01-101 | UC-16 | DM-Gerät |
 | FA-ABG-05 | Freigegeben | Q-INT-01-99, A-66 | UC-16 | DM-Gerät |
 | FA-ABG-06 | Freigegeben | Q-INT-01-99, A-66 | UC-16 | – |
-| NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-05, UC-12 | – |
-| NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12 | – |
-| NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12 | – |
+| FA-LOG-01 | Entwurf | Q-INT-01-104, A-71 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-02 | Entwurf | Q-INT-01-104, A-72 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-03 | Entwurf | Q-INT-01-105, A-73 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-04 | Entwurf | Q-INT-01-106 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-05 | Entwurf | Q-INT-01-106, A-74 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-06 | Entwurf | Q-INT-01-107, A-75 | UC-17 | DM-Logbucheintrag |
+| FA-LOG-07 | Entwurf | Q-INT-01-106, Q-INT-01-107 | UC-17 | – |
+| FA-LOG-08 | Entwurf | A-76 | UC-17 | – |
+| FA-LOG-09 | Entwurf | Q-INT-01-109, A-77 | UC-17 | – |
+| FA-LOG-10 | Entwurf | Q-INT-01-109, A-77 | UC-17 | – |
+| FA-LOG-11 | Entwurf | Q-INT-01-100, A-78 | UC-17 | DM-Logbucheintrag |
+| NFA-BEN-01 | Freigegeben | Q-INT-01-09, A-04 | UC-01, UC-02, UC-05, UC-12, UC-17 | – |
+| NFA-BEN-02 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12, UC-17 | – |
+| NFA-BEN-03 | Freigegeben | Q-INT-01-09 | UC-01, UC-02, UC-05, UC-12, UC-17 | – |
 | NFA-BEN-04 | Freigegeben | Q-INT-01-34, A-28, A-30 | UC-01 | – |
 | NFA-BEN-05 | Freigegeben | Q-INT-01-74, A-46 | UC-08, UC-13 | – |
 | NFA-BEN-06 | Freigegeben | Q-INT-01-75, A-47 | UC-04, UC-08, UC-13, UC-14, UC-15 | – |
 | NFA-BEN-07 | Freigegeben | Q-INT-01-73, Q-INT-01-74, Q-INT-01-77 | UC-08, UC-13, UC-15 | – |
-| NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02, UC-05, UC-12, UC-16 | – |
-| NFA-DAT-02 | Freigegeben | Q-INT-01-100 | UC-16 | – |
+| NFA-DAT-01 | Freigegeben | Q-INT-01-10 | UC-01, UC-02, UC-05, UC-12, UC-16, UC-17 | – |
+| NFA-DAT-02 | Freigegeben | Q-INT-01-100 | UC-16, UC-17 | – |
 | NFA-DAT-03 | Freigegeben | Q-INT-01-48 | UC-01, UC-02, UC-16 | – |
-| NFA-DAT-04 | Freigegeben | Q-INT-01-57, Q-INT-01-60 | UC-04, UC-08, UC-12, UC-13, UC-14, UC-16 | DM-Aufgabe |
+| NFA-DAT-04 | Freigegeben | Q-INT-01-57, Q-INT-01-60 | UC-04, UC-08, UC-12, UC-13, UC-14, UC-16, UC-17 | DM-Aufgabe |
 | NFA-DAT-05 | Freigegeben | Q-INT-01-99 | UC-16 | – |
 | NFA-DAT-06 | Freigegeben | Q-INT-01-99 | UC-16 | – |
 | NFA-DAT-07 | Freigegeben | Q-INT-01-99 | UC-16 | DM-Gerät |
@@ -116,7 +127,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | RB-TEC-01 | Entwurf | Q-INT-01-09 | – | – |
 | RB-TEC-02 | Entwurf | Q-INT-01-09 | – | – |
 | RB-TEC-03 | Entwurf | Q-INT-01-07, Q-INT-01-10 | – | DM-Dokumentverweis, DM-Projektordner |
-| RB-KI-01 | Freigegeben | Q-INT-01-11 | UC-01 | – |
+| RB-KI-01 | Freigegeben | Q-INT-01-11 | UC-01, UC-17 | – |
 | RB-ORG-01 | Entwurf | Q-INT-01-12 | – | – |
 | RB-ORG-02 | Entwurf | Q-INT-01-17 | – | – |
 | RB-ORG-03 | Entwurf | Q-INT-01-14 | – | – |
@@ -198,7 +209,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-63 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-12-aufgaben-mit-erinnerungen-verknuepfen.md, 70-umsetzung/inkrement-2.md |
 | Q-INT-01-64 | – | 70-umsetzung/inkrement-2.md |
 | Q-INT-01-65 | – | 70-umsetzung/inkrement-2.md, 70-umsetzung/inkrement-3.md |
-| Q-INT-01-66 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 50-prototyp/index.md, 70-umsetzung/inkrement-2.md |
+| Q-INT-01-66 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-15-termin-bearbeiten-entfernen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 50-prototyp/index.md, 70-umsetzung/inkrement-2.md |
 | Q-INT-01-67 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-01-vorhaben-aufsetzen.md, 20-use-cases/UC-02-eckpunkte-erfassen.md, 70-umsetzung/inkrement-2.md |
 | Q-INT-01-68 | – | 20-use-cases/UC-04-aufgabe-erledigen.md, 20-use-cases/UC-08-vorhaben-bearbeiten.md, 20-use-cases/UC-13-aufgabe-bearbeiten.md, 20-use-cases/UC-14-aufgabe-entfernen.md, 70-umsetzung/inkrement-3.md |
 | Q-INT-01-69 | FA-AUF-12 | 20-use-cases/UC-13-aufgabe-bearbeiten.md |
@@ -232,15 +243,16 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Q-INT-01-97 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 40-architektur/entscheidungen/0011-verknuepfung-mit-kontakten.md, 70-umsetzung/inkrement-4.md |
 | Q-INT-01-98 | – | 90-vorgehen/backlog.md |
 | Q-INT-01-99 | FA-ABG-03, FA-ABG-05, FA-ABG-06, NFA-DAT-05, NFA-DAT-06, NFA-DAT-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 90-vorgehen/backlog.md |
-| Q-INT-01-100 | FA-ABG-01, FA-ABG-02, FA-ABG-04, NFA-DAT-02 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md, 90-vorgehen/konventionen.md |
+| Q-INT-01-100 | FA-ABG-01, FA-ABG-02, FA-ABG-04, FA-LOG-11, NFA-DAT-02 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md, 90-vorgehen/konventionen.md |
 | Q-INT-01-101 | FA-ABG-04 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 90-vorgehen/backlog.md |
 | Q-INT-01-102 | – | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 70-umsetzung/uebergabe.md, 90-vorgehen/backlog.md |
 | Q-INT-01-103 | – | 20-use-cases/UC-16-datenstand-abgleichen.md, 20-use-cases/index.md, 70-umsetzung/abgleich.md, 70-umsetzung/uebergabe.md |
-| Q-INT-01-104 | – | 10-anforderungen/annahmen-und-fragen.md, 50-prototyp/index.md |
-| Q-INT-01-105 | – | 10-anforderungen/annahmen-und-fragen.md |
-| Q-INT-01-106 | – | 10-anforderungen/annahmen-und-fragen.md |
-| Q-INT-01-107 | – | 10-anforderungen/annahmen-und-fragen.md |
-| Q-INT-01-108 | – | 10-anforderungen/annahmen-und-fragen.md, 50-prototyp/index.md |
+| Q-INT-01-104 | FA-LOG-01, FA-LOG-02 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md, 70-umsetzung/inkrement-5.md |
+| Q-INT-01-105 | FA-LOG-03 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md |
+| Q-INT-01-106 | FA-LOG-04, FA-LOG-05, FA-LOG-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md |
+| Q-INT-01-107 | FA-LOG-06, FA-LOG-07 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md, 90-vorgehen/backlog.md |
+| Q-INT-01-108 | FA-KON-16 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 50-prototyp/index.md, 70-umsetzung/inkrement-5.md |
+| Q-INT-01-109 | FA-LOG-09, FA-LOG-10 | 10-anforderungen/annahmen-und-fragen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 50-prototyp/index.md, 70-umsetzung/inkrement-5.md, 90-vorgehen/backlog.md |
 
 ## Use Case → Anforderungen, Entitäten, Annahmen
 
@@ -250,7 +262,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | UC-02 Eckpunkte eines Vorhabens erfassen | ★ ausgearbeitet | FA-AUF-01, FA-AUF-02, FA-AUF-05, FA-AUF-06, FA-AUF-07, FA-AUF-08, FA-TER-01, FA-TER-02, FA-TER-03, FA-VOR-09 | DM-Aufgabe, DM-Frist, DM-Termin, DM-Vorhaben | A-01, A-10, A-12, A-13, A-14, A-19, A-22, A-24, A-32 |
 | UC-03 Arbeitszeit für ein Vorhaben einplanen | identifiziert | FA-ZEI-01, FA-ZEI-02 | – | – |
 | UC-04 Aufgabe erledigen | ★ ausgearbeitet | FA-AUF-03, FA-AUF-05, FA-AUF-08 | DM-Aufgabe | A-01, A-44, A-47 |
-| UC-05 Kontakt einem Vorhaben zuordnen | ★ ausgearbeitet | FA-AUF-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-KON-15, FA-KON-16, FA-KON-17, FA-TER-04 | DM-Beteiligung, DM-Kontakt, DM-Vorhaben | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58, A-59, A-60, A-61 |
+| UC-05 Kontakt einem Vorhaben zuordnen | ★ ausgearbeitet | FA-AUF-04, FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-KON-15, FA-KON-16, FA-KON-17, FA-TER-04 | DM-Beteiligung, DM-Kontakt, DM-Logbucheintrag, DM-Vorhaben | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58, A-59, A-60, A-61, A-79 |
 | UC-06 Dokument oder Mail verlinken | identifiziert | FA-DOK-01, FA-DOK-03, FA-DOK-04 | – | – |
 | UC-07 Projektordner verwalten | identifiziert | FA-DOK-02 | – | – |
 | UC-08 Vorhaben einsehen, bearbeiten und starten | ★ ausgearbeitet | FA-INT-04, FA-VOR-03, FA-VOR-09, FA-VOR-14, FA-VOR-16, FA-VOR-17, FA-VOR-18 | DM-Abschlusskriterium, DM-Vorhaben | A-31, A-33, A-38, A-40, A-45 |
@@ -262,6 +274,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | UC-14 Aufgabe entfernen | ★ ausgearbeitet | FA-AUF-05, FA-AUF-13, FA-AUF-14 | DM-Aufgabe, DM-Vorhaben | A-41, A-42, A-47 |
 | UC-15 Termin bearbeiten oder entfernen | ★ ausgearbeitet | FA-TER-01, FA-TER-06 | DM-Termin | A-13, A-42 |
 | UC-16 Datenstand zwischen Geräten abgleichen | ★ ausgearbeitet | FA-ABG-01, FA-ABG-02, FA-ABG-03, FA-ABG-04, FA-ABG-05, FA-ABG-06 | DM-Abschlusskriterium, DM-Aufgabe, DM-Beteiligung, DM-Gerät, DM-Kontakt, DM-Termin, DM-Vorhaben | A-63, A-64, A-65, A-66, A-67, A-68, A-70 |
+| UC-17 Logbuch eines Vorhabens führen | ★ ausgearbeitet | FA-LOG-01, FA-LOG-02, FA-LOG-03, FA-LOG-04, FA-LOG-05, FA-LOG-06, FA-LOG-07, FA-LOG-08, FA-LOG-09, FA-LOG-10, FA-LOG-11 | DM-Aufgabe, DM-Beteiligung, DM-Kontakt, DM-Logbucheintrag, DM-Termin, DM-Vorhaben | A-71, A-72, A-73, A-74, A-75, A-76, A-77, A-78, A-79 |
 
 ## Annahmen → Verwendung
 
@@ -337,6 +350,15 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-68 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 70-umsetzung/abgleich.md |
 | A-69 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
 | A-70 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 00-quellen/interview-anonymisiert.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
+| A-71 | offen | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-72 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-73 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-74 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 70-umsetzung/inkrement-5.md |
+| A-75 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/glossar.md, 70-umsetzung/inkrement-5.md |
+| A-76 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-77 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 30-datenmodell/glossar.md, 70-umsetzung/inkrement-5.md |
+| A-78 | offen | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/crud-matrix.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
+| A-79 | offen | 00-quellen/interview-anonymisiert.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-05-kontakt-zuordnen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/crud-matrix.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
 
 ## Anforderung → Screens (Bildschirmfotos der UI-Tests, Prototyp-Stellen)
 
@@ -344,8 +366,8 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 
 | | direkt | nur über Use Case | ohne Screen |
 |---|---|---|---|
-| Freigegebene FA (51) | 26 | 25 | 0 |
-| Alle FA (73) | 33 | 32 | 8 |
+| Freigegebene FA (50) | 25 | 25 | 0 |
+| Alle FA (84) | 33 | 32 | 19 |
 
 | Anforderung | Status | direkt | über Use Case |
 |---|---|---|---|
@@ -405,7 +427,7 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-KON-13 | Freigegeben | – | 16 Screens |
 | FA-KON-14 | Freigegeben | – | 16 Screens |
 | FA-KON-15 | Freigegeben | Foto UC05-h-ergaenzt, Foto UC05-h-karte | 14 Screens |
-| FA-KON-16 | Freigegeben | Foto UC05-i-rueckfrage | 15 Screens |
+| FA-KON-16 | Entwurf (Änderung der freigegebenen Fassung, Q-INT-01-108) | Foto UC05-i-rueckfrage | 15 Screens |
 | FA-KON-17 | Freigegeben | – | 16 Screens |
 | FA-DOK-01 | Entwurf | – | – |
 | FA-DOK-02 | Entwurf | – | – |
@@ -422,6 +444,17 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-ABG-04 | Freigegeben | – | 1 Screens |
 | FA-ABG-05 | Freigegeben | – | 1 Screens |
 | FA-ABG-06 | Freigegeben | – | 1 Screens |
+| FA-LOG-01 | Entwurf | – | – |
+| FA-LOG-02 | Entwurf | – | – |
+| FA-LOG-03 | Entwurf | – | – |
+| FA-LOG-04 | Entwurf | – | – |
+| FA-LOG-05 | Entwurf | – | – |
+| FA-LOG-06 | Entwurf | – | – |
+| FA-LOG-07 | Entwurf | – | – |
+| FA-LOG-08 | Entwurf | – | – |
+| FA-LOG-09 | Entwurf | – | – |
+| FA-LOG-10 | Entwurf | – | – |
+| FA-LOG-11 | Entwurf | – | – |
 | NFA-BEN-01 | Freigegeben | – | – |
 | NFA-BEN-02 | Freigegeben | – | – |
 | NFA-BEN-03 | Freigegeben | – | – |

@@ -67,6 +67,7 @@ nav:
       - UC-13 Aufgabe bearbeiten: 20-use-cases/UC-13-aufgabe-bearbeiten.md
       - UC-14 Aufgabe entfernen: 20-use-cases/UC-14-aufgabe-entfernen.md
       - UC-15 Termin bearbeiten oder entfernen: 20-use-cases/UC-15-termin-bearbeiten-entfernen.md
+      - UC-17 Logbuch führen (Entwurf): 20-use-cases/UC-17-logbuch-fuehren.md
       - Vorlage: 20-use-cases/vorlage.md
   - Datenmodell:
       - Datenmodell: 30-datenmodell/datenmodell.md
@@ -94,6 +95,7 @@ nav:
       - Inkrement 3 (Entwurf): 70-umsetzung/inkrement-3.md
       - Inkrement 4 (Entwurf): 70-umsetzung/inkrement-4.md
       - Abgleich (Entwurf): 70-umsetzung/abgleich.md
+      - Inkrement 5 Logbuch (Entwurf): 70-umsetzung/inkrement-5.md
       - Übergabe 20.12.: 70-umsetzung/uebergabe.md
   - Rückverfolgbarkeit: 60-traceability/index.md
   - Vorgehen:
