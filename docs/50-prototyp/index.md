@@ -74,7 +74,7 @@ Jeder Vorschlag wird erst nach Ihrer Auswahl zur Anforderung.
 
 Klickbare Mockups im Artifact [Zielgerade – Kontakte: Varianten](https://claude.ai/artifact/FM8B46rNTCNM63TaCYQRYu) (Wegwerf-Prototyp, nicht im Repository): A Plus-Menü wie bei Erinnerungen, B eine Suche für alles, C Personen über alle Vorhaben. Offene Fragen F-28, F-30 bis F-32.
 
-## Logbuch: drei Varianten (Q-INT-01-99 bis Q-INT-01-103)
+## Logbuch: drei Varianten (Q-INT-01-104 bis Q-INT-01-108)
 
 > **Status: Entwurf** · Wegwerf-Prototyp (kein Produktcode), fiktive Daten, speichert nichts.
 
@@ -88,11 +88,11 @@ Klickbare Mockups im Artifact [Zielgerade – Kontakte: Varianten](https://claud
 
 In allen Varianten gleich:
 
-- Beim Anlegen wählt man, **wo der Eintrag landet**: Aufgabe (nur im Vorhaben), Erinnerung (Apple Erinnerungen), Frist oder Termin (F-40).
+- Beim Anlegen wählt man, **wo der Eintrag landet**: Aufgabe (nur im Vorhaben), Erinnerung (Apple Erinnerungen), Frist oder Termin (F-43).
 - **Rückverweise:** Die Aufgabe zeigt «Im Logbuch», woraus sie entstand; der Kontakt zeigt alle Erwähnungen über alle Vorhaben.
-- **Kontakt löschen** (Q-INT-01-103): Ist ein lokaler Kontakt noch in einem anderen Vorhaben oder im Logbuch verwendet, zeigt die App, wo, und löscht erst nach einem ausdrücklichen Häkchen; angeboten wird auch «Nur aus diesem Vorhaben entfernen». Unbenutzte Kontakte: einfache Rückfrage wie bisher (FA-KON-16).
+- **Kontakt löschen** (Q-INT-01-108): Ist ein lokaler Kontakt noch in einem anderen Vorhaben oder im Logbuch verwendet, zeigt die App, wo, und löscht erst nach einem ausdrücklichen Häkchen; angeboten wird auch «Nur aus diesem Vorhaben entfernen». Unbenutzte Kontakte: einfache Rückfrage wie bisher (FA-KON-16).
 
-Im Prototyp angenommen und als Fragen geführt: F-38 bis F-46. Die Erkennung in Variante C ist nur nachgebildet (einfache Wortmuster); gedacht ist eine Erkennung auf dem Gerät, ohne externe KI.
+Im Prototyp angenommen und als Fragen geführt: F-41 bis F-49. Die Erkennung in Variante C ist nur nachgebildet (einfache Wortmuster); gedacht ist eine Erkennung auf dem Gerät, ohne externe KI.
 
 ## Styling-Varianten
 

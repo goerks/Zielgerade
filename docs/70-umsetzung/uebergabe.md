@@ -123,9 +123,10 @@ git tag baseline/uc-01-v1.0 a966dab && git tag baseline/uc-02-v1.0 a966dab && gi
 
 ## Nächstes Paket
 
-**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84). Die Ausarbeitung steht im [Backlog](../90-vorgehen/backlog.md#bl-03-abgleich-zwischen-geraten): bewertete Wege, Empfehlung «Gerätebücher im iCloud-Drive-Ordner, später CloudKit» und Vorgehen. **Der Auftraggeber entscheidet den Weg noch.** Vorher nichts spezifizieren oder bauen.
+**BL-03 Abgleich zwischen Geräten** (Q-INT-01-84): Weg 4 gewählt (Q-INT-01-100), [UC-16](../20-use-cases/UC-16-datenstand-abgleichen.md) v1.0 freigegeben (Q-INT-01-102) und **umgesetzt**; nach dem Zusammenführen mit den Kontakten (main) werden auch Kontakte abgeglichen, Speicherformat 5, UC-16 v1.1 freigegeben (Q-INT-01-103) und nach main gemergt, siehe [Umsetzung](abgleich.md). Offen: Ausprobieren auf den eigenen Geräten durch den Auftraggeber; danach allfällige Korrekturen.
 
 ## Offene Fragen an den Auftraggeber
+
 
 - F-22: Liste in Erinnerungen beim Abschliessen eines Vorhabens
 - F-23: In-App-Käufe

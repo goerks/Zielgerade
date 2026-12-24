@@ -18,13 +18,23 @@ public enum Speicherfehler: Error, Equatable, Sendable {
 /// 2. Die bisherige Struktur als `DokumentVn` einfrieren und eine Migration `vn → vn+1` ergänzen.
 /// 3. Eine Beispieldatei `Tests/ZielgeradeKernTests/Formate/format-vn.json` behalten und testen.
 public enum Speicherformat {
-    public static let aktuelleVersion = 4
+    public static let aktuelleVersion = 5
 
     struct Kopf: Decodable {
         let formatVersion: Int
     }
 
-    /// Formatversion 4 (Inkrement 4): Kontakte als eigene Sammlung, Vorhaben mit Beteiligungen (UC-05).
+    /// Formatversion 5 (Abgleich, UC-16, ADR-0012): wie Version 4, dazu die Buchhaltung des Abgleichs
+    /// (Gerät, Uhr, Stempel pro Attribut, Löschvermerke). Vorhaben und Kontakte sind gegenüber Version 4 unverändert.
+    struct DokumentV5: Codable {
+        var formatVersion: Int
+        var vorhaben: [Vorhaben]
+        var kontakte: [Kontakt]
+        var abgleich: Stempelbuch
+    }
+
+    /// Formatversion 4 (Inkrement 4), eingefroren: Kontakte als eigene Sammlung, Vorhaben mit Beteiligungen (UC-05).
+    /// Migration v4 → v5: Stempel mit Zeit 0 in der bisherigen Reihenfolge (`Stempelbuch.migriert`, A-69).
     struct DokumentV4: Codable {
         var formatVersion: Int
         var vorhaben: [Vorhaben]
@@ -151,25 +161,24 @@ public enum Speicherformat {
         try lesenMitKontakten(daten).vorhaben
     }
 
-    /// Liest ein Dokument jeder bekannten Formatversion und migriert es auf die aktuelle.
+    /// Vorhaben und Kontakte eines Dokuments jeder bekannten Formatversion.
     public static func lesenMitKontakten(_ daten: Data) throws(Speicherfehler) -> (vorhaben: [Vorhaben], kontakte: [Kontakt]) {
+        let gelesen = try lesenMitStempeln(daten, neuesGeraet: Geraet(kennung: Geraet.neueKennung(), name: "Gerät"))
+        return (gelesen.daten.vorhaben, gelesen.daten.kontakte)
+    }
+
+    /// Liest ein Dokument jeder bekannten Formatversion samt Buchhaltung des Abgleichs. Bei älteren Versionen
+    /// entsteht das Stempelbuch für `neuesGeraet` (`migriert` = true); es sollte bald gespeichert werden.
+    public static func lesenMitStempeln(_ daten: Data, neuesGeraet: Geraet) throws(Speicherfehler)
+        -> (daten: Bestandsdaten, stempel: Stempelbuch, migriert: Bool) {
         do {
             let kopf = try decoder().decode(Kopf.self, from: daten)
-            switch kopf.formatVersion {
-            case 1:
-                return (try decoder().decode(DokumentV1.self, from: daten).migriert(), [])
-            case 2:
-                return (try decoder().decode(DokumentV2.self, from: daten).migriert(), [])
-            case 3:
-                return (try decoder().decode(DokumentV3.self, from: daten).migriert(), [])
-            case 4:
-                let dokument = try decoder().decode(DokumentV4.self, from: daten)
-                return (dokument.vorhaben, dokument.kontakte)
-            case let version where version > aktuelleVersion:
-                throw Speicherfehler.neueresFormat(version)
-            default:
-                throw Speicherfehler.unlesbar("Unbekannte Formatversion \(kopf.formatVersion)")
+            if kopf.formatVersion == 5 {
+                let dokument = try decoder().decode(DokumentV5.self, from: daten)
+                return (Bestandsdaten(vorhaben: dokument.vorhaben, kontakte: dokument.kontakte), dokument.abgleich, false)
             }
+            let alt = try alteVersion(daten, kopf: kopf)
+            return (alt, Stempelbuch.migriert(alt, geraet: neuesGeraet), true)
         } catch let fehler as Speicherfehler {
             throw fehler
         } catch {
@@ -177,10 +186,31 @@ public enum Speicherformat {
         }
     }
 
-    /// Schreibt den Bestand in der aktuellen Formatversion.
-    public static func schreiben(_ vorhaben: [Vorhaben], kontakte: [Kontakt] = []) throws(Speicherfehler) -> Data {
+    /// Dokumente bis Version 4, ohne Buchhaltung des Abgleichs.
+    static func alteVersion(_ daten: Data, kopf: Kopf) throws -> Bestandsdaten {
+        switch kopf.formatVersion {
+        case 1:
+            return Bestandsdaten(vorhaben: try decoder().decode(DokumentV1.self, from: daten).migriert())
+        case 2:
+            return Bestandsdaten(vorhaben: try decoder().decode(DokumentV2.self, from: daten).migriert())
+        case 3:
+            return Bestandsdaten(vorhaben: try decoder().decode(DokumentV3.self, from: daten).migriert())
+        case 4:
+            let dokument = try decoder().decode(DokumentV4.self, from: daten)
+            return Bestandsdaten(vorhaben: dokument.vorhaben, kontakte: dokument.kontakte)
+        case let version where version > aktuelleVersion:
+            throw Speicherfehler.neueresFormat(version)
+        default:
+            throw Speicherfehler.unlesbar("Unbekannte Formatversion \(kopf.formatVersion)")
+        }
+    }
+
+    /// Schreibt den Bestand in der aktuellen Formatversion. Ohne Stempelbuch entsteht eines wie bei einer Migration.
+    public static func schreiben(_ vorhaben: [Vorhaben], kontakte: [Kontakt] = [], stempel: Stempelbuch? = nil) throws(Speicherfehler) -> Data {
         do {
-            return try encoder().encode(DokumentV4(formatVersion: aktuelleVersion, vorhaben: vorhaben, kontakte: kontakte))
+            let daten = Bestandsdaten(vorhaben: vorhaben, kontakte: kontakte)
+            let buch = stempel ?? Stempelbuch.migriert(daten, geraet: Geraet(kennung: Geraet.neueKennung(), name: "Gerät"))
+            return try encoder().encode(DokumentV5(formatVersion: aktuelleVersion, vorhaben: vorhaben, kontakte: kontakte, abgleich: buch))
         } catch {
             throw .schreiben(String(describing: error))
         }
