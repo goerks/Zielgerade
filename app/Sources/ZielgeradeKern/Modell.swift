@@ -1,6 +1,6 @@
 import Foundation
 
-// Entitäten gemäss docs/30-datenmodell/datenmodell.md, Umfang Inkrement 4.
+// Entitäten gemäss docs/30-datenmodell/datenmodell.md, Umfang Inkrement 5.
 // Noch nicht enthalten (spätere Inkremente): Frist, Arbeitsblock, Dokument- und Mailverweis.
 
 /// Kritikalität eines Vorhabens (FA-VOR-13, A-26). Anfangswert *hoch* (Q-INT-01-43, UC-01.3a).
@@ -37,11 +37,14 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
     public var geloesteErinnerungen: [ErinnerungsKennung]
     /// Beteiligte Kontakte mit ihrer Rolle in diesem Vorhaben (DM-Beteiligung); je Kontakt höchstens eine (A-56).
     public var beteiligungen: [Beteiligung]
+    /// Logbuch des Vorhabens (DM-Logbucheintrag, UC-17).
+    public var logbuch: [Logbucheintrag]
 
     public init(id: UUID = UUID(), bezeichnung: String, ziel: String? = nil, beschreibung: String? = nil, startdatum: Kalendertag? = nil, geplantesEnde: Kalendertag? = nil,
                 kritikalitaet: Kritikalitaet = .anfangswert, abschlusskriterien: [Abschlusskriterium] = [],
                 aufgaben: [Aufgabe] = [], termine: [Termin] = [], abgeschlossenAm: Kalendertag? = nil, erstelltAm: Date = .now,
-                erinnerungsliste: String? = nil, geloesteErinnerungen: [ErinnerungsKennung] = [], beteiligungen: [Beteiligung] = []) {
+                erinnerungsliste: String? = nil, geloesteErinnerungen: [ErinnerungsKennung] = [], beteiligungen: [Beteiligung] = [],
+                logbuch: [Logbucheintrag] = []) {
         self.id = id
         self.bezeichnung = bezeichnung
         self.ziel = ziel
@@ -57,6 +60,7 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
         self.erinnerungsliste = erinnerungsliste
         self.geloesteErinnerungen = geloesteErinnerungen
         self.beteiligungen = beteiligungen
+        self.logbuch = logbuch
     }
 
     /// *geplant* ohne oder vor dem Startdatum, *laufend* ab dem Startdatum (Q-INT-01-44, FA-VOR-15).
@@ -80,6 +84,13 @@ public struct Vorhaben: Identifiable, Codable, Equatable, Sendable {
             case (.none, .some): return false
             case (.none, .none): return a.offset < b.offset
             }
+        }.map(\.element)
+    }
+
+    /// Logbuch nach Zeitpunkt, neueste zuerst (FA-LOG-06, A-75).
+    public var logbuchGeordnet: [Logbucheintrag] {
+        logbuch.enumerated().sorted { a, b in
+            a.element.zeitpunkt == b.element.zeitpunkt ? a.offset > b.offset : a.element.zeitpunkt > b.element.zeitpunkt
         }.map(\.element)
     }
 
@@ -251,5 +262,68 @@ public struct Beteiligung: Codable, Equatable, Sendable {
     public init(kontaktID: Kontakt.ID, rolle: String? = nil) {
         self.kontaktID = kontaktID
         self.rolle = rolle
+    }
+}
+
+/// Art eines Logbuch-Eintrags (DM-Logbucheintrag.art, FA-LOG-02, A-72). Anfangswert *Notiz*.
+public enum Logbuchart: String, Codable, CaseIterable, Sendable {
+    case telefonat, email, gespraech, notiz
+
+    public static let anfangswert: Logbuchart = .notiz
+
+    public var bezeichnung: String {
+        switch self {
+        case .telefonat: "Telefonat"
+        case .email: "E-Mail"
+        case .gespraech: "Gespräch"
+        case .notiz: "Notiz"
+        }
+    }
+}
+
+/// Verknüpfung eines Logbuch-Eintrags mit einer Aufgabe oder einem Termin desselben Vorhabens (FA-LOG-04, FA-LOG-05).
+public struct Logbuchverknuepfung: Codable, Hashable, Sendable {
+    /// Kennung der Aufgabe oder des Termins.
+    public var ziel: UUID
+    /// Die Aufgabe bzw. der Termin wurde aus dem Eintrag angelegt (FA-LOG-07).
+    public var entstanden: Bool
+
+    public init(ziel: UUID, entstanden: Bool = false) {
+        self.ziel = ziel
+        self.entstanden = entstanden
+    }
+}
+
+/// DM-Logbucheintrag (UC-17): was in einem Vorhaben geschehen ist, wer beteiligt war und was daraus folgt.
+public struct Logbucheintrag: Identifiable, Codable, Equatable, Sendable {
+    public let id: UUID
+    /// Pflicht (A-71).
+    public var titel: String
+    public var beschreibung: String?
+    public var art: Logbuchart
+    /// Wann es geschah; ordnet das Logbuch (A-72).
+    public var zeitpunkt: Date
+    /// Beteiligte Kontakte, jeder höchstens einmal (FA-LOG-03).
+    public var beteiligte: [Kontakt.ID]
+    /// Verknüpfte Aufgaben und Termine. Zeigt eine Verknüpfung auf etwas Entferntes, wird sie nicht angezeigt;
+    /// sie bleibt gespeichert, damit «Rückgängig» sie wiederherstellt (UC-17*e).
+    public var verknuepfungen: [Logbuchverknuepfung]
+    /// Namen beteiligter Kontakte, die gelöscht wurden (UC-17*f, A-79).
+    public var ehemaligeBeteiligte: [String]
+    /// Verworfene Vorschläge, damit sie nicht wieder erscheinen (UC-17.7a2, 7b3, A-77).
+    public var verworfeneVorschlaege: [String]
+
+    public init(id: UUID = UUID(), titel: String, beschreibung: String? = nil, art: Logbuchart = .anfangswert, zeitpunkt: Date,
+                beteiligte: [Kontakt.ID] = [], verknuepfungen: [Logbuchverknuepfung] = [], ehemaligeBeteiligte: [String] = [],
+                verworfeneVorschlaege: [String] = []) {
+        self.id = id
+        self.titel = titel
+        self.beschreibung = beschreibung
+        self.art = art
+        self.zeitpunkt = zeitpunkt
+        self.beteiligte = beteiligte
+        self.verknuepfungen = verknuepfungen
+        self.ehemaligeBeteiligte = ehemaligeBeteiligte
+        self.verworfeneVorschlaege = verworfeneVorschlaege
     }
 }

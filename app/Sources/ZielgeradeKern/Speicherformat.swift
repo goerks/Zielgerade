@@ -18,17 +18,52 @@ public enum Speicherfehler: Error, Equatable, Sendable {
 /// 2. Die bisherige Struktur als `DokumentVn` einfrieren und eine Migration `vn → vn+1` ergänzen.
 /// 3. Eine Beispieldatei `Tests/ZielgeradeKernTests/Formate/format-vn.json` behalten und testen.
 public enum Speicherformat {
-    public static let aktuelleVersion = 5
+    public static let aktuelleVersion = 6
 
     struct Kopf: Decodable {
         let formatVersion: Int
     }
 
-    /// Formatversion 5 (Abgleich, UC-16, ADR-0012): wie Version 4, dazu die Buchhaltung des Abgleichs
-    /// (Gerät, Uhr, Stempel pro Attribut, Löschvermerke). Vorhaben und Kontakte sind gegenüber Version 4 unverändert.
-    struct DokumentV5: Codable {
+    /// Formatversion 6 (Inkrement 5, UC-17): Vorhaben mit Logbuch. Kontakte und Buchhaltung des Abgleichs wie Version 5.
+    struct DokumentV6: Codable {
         var formatVersion: Int
         var vorhaben: [Vorhaben]
+        var kontakte: [Kontakt]
+        var abgleich: Stempelbuch
+    }
+
+    /// Vorhaben der Formatversionen 4 und 5, eingefroren: mit Beteiligungen, ohne Logbuch.
+    struct VorhabenV4: Codable {
+        var id: UUID
+        var bezeichnung: String
+        var ziel: String?
+        var beschreibung: String?
+        var startdatum: Kalendertag?
+        var geplantesEnde: Kalendertag?
+        var kritikalitaet: Kritikalitaet
+        var abschlusskriterien: [Abschlusskriterium]
+        var aufgaben: [Aufgabe]
+        var termine: [Termin]
+        var abgeschlossenAm: Kalendertag?
+        var erstelltAm: Date
+        var erinnerungsliste: String?
+        var geloesteErinnerungen: [ErinnerungsKennung]
+        var beteiligungen: [Beteiligung]
+
+        /// Migration → v6: leeres Logbuch.
+        var migriert: Vorhaben {
+            Vorhaben(id: id, bezeichnung: bezeichnung, ziel: ziel, beschreibung: beschreibung, startdatum: startdatum,
+                     geplantesEnde: geplantesEnde, kritikalitaet: kritikalitaet, abschlusskriterien: abschlusskriterien,
+                     aufgaben: aufgaben, termine: termine, abgeschlossenAm: abgeschlossenAm, erstelltAm: erstelltAm,
+                     erinnerungsliste: erinnerungsliste, geloesteErinnerungen: geloesteErinnerungen, beteiligungen: beteiligungen)
+        }
+    }
+
+    /// Formatversion 5 (Abgleich, UC-16, ADR-0012), eingefroren: wie Version 4, dazu die Buchhaltung des Abgleichs
+    /// (Gerät, Uhr, Stempel pro Attribut, Löschvermerke). Migration v5 → v6: leeres Logbuch, Buchhaltung unverändert.
+    struct DokumentV5: Codable {
+        var formatVersion: Int
+        var vorhaben: [VorhabenV4]
         var kontakte: [Kontakt]
         var abgleich: Stempelbuch
     }
@@ -37,7 +72,7 @@ public enum Speicherformat {
     /// Migration v4 → v5: Stempel mit Zeit 0 in der bisherigen Reihenfolge (`Stempelbuch.migriert`, A-69).
     struct DokumentV4: Codable {
         var formatVersion: Int
-        var vorhaben: [Vorhaben]
+        var vorhaben: [VorhabenV4]
         var kontakte: [Kontakt]
     }
 
@@ -173,9 +208,13 @@ public enum Speicherformat {
         -> (daten: Bestandsdaten, stempel: Stempelbuch, migriert: Bool) {
         do {
             let kopf = try decoder().decode(Kopf.self, from: daten)
+            if kopf.formatVersion == 6 {
+                let dokument = try decoder().decode(DokumentV6.self, from: daten)
+                return (Bestandsdaten(vorhaben: dokument.vorhaben, kontakte: dokument.kontakte), dokument.abgleich, false)
+            }
             if kopf.formatVersion == 5 {
                 let dokument = try decoder().decode(DokumentV5.self, from: daten)
-                return (Bestandsdaten(vorhaben: dokument.vorhaben, kontakte: dokument.kontakte), dokument.abgleich, false)
+                return (Bestandsdaten(vorhaben: dokument.vorhaben.map(\.migriert), kontakte: dokument.kontakte), dokument.abgleich, false)
             }
             let alt = try alteVersion(daten, kopf: kopf)
             return (alt, Stempelbuch.migriert(alt, geraet: neuesGeraet), true)
@@ -197,7 +236,7 @@ public enum Speicherformat {
             return Bestandsdaten(vorhaben: try decoder().decode(DokumentV3.self, from: daten).migriert())
         case 4:
             let dokument = try decoder().decode(DokumentV4.self, from: daten)
-            return Bestandsdaten(vorhaben: dokument.vorhaben, kontakte: dokument.kontakte)
+            return Bestandsdaten(vorhaben: dokument.vorhaben.map(\.migriert), kontakte: dokument.kontakte)
         case let version where version > aktuelleVersion:
             throw Speicherfehler.neueresFormat(version)
         default:
@@ -210,7 +249,7 @@ public enum Speicherformat {
         do {
             let daten = Bestandsdaten(vorhaben: vorhaben, kontakte: kontakte)
             let buch = stempel ?? Stempelbuch.migriert(daten, geraet: Geraet(kennung: Geraet.neueKennung(), name: "Gerät"))
-            return try encoder().encode(DokumentV5(formatVersion: aktuelleVersion, vorhaben: vorhaben, kontakte: kontakte, abgleich: buch))
+            return try encoder().encode(DokumentV6(formatVersion: aktuelleVersion, vorhaben: vorhaben, kontakte: kontakte, abgleich: buch))
         } catch {
             throw .schreiben(String(describing: error))
         }

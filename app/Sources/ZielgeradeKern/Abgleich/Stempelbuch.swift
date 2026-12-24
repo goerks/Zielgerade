@@ -85,6 +85,7 @@ public struct Stempelbuch: Codable, Equatable, Sendable {
             v.abschlusskriterien.forEach { eintragen($0.id) }
             v.aufgaben.forEach { eintragen($0.id) }
             v.termine.forEach { eintragen($0.id) }
+            v.logbuch.forEach { eintragen($0.id) }
         }
         return buch
     }

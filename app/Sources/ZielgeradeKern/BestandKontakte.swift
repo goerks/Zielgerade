@@ -1,6 +1,6 @@
 import Foundation
 
-// UC-05 v1.0 «Kontakt einem Vorhaben zuordnen» (FA-KON-01 bis FA-KON-17, ADR-0011).
+// UC-05 v1.1 «Kontakt einem Vorhaben zuordnen» (FA-KON-01 bis FA-KON-17, ADR-0011).
 // Grundsatz (Minimalgarantie): zuerst im Adressbuch anlegen, erst bei Erfolg in Zielgerade übernehmen;
 // schlägt ein Schritt fehl, bleibt alles wie vorher.
 
@@ -14,6 +14,8 @@ public enum Kontaktfehler: Error, Equatable, Sendable {
     case verlinktNichtAenderbar
     /// Verlinkte Kontakte werden im Adressbuch gelöscht (UC-05*j, A-60).
     case verlinktNichtLoeschbar
+    /// Der Kontakt ist noch anderswo verwendet; Löschen braucht die ausdrückliche Bestätigung (UC-05*i2a, FA-KON-16).
+    case nochVerwendet
 
     public var meldung: String {
         switch self {
@@ -22,6 +24,7 @@ public enum Kontaktfehler: Error, Equatable, Sendable {
         case .vorhabenNichtGefunden: "Das Vorhaben wurde nicht gefunden."
         case .verlinktNichtAenderbar: "Dieser Kontakt ist verlinkt. Bitte ändern Sie ihn im Adressbuch."
         case .verlinktNichtLoeschbar: "Dieser Kontakt ist verlinkt. Bitte löschen Sie ihn im Adressbuch."
+        case .nochVerwendet: "Dieser Kontakt wird noch verwendet. Bitte bestätigen Sie das Löschen ausdrücklich."
         }
     }
 }
@@ -120,6 +123,31 @@ public struct Beteiligter: Identifiable, Equatable, Sendable {
     public var name: String { kontakt.name }
     public var herkunft: Kontaktherkunft { kontakt.herkunft }
     public var nichtImAdressbuch: Bool { kontakt.nichtImAdressbuch }
+}
+
+/// Wo ein Kontakt noch verwendet ist (UC-05*i2a, A-79).
+public struct Kontaktverwendung: Equatable, Sendable {
+    public struct InVorhaben: Equatable, Sendable {
+        public var vorhaben: Vorhaben.ID
+        public var bezeichnung: String
+        public var rolle: String?
+    }
+
+    public struct ImLogbuch: Equatable, Sendable, Identifiable {
+        public var vorhaben: Vorhaben.ID
+        /// Bezeichnung des Vorhabens.
+        public var bezeichnung: String
+        public var eintrag: Logbucheintrag
+
+        public var id: Logbucheintrag.ID { eintrag.id }
+    }
+
+    /// Andere Vorhaben, denen der Kontakt zugeordnet ist.
+    public var vorhaben: [InVorhaben] = []
+    /// Logbuch-Einträge aller Vorhaben, an denen er beteiligt ist.
+    public var eintraege: [ImLogbuch] = []
+
+    public var istVerwendet: Bool { !vorhaben.isEmpty || !eintraege.isEmpty }
 }
 
 /// Hinweis, dass neue Einträge nicht über iCloud abgeglichen werden (FA-KON-17, A-61).
@@ -311,12 +339,36 @@ extension Bestand {
         vorhaben.filter { $0.beteiligungen.contains { $0.kontaktID == kontaktID } }.count
     }
 
-    /// UC-05*i3: lokalen Kontakt endgültig löschen, aus allen Vorhaben (FA-KON-16). Die Rückfrage stellt die Oberfläche.
-    public func kontaktLoeschen(_ kontaktID: Kontakt.ID) throws {
+    /// UC-05*i2a: Wo ist der Kontakt noch verwendet (A-79)? In anderen Vorhaben als `id` zugeordnet oder an
+    /// irgendeinem Logbuch-Eintrag beteiligt, auch im selben Vorhaben.
+    public func verwendung(vonKontakt kontaktID: Kontakt.ID, ausser id: Vorhaben.ID? = nil) -> Kontaktverwendung {
+        var verwendung = Kontaktverwendung()
+        for v in vorhaben {
+            if v.id != id, let b = v.beteiligungen.first(where: { $0.kontaktID == kontaktID }) {
+                verwendung.vorhaben.append(.init(vorhaben: v.id, bezeichnung: v.bezeichnung, rolle: b.rolle))
+            }
+            for e in v.logbuchGeordnet where e.beteiligte.contains(kontaktID) {
+                verwendung.eintraege.append(.init(vorhaben: v.id, bezeichnung: v.bezeichnung, eintrag: e))
+            }
+        }
+        return verwendung
+    }
+
+    /// UC-05*i3, *i2a3: lokalen Kontakt endgültig löschen, aus allen Vorhaben (FA-KON-16). Die Rückfrage stellt die Oberfläche.
+    /// Ist er noch anderswo verwendet, braucht es `trotzVerwendung` (die ausdrückliche Bestätigung, Q-INT-01-108).
+    /// In den Logbuch-Einträgen bleibt sein Name als Text stehen (UC-17*f, A-79).
+    public func kontaktLoeschen(_ kontaktID: Kontakt.ID, aus id: Vorhaben.ID? = nil, trotzVerwendung: Bool = false) throws {
         guard let kontakt = kontakt(kontaktID) else { throw Kontaktfehler.kontaktNichtGefunden }
         guard !kontakt.istVerlinkt else { throw Kontaktfehler.verlinktNichtLoeschbar }
+        guard trotzVerwendung || !verwendung(vonKontakt: kontaktID, ausser: id).istVerwendet else { throw Kontaktfehler.nochVerwendet }
         var neu = vorhaben
-        for v in neu.indices { neu[v].beteiligungen.removeAll { $0.kontaktID == kontaktID } }
+        for v in neu.indices {
+            neu[v].beteiligungen.removeAll { $0.kontaktID == kontaktID }
+            for e in neu[v].logbuch.indices where neu[v].logbuch[e].beteiligte.contains(kontaktID) {
+                neu[v].logbuch[e].beteiligte.removeAll { $0 == kontaktID }
+                if !kontakt.name.isEmpty { neu[v].logbuch[e].ehemaligeBeteiligte.append(kontakt.name) }
+            }
+        }
         try uebernehmen(neu, kontakte: kontakte.filter { $0.id != kontaktID })
     }
 

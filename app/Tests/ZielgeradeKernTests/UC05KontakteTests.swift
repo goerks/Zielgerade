@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import ZielgeradeKern
 
-/// Tests zu UC-05 «Kontakt einem Vorhaben zuordnen» v1.0 (freigegeben 2026-12-22).
+/// Tests zu UC-05 «Kontakt einem Vorhaben zuordnen» v1.1 (freigegeben 2026-12-24; v1.0 freigegeben 2026-12-22).
 /// Das Adressbuch ist nachgebildet; alle Namen sind erfunden.
 @MainActor
 @Suite("UC-05 Kontakt einem Vorhaben zuordnen")
@@ -368,15 +368,38 @@ struct UC05KontakteTests {
         #expect(throws: Kontaktfehler.verlinktNichtAenderbar) { try u.bestand.kontaktAendern(kontakt.id, holzwerk) }
     }
 
-    @Test("UC-05*i: lokalen Kontakt löschen – aus allen Vorhaben, mit Anzahl für die Rückfrage (FA-KON-16, A-60)")
+    @Test("UC-05*i1–3: ein nirgends sonst verwendeter lokaler Kontakt wird nach der einfachen Rückfrage gelöscht (FA-KON-16, A-60)")
     func loeschen() async throws {
         let u = try umgebung()
         let kontakt = try await u.bestand.kontaktAnlegen(holzwerk, zu: u.reise)
-        try u.bestand.zuordnen(kontakt: kontakt.id, zu: u.renovation)
-        #expect(u.bestand.anzahlVorhaben(mitKontakt: kontakt.id) == 2)
-        try u.bestand.kontaktLoeschen(kontakt.id)
+        #expect(!u.bestand.verwendung(vonKontakt: kontakt.id, ausser: u.reise).istVerwendet)
+        try u.bestand.kontaktLoeschen(kontakt.id, aus: u.reise)
         #expect(u.bestand.kontakte.isEmpty && u.bestand.vorhaben.allSatisfy { $0.beteiligungen.isEmpty })
         #expect(Bestand(speicher: u.speicher).kontakte.isEmpty)
+    }
+
+    @Test("UC-05*i2a: in einem anderen Vorhaben verwendet – Löschen erst nach ausdrücklicher Bestätigung, dann aus allen Vorhaben (FA-KON-16, Q-INT-01-108, A-79)")
+    func loeschenNochVerwendet() async throws {
+        let u = try umgebung()
+        let kontakt = try await u.bestand.kontaktAnlegen(holzwerk, rolle: "Anbieter", zu: u.reise)
+        try u.bestand.zuordnen(kontakt: kontakt.id, zu: u.renovation)
+        #expect(u.bestand.anzahlVorhaben(mitKontakt: kontakt.id) == 2)
+        let verwendung = u.bestand.verwendung(vonKontakt: kontakt.id, ausser: u.renovation)
+        #expect(verwendung.istVerwendet && verwendung.eintraege.isEmpty)
+        #expect(verwendung.vorhaben.map(\.bezeichnung) == ["Testreise"] && verwendung.vorhaben.first?.rolle == "Anbieter")
+        #expect(throws: Kontaktfehler.nochVerwendet) { try u.bestand.kontaktLoeschen(kontakt.id, aus: u.renovation) }
+        #expect(u.bestand.kontakte.count == 1 && u.bestand.anzahlVorhaben(mitKontakt: kontakt.id) == 2)  // nichts geändert
+        try u.bestand.kontaktLoeschen(kontakt.id, aus: u.renovation, trotzVerwendung: true)
+        #expect(u.bestand.kontakte.isEmpty && u.bestand.vorhaben.allSatisfy { $0.beteiligungen.isEmpty })
+    }
+
+    @Test("UC-05*i2a1, *d: statt zu löschen nur aus diesem Vorhaben entfernen; der Kontakt bleibt im anderen (FA-KON-16, FA-KON-10)")
+    func stattLoeschenEntfernen() async throws {
+        let u = try umgebung()
+        let kontakt = try await u.bestand.kontaktAnlegen(holzwerk, zu: u.reise)
+        try u.bestand.zuordnen(kontakt: kontakt.id, zu: u.renovation)
+        try u.bestand.kontaktEntfernen(kontakt.id, aus: u.renovation)
+        #expect(u.bestand.kontakte.count == 1 && u.bestand.beteiligte(in: u.reise).count == 1)
     }
 
     @Test("UC-05*j: verlinkte Kontakte lassen sich nicht löschen (FA-KON-16, A-60)")
