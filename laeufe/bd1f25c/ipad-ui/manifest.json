@@ -1,0 +1,560 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "AB06FF0B-2E7E-4038-AC84-9B655101E8B8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC16-1-ohne-ordner_0_519137C6-9170-4A05-B4C1-B84EC08B5FF6.png",
+        "timestamp" : 1798111052.807
+      }
+    ],
+    "testIdentifier" : "AbgleichUITests/test_UC16_AbgleichOhneOrdner()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/AbgleichUITests/test_UC16_AbgleichOhneOrdner"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "BA11CC16-55A1-471A-A5B4-F1D8D7499E91.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC01-5a-meldung_0_5D25B194-7FD4-460A-AE7E-4B878357DD44.png",
+        "timestamp" : 1798111074.634
+      }
+    ],
+    "testIdentifier" : "AppUITests/test_UC01_5a_OhneBezeichnungEntstehtNichts()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/AppUITests/test_UC01_5a_OhneBezeichnungEntstehtNichts"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "17143CBE-6107-4000-ADB8-DA769733FE12.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC01-a-abgebrochen_0_E3A08B5B-6BB8-4B2B-8AFC-D11E1466D8C2.png",
+        "timestamp" : 1798111095.933
+      }
+    ],
+    "testIdentifier" : "AppUITests/test_UC01_Abbruch_OhneRueckfrage()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/AppUITests/test_UC01_Abbruch_OhneRueckfrage"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "53779F3B-C304-4FFB-87FB-EEF171C3ED81.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC01-3-detail_0_7F50681E-A9C7-46F2-B40E-A98C4E596A57.png",
+        "timestamp" : 1798111116.106
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "80928242-2544-46C3-A4A9-03FB4D2F7342.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC01-2-eingabe_0_B3220183-5A98-45A0-A741-0AEF1D5CCBBB.png",
+        "timestamp" : 1798111111.363
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "55D96DA3-DD76-405B-A3BF-6DE58608BAA7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC01-1-leer_0_BA135616-024C-4AC5-9BCB-2680A0FFC59A.png",
+        "timestamp" : 1798111103.123
+      }
+    ],
+    "testIdentifier" : "AppUITests/test_UC01_Hauptszenario_VorhabenAnlegen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/AppUITests/test_UC01_Hauptszenario_VorhabenAnlegen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "B055BF36-52C2-4A78-801D-B1B8355A50C6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC02-6a-meldung_0_68C65F2B-4D60-40EA-AB1F-A48743DB0D37.png",
+        "timestamp" : 1798111150.286
+      }
+    ],
+    "testIdentifier" : "AppUITests/test_UC02_6a_TerminOhneBeginn()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/AppUITests/test_UC02_6a_TerminOhneBeginn"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "51438F15-8B00-46E4-AB03-3FC5FB6253D4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC02-3-detail_0_4910920A-DE6D-4BE8-8AE0-217152EB03BE.png",
+        "timestamp" : 1798111196.137
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "8119B502-024F-4B65-8E75-630A5B939A73.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC02-2-termin_0_140B40E0-618F-4EDA-93E6-80230968598F.png",
+        "timestamp" : 1798111192.928
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "6A413E31-50D9-4458-9D24-E58CB66198A9.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC02-1-aufgabe_0_6A36AF04-4EF9-43BF-BABB-AC257C53B794.png",
+        "timestamp" : 1798111182.643
+      }
+    ],
+    "testIdentifier" : "AppUITests/test_UC02_Hauptszenario_AufgabeUndTermin()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/AppUITests/test_UC02_Hauptszenario_AufgabeUndTermin"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "D0B30280-1D92-4767-98BD-CD1BA1A389D7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC02-5a-ergebnis_0_572966B8-D801-4768-8AA0-C9E3C8C4BE7C.png",
+        "timestamp" : 1798111230.94
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "CDECF19E-8A60-456F-992F-C3ACF5B47298.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC02-5a-erfassen_0_BC9D5C41-B00B-4C7C-B89C-651CE3058E9D.png",
+        "timestamp" : 1798111225.381
+      }
+    ],
+    "testIdentifier" : "ErinnerungenUITests/test_UC02_5a_GleichAlsErinnerung()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/ErinnerungenUITests/test_UC02_5a_GleichAlsErinnerung"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "B2826515-A7F8-49C5-BE53-F9ECAEA7580C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-1a-lokal_0_E654E611-98B6-491B-A48C-BC12AA2EEF20.png",
+        "timestamp" : 1798111280.4
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "B5E638C7-B497-4D61-B49F-ACDBE272ACC5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-1a-rueckfrage_0_14009C73-92F5-48EA-A297-17C6EFB0CC3C.png",
+        "timestamp" : 1798111277.776
+      }
+    ],
+    "testIdentifier" : "ErinnerungenUITests/test_UC12_1a_ZurueckInsVorhaben()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/ErinnerungenUITests/test_UC12_1a_ZurueckInsVorhaben"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "03B4357D-7347-4ACB-8913-27CDB9234F7F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-1b-verlinkt_0_2F8EA953-8A1C-47AA-813F-02EC2B8960F9.png",
+        "timestamp" : 1798111309.633
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "2FA18F99-8388-44BD-97D5-9F640DF7ECDE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-1b-suche_0_58475DBC-186B-4FA6-9FE5-48AD3B811253.png",
+        "timestamp" : 1798111306.209
+      }
+    ],
+    "testIdentifier" : "ErinnerungenUITests/test_UC12_1b_SuchenUndVerlinken()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/ErinnerungenUITests/test_UC12_1b_SuchenUndVerlinken"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "0298E35C-4AED-45D9-86D6-97F18393A5BF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-1b-plus_0_2C768791-63EB-4E35-8DAE-DD69CEE9B580.png",
+        "timestamp" : 1798111330.455
+      }
+    ],
+    "testIdentifier" : "ErinnerungenUITests/test_UC12_1b_UeberPlus()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/ErinnerungenUITests/test_UC12_1b_UeberPlus"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "B1CD79FB-5E14-4519-95A0-880534457307.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UC12-d-befund_0_2107C441-5592-4093-A0A0-041112CA7726.txt",
+        "timestamp" : 1798111387.711
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "716E200C-488E-4377-82D4-6E75F6D5BD20.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-d-erinnerungen-app_0_4782C5ED-4234-4738-90BC-389E11A9713D.png",
+        "timestamp" : 1798111387.447
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "79B896C3-470F-4109-92DD-3B15E4FF416A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-d-erinnerungen-app-1_0_724ABEC7-BA29-41B4-9D6C-103153DD4E5B.png",
+        "timestamp" : 1798111385.283
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "101848B6-F692-4A50-B774-A595B10771D1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC12-1-erinnerung_0_C1C82E79-41B8-4DF7-B9D6-072AA56BD421.png",
+        "timestamp" : 1798111374.415
+      }
+    ],
+    "testIdentifier" : "ErinnerungenUITests/test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/ErinnerungenUITests/test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "FCFCF1C0-2970-432D-91E5-55B446770389.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-ADR0009-geruest_0_8CC0C020-25A9-4462-B1B2-FF71FB4F89FE.png",
+        "timestamp" : 1798111428.438
+      }
+    ],
+    "testIdentifier" : "Inkrement3UITests/test_ADR0009_Geruest()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement3UITests/test_ADR0009_Geruest"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "A77777CC-61A0-43B7-A6E5-561D22350048.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC04-erledigt_0_06AF9FAB-21D7-4ACA-84FE-5214EBE30768.png",
+        "timestamp" : 1798111459.919
+      }
+    ],
+    "testIdentifier" : "Inkrement3UITests/test_UC04_AbhakenUndWiederOeffnen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement3UITests/test_UC04_AbhakenUndWiederOeffnen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "4DEACC33-D578-4C8C-A740-2BA632680DDF.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC08-inspektor_0_C7E28C28-26D6-43EA-93E2-844A0515BA56.png",
+        "timestamp" : 1798111492.354
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "6EF19AD8-9CFC-4F76-B561-F07FDA901555.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC08-5a-zu-kurz_0_E2AC5099-D7E4-4737-AB49-F9CEDB26EDDE.png",
+        "timestamp" : 1798111488.141
+      }
+    ],
+    "testIdentifier" : "Inkrement3UITests/test_UC08_BezeichnungPruefen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement3UITests/test_UC08_BezeichnungPruefen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "83735A8F-A702-4773-82A5-F612BC486F93.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC13-prioritaet_0_B9836B42-21AE-497A-A219-61AD0E2F369A.png",
+        "timestamp" : 1798111526.025
+      }
+    ],
+    "testIdentifier" : "Inkrement3UITests/test_UC13_PrioritaetInDerZeile()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement3UITests/test_UC13_PrioritaetInDerZeile"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "592765DB-0FA0-4E7B-B782-8B71898C5789.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC13-umbenannt_0_2F07543D-32B8-498E-B6E1-3D7EB59E8299.png",
+        "timestamp" : 1798111563.594
+      }
+    ],
+    "testIdentifier" : "Inkrement3UITests/test_UC13_UmbenennenInDerZeile()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement3UITests/test_UC13_UmbenennenInDerZeile"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "8A8B9AD2-576F-4A24-B796-72570CDBA8E6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC14-entfernt_0_202B7BFF-2B5A-45BF-99C5-E145ABA34918.png",
+        "timestamp" : 1798111608.853
+      }
+    ],
+    "testIdentifier" : "Inkrement3UITests/test_UC14_EntfernenUndRueckgaengig()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement3UITests/test_UC14_EntfernenUndRueckgaengig"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "569E10A8-416B-4878-BF38-9DB709DB928A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-5a-suche_0_5AD0129A-FF51-40D5-86AD-DE7FE1E69226.png",
+        "timestamp" : 1798111665.306
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_5a_AusZielgerade_und_d_Entfernen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_5a_AusZielgerade_und_d_Entfernen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "6A664109-749A-4811-AACE-3E14DE29491C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-5b2d-nur-firma_0_DC1E9E64-C564-40EC-82B0-4717D9EB2AC9.png",
+        "timestamp" : 1798111708.5
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "3D055A0D-69A4-4C10-A8F0-A2159CBA5517.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-5b2a-pflicht_0_E313C0B0-E3FF-4B9F-A9D4-4E089E033245.png",
+        "timestamp" : 1798111703.309
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_5b2a_Pflicht_und_5b2d_NurFirma()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_5b2a_Pflicht_und_5b2d_NurFirma"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "81FA53CA-3657-47D0-B7B1-68B6DBA5931F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-5b2c-verlinkt_0_DBE3EFD9-2200-4A48-A9CD-12817099A41D.png",
+        "timestamp" : 1798111749.943
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "AFD9FFC5-DB41-47F1-A839-CDB62A019571.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-5b2c-schalter_0_7A4DADD1-9C40-4E84-8594-4F9C541FD050.png",
+        "timestamp" : 1798111745.145
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_5b2c_GleichInsAdressbuch()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_5b2c_GleichInsAdressbuch"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "C9AC49D7-6C08-4CB6-BA6A-5BC2A5254420.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-5b-formular_0_D7F51BA3-8110-45B5-9D07-A7718FEA3DAC.png",
+        "timestamp" : 1798111784.232
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_5b_NeuNurInZielgerade()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_5b_NeuNurInZielgerade"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "C66233E3-34B5-4E18-8956-662CECDC04F2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-a-uebernommen_0_701A4856-076A-41F8-B7F5-E76F78AAFFB9.png",
+        "timestamp" : 1798111838.135
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "D127AFA1-F9AE-4ED5-A3E8-193FAC6EDE43.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-a-rueckfrage_0_2BEBE1BD-ECF5-48B8-8910-7973DB3247BA.png",
+        "timestamp" : 1798111834.046
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_a_InsAdressbuchUebernehmen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_a_InsAdressbuchUebernehmen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "F1009A2F-D7E6-40C2-8B3F-2E58FE1AF42A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-c-rolle_0_81A7E034-C684-4888-B981-B1E9236C42AC.png",
+        "timestamp" : 1798111891.882
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_c_RolleAendern()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_c_RolleAendern"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "D73548AC-DEE4-4123-8D93-2C4B4BA2EA01.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-h-ergaenzt_0_2C978559-249E-46E3-B7C6-7292825643F6.png",
+        "timestamp" : 1798111945.124
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "60BCD39E-2C82-465F-ADAD-321B31F11372.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-h-karte_0_35D83644-5A6D-4FDB-947A-BBC6E2EEB7D1.png",
+        "timestamp" : 1798111933.658
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_h_KontaktkarteLokal()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_h_KontaktkarteLokal"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "AEF83A19-4621-441F-91A3-83D2958714DB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-j-hinweis_0_916E0ECC-57F5-4DFD-9137-B71E387D114C.png",
+        "timestamp" : 1798111993.368
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "E8C3D9FA-C987-4C31-B8F2-7E7514E0FCD4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-7-verlinkt_0_5C9B6D40-0197-4802-8195-903F34E5A602.png",
+        "timestamp" : 1798111983.625
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "12030DA2-7B1F-4377-A12A-FEA53167A840.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-2-suche_0_C8039E22-21B4-4006-B066-4BA34B158780.png",
+        "timestamp" : 1798111978.282
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_Hauptszenario_AusAdressbuchVerlinken()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_Hauptszenario_AusAdressbuchVerlinken"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "D060E3A1-16ED-43FA-8FB4-0AC94D92B22C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-i-rueckfrage_0_D720A622-9719-4815-AF24-A29276EABB75.png",
+        "timestamp" : 1798112036.911
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_i_LokalLoeschen()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_i_LokalLoeschen"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "E52FF063-C6C6-41ED-ABC5-DCA85E02BEF5",
+        "deviceName" : "iPad Pro 11-inch (M5)",
+        "exportedFileName" : "7CD9A434-A5D8-48D1-9EDF-E70D0FA134CE.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "ipad-UC05-kontakte_0_6A41512E-4022-401A-9524-EED210B4552A.png",
+        "timestamp" : 1798112140.828
+      }
+    ],
+    "testIdentifier" : "Inkrement4KontakteUITests/test_UC05_Kontaktliste()",
+    "testIdentifierURL" : "test://com.apple.xcode/Zielgerade/ZielgeradeIOSUITests/Inkrement4KontakteUITests/test_UC05_Kontaktliste"
+  }
+]
