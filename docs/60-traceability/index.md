@@ -19,7 +19,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | Annahmen | 79 | 53 bestätigt, 1 bestätigt,, 25 offen |
 | Offene Fragen | 49 | 14 beantwortet, 13 beantwortet:, 18 offen, 2 offen;, 2 teilweise |
 
-**Prüfung:** 0 Fehler · 12 Warnungen · 1 Hinweise
+**Prüfung:** 0 Fehler · 1 Warnungen · 1 Hinweise
 
 ## Anforderung → Quelle → Use Case → Datenmodell
 
@@ -350,7 +350,7 @@ Verwandt: [CRUD-Matrix Use Cases × Datenobjekte](../30-datenmodell/crud-matrix.
 | A-67 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
 | A-68 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 70-umsetzung/abgleich.md |
 | A-69 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 30-datenmodell/datenmodell.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
-| A-70 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 00-quellen/interview-anonymisiert.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md |
+| A-70 | bestätigt (Freigabe UC-16 v1.0, Q-INT-01-102) | 00-quellen/interview-anonymisiert.md, 20-use-cases/UC-16-datenstand-abgleichen.md, 40-architektur/entscheidungen/0012-abgleich-ueber-geraetebuecher.md, 70-umsetzung/abgleich.md, 70-umsetzung/inkrement-5.md |
 | A-71 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 00-quellen/interview-anonymisiert.md, 00-quellen/interview-verdichtet.md, 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
 | A-72 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
 | A-73 | bestätigt (Freigabe Inkrement 5, Q-INT-01-110) | 10-anforderungen/anforderungen.md, 20-use-cases/UC-17-logbuch-fuehren.md, 30-datenmodell/datenmodell.md, 70-umsetzung/inkrement-5.md |
@@ -367,8 +367,8 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 
 | | direkt | nur über Use Case | ohne Screen |
 |---|---|---|---|
-| Freigegebene FA (62) | 26 | 25 | 11 |
-| Alle FA (84) | 33 | 32 | 19 |
+| Freigegebene FA (62) | 35 | 27 | 0 |
+| Alle FA (84) | 42 | 34 | 8 |
 
 | Anforderung | Status | direkt | über Use Case |
 |---|---|---|---|
@@ -393,7 +393,7 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-AUF-01 | Freigegeben | – | 7 Screens |
 | FA-AUF-02 | Freigegeben | Prototyp prototyp | 9 Screens |
 | FA-AUF-03 | Freigegeben | Prototyp prototyp | 2 Screens |
-| FA-AUF-04 | Entwurf | – | 16 Screens |
+| FA-AUF-04 | Entwurf | – | 17 Screens |
 | FA-AUF-05 | Freigegeben | – | 20 Screens |
 | FA-AUF-06 | Freigegeben | – | 10 Screens |
 | FA-AUF-07 | Freigegeben | – | 10 Screens |
@@ -407,29 +407,29 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-TER-01 | Freigegeben | Prototyp prototyp | 6 Screens |
 | FA-TER-02 | Entwurf | Prototyp prototyp | 6 Screens |
 | FA-TER-03 | Entwurf | Prototyp prototyp | 6 Screens |
-| FA-TER-04 | Entwurf | – | 16 Screens |
+| FA-TER-04 | Entwurf | – | 17 Screens |
 | FA-TER-05 | Entwurf | – | 1 Screens |
 | FA-TER-06 | Entwurf | – | – |
 | FA-ZEI-01 | Entwurf | – | – |
 | FA-ZEI-02 | Entwurf | – | – |
 | FA-ZEI-03 | Entwurf | – | 1 Screens |
-| FA-KON-01 | Freigegeben | – | 16 Screens |
-| FA-KON-02 | Freigegeben | – | 16 Screens |
-| FA-KON-03 | Freigegeben | Foto UC05-5b-formular | 15 Screens |
-| FA-KON-04 | Freigegeben | Foto UC05-a-rueckfrage, Foto UC05-a-uebernommen | 14 Screens |
-| FA-KON-05 | Freigegeben | – | 16 Screens |
-| FA-KON-06 | Freigegeben | Foto UC05-5a-suche | 15 Screens |
-| FA-KON-07 | Freigegeben | Foto UC05-c-rolle | 15 Screens |
-| FA-KON-08 | Freigegeben | Foto UC05-5b-formular, Foto UC05-5b2c-schalter, Foto UC05-5b2c-verlinkt | 13 Screens |
-| FA-KON-09 | Freigegeben | Foto UC05-2-suche, Foto UC05-5b-formular, Foto UC05-7-verlinkt, Foto UC05-j-hinweis | 12 Screens |
-| FA-KON-10 | Freigegeben | – | 16 Screens |
-| FA-KON-11 | Freigegeben | – | 16 Screens |
-| FA-KON-12 | Freigegeben | – | 16 Screens |
-| FA-KON-13 | Freigegeben | – | 16 Screens |
-| FA-KON-14 | Freigegeben | – | 16 Screens |
-| FA-KON-15 | Freigegeben | Foto UC05-h-ergaenzt, Foto UC05-h-karte | 14 Screens |
-| FA-KON-16 | Freigegeben | Foto UC05-i-rueckfrage | 15 Screens |
-| FA-KON-17 | Freigegeben | – | 16 Screens |
+| FA-KON-01 | Freigegeben | – | 17 Screens |
+| FA-KON-02 | Freigegeben | – | 17 Screens |
+| FA-KON-03 | Freigegeben | Foto UC05-5b-formular | 16 Screens |
+| FA-KON-04 | Freigegeben | Foto UC05-a-rueckfrage, Foto UC05-a-uebernommen | 15 Screens |
+| FA-KON-05 | Freigegeben | – | 17 Screens |
+| FA-KON-06 | Freigegeben | Foto UC05-5a-suche | 16 Screens |
+| FA-KON-07 | Freigegeben | Foto UC05-c-rolle | 16 Screens |
+| FA-KON-08 | Freigegeben | Foto UC05-5b-formular, Foto UC05-5b2c-schalter, Foto UC05-5b2c-verlinkt | 14 Screens |
+| FA-KON-09 | Freigegeben | Foto UC05-2-suche, Foto UC05-5b-formular, Foto UC05-7-verlinkt, Foto UC05-j-hinweis | 13 Screens |
+| FA-KON-10 | Freigegeben | – | 17 Screens |
+| FA-KON-11 | Freigegeben | – | 17 Screens |
+| FA-KON-12 | Freigegeben | – | 17 Screens |
+| FA-KON-13 | Freigegeben | – | 17 Screens |
+| FA-KON-14 | Freigegeben | – | 17 Screens |
+| FA-KON-15 | Freigegeben | Foto UC05-h-ergaenzt, Foto UC05-h-karte | 15 Screens |
+| FA-KON-16 | Freigegeben | Foto UC05-i-rueckfrage, Foto UC05-i2a-nochverwendet, Foto UC17-4-person, Foto UC17-f-kontaktgeloescht | 15 Screens |
+| FA-KON-17 | Freigegeben | – | 17 Screens |
 | FA-DOK-01 | Entwurf | – | – |
 | FA-DOK-02 | Entwurf | – | – |
 | FA-DOK-03 | Entwurf | – | – |
@@ -445,17 +445,17 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | FA-ABG-04 | Freigegeben | – | 1 Screens |
 | FA-ABG-05 | Freigegeben | – | 1 Screens |
 | FA-ABG-06 | Freigegeben | – | 1 Screens |
-| FA-LOG-01 | Freigegeben | – | – |
-| FA-LOG-02 | Freigegeben | – | – |
-| FA-LOG-03 | Freigegeben | – | – |
-| FA-LOG-04 | Freigegeben | – | – |
-| FA-LOG-05 | Freigegeben | – | – |
-| FA-LOG-06 | Freigegeben | – | – |
-| FA-LOG-07 | Freigegeben | – | – |
-| FA-LOG-08 | Freigegeben | – | – |
-| FA-LOG-09 | Freigegeben | – | – |
-| FA-LOG-10 | Freigegeben | – | – |
-| FA-LOG-11 | Freigegeben | – | – |
+| FA-LOG-01 | Freigegeben | Foto UC17-2-formular, Foto UC17-5-neueaufgabe, Foto UC17-7a-vorschlaege, Foto UC17-7b-rueckfrage, Foto UC17-8-logbuch, Foto UC17-c-marke, Foto UC17-eintrag | 4 Screens |
+| FA-LOG-02 | Freigegeben | – | 11 Screens |
+| FA-LOG-03 | Freigegeben | Foto UC05-i2a-nochverwendet, Foto UC17-4-person, Foto UC17-f-kontaktgeloescht | 9 Screens |
+| FA-LOG-04 | Freigegeben | Foto UC17-2-formular, Foto UC17-5-neueaufgabe, Foto UC17-8-logbuch, Foto UC17-c-marke, Foto UC17-eintrag | 6 Screens |
+| FA-LOG-05 | Freigegeben | Foto UC17-2-formular, Foto UC17-5-neueaufgabe, Foto UC17-8-logbuch, Foto UC17-c-marke, Foto UC17-eintrag | 6 Screens |
+| FA-LOG-06 | Freigegeben | Foto UC17-2-formular, Foto UC17-5-neueaufgabe, Foto UC17-8-logbuch, Foto UC17-c-marke, Foto UC17-eintrag | 6 Screens |
+| FA-LOG-07 | Freigegeben | Foto UC17-2-formular, Foto UC17-5-neueaufgabe, Foto UC17-8-logbuch, Foto UC17-c-marke, Foto UC17-eintrag | 6 Screens |
+| FA-LOG-08 | Freigegeben | Foto UC17-b-rueckfrage | 10 Screens |
+| FA-LOG-09 | Freigegeben | Foto UC17-7a-vorschlaege, Foto UC17-7b-rueckfrage | 9 Screens |
+| FA-LOG-10 | Freigegeben | Foto UC17-7a-vorschlaege, Foto UC17-7b-rueckfrage | 9 Screens |
+| FA-LOG-11 | Freigegeben | – | 11 Screens |
 | NFA-BEN-01 | Freigegeben | – | – |
 | NFA-BEN-02 | Freigegeben | – | – |
 | NFA-BEN-03 | Freigegeben | – | – |
@@ -492,15 +492,4 @@ Erzeugt mit `tools/screens.py`. **Direkt:** das Foto bzw. die Prototyp-Stelle ne
 | Stufe | Ort | Befund |
 |---|---|---|
 | Warnung | Prototyp prototyp | Spec-Hinweise auf Schritte, die es nicht mehr gibt: UC-01.4a, UC-01.4a2, UC-01.6, UC-01.6a, UC-01.7, UC-01.7a, UC-01.8, UC-02.5a2, UC-02.5b1, UC-02.5b2, UC-02.7 |
-| Warnung | FA-LOG-01 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-02 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-03 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-04 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-05 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-06 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-07 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-08 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-09 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-10 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
-| Warnung | FA-LOG-11 | freigegeben, aber weder Bildschirmfoto noch Prototyp-Stelle (auch nicht über den Use Case) |
 | Hinweis | Sperrliste | keine Sperrliste gesetzt (SPERRLISTE oder .sperrliste), Prüfung übersprungen |

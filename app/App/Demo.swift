@@ -83,8 +83,26 @@ enum Demo {
         }
         _ = try? await bestand.kontaktAnlegen(KontaktAngaben(firma: "Schreinerei Holzwerk", telefon: "000 000 00 00"),
                                               rolle: "Anbieter", zu: renovation.id)
-        _ = try? await bestand.kontaktAnlegen(KontaktAngaben(vorname: "Sandra", nachname: "Vogel", email: "sandra@example.com"),
-                                              rolle: "Verwaltung", zu: renovation.id)
+        let sandra = try? await bestand.kontaktAnlegen(KontaktAngaben(vorname: "Sandra", nachname: "Vogel", email: "sandra@example.com"),
+                                                       rolle: "Verwaltung", zu: renovation.id)
+        // UC-17: zwei Logbuch-Einträge, einer mit Beteiligter und Verknüpfungen, einer mit Vorschlägen.
+        let gestern = Calendar.current.date(byAdding: .day, value: -1, to: .now) ?? .now
+        var rueckruf = LogbuchEntwurf(zeitpunkt: Calendar.current.date(byAdding: .hour, value: -5, to: gestern) ?? gestern)
+        rueckruf.art = .telefonat
+        rueckruf.titel = "Rückruf Verwaltung"
+        rueckruf.beschreibung = "Die Offerte des Elektrikers liegt vor. Die Schlüssel für die Besichtigung sind bereit."
+        rueckruf.beteiligte = [sandra?.id].compactMap { $0 }
+        if let v = bestand.vorhaben(renovation.id) {
+            rueckruf.verknuepfungen = (v.aufgaben.filter { $0.bezeichnung == "Elektriker beauftragen" }.map(\.id)
+                + v.termine.filter { $0.bezeichnung == "Besichtigung mit Handwerker" }.map(\.id)).map { Logbuchverknuepfung(ziel: $0) }
+        }
+        rueckruf.neu = [NeuerEckpunkt(bezeichnung: "Schlüssel abholen", faelligkeitsdatum: Kalendertag(Calendar.current.date(byAdding: .day, value: 5, to: .now) ?? .now))]
+        _ = try? await bestand.logbuchSichern(rueckruf, in: renovation.id)
+        var farben = LogbuchEntwurf(zeitpunkt: Calendar.current.date(byAdding: .hour, value: -2, to: .now) ?? .now)
+        farben.art = .email
+        farben.titel = "Farbkonzept erhalten"
+        farben.beschreibung = "Lea Muster hat zwei Vorschläge für die Farben geschickt. Variante 2 gefällt besser. Ich muss bis Freitag Rückmeldung geben."
+        _ = try? await bestand.logbuchSichern(farben, in: renovation.id)
     }
 }
 #endif

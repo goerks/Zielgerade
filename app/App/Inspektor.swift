@@ -72,6 +72,8 @@ struct AufgabeInspektor: View {
     @State private var mitFaelligkeit: Bool
     @State private var faellig: Date
     @State private var meldung: String?
+    /// UC-17*c1: Logbuch-Eintrag, den der Nutzer von der Aufgabe aus ansieht.
+    @State private var eintrag: Logbucheintrag.ID?
     @FocusState private var fokus: Feld?
 
     enum Feld { case bezeichnung, beschreibung }
@@ -84,6 +86,15 @@ struct AufgabeInspektor: View {
     }
 
     var body: some View {
+        if let eintrag {
+            LogbuchEintragAnsicht(eintragID: eintrag, zurueck: { self.eintrag = nil })
+                .formStyle(.grouped)
+        } else {
+            formular
+        }
+    }
+
+    private var formular: some View {
         Form {
             Section {
                 TextField("Bezeichnung", text: $angaben.bezeichnung, prompt: Text("Bezeichnung"))
@@ -122,6 +133,32 @@ struct AufgabeInspektor: View {
                 .accessibilityIdentifier("inspektor.aufgabe.prioritaet")
             } header: {
                 Text("Fälligkeit und Priorität")
+            }
+
+            // UC-17*c1: woraus die Aufgabe entstand und wo sie verknüpft ist (FA-LOG-07).
+            let erwaehnungen = bestand.logbuchEintraege(mitEckpunkt: aufgabe.id)
+            if !erwaehnungen.isEmpty {
+                Section {
+                    ForEach(erwaehnungen) { erwaehnung in
+                        Button {
+                            eintrag = erwaehnung.eintrag.id
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(erwaehnung.eintrag.titel)
+                                    .foregroundStyle(.primary)
+                                Text(erwaehnung.eintrag.kopfzeile + (erwaehnung.entstanden ? " · hier entstanden" : " · verknüpft"))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("inspektor.logbuch.\(erwaehnung.eintrag.titel)")
+                    }
+                } header: {
+                    Text("Im Logbuch")
+                }
             }
 
             Section {

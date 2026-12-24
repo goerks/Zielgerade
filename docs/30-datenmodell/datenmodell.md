@@ -298,7 +298,7 @@ Verwendet in: UC-16.
 
 ## Angaben für den Abgleich
 
-Diese Angaben sind Buchhaltung für den Abgleich (UC-16, ADR-0012). Der Nutzer sieht sie nicht; sie gelten für alle abgeglichenen Entitäten (heute DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin und DM-Kontakt; DM-Beteiligung als Attribut des Vorhabens). Ob ein verlinkter Kontakt im Adressbuch fehlt (DM-Kontakt.nichtImAdressbuch), wird nicht abgeglichen: Die Kennung im Adressbuch kann je Gerät verschieden sein.
+Diese Angaben sind Buchhaltung für den Abgleich (UC-16, ADR-0012). Der Nutzer sieht sie nicht; sie gelten für alle abgeglichenen Entitäten (heute DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin, DM-Logbucheintrag und DM-Kontakt; DM-Beteiligung als Attribut des Vorhabens). Ob ein verlinkter Kontakt im Adressbuch fehlt (DM-Kontakt.nichtImAdressbuch), wird nicht abgeglichen: Die Kennung im Adressbuch kann je Gerät verschieden sein.
 
 | Angabe | Typ | Bedeutung | Herkunft |
 |---|---|---|---|

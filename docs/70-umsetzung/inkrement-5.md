@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.2
+version: 0.3
 ---
 
 # Inkrement 5: Logbuch
 
-> **Status: Freigegeben 2026-12-24 (B-98, Q-INT-01-110), in Umsetzung** · Version 0.2 (Entwurf: Freigabe und Stand der Umsetzung nachgeführt) · Freigabe-Paket zu Q-INT-01-104 bis Q-INT-01-109.
+> **Status: Freigegeben 2026-12-24 (B-98, Q-INT-01-110), umgesetzt 2026-12-24** · Version 0.3 (Entwurf: Stand der Umsetzung, Entscheide und Tests nachgeführt) · Freigabe-Paket zu Q-INT-01-104 bis Q-INT-01-109.
 
 ## Umfang
 
@@ -47,6 +47,33 @@ Nicht im Umfang: Ereignisse des Vorhabens im Verlauf (F-46, BL-12), Mail- und Do
 - **UC-05** v1.1: Der Code zum Löschen von Kontakten wird nach \*i angepasst.
 - **UC-16** (freigegeben) bleibt unverändert; der Abgleich nimmt die neue Entität auf (A-78). Dafür braucht es ein neues **Speicherformat 6** mit Migration (NFA-DAT-03).
 - **UC-12, UC-14, UC-15:** Abläufe unverändert; beim Entfernen einer Aufgabe oder eines Termins entfällt die Verknüpfung im Eintrag (UC-17 \*e).
+
+## Stand der Umsetzung
+
+| Teil | Dateien | Inhalt |
+|---|---|---|
+| Kern | `app/Sources/ZielgeradeKern/Modell.swift`, `BestandLogbuch.swift`, `BestandKontakte.swift` | Logbuch-Eintrag mit Beteiligten und Verknüpfungen; Erfassen, Ändern, Löschen; Neues als lokale Aufgabe, Erinnerung oder Termin; Rückverweise; Vorschläge (`Logbucherkennung`); Verwendung eines Kontakts und Löschen nach UC-05 v1.1 \*i |
+| Speicherformat 6 | `Speicherformat.swift`, Beispieldatei `format-v6.json` | Vorhaben mit Logbuch; Migration aus den Versionen 1 bis 5 (leeres Logbuch, Buchhaltung des Abgleichs unverändert) |
+| Abgleich | `Abgleich/Projektion.swift`, `Abgleichsstand.swift`, `Stempelbuch.swift`, `Geraetebuch.swift` | Logbuch-Einträge als eigene Einträge, pro Angabe abgeglichen; Gerätebuch Version 2 |
+| Oberfläche | `app/App/Logbuch.swift`, `LogbuchFormular.swift`, `KontaktVerwendung.swift`; Einbindung in `VorhabenDetail.swift`, `Inspektor.swift`, `KontaktKarte.swift`, `KontakteAbschnitt.swift` | Abschnitt «Logbuch» am Ende des Vorhabens; Formular mit Unterseiten «Person wählen», «Verknüpfen mit», «Neu aus dem Logbuch»; Eintragsansicht mit Vorschlägen, Ändern und Löschen; Marke «Logbuch» bei Aufgaben und Terminen; «Im Logbuch» im Inspektor und auf der Kontaktkarte; Blatt «Kontakt löschen» mit ausdrücklicher Bestätigung |
+| Demo | `Demo.swift` | Zwei erfundene Einträge im Vorhaben «Renovation Gemeinschaftsraum» |
+
+### Entscheide bei der Umsetzung (Entwurf)
+
+- **Ort des Logbuchs (A-75):** ein Abschnitt am Ende der Liste des Vorhabens, wie «Kontakte», statt eines Reiters wie im Mockup. So bleibt das Vorhaben eine Liste; neue Einträge gehen auch über das Plus.
+- **Vorschläge (A-77):** eigene einfache Muster im Kern (Auslösewörter, Datum als «12.1.», «morgen», Wochentag), ohne die Datenerkennung des Systems. So ist das Verhalten auf allen Geräten gleich und unter Linux prüfbar.
+- **Entfernte Aufgaben und Termine (UC-17 \*e):** Die Verknüpfung bleibt gespeichert und wird nur nicht angezeigt; «Rückgängig» bringt sie damit ohne Weiteres zurück.
+- **Person wählen (UC-17.4):** Ein Eintrag aus dem Adressbuch und ein neu angelegter Kontakt werden schon bei der Wahl dem Vorhaben zugeordnet (UC-05.6, 5b3), auch wenn der Logbuch-Eintrag danach abgebrochen wird. Kontakte aus anderen Vorhaben werden erst beim Sichern zugeordnet.
+- **Gerätebuch Version 2:** Ein Gerät mit älterer App übernimmt aus einem Gerätebuch mit Logbuch-Einträgen nichts und weist auf die Aktualisierung hin (A-70). Alle Geräte brauchen deshalb die neue Version.
+- **Rückverweis bei verlinkten Kontakten:** Auf iPhone und iPad ist ihre Karte die Systemansicht; die Logbuch-Einträge stehen deshalb zusätzlich im Menü des Kontakts («Logbuch-Einträge»).
+
+## Tests
+
+| Ebene | Datei | Prüft |
+|---|---|---|
+| Kern (Linux und Mac) | `app/Tests/ZielgeradeKernTests/UC17LogbuchTests.swift` | Hauptszenario, 3a, 4a, 4c, 5a bis 5d, 7a, 7b, \*a bis \*f, Minimalgarantie, Speicherformat 5 → 6, Abgleich, Gerätebuch |
+| Kern | `UC05KontakteTests.swift` | UC-05 \*i1–3 und \*i2a (noch verwendet, ausdrückliche Bestätigung, stattdessen entfernen) |
+| Oberfläche (Mac, iPhone, iPad) | `app/UITests/Inkrement5LogbuchUITests.swift` | Hauptszenario mit 5 und 5a, 3a und \*g, 7a und 7b, \*a und \*b, \*c, UC-05 \*i2a mit UC-17.4 und \*f |
 
 ## Reihenfolge (nach Freigabe)
 

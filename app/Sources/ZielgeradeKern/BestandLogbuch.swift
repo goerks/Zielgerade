@@ -153,6 +153,11 @@ public struct Logbuchvorschlaege: Equatable, Sendable {
     public var kontakte: [Kontakt] = []
     public var aufgaben: [Aufgabenvorschlag] = []
 
+    public init(kontakte: [Kontakt] = [], aufgaben: [Aufgabenvorschlag] = []) {
+        self.kontakte = kontakte
+        self.aufgaben = aufgaben
+    }
+
     public var istLeer: Bool { kontakte.isEmpty && aufgaben.isEmpty }
 }
 
