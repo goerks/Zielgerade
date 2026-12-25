@@ -44,8 +44,8 @@ final class Inkrement5LogbuchUITests: UITestBasis {
         knopf("eintrag.fertig").druecken()
 
         // UC-17*c1: von der Aufgabe zurück zum Eintrag.
-        nachOben()
         let marke = element("logbuchmarke.Offerte prüfen")
+        nachOben(zu: marke)
         XCTAssertTrue(sichtbar(marke), "Aufgabe aus dem Logbuch fehlt bei den Aufgaben oder trägt keine Marke (FA-LOG-05, FA-LOG-07)")
         foto("UC17-c-marke")
         marke.druecken()
@@ -134,7 +134,7 @@ final class Inkrement5LogbuchUITests: UITestBasis {
         let weg = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: zeile)
         XCTAssertEqual(XCTWaiter().wait(for: [weg], timeout: 5), .completed, "Eintrag ist noch da (UC-17*b2)")
         // Die entstandene Aufgabe bleibt (A-76).
-        nachOben()
+        nachOben(zu: text("Protokoll schreiben"))
         XCTAssertTrue(text("Protokoll schreiben").waitForExistence(timeout: 5), "Aufgabe aus dem gelöschten Eintrag fehlt (UC-17*b2, A-76)")
     }
 
@@ -156,8 +156,8 @@ final class Inkrement5LogbuchUITests: UITestBasis {
         knopf("Sichern").druecken()
         XCTAssertTrue(sichtbar(element("logbuchzeile.Abmachung"), timeout: 10), "Eintrag fehlt im Logbuch")
 
-        nachOben()
         let menue = element("kontaktaktionen.Otto Wegwerf")
+        nachOben(zu: menue)
         XCTAssertTrue(sichtbar(menue), "Menü des Kontakts fehlt")
         menue.druecken()
         let punkt = menuePunkt("Kontakt löschen")
@@ -247,10 +247,15 @@ final class Inkrement5LogbuchUITests: UITestBasis {
         #endif
     }
 
-    /// Zurück an den Anfang des Vorhabens (Aufgaben und Kontakte stehen über dem Logbuch).
-    private func nachOben() {
+    /// Zurück nach oben im Vorhaben, bis das Element antippbar ist (Aufgaben und Kontakte stehen über dem Logbuch).
+    /// Nur blättern, wenn nötig: Auf dem iPad ist meist alles sichtbar, und ein Wischen am Anfang der Liste liess die App
+    /// dort nicht zur Ruhe kommen (je 60 s Wartezeit, CI-Läufe e39c9bc und c7a44ef).
+    private func nachOben(zu element: XCUIElement) {
         #if !os(macOS)
-        for _ in 0..<3 { app.swipeDown() }
+        for _ in 0..<3 {
+            if element.waitForExistence(timeout: 1), element.isHittable { return }
+            app.swipeDown()
+        }
         #endif
     }
 
