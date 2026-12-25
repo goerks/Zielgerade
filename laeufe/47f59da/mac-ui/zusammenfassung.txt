@@ -1,0 +1,37 @@
+Test Case '-[ZielgeradeMacUITests.AbgleichUITests test_UC16_AbgleichOhneOrdner]' passed (10.249 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (10.105 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (12.356 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (14.643 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (17.393 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (23.448 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (21.362 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (31.530 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (20.908 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (21.848 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (51.123 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (29.517 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (23.512 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (21.439 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (22.789 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (25.487 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (29.842 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5a_AusZielgerade_und_d_Entfernen]' passed (40.919 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b2a_Pflicht_und_5b2d_NurFirma]' passed (25.750 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b2c_GleichInsAdressbuch]' passed (24.159 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b_NeuNurInZielgerade]' passed (25.798 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_a_InsAdressbuchUebernehmen]' passed (33.188 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_c_RolleAendern]' passed (35.405 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_h_KontaktkarteLokal]' passed (37.538 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_Hauptszenario_AusAdressbuchVerlinken]' passed (30.964 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_i_LokalLoeschen]' passed (38.747 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_Kontaktliste]' passed (59.041 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC05_i2a_NochVerwendet]' passed (82.789 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_3a_TitelPflicht_und_g_Abbrechen]' passed (21.364 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_7a_7b_Vorschlaege]' passed (77.606 seconds).
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/UITestBasis.swift:38: error: -[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_a_Aendern_und_b_Loeschen] : XCTAssertTrue failed - Feld eckpunkt.bezeichnung fehlt
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_a_Aendern_und_b_Loeschen]' failed (36.179 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/UITestBasis.swift:38: error: -[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_Hauptszenario] : XCTAssertTrue failed - Feld eckpunkt.bezeichnung fehlt
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_Hauptszenario]' failed (52.142 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+** TEST EXECUTE FAILED **
