@@ -422,3 +422,27 @@ Der Auftraggeber fragt nach den offenen Branches und welche sich ohne Risiko mer
 ## B-93 · Agent (gekürzt)
 
 PR zum Spec-Explorer geschlossen (überholt durch die Website). B-92 als Q-INT-01-103 aufgenommen: UC-16 v1.1 freigegeben, Abgleich nach main gemergt.
+
+## B-94 · Auftraggeber · Logbuch, Varianten, Kontakte löschen
+
+Neu soll es eine Art Logbuch geben. Darin lassen sich einzelne Einträge erfassen, z. B. nach einem Telefonat oder dem Erhalt einer E-Mail. Die beteiligten Personen sollen aus den Kontakten verlinkt oder erwähnt werden können. Ein Eintrag hat einen Titel und eine Beschreibung. Wie die Erwähnung und die Verlinkung zu Aufgaben oder Erinnerungen aussieht, ist dem Agenten überlassen; dazu zwei bis vier Varianten als interaktiver Prototyp. Aufgaben sollen sich direkt oder indirekt aus einem Eintrag erstellen lassen, in der richtigen Kategorie landen und sauber verlinkt sein. Das Logbuch verbindet die bestehenden Artefakte so, dass es bei der Ausarbeitung hilft. Zudem: Lokale Kontakte, die noch in anderen Vorhaben erwähnt oder verlinkt sind, sollen sich nicht löschen lassen, ausser nach einer ausdrücklichen Bestätigung.
+
+## B-95 · Agent (gekürzt)
+
+B-94 als Q-INT-01-104 bis Q-INT-01-108 aufgenommen. Drei klickbare Mockups (`docs/50-prototyp/logbuch-varianten.html`, auch als Artifact «Zielgerade – Logbuch: Varianten»): A Formular mit Feldern, B Schreiben mit @ und #, C erst notieren, dann verknüpfen. Offene Fragen F-41 bis F-49. Anforderungen, Use Case und Datenmodell folgen nach der Wahl der Variante.
+
+## B-96 · Auftraggeber · Wahl Logbuch
+
+Auf die Frage nach dem Favoriten empfiehlt der Agent Variante A (Formular mit Feldern) als Grundlage, ergänzt um die Vorschläge aus Variante C. Der Auftraggeber will, dass diese Empfehlung umgesetzt wird.
+
+## B-97 · Agent (gekürzt)
+
+B-96 als Q-INT-01-109 aufgenommen. Freigabe-Paket Inkrement 5 als Entwurf: UC-17, FA-LOG-01 bis FA-LOG-11, FA-KON-16 geändert (UC-05 v1.1), DM-Logbucheintrag, A-71 bis A-79. Produktcode folgt nach der Freigabe.
+
+## B-98 · Auftraggeber · Freigabe Logbuch
+
+Das Freigabe-Paket Inkrement 5 ist freigegeben: UC-17 v0.1, UC-05 v1.1, FA-LOG-01 bis FA-LOG-11, die geänderte FA-KON-16 und die Annahmen A-71 bis A-79.
+
+## B-99 · Agent (gekürzt)
+
+B-98 als Q-INT-01-110 aufgenommen: UC-17 v1.0 und UC-05 v1.1 freigegeben, Annahmen bestätigt. Die Umsetzung von Inkrement 5 startet.

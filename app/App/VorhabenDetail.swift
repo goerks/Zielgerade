@@ -1,7 +1,7 @@
 import SwiftUI
 import ZielgeradeKern
 
-/// Ein Vorhaben mit Aufgaben, Terminen und Kontakten in eigenen Abschnitten (UC-02.2, Q-INT-01-47; UC-05).
+/// Ein Vorhaben mit Aufgaben, Terminen, Kontakten und Logbuch in eigenen Abschnitten (UC-02.2, Q-INT-01-47; UC-05; UC-17).
 /// Inkrement 3, Variante C (ADR-0009): Schnelles direkt in der Zeile (umbenennen, abhaken, Fälligkeit, Priorität),
 /// alle Angaben im Inspektor; Entfernen mit Rückfrage bei Erinnerungen (UC-14) und «Rückgängig» (A-42).
 struct VorhabenDetail: View {
@@ -31,6 +31,8 @@ struct VorhabenDetail: View {
     @State private var entfernt: EntfernteAufgabe?
     /// Abschnitt «Kontakte» (UC-05): offene Blätter und Rückfragen.
     @State private var kontakte = KontaktZustand()
+    /// Abschnitt «Logbuch» (UC-17): neuer und geöffneter Eintrag.
+    @State private var logbuch = LogbuchZustand()
 
     var body: some View {
         if let vorhaben = bestand.vorhaben(id) {
@@ -44,6 +46,8 @@ struct VorhabenDetail: View {
                             Button("Termin", systemImage: "calendar") { neuerTermin = true }
                             // UC-12.1b über das Plus (Q-INT-01-65): bestehende Erinnerung suchen und einbinden.
                             Button("Bestehende Erinnerung …", systemImage: "magnifyingglass") { verlinken = true }
+                            // UC-17.1
+                            Button("Logbuch-Eintrag", systemImage: "square.and.pencil") { logbuch.neu = true }
                         } label: {
                             Label("Eckpunkt hinzufügen", systemImage: "plus")
                         }
@@ -90,6 +94,7 @@ struct VorhabenDetail: View {
                     Text(fehlermeldung ?? "")
                 }
                 .modifier(KontaktBlaetter(vorhabenID: id, zustand: $kontakte))
+                .modifier(LogbuchBlaetter(vorhabenID: id, zustand: $logbuch))
                 .overlay(alignment: .bottom) { rueckgaengigHinweis }
                 .task {
                     await bestand.abgleichen()
@@ -199,8 +204,12 @@ struct VorhabenDetail: View {
 
             Section {
                 ForEach(vorhaben.termineGeordnet) { termin in
-                    TerminZeile(termin: termin)
-                        .selectionDisabled()
+                    HStack(spacing: 6) {
+                        TerminZeile(termin: termin)
+                        Spacer(minLength: 4)
+                        LogbuchMarke(eckpunkt: termin.id, bezeichnung: termin.bezeichnung, zustand: $logbuch)  // UC-17*c1
+                    }
+                    .selectionDisabled()
                 }
                 Button("Termin hinzufügen", systemImage: "plus") { neuerTermin = true }
                     .selectionDisabled()
@@ -210,6 +219,9 @@ struct VorhabenDetail: View {
 
             // UC-05, Variante B (A-50)
             KontakteAbschnitt(vorhabenID: vorhaben.id, zustand: $kontakte)
+
+            // UC-17, Variante A (A-75)
+            LogbuchAbschnitt(vorhabenID: vorhaben.id, zustand: $logbuch)
         }
         #if os(macOS)
         // A-47: ⌫ entfernt die gewählte Aufgabe.
@@ -301,6 +313,7 @@ struct VorhabenDetail: View {
                             .lineLimit(1)
                             .accessibilityIdentifier("liste.\(verknuepfung.listenName)")
                     }
+                    LogbuchMarke(eckpunkt: aufgabe.id, bezeichnung: aufgabe.bezeichnung, zustand: $logbuch)  // UC-17*c1
                 }
                 if aufgabe.verknuepfung?.nichtGefunden == true {
                     // UC-12*b1

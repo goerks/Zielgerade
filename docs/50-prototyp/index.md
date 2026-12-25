@@ -74,6 +74,28 @@ Jeder Vorschlag wird erst nach Ihrer Auswahl zur Anforderung.
 
 Klickbare Mockups im Artifact [Zielgerade – Kontakte: Varianten](https://claude.ai/artifact/FM8B46rNTCNM63TaCYQRYu) (Wegwerf-Prototyp, nicht im Repository): A Plus-Menü wie bei Erinnerungen, B eine Suche für alles, C Personen über alle Vorhaben. Offene Fragen F-28, F-30 bis F-32.
 
+## Logbuch: drei Varianten (Q-INT-01-104 bis Q-INT-01-108)
+
+> **Status: Entwurf** · Wegwerf-Prototyp (kein Produktcode), fiktive Daten, speichert nichts.
+
+<a href="logbuch-varianten.html" target="_blank"><b>▶︎ Logbuch-Varianten öffnen</b></a> · als privates Artifact: <https://claude.ai/artifact/2Je7gNYZu6CFYL3ka3HMjR>
+
+| Variante | Erfassen | Personen und Verknüpfungen | Aufgabe aus dem Eintrag |
+|---|---|---|---|
+| **A Formular mit Feldern** | Blatt mit Art, Titel, Beschreibung | eigene Felder «Beteiligte» und «Verknüpft mit» | direkt: «Neue Aufgabe» im Formular |
+| **B Schreiben mit @ und #** | Titel und Text | `@` erwähnt einen Kontakt, `#` verknüpft Bestehendes, beides steht im Satz | direkt: `+Bezeichnung bis Datum` im Text |
+| **C Erst notieren, dann verknüpfen** | Zeile unten wie in einem Chat, sofort gesichert | die App schlägt im Text erkannte Kontakte vor; von Hand ergänzbar | indirekt: Vorschlag aus dem Text, mit Rückfrage; Verlauf zeigt auch Ereignisse des Vorhabens |
+
+In allen Varianten gleich:
+
+- Beim Anlegen wählt man, **wo der Eintrag landet**: Aufgabe (nur im Vorhaben), Erinnerung (Apple Erinnerungen), Frist oder Termin (F-43).
+- **Rückverweise:** Die Aufgabe zeigt «Im Logbuch», woraus sie entstand; der Kontakt zeigt alle Erwähnungen über alle Vorhaben.
+- **Kontakt löschen** (Q-INT-01-108): Ist ein lokaler Kontakt noch in einem anderen Vorhaben oder im Logbuch verwendet, zeigt die App, wo, und löscht erst nach einem ausdrücklichen Häkchen; angeboten wird auch «Nur aus diesem Vorhaben entfernen». Unbenutzte Kontakte: einfache Rückfrage wie bisher (FA-KON-16).
+
+**Gewählt** (Q-INT-01-109): Variante A als Grundlage, ergänzt um die Vorschläge aus C; ausgearbeitet in [UC-17](../20-use-cases/UC-17-logbuch-fuehren.md) (Entwurf).
+
+Im Prototyp angenommen und als Fragen geführt: F-41 bis F-49. Die Erkennung in Variante C ist nur nachgebildet (einfache Wortmuster); gedacht ist eine Erkennung auf dem Gerät, ohne externe KI.
+
 ## Styling-Varianten
 
 | Variante | Farbwelt | App-Symbol | Wirkung |

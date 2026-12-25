@@ -21,10 +21,16 @@ struct KontaktKarte: View {
     @State private var bearbeiten = false
     /// Bei verlinkten: Angaben aus dem Adressbuch, nur zur Anzeige (A-49).
     @State private var ausAdressbuch: KontaktAngaben?
+    /// UC-17*d1: Logbuch-Eintrag, den der Nutzer vom Kontakt aus ansieht.
+    @State private var eintrag: Logbucheintrag.ID?
 
     var body: some View {
         NavigationStack {
-            if let kontakt = bestand.kontakt(kontaktID) {
+            if let eintrag {
+                LogbuchEintragAnsicht(eintragID: eintrag, zurueck: { self.eintrag = nil })
+                    .navigationTitle("Logbuch-Eintrag")
+                    .blattGestaltung()
+            } else if let kontakt = bestand.kontakt(kontaktID) {
                 if bearbeiten, !kontakt.istVerlinkt {
                     KontaktFormular(modus: .bearbeiten(kontaktID), vorgabe: KontaktAngaben(kontakt),
                                     abbrechen: { bearbeiten = false }, fertig: { bearbeiten = false })
@@ -87,6 +93,7 @@ struct KontaktKarte: View {
                     }
                 }
             }
+            KontaktLogbuchAbschnitt(kontaktID: kontaktID) { eintrag = $0 }
             Section {
                 if kontakt.istVerlinkt {
                     if kontakt.nichtImAdressbuch {

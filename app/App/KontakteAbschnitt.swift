@@ -1,7 +1,7 @@
 import SwiftUI
 import ZielgeradeKern
 
-// UC-05 v1.0, Variante B (Q-INT-01-91, A-50): Abschnitt «Kontakte» im Vorhaben mit je einer Zeile pro Kontakt
+// UC-05 v1.1, Variante B (Q-INT-01-91, A-50): Abschnitt «Kontakte» im Vorhaben mit je einer Zeile pro Kontakt
 // (Initialen, Name, «Rolle · nur hier» bzw. «Rolle · Adressbuch», Buch-Zeichen bei verlinkten) und einem «…»-Menü.
 
 /// Was im Abschnitt «Kontakte» gerade offen ist. Gehört `VorhabenDetail`; die Blätter und Rückfragen hängen dort
@@ -17,6 +17,10 @@ struct KontaktZustand {
     var uebernehmen: Kontakt.ID?
     /// UC-05*i2: Rückfrage vor dem Löschen.
     var loeschen: Kontakt.ID?
+    /// UC-05*i2a: Der Kontakt ist noch anderswo verwendet; Löschen nur mit ausdrücklicher Bestätigung (Q-INT-01-108).
+    var nochVerwendet: Kontakt.ID?
+    /// UC-17*d1: Logbuch-Einträge eines Kontakts.
+    var logbuch: Kontakt.ID?
     /// UC-05*j1: Hinweis, verlinkte im Adressbuch zu löschen.
     var imAdressbuchLoeschen: Kontakt.ID?
     var meldung: String?
@@ -123,13 +127,24 @@ struct KontakteAbschnitt: View {
             Button("Im Adressbuch öffnen", systemImage: "book") { imAdressbuchOeffnen(beteiligter) }
         }
         Button("Rolle ändern", systemImage: "pencil") { zustand.rolle = id }
+        if !bestand.logbuchEintraege(mitKontakt: id).isEmpty {
+            // UC-17*d1 (auch für verlinkte, deren Karte auf iPhone und iPad die Systemansicht ist)
+            Button("Logbuch-Einträge", systemImage: "book.closed") { zustand.logbuch = id }
+        }
         Button("Aus Vorhaben entfernen", systemImage: "minus.circle") {
             // UC-05*d1: ohne Rückfrage (A-52).
             do { try bestand.kontaktEntfernen(id, aus: vorhabenID) } catch { zustand.meldung = VorhabenDetail.meldung(error) }
         }
         Divider()
         if beteiligter.herkunft == .lokal {
-            Button("Kontakt löschen", systemImage: "trash", role: .destructive) { zustand.loeschen = id }
+            Button("Kontakt löschen", systemImage: "trash", role: .destructive) {
+                // UC-05*i2a: noch anderswo verwendet → eigene Rückfrage mit ausdrücklicher Bestätigung (FA-KON-16, A-79).
+                if bestand.verwendung(vonKontakt: id, ausser: vorhabenID).istVerwendet {
+                    zustand.nochVerwendet = id
+                } else {
+                    zustand.loeschen = id
+                }
+            }
         } else {
             Button("Im Adressbuch löschen", systemImage: "info.circle") { zustand.imAdressbuchLoeschen = id }
         }
@@ -188,6 +203,18 @@ struct KontaktBlaetter: ViewModifier {
             .sheet(isPresented: offen(\.rolle)) {
                 if let id = zustand.rolle { RolleAendern(vorhabenID: vorhabenID, kontaktID: id).blattUmgebung(bestand) }
             }
+            .sheet(isPresented: offen(\.nochVerwendet)) {
+                if let id = zustand.nochVerwendet {
+                    KontaktNochVerwendet(kontaktID: id, vorhabenID: vorhabenID) { zustand.nochVerwendet = nil }
+                        .blattUmgebung(bestand)
+                }
+            }
+            .sheet(isPresented: offen(\.logbuch)) {
+                if let id = zustand.logbuch {
+                    KontaktLogbuch(kontaktID: id) { zustand.logbuch = nil }
+                        .blattUmgebung(bestand)
+                }
+            }
             // UC-05*a1, *a6: nicht umkehrbar; Konto nennen, falls nicht iCloud (A-51, A-61).
             .confirmationDialog(name(zustand.uebernehmen).map { "«\($0)» ins Adressbuch übernehmen?" } ?? "",
                                 isPresented: offen(\.uebernehmen), titleVisibility: .visible, presenting: zustand.uebernehmen) { id in
@@ -196,11 +223,11 @@ struct KontaktBlaetter: ViewModifier {
             } message: { _ in
                 Text(uebernehmenText)
             }
-            // UC-05*i2: Anzahl Vorhaben nennen (A-60).
+            // UC-05*i2: einfache Rückfrage, wenn der Kontakt sonst nirgends verwendet ist (A-60).
             .confirmationDialog(name(zustand.loeschen).map { "«\($0)» löschen?" } ?? "",
                                 isPresented: offen(\.loeschen), titleVisibility: .visible, presenting: zustand.loeschen) { id in
                 Button("Endgültig löschen", role: .destructive) {
-                    do { try bestand.kontaktLoeschen(id) } catch { zustand.meldung = VorhabenDetail.meldung(error) }
+                    do { try bestand.kontaktLoeschen(id, aus: vorhabenID) } catch { zustand.meldung = VorhabenDetail.meldung(error) }
                 }
                 Button("Abbrechen", role: .cancel) {}
             } message: { id in
@@ -234,8 +261,9 @@ struct KontaktBlaetter: ViewModifier {
     }
 
     private func loeschenText(_ id: Kontakt.ID) -> String {
+        // Noch anderswo verwendete Kontakte kommen nicht hierher (UC-05*i2a), also höchstens dieses Vorhaben.
         let anzahl = bestand.anzahlVorhaben(mitKontakt: id)
-        let wo = anzahl == 1 ? "kommt in 1 Vorhaben vor und wird daraus entfernt" : "kommt in \(anzahl) Vorhaben vor und wird aus allen entfernt"
+        let wo = anzahl == 0 ? "ist keinem Vorhaben zugeordnet" : "kommt nur in diesem Vorhaben vor und wird daraus entfernt"
         return "Der Kontakt \(wo). Das lässt sich nicht rückgängig machen."
     }
 

@@ -20,6 +20,8 @@ version: 0.3
 | BL-09 | Verteilung: TestFlight, App Store, In-App-Käufe | F-23, RB-ORG-04 | vorgeschlagen | |
 | BL-10 | **Personen-Übersicht** über alle Vorhaben (Idee aus dem Mockup «Variante C»): wer ist wo in welcher Rolle beteiligt. | Q-INT-01-91, F-32 | Idee | Jetzt nicht vorgesehen. |
 | BL-11 | **Siri-Vorschläge für Kontakte:** Fremde Apps können die Vorschläge von Siri (z. B. aus Mails) nach heutigem Wissen nicht lesen; bestätigte Vorschläge stehen im Adressbuch und erscheinen schon in der Suche (UC-05). Idee: Hinweis in der Suche «Siri-Vorschläge zuerst in Kontakte bestätigen». | Q-INT-01-98, FA-KON-05 | Idee | Vor Umsetzung spezifizieren und freigeben; Schnittstelle bei neuen Betriebssystem-Versionen erneut prüfen. |
+| BL-12 | **Ereignisse im Logbuch:** Der Verlauf zeigt auch, was sonst im Vorhaben geschah (Aufgabe erledigt, Termin angelegt), wie im Mockup «Variante C». | Q-INT-01-107, F-46 | Idee | Nicht in Inkrement 5. |
+| BL-13 | **Schreiben mit @ im Logbuch** als Abkürzung im Beschreibungsfeld (aus dem Mockup «Variante B»). | Q-INT-01-109 | Idee | Erst nach Erfahrung mit dem Formular. |
 
 ## BL-03: Abgleich zwischen Geräten
 

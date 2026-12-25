@@ -24,7 +24,8 @@ public enum Abgleichsfehler: Error, Equatable, Sendable {
 /// Jedes Gerät schreibt nur sein eigenes Buch und liest die der anderen (NFA-DAT-06: keine Konfliktkopien).
 public struct Geraetebuch: Codable, Equatable, Sendable {
     /// Version des Buchformats; ein Gerät übernimmt nichts aus Büchern mit höherer Version (A-70).
-    public static let aktuelleVersion = 1
+    /// Version 2 (Inkrement 5): Der Stand kann Logbuch-Einträge enthalten, die Version 1 nicht kennt (FA-LOG-11).
+    public static let aktuelleVersion = 2
     public static let praefix = "geraet-"
 
     public var buchVersion: Int

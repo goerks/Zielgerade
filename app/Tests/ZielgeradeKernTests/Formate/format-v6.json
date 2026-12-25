@@ -1,0 +1,234 @@
+{
+  "abgleich" : {
+    "andereGeraete" : {
+
+    },
+    "eintraege" : {
+      "7D2F3E20-0000-4000-8000-000000000020" : {
+        "angelegt" : {
+          "geraet" : "beispielmac01",
+          "zaehler" : 0,
+          "zeit" : 1801036800000
+        },
+        "art" : "vorhaben",
+        "felder" : {
+          "beteiligungen" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "bezeichnung" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "erstelltAm" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "geloesteErinnerungen" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "kritikalitaet" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          }
+        }
+      },
+      "7D2F3E20-0000-4000-8000-000000000021" : {
+        "angelegt" : {
+          "geraet" : "beispielmac01",
+          "zaehler" : 0,
+          "zeit" : 1801036800000
+        },
+        "art" : "aufgabe",
+        "felder" : {
+          "bezeichnung" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "prioritaet" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "stand" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "vorhaben" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          }
+        }
+      },
+      "7D2F3E20-0000-4000-8000-000000000030" : {
+        "angelegt" : {
+          "geraet" : "beispielmac01",
+          "zaehler" : 0,
+          "zeit" : 1801036800000
+        },
+        "art" : "kontakt",
+        "felder" : {
+          "herkunft" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "nachname" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "vorname" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          }
+        }
+      },
+      "7D2F3E20-0000-4000-8000-000000000040" : {
+        "angelegt" : {
+          "geraet" : "beispielmac01",
+          "zaehler" : 0,
+          "zeit" : 1801036800000
+        },
+        "art" : "logbucheintrag",
+        "felder" : {
+          "art" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "beschreibung" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "beteiligte" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "ehemaligeBeteiligte" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "titel" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "verknuepfungen" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "verworfeneVorschlaege" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "vorhaben" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          },
+          "zeitpunkt" : {
+            "geraet" : "beispielmac01",
+            "zaehler" : 0,
+            "zeit" : 1801036800000
+          }
+        }
+      }
+    },
+    "geraet" : {
+      "kennung" : "beispielmac01",
+      "name" : "Mac"
+    },
+    "loeschvermerke" : {
+
+    },
+    "uhr" : {
+      "geraet" : "beispielmac01",
+      "letzter" : {
+        "geraet" : "beispielmac01",
+        "zaehler" : 0,
+        "zeit" : 1801036800000
+      }
+    }
+  },
+  "formatVersion" : 6,
+  "kontakte" : [
+    {
+      "herkunft" : "lokal",
+      "id" : "7D2F3E20-0000-4000-8000-000000000030",
+      "nachname" : "Muster",
+      "nichtImAdressbuch" : false,
+      "vorname" : "Lea"
+    }
+  ],
+  "vorhaben" : [
+    {
+      "abschlusskriterien" : [
+
+      ],
+      "aufgaben" : [
+        {
+          "bezeichnung" : "Beispielaufgabe",
+          "id" : "7D2F3E20-0000-4000-8000-000000000021",
+          "prioritaet" : "keine",
+          "stand" : "offen"
+        }
+      ],
+      "beteiligungen" : [
+        {
+          "kontaktID" : "7D2F3E20-0000-4000-8000-000000000030",
+          "rolle" : "Anbieterin"
+        }
+      ],
+      "bezeichnung" : "Beispielvorhaben Logbuch",
+      "erstelltAm" : "2027-01-27T08:00:00Z",
+      "geloesteErinnerungen" : [
+
+      ],
+      "id" : "7D2F3E20-0000-4000-8000-000000000020",
+      "kritikalitaet" : "hoch",
+      "logbuch" : [
+        {
+          "art" : "telefonat",
+          "beschreibung" : "Beispieltext.",
+          "beteiligte" : [
+            "7D2F3E20-0000-4000-8000-000000000030"
+          ],
+          "ehemaligeBeteiligte" : [
+            "Beispiel Kontakt"
+          ],
+          "id" : "7D2F3E20-0000-4000-8000-000000000040",
+          "titel" : "Beispieleintrag",
+          "verknuepfungen" : [
+            {
+              "entstanden" : true,
+              "ziel" : "7D2F3E20-0000-4000-8000-000000000021"
+            }
+          ],
+          "verworfeneVorschlaege" : [
+            "satz:Beispielsatz"
+          ],
+          "zeitpunkt" : "2027-01-27T09:00:00Z"
+        }
+      ],
+      "termine" : [
+
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ version: 0.6
 
 # Datenmodell (fachlich) – zugleich Glossar
 
-> **Status: Entwurf** · Version 0.7 (gegenüber v0.6: Gerät, Angaben für den Abgleich mit Änderungsstempel und Löschvermerk, auch für Kontakte; Aufgabe mit Erfassungszeitpunkt; B-86) · Version 0.6 (gegenüber v0.5: Kontakt mit einzelnen Angaben und Kennung im Adressbuch; Beteiligung je Vorhaben; UC-05, Q-INT-01-91) · Version 0.5 (gegenüber v0.4: Vorhaben mit Beschreibung und Regel für die Bezeichnung; gelöste Verknüpfungen; B-48) · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
+> **Status: Entwurf** · Version 0.8 (gegenüber v0.7: DM-Logbucheintrag; UC-17, Q-INT-01-104 bis Q-INT-01-109) · Version 0.7 (gegenüber v0.6: Gerät, Angaben für den Abgleich mit Änderungsstempel und Löschvermerk, auch für Kontakte; Aufgabe mit Erfassungszeitpunkt; B-86) · Version 0.6 (gegenüber v0.5: Kontakt mit einzelnen Angaben und Kennung im Adressbuch; Beteiligung je Vorhaben; UC-05, Q-INT-01-91) · Version 0.5 (gegenüber v0.4: Vorhaben mit Beschreibung und Regel für die Bezeichnung; gelöste Verknüpfungen; B-48) · Version 0.4 (gegenüber v0.3: Aufgabe mit Beschreibung, Priorität, Art und Verknüpfung zur Erinnerung; Liste des Vorhabens in Erinnerungen) · Version 0.3: startdatum, Stand *geplant*, Kritikalität Anfangswert *hoch* · Erstellt in der Rolle *Modellierer* · Quelle: Q-INT-01-27.
 > Fachliches Modell, kein Datenbankschema. Typen sind fachlich: `Text`, `Datum`, `DatumZeit`, `JaNein`, `Link`, `Aufzählung`. Ein `?` hinter dem Typ heisst: freiwillig.
 > Weitere Begriffe ausserhalb des Modells: [Glossar](glossar.md).
 
@@ -68,6 +68,13 @@ classDiagram
     class Beteiligung {
         Text rolle ?
     }
+    class Logbucheintrag {
+        Text titel
+        Text beschreibung ?
+        Aufzählung art
+        DatumZeit zeitpunkt
+        Text ehemaligeBeteiligte ?
+    }
     class Dokumentverweis {
         Text bezeichnung
         Link ort
@@ -97,6 +104,10 @@ classDiagram
     Beteiligung "0..*" --> "1" Kontakt
     Aufgabe "0..*" --> "0..*" Kontakt : betrifft
     Termin "0..*" --> "0..*" Kontakt : mit
+    Vorhaben "1" *-- "0..*" Logbucheintrag : führt
+    Logbucheintrag "0..*" --> "0..*" Kontakt : beteiligt
+    Logbucheintrag "0..*" --> "0..*" Aufgabe : verknüpft, entstanden
+    Logbucheintrag "0..*" --> "0..*" Termin : verknüpft, entstanden
     Vorhaben "1" *-- "0..*" Dokumentverweis
     Vorhaben "1" *-- "0..*" Mailverweis
     Vorhaben "1" *-- "0..1" Projektordner
@@ -220,6 +231,22 @@ Verbindet einen Kontakt mit einem Vorhaben; je Vorhaben und Kontakt höchstens e
 
 Verwendet in: UC-05.
 
+### DM-Logbucheintrag
+
+Ein Eintrag im Logbuch eines Vorhabens: was geschehen ist, wer beteiligt war und was daraus folgt (z. B. nach einem Telefonat). Gehört zu genau einem Vorhaben (⚠️ A-73).
+
+| Attribut | Typ | Bedeutung | Herkunft |
+|---|---|---|---|
+| titel | Text | Kurze Überschrift, z. B. «Rückruf Elektriker». Pflicht. | FA-LOG-01, ⚠️ A-71 |
+| beschreibung | Text? | Was besprochen oder festgestellt wurde, mehrzeilig. | FA-LOG-01 |
+| art | Aufzählung: *Telefonat*, *E-Mail*, *Gespräch*, *Notiz* | Anlass des Eintrags. Anfangswert *Notiz*. | FA-LOG-02, ⚠️ A-72 |
+| zeitpunkt | DatumZeit | Wann es geschah. Anfangswert «jetzt», änderbar; ordnet das Logbuch. | FA-LOG-02, FA-LOG-06, ⚠️ A-72 |
+| ehemaligeBeteiligte | Text (mehrere) | Namen beteiligter Kontakte, die inzwischen gelöscht wurden. | FA-KON-16, ⚠️ A-79 |
+
+Beziehungen: **beteiligt** → DM-Kontakt (beliebig viele, FA-LOG-03); **verknüpft** → DM-Aufgabe und DM-Termin desselben Vorhabens (FA-LOG-04), je Verknüpfung mit dem Merkmal **entstanden** (*ja*, wenn die Aufgabe bzw. der Termin aus dem Eintrag angelegt wurde, FA-LOG-05). Wird eine Aufgabe oder ein Termin entfernt, entfällt die Verknüpfung; der Eintrag bleibt (⚠️ A-76). Verworfene Vorschläge merkt sich der Eintrag, damit sie nicht wieder erscheinen (⚠️ A-77). Wird abgeglichen wie die übrigen Daten (FA-LOG-11, ⚠️ A-78).
+
+Verwendet in: UC-17, UC-05.
+
 ### DM-Dokumentverweis
 
 Ein Link auf ein Dokument, das ausserhalb der App liegt, z. B. eine Offerte oder der Anforderungskatalog.
@@ -271,7 +298,7 @@ Verwendet in: UC-16.
 
 ## Angaben für den Abgleich
 
-Diese Angaben sind Buchhaltung für den Abgleich (UC-16, ADR-0012). Der Nutzer sieht sie nicht; sie gelten für alle abgeglichenen Entitäten (heute DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin und DM-Kontakt; DM-Beteiligung als Attribut des Vorhabens). Ob ein verlinkter Kontakt im Adressbuch fehlt (DM-Kontakt.nichtImAdressbuch), wird nicht abgeglichen: Die Kennung im Adressbuch kann je Gerät verschieden sein.
+Diese Angaben sind Buchhaltung für den Abgleich (UC-16, ADR-0012). Der Nutzer sieht sie nicht; sie gelten für alle abgeglichenen Entitäten (heute DM-Vorhaben, DM-Abschlusskriterium, DM-Aufgabe, DM-Termin, DM-Logbucheintrag und DM-Kontakt; DM-Beteiligung als Attribut des Vorhabens). Ob ein verlinkter Kontakt im Adressbuch fehlt (DM-Kontakt.nichtImAdressbuch), wird nicht abgeglichen: Die Kennung im Adressbuch kann je Gerät verschieden sein.
 
 | Angabe | Typ | Bedeutung | Herkunft |
 |---|---|---|---|

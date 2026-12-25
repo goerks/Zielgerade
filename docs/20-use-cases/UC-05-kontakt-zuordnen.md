@@ -1,11 +1,11 @@
 ---
 status: Freigegeben
-version: 1.0
+version: 1.1
 ---
 
 # UC-05: Kontakt einem Vorhaben zuordnen
 
-> **Status: Freigegeben 2026-12-22, v1.0** (Freigabe durch den Auftraggeber, B-81 / Q-INT-01-97; v0.2 mit Antworten B-80) · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante B mit dem Schalter «Gleich ins Adressbuch» (Q-INT-01-91) sowie Q-INT-01-06, Q-INT-01-80 und Q-INT-01-90
+> **Status: Freigegeben 2026-12-24, v1.1** (B-98 / Q-INT-01-110; gegenüber v1.0: Erweiterung \*i, Löschen eines noch verwendeten Kontakts nur mit ausdrücklicher Bestätigung; Q-INT-01-108, FA-KON-16, A-79; alles andere unverändert) · v1.0 freigegeben 2026-12-22 (Freigabe durch den Auftraggeber, B-81 / Q-INT-01-97; v0.2 mit Antworten B-80) · Notation nach Cockburn (Fully Dressed) · Grundlage: gewählte Variante B mit dem Schalter «Gleich ins Adressbuch» (Q-INT-01-91) sowie Q-INT-01-06, Q-INT-01-80 und Q-INT-01-90
 
 | | |
 |---|---|
@@ -99,10 +99,14 @@ Der Nutzer will festhalten, wer an einem Vorhaben beteiligt ist, z. B. «Lea Mus
   - \*h1. Das System zeigt die **Kontaktkarte** mit allen Angaben, möglichst als Kontaktansicht des Systems (⚠️ A-59).
   - \*h2. Bei einem lokalen Kontakt kann der Nutzer über eine Schaltfläche Angaben ergänzen oder ändern; das System speichert sie in Zielgerade, für alle Vorhaben gleich (⚠️ A-57).
   - \*h3. Bei einem verlinkten Kontakt zeigt die Karte die Angaben aus dem Adressbuch; geändert wird dort (⚠️ A-49).
-- **\*i. Der Nutzer löscht einen lokalen Kontakt** (FA-KON-16, Q-INT-01-95):
+- **\*i. Der Nutzer löscht einen lokalen Kontakt** (FA-KON-16, Q-INT-01-95, Q-INT-01-108):
   - \*i1. Der Nutzer wählt im Menü «Kontakt löschen».
-  - \*i2. Das System fragt nach und nennt, in wie vielen Vorhaben der Kontakt vorkommt (⚠️ A-60).
-  - \*i3. Der Nutzer bestätigt. Das System löscht den Kontakt und entfernt ihn aus allen Vorhaben. *(Lehnt er ab, bleibt alles unverändert.)*
+  - \*i2. Das System fragt nach (⚠️ A-60).
+  - \*i3. Der Nutzer bestätigt. Das System löscht den Kontakt. *(Lehnt er ab, bleibt alles unverändert.)*
+- **\*i2a. Der Kontakt ist noch anderswo verwendet** (einem anderen Vorhaben zugeordnet oder an einem Logbuch-Eintrag beteiligt, ⚠️ **Annahme A-79**):
+  - \*i2a1. Das System nennt die Vorhaben und Logbuch-Einträge, in denen er vorkommt, und bietet an, ihn **nur aus diesem Vorhaben zu entfernen** (\*d).
+  - \*i2a2. Löschen ist erst möglich, nachdem der Nutzer **ausdrücklich** bestätigt hat, dass der Kontakt trotzdem überall gelöscht werden soll.
+  - \*i2a3. Das System löscht den Kontakt und entfernt ihn aus allen Vorhaben. In den Logbuch-Einträgen bleibt sein Name als Text stehen (UC-17 \*f).
 - **\*j. Der Nutzer will einen verlinkten Kontakt löschen:**
   - \*j1. Das Menü bietet kein Löschen an, sondern den Hinweis, den Kontakt im Adressbuch zu löschen (Q-INT-01-95, ⚠️ A-60). Danach gilt \*e.
 - **\*g. Der Nutzer bricht die Suche oder die Erfassung ab:**
@@ -139,8 +143,8 @@ Umgesetzt werden nach Freigabe das Hauptszenario und alle oben beschriebenen Erw
 
 | Art | IDs |
 |---|---|
-| Quellen | Q-INT-01-97, Q-INT-01-06, Q-INT-01-66, Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, Q-INT-01-93, Q-INT-01-94, Q-INT-01-95, Q-INT-01-96 |
+| Quellen | Q-INT-01-110, Q-INT-01-108, Q-INT-01-97, Q-INT-01-06, Q-INT-01-66, Q-INT-01-80, Q-INT-01-90, Q-INT-01-91, Q-INT-01-92, Q-INT-01-93, Q-INT-01-94, Q-INT-01-95, Q-INT-01-96 |
 | Anforderungen | FA-KON-01, FA-KON-02, FA-KON-03, FA-KON-04, FA-KON-05, FA-KON-06, FA-KON-07, FA-KON-08, FA-KON-09, FA-KON-10, FA-KON-11, FA-KON-12, FA-KON-13, FA-KON-14, FA-KON-15, FA-KON-16, FA-KON-17, FA-AUF-04, FA-TER-04, NFA-BEN-01, NFA-BEN-02, NFA-BEN-03, NFA-DAT-01 |
-| Datenmodell | DM-Vorhaben, DM-Kontakt, DM-Beteiligung |
-| Annahmen | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58, A-59, A-60, A-61 |
+| Datenmodell | DM-Vorhaben, DM-Kontakt, DM-Beteiligung, DM-Logbucheintrag |
+| Annahmen | A-15, A-49, A-50, A-51, A-52, A-53, A-54, A-55, A-56, A-57, A-58, A-59, A-60, A-61, A-79 |
 | Architektur | ADR-0011 |

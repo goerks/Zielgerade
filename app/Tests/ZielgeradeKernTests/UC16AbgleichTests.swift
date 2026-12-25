@@ -475,7 +475,7 @@ struct UC16AbgleichTests {
         await mac.abgleichen()
         await iphone.abgleichen()
         iphone.zeit.weiter()
-        try iphone.bestand.kontaktLoeschen(lea.id)
+        try iphone.bestand.kontaktLoeschen(lea.id, aus: v.id)
         await iphone.abgleichen()
         await mac.abgleichen()
         #expect(mac.bestand.kontakte.isEmpty)

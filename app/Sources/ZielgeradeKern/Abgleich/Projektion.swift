@@ -12,7 +12,7 @@ public struct Bestandsdaten: Equatable, Sendable {
 }
 
 /// Zerlegt den Bestand in einzelne Einträge mit ihren Attributen und setzt ihn wieder zusammen (UC-16, ADR-0012).
-/// Vorhaben, Abschlusskriterien, Aufgaben, Termine und Kontakte werden je ein Eintrag; untergeordnete tragen das Attribut `vorhaben`.
+/// Vorhaben, Abschlusskriterien, Aufgaben, Termine, Logbuch-Einträge (FA-LOG-11, A-78) und Kontakte werden je ein Eintrag; untergeordnete tragen das Attribut `vorhaben`.
 /// Die Beteiligungen eines Vorhabens sind ein Attribut des Vorhabens.
 enum Projektion {
     struct Werte: Equatable {
@@ -26,6 +26,7 @@ enum Projektion {
     static let lokaleKontaktfelder: Set<String> = ["nichtImAdressbuch"]
     static let kinder: [(schluessel: String, art: Eintragsart)] = [
         ("abschlusskriterien", .abschlusskriterium), ("aufgaben", .aufgabe), ("termine", .termin),
+        ("logbuch", .logbucheintrag),
     ]
 
     /// Alle Einträge des Bestands mit ihren Werten; Schlüssel ist die Kennung.
@@ -105,6 +106,7 @@ enum Projektion {
         case .aufgabe: (try? wert.wert(Aufgabe.self)) != nil
         case .termin: (try? wert.wert(Termin.self)) != nil
         case .kontakt: (try? wert.wert(Kontakt.self)) != nil
+        case .logbucheintrag: (try? wert.wert(Logbucheintrag.self)) != nil
         }
     }
 }
