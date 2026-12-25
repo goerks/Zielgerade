@@ -1,0 +1,43 @@
+Test Case '-[ZielgeradeMacUITests.AbgleichUITests test_UC16_AbgleichOhneOrdner]' passed (12.739 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (10.245 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (10.518 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (13.529 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (16.186 seconds).
+Test Case '-[ZielgeradeMacUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (23.859 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (20.304 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (33.439 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (21.800 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (20.778 seconds).
+Test Case '-[ZielgeradeMacUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (50.815 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (29.212 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (23.062 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (19.817 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (23.198 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (24.897 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (29.195 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5a_AusZielgerade_und_d_Entfernen]' passed (43.545 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b2a_Pflicht_und_5b2d_NurFirma]' passed (26.576 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b2c_GleichInsAdressbuch]' passed (23.875 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_5b_NeuNurInZielgerade]' passed (26.353 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_a_InsAdressbuchUebernehmen]' passed (33.266 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_c_RolleAendern]' passed (36.378 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_h_KontaktkarteLokal]' passed (37.122 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_Hauptszenario_AusAdressbuchVerlinken]' passed (29.462 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_i_LokalLoeschen]' passed (40.212 seconds).
+Test Case '-[ZielgeradeMacUITests.Inkrement4KontakteUITests test_UC05_Kontaktliste]' passed (58.674 seconds).
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/Inkrement5LogbuchUITests.swift:157: error: -[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC05_i2a_NochVerwendet] : XCTAssertTrue failed - Eintrag fehlt im Logbuch
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC05_i2a_NochVerwendet]' failed (50.062 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/Inkrement5LogbuchUITests.swift:63: error: -[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_3a_TitelPflicht_und_g_Abbrechen] : XCTAssertTrue failed - Hinweis beim Titel fehlt (UC-17.3a1)
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_3a_TitelPflicht_und_g_Abbrechen]' failed (27.052 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/Inkrement5LogbuchUITests.swift:85: error: -[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_7a_7b_Vorschlaege] : XCTAssertTrue failed - Eintrag fehlt im Logbuch
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_7a_7b_Vorschlaege]' failed (48.340 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/Inkrement5LogbuchUITests.swift:273: error: -[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_a_Aendern_und_b_Loeschen] : XCTAssertTrue failed - Eintrag «Besprechung» fehlt im Logbuch
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_a_Aendern_und_b_Loeschen]' failed (33.231 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+/Users/runner/work/Zielgerade/Zielgerade/app/UITests/Inkrement5LogbuchUITests.swift:37: error: -[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_Hauptszenario] : XCTAssertTrue failed - Eintrag fehlt im Logbuch (UC-17.8, FA-LOG-06)
+Test Case '-[ZielgeradeMacUITests.Inkrement5LogbuchUITests test_UC17_Hauptszenario]' failed (52.652 seconds).
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+** TEST EXECUTE FAILED **

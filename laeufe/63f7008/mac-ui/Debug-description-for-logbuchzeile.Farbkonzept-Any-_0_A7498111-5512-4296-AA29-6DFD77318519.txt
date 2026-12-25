@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'ch.zielgerade.app'
+  ↪︎Find: Descendants matching type Any
+    ↪︎Find: Elements matching predicate '"logbuchzeile.Farbkonzept" IN identifiers'
+      ↪︎Find: First Match
