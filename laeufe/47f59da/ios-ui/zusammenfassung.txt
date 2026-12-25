@@ -1,0 +1,34 @@
+objc[15337]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105f18310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10654c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[ZielgeradeIOSUITests.AbgleichUITests test_UC16_AbgleichOhneOrdner]' passed (30.902 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_5a_OhneBezeichnungEntstehtNichts]' passed (17.415 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Abbruch_OhneRueckfrage]' passed (25.487 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC01_Hauptszenario_VorhabenAnlegen]' passed (23.448 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_6a_TerminOhneBeginn]' passed (26.806 seconds).
+Test Case '-[ZielgeradeIOSUITests.AppUITests test_UC02_Hauptszenario_AufgabeUndTermin]' passed (39.066 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC02_5a_GleichAlsErinnerung]' passed (33.035 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1a_ZurueckInsVorhaben]' passed (47.773 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_SuchenUndVerlinken]' passed (33.303 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_1b_UeberPlus]' passed (32.229 seconds).
+Test Case '-[ZielgeradeIOSUITests.ErinnerungenUITests test_UC12_Hauptszenario_ZurErinnerung_und_Oeffnen]' passed (66.930 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_ADR0009_Geruest]' passed (36.483 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC04_AbhakenUndWiederOeffnen]' passed (30.718 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC08_BezeichnungPruefen]' passed (29.821 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_PrioritaetInDerZeile]' passed (31.003 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC13_UmbenennenInDerZeile]' passed (39.223 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement3UITests test_UC14_EntfernenUndRueckgaengig]' passed (41.782 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5a_AusZielgerade_und_d_Entfernen]' passed (71.132 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5b2a_Pflicht_und_5b2d_NurFirma]' passed (50.285 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5b2c_GleichInsAdressbuch]' passed (46.162 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_5b_NeuNurInZielgerade]' passed (45.412 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_a_InsAdressbuchUebernehmen]' passed (55.572 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_c_RolleAendern]' passed (61.046 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_h_KontaktkarteLokal]' passed (67.868 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_Hauptszenario_AusAdressbuchVerlinken]' passed (52.674 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_i_LokalLoeschen]' passed (64.057 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement4KontakteUITests test_UC05_Kontaktliste]' passed (110.048 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement5LogbuchUITests test_UC05_i2a_NochVerwendet]' passed (112.850 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement5LogbuchUITests test_UC17_3a_TitelPflicht_und_g_Abbrechen]' passed (41.808 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement5LogbuchUITests test_UC17_7a_7b_Vorschlaege]' passed (95.757 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement5LogbuchUITests test_UC17_a_Aendern_und_b_Loeschen]' passed (80.560 seconds).
+Test Case '-[ZielgeradeIOSUITests.Inkrement5LogbuchUITests test_UC17_Hauptszenario]' passed (111.749 seconds).
+** TEST EXECUTE SUCCEEDED **
