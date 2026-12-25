@@ -128,6 +128,10 @@ struct LogbuchFormular: View {
         .scrollDismissesKeyboard(.immediately)
         .navigationTitle(eintragID == nil ? "Neuer Eintrag" : "Eintrag bearbeiten")
         .blattGestaltung()
+        #if os(macOS)
+        // Auf dem Mac so hoch, dass «Beteiligte» und «Verknüpft mit» ohne Blättern erreichbar sind.
+        .frame(minHeight: 640)
+        #endif
         .disabled(speichert)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) { Button("Abbrechen", action: abbrechen) }

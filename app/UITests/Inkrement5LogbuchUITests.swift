@@ -219,13 +219,22 @@ final class Inkrement5LogbuchUITests: UITestBasis {
     /// (der Abschnitt «Logbuch» steht am Ende des Vorhabens).
     private func sichtbar(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
         #if os(macOS)
-        // Auf dem Mac blättert ein Klick nicht von selbst: Liegt das Element unterhalb des sichtbaren Teils eines Blatts,
-        // träfe der Klick, was dort gerade liegt (CI-Lauf f5f4758). Deshalb vorher im Blatt bzw. Fenster blättern.
+        // Auf dem Mac blättert ein Klick nicht von selbst, und «isHittable» meldet auch Elemente unterhalb des sichtbaren
+        // Teils eines Blatts als erreichbar: Der Klick träfe dann, was dort gerade liegt (CI-Läufe f5f4758, e39c9bc).
+        // Deshalb im Blatt blättern, bis das Element innerhalb des Blatts liegt (über der Leiste mit «Sichern»).
         guard element.waitForExistence(timeout: timeout) else { return false }
-        let flaeche = app.sheets.firstMatch.exists ? app.sheets.firstMatch : app.windows.firstMatch
-        // Zuerst nach unten, dann nach oben suchen.
-        for schritt in 0..<24 where !element.isHittable {
-            flaeche.scroll(byDeltaX: 0, deltaY: schritt < 8 ? -160 : 160)
+        let blatt = app.sheets.firstMatch
+        guard blatt.exists else { return true }
+        let flaeche = blatt.scrollViews.firstMatch.exists ? blatt.scrollViews.firstMatch : blatt
+        var schritt: CGFloat = -200
+        for _ in 0..<14 {
+            let ort = element.frame, rahmen = blatt.frame
+            let darunter = ort.maxY > rahmen.maxY - 70, darueber = ort.minY < rahmen.minY + 50
+            if !darunter && !darueber { break }
+            flaeche.scroll(byDeltaX: 0, deltaY: darunter ? schritt : -schritt)
+            let neu = element.frame.minY
+            // Kein Fortschritt in die gewünschte Richtung: Vorzeichen des Blätterns umkehren.
+            if darunter ? neu >= ort.minY : neu <= ort.minY { schritt = -schritt }
         }
         return element.exists
         #else
