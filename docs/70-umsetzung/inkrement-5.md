@@ -1,11 +1,11 @@
 ---
 status: Entwurf
-version: 0.3
+version: 0.4
 ---
 
 # Inkrement 5: Logbuch
 
-> **Status: Freigegeben 2026-12-24 (B-98, Q-INT-01-110), umgesetzt 2026-12-24** · Version 0.3 (Entwurf: Stand der Umsetzung, Entscheide und Tests nachgeführt) · Freigabe-Paket zu Q-INT-01-104 bis Q-INT-01-109.
+> **Status: Freigegeben 2026-12-24 (B-98, Q-INT-01-110), umgesetzt 2026-12-25** · Version 0.4 (Entwurf: CI-Ergebnis nachgeführt) · CI auf Commit 0aca75f grün auf Mac, iPhone und iPad (Lauf 51712825907, je 32 UI-Tests); auf den Geräten des Auftraggebers noch zu prüfen · Freigabe-Paket zu Q-INT-01-104 bis Q-INT-01-109.
 
 ## Umfang
 
@@ -65,6 +65,7 @@ Nicht im Umfang: Ereignisse des Vorhabens im Verlauf (F-46, BL-12), Mail- und Do
 - **Entfernte Aufgaben und Termine (UC-17 \*e):** Die Verknüpfung bleibt gespeichert und wird nur nicht angezeigt; «Rückgängig» bringt sie damit ohne Weiteres zurück.
 - **Person wählen (UC-17.4):** Ein Eintrag aus dem Adressbuch und ein neu angelegter Kontakt werden schon bei der Wahl dem Vorhaben zugeordnet (UC-05.6, 5b3), auch wenn der Logbuch-Eintrag danach abgebrochen wird. Kontakte aus anderen Vorhaben werden erst beim Sichern zugeordnet.
 - **Gerätebuch Version 2:** Ein Gerät mit älterer App übernimmt aus einem Gerätebuch mit Logbuch-Einträgen nichts und weist auf die Aktualisierung hin (A-70). Alle Geräte brauchen deshalb die neue Version.
+- **Höhe des Formulars auf dem Mac:** Standardhöhe der Blätter; «Verknüpft mit» erreicht man durch Blättern. Ein höheres Blatt schob «Sichern» auf kleinen Bildschirmen aus dem sichtbaren Bereich (CI-Lauf 2fc98d3).
 - **Rückverweis bei verlinkten Kontakten:** Auf iPhone und iPad ist ihre Karte die Systemansicht; die Logbuch-Einträge stehen deshalb zusätzlich im Menü des Kontakts («Logbuch-Einträge»).
 
 ## Tests
